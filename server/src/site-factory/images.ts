@@ -222,6 +222,11 @@ export function photo(group: PhotoGroup, index: number, width = 800, height = 80
   return `${BASE}${id}?${PARAMS}&w=${Math.round(width)}&h=${Math.round(height)}`;
 }
 
+/** Build a URL from a verified Unsplash photo id (used for unique cover assignment). */
+export function photoId(id: string, width = 800, height = 800): string {
+  return `${BASE}${id}?${PARAMS}&w=${Math.round(width)}&h=${Math.round(height)}`;
+}
+
 /** Build `count` gallery URLs, optionally starting at a different index. */
 export function photos(
   group: PhotoGroup,

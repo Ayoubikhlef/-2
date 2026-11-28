@@ -107,7 +107,7 @@ export function Hero() {
             </motion.div>
 
             <motion.a
-              href="#digital-services"
+              href="/ai-tools"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.65, duration: 0.5 }}

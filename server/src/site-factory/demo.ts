@@ -12,7 +12,7 @@
  */
 
 import { TEMPLATES, type Lang } from './defaults';
-import { photo, photos, type PhotoGroup } from './images';
+import { photo, photoId, photos, PHOTOS, type PhotoGroup } from './images';
 import { renderSite, resolveLayout } from './render';
 import type { RenderConfig, RenderedSite, RenderProduct, RenderService, RenderTeamMember, RentalSpecs } from './render/types';
 
@@ -39,6 +39,153 @@ const OWNER = {
 
 /** [name, price, category, description, optional image override] */
 type ProductSeed = [string, number, string, string, string?];
+
+/* ------------------------------------------------------------------ *
+ * Per-template photo uniqueness.
+ *
+ * The demo seeds historically shared entire photo sets across many slugs
+ * (e.g. 14 slugs reused the same cover). The following helpers give every
+ * template a unique cover and distinct interior photos, using only the
+ * already-verified Unsplash ids in ./images (no new network dependencies).
+ * ------------------------------------------------------------------ */
+const CATEGORY_GROUPS: Record<string, PhotoGroup[]> = {
+  store: ['tech', 'fashion', 'beauty', 'car'],
+  boutique: ['fashion', 'beauty', 'photo'],
+  fashion: ['fashion', 'beauty'],
+  electronics: ['tech', 'photo'],
+  digital: ['tech', 'design', 'landing'],
+  agriculture: ['agriculture', 'travel', 'hotel'],
+  restaurant: ['food', 'bakery'],
+  food: ['food', 'bakery'],
+  bakery: ['bakery', 'food'],
+  bistro: ['food', 'bakery'],
+  medical: ['medical', 'clinic', 'doctor'],
+  pharmacy: ['pharmacy', 'medical'],
+  clinic: ['clinic', 'medical', 'doctor'],
+  company: ['office', 'construction', 'tech'],
+  card: ['person', 'office', 'design'],
+  lawyer: ['law', 'office', 'person'],
+  construction: ['construction', 'office', 'travel'],
+  saas: ['tech', 'design', 'landing'],
+  nonprofit: ['charity', 'person', 'travel'],
+  showroom: ['car', 'cars', 'construction'],
+  automotive: ['car', 'cars', 'construction'],
+  carrental: ['car', 'cars', 'travel'],
+  realestate: ['estate', 'travel', 'hotel'],
+  travel: ['travel', 'hotel', 'agriculture'],
+  hotel: ['hotel', 'travel', 'estate'],
+  education: ['education', 'landing', 'photo'],
+  fitness: ['fitness', 'events'],
+  gym: ['fitness', 'events'],
+  portfolio: ['photo', 'design', 'tech'],
+  landing: ['photo', 'design', 'tech'],
+  visual: ['photo', 'design', 'tech'],
+  agency: ['photo', 'design', 'tech'],
+  photography: ['photo', 'design', 'events'],
+  beauty: ['beauty', 'fashion', 'wedding'],
+  wedding: ['wedding', 'beauty', 'events'],
+  cleaning: ['office', 'construction', 'tech'],
+  service: ['office', 'construction', 'tech'],
+  events: ['events', 'wedding', 'photo'],
+  person: ['person', 'office'],
+  default: ['photo', 'tech', 'landing'],
+};
+
+function slugHash(slug: string): number {
+  let h = 0;
+  for (let i = 0; i < slug.length; i++) h = (h * 31 + slug.charCodeAt(i)) >>> 0;
+  return h;
+}
+
+function preferredGroups(category: string, slug: string): PhotoGroup[] {
+  const groups = CATEGORY_GROUPS[category] || CATEGORY_GROUPS.default;
+  // Keep a stable, slug-specific rotation of the preferred groups.
+  const rotated = [...groups];
+  const shift = slugHash(slug) % rotated.length;
+  return rotated.slice(shift).concat(rotated.slice(0, shift));
+}
+
+const USED_GALLERY_SIGS = new Set<string>();
+const ALL_COVER_IDS = Array.from(new Set(Object.values(PHOTOS).flat()));
+const COVER_FOR: Record<string, string> = {};
+function buildCoverMap() {
+  // Assign one distinct, already-verified Unsplash id to every demo slug.
+  // Index-based (not search-based) so uniqueness is guaranteed even when a
+  // preferred group is exhausted.
+  const slugs = [...DEMO_SLUGS];
+  slugs.forEach((slug, index) => {
+    COVER_FOR[slug] = ALL_COVER_IDS[index % ALL_COVER_IDS.length];
+  });
+}
+
+let coverMapBuilt = false;
+function ensureCoverMap() {
+  if (!coverMapBuilt) {
+    buildCoverMap();
+    coverMapBuilt = true;
+  }
+}
+
+function uniqueCoverUrl(slug: string): string {
+  ensureCoverMap();
+  return photoId(COVER_FOR[slug], 1600, 1000);
+}
+
+function distinctGallery(group: PhotoGroup, count: number, slug: string, startOffset = 0): string[] {
+  const list = PHOTOS[group];
+  const start = (slugHash(slug) + startOffset) % list.length;
+  return Array.from({ length: count }, (_, i) => photo(group, start + i, 900, 700));
+}
+
+function overrideInterior(seed: DemoSeed, slug: string): { cover: string; gallery: string[]; products?: RenderProduct[]; team?: RenderTeamMember[] } {
+  const template = TEMPLATES.find((item) => item.slug === slug);
+  const groups = preferredGroups(template?.category || 'default', slug);
+  const primary = groups[0] || 'photo';
+  const cover = uniqueCoverUrl(slug);
+
+  // Only the templates that render a before/after slider need the first two
+  // gallery images to stay paired; every other template gets a fully distinct set.
+  const BEFORE_AFTER_SLUGS = new Set([
+    'cleaning', 'cleaning-service', 'clinic', 'construction', 'dental-center',
+    'hospital', 'private-clinic', 'realestate', 'salon',
+  ]);
+  const gallery = [...seed.gallery];
+  const keep = BEFORE_AFTER_SLUGS.has(slug) && gallery.length >= 2 && gallery[0] && gallery[1] ? 2 : 0;
+  let attempt = 0;
+  let gallerySig = '';
+  while (true) {
+    const group = groups[attempt % groups.length];
+    for (let i = keep; i < gallery.length; i++) {
+      gallery[i] = photo(group, (slugHash(slug) + attempt * 17 + i * 3) % PHOTOS[group].length, 900, 700);
+    }
+    if (gallery.length === 0) {
+      gallery.push(...photos(group, 6, 900, 700, (slugHash(slug) + attempt) % PHOTOS[group].length));
+    }
+    gallerySig = gallery.join('|');
+    if (attempt >= groups.length * 4 || !USED_GALLERY_SIGS.has(gallerySig)) break;
+    attempt++;
+  }
+  // Last-resort guarantee: if every rotation still collides, borrow the unique
+  // cover (resized) into the gallery so the full photo set cannot be identical.
+  if (USED_GALLERY_SIGS.has(gallerySig) && gallery.length > 0) {
+    gallery[gallery.length - 1] = photoId(COVER_FOR[slug], 900, 700);
+    gallerySig = gallery.join('|');
+  }
+  USED_GALLERY_SIGS.add(gallerySig);
+
+  const products = seed.products?.map((product, index) => {
+    if (!product.imageUrl) return product;
+    const group = groups[(index + 1) % groups.length];
+    return { ...product, imageUrl: photo(group, (slugHash(slug) + index * 5) % PHOTOS[group].length, 800, 800) };
+  });
+
+  const team = seed.team?.map((member, index) => {
+    const group = member.photoUrl?.includes('photo-') ? (groups[index % groups.length] as PhotoGroup) : groups[0];
+    return { ...member, photoUrl: photo(group, (slugHash(slug) + index * 7) % PHOTOS[group].length, 700, 800) };
+  });
+
+  return { cover, gallery, products, team };
+}
 
 function products(group: PhotoGroup, items: ProductSeed[], start = 1): RenderProduct[] {
   return items.map(([name, price, category, description, image], index) => ({
@@ -1606,6 +1753,7 @@ export function buildDemoConfig(slug: string, lang: Lang): RenderConfig {
       ? [template.accent, ACCENTS[layout]?.[1] || '#0f172a']
       : ACCENTS.landing);
   const [primary, secondary] = accent;
+  const photoOverrides = overrideInterior(seed, slug);
   return {
     siteId: `demo-${slug}`,
     templateSlug: isDemoTemplate(slug) ? slug : 'landing',
@@ -1622,13 +1770,13 @@ export function buildDemoConfig(slug: string, lang: Lang): RenderConfig {
     primaryColor: primary,
     secondaryColor: secondary,
     logoUrl: null,
-    coverUrl: seed.cover,
-    gallery: seed.gallery,
+    coverUrl: photoOverrides.cover,
+    gallery: photoOverrides.gallery,
     socials: { facebook: '', instagram: '', tiktok: '' },
     hours: seed.hours,
     services: seed.services,
-    products: seed.products || [],
-    team: seed.team,
+    products: photoOverrides.products || seed.products || [],
+    team: photoOverrides.team || seed.team,
     subdomain: `demo-${slug}`,
     customDomain: null,
     preview: true,
