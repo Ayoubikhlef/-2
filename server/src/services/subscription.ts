@@ -116,7 +116,29 @@ export function addMonths(date: Date, months: number): Date {
  * Subscriptions
  * ---------------------------------------------------------------------- */
 
+const OWNER_EMAIL = 'ayoubikhlef112@gmail.com';
+
+export async function isOwnerUser(userId?: string): Promise<boolean> {
+  if (!userId) return false;
+  const user = await prisma.user.findUnique({ where: { id: userId }, select: { email: true } });
+  return (user?.email || '').toLowerCase() === OWNER_EMAIL;
+}
+
 export async function getActiveSubscription(userId: string) {
+  const user = await prisma.user.findUnique({ where: { id: userId }, select: { email: true } });
+  if ((user?.email || '').toLowerCase() === OWNER_EMAIL) {
+    return {
+      id: `owner-${userId}`,
+      userId,
+      plan: 'yearly',
+      status: 'active',
+      price: 0,
+      startsAt: new Date(),
+      endsAt: null,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    } as any;
+  }
   const subscription = await prisma.subscription.findUnique({ where: { userId } });
   if (!subscription) return null;
   if (subscription.status !== 'active') return null;
@@ -267,6 +289,9 @@ export async function resolveSiteCopyAccess(input: {
   ip: string;
   guestId?: string;
 }): Promise<AiAccess> {
+  if (await isOwnerUser(input.userId)) {
+    return { allowed: true, subscribed: true, previewRemaining: null };
+  }
   const since = new Date(Date.now() - SITE_COPY_WINDOW_MS);
   const used = input.userId
     ? await prisma.aiUsage.count({

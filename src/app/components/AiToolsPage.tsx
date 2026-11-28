@@ -337,6 +337,12 @@ export function AiToolsPage() {
       setAccountLoading(false);
       return;
     }
+    if ((user.email || '').toLowerCase() === 'ayoubikhlef112@gmail.com') {
+      setAccount({ subscribed: true, remaining: null, used: 0, limit: 1 });
+      setServerLocked(false);
+      setAccountLoading(false);
+      return;
+    }
     setAccountLoading(true);
     try {
       const data = await api.subscription.me();
