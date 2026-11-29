@@ -27,7 +27,6 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
 import { LoginPage } from './LoginPage';
 import { BrutalistCard } from './BrutalistCard';
-import { PricingCard } from './PricingCard';
 import {
   api,
   type ManualPaymentDetails,
@@ -465,7 +464,7 @@ export function SubscriptionPage() {
         )}
 
         {/* Plans */}
-        <div className="mt-10 grid grid-cols-2 gap-5 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-2 gap-5 xl:grid-cols-4">
           {loading && plans.length === 0 && (
             <div className="col-span-full flex items-center justify-center gap-2 py-16 text-sm text-muted-foreground">
               <Loader2 className="h-5 w-5 animate-spin" />
@@ -499,17 +498,20 @@ export function SubscriptionPage() {
             </div>
           )}
 
-          {/* Free tier: uses the Uiverse pricing card and starts the AI tools. */}
-          <PricingCard
+          {/* Free tier: same card frame as the paid plans, no features list. */}
+          <BrutalistCard
+            className="uv-brut-card--tall uv-brut-card--cta"
             title={t({ ar: 'مجاني', fr: 'Gratuit', en: 'Free' })}
-            tagline={t({
+            price={t({ ar: '0 دج', fr: '0 DA', en: '0 DZD' })}
+            description={t({
               ar: 'جرّب أداة واحدة مجاناً قبل أي اشتراك.',
               fr: 'Essayez un outil gratuitement avant tout abonnement.',
               en: 'Try one tool for free before subscribing.',
             })}
-            price={t({ ar: '0 دج', fr: '0 DA', en: '0 DZD' })}
-            cta={t({ ar: 'ابدأ مجاناً', fr: 'Commencer gratuitement', en: 'Start for free' })}
-            href="/ai-tools"
+            actionLabel={t({ ar: 'ابدأ مجاناً', fr: 'Commencer gratuitement', en: 'Start for free' })}
+            backLabel={t({ ar: 'افتح الأدوات', fr: 'Ouvrir les outils', en: 'Open the tools' })}
+            icon={<Sparkles className="h-14 w-14 text-white" />}
+            onClick={() => window.location.assign('/ai-tools')}
           />
 
           {plans.map((plan) => {

@@ -377,6 +377,12 @@
     display: none;
   }
 
+  /* The free plan is a link, not a selection, so it keeps its action bar on
+     touch screens where the paid cards rely on a whole-card tap. */
+  .uv-brut-card--cta .uv-brut-card__buy-button {
+    display: block;
+  }
+
   .uv-brut-card__added-text {
     font-size: 16px;
     margin-bottom: 10px;
@@ -385,4 +391,102 @@
   .uv-brut-card__added-subtext {
     font-size: 11px;
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Dark theme                                                          */
+/*                                                                     */
+/* The card was drawn for a light page: a white slab with a black      */
+/* header. Dropped on the app's deep-navy dark surface it reads as a   */
+/* hole punched in the page, so the same brutalist geometry is re-cut  */
+/* in the site's dark palette: navy body, blue-steel border, blue      */
+/* action bar. Light mode keeps the original white/black card exactly  */
+/* as it was.                                                          */
+/* ------------------------------------------------------------------ */
+.dark .uv-brut-card {
+  background: #0d1a2d;
+  border: 2px solid #26436e;
+  box-shadow: 7px 7px 0 #050a14, 0 0 40px rgba(11, 94, 215, 0.1);
+}
+
+.dark .uv-brut-card--active {
+  border-color: #3b82f6;
+  box-shadow: 7px 7px 0 rgba(11, 94, 215, 0.35), 0 0 40px rgba(59, 130, 246, 0.2);
+}
+
+.dark .uv-brut-card:hover {
+  border-width: 2px;
+  border-color: #3b82f6;
+  box-shadow:
+    10px 10px 0 rgba(11, 94, 215, 0.3),
+    20px 20px 0 rgba(11, 94, 215, 0.16),
+    0 0 60px rgba(59, 130, 246, 0.2);
+  filter: none;
+}
+
+.dark .uv-brut-card__front,
+.dark .uv-brut-card__back {
+  background: #0d1a2d;
+}
+
+.dark .uv-brut-card__product-image {
+  background: radial-gradient(120% 120% at 50% 0%, #14315a 0%, #081221 70%);
+  border-bottom: 2px solid #26436e;
+}
+
+.dark .uv-brut-card__product-image svg {
+  color: #8fb6ff;
+}
+
+.dark .uv-brut-card__content {
+  background: #0d1a2d;
+  color: #e8eefb;
+}
+
+.dark .uv-brut-card__product-title {
+  color: #e8eefb;
+  border-bottom: 2px solid #24406b;
+}
+
+.dark .uv-brut-card__badge {
+  background: #ffde00;
+  border-color: #ffde00;
+  color: #0a1020;
+}
+
+.dark .uv-brut-card__product-price {
+  color: #ffffff;
+}
+
+.dark .uv-brut-card__product-description,
+.dark .uv-brut-card__features {
+  color: #a7bad6;
+}
+
+.dark .uv-brut-card__buy-button {
+  background: #0b5ed7;
+  border-color: #0b5ed7;
+}
+
+.dark .uv-brut-card__buy-button > div {
+  color: #ffffff;
+}
+
+.dark .uv-brut-card::after {
+  background: linear-gradient(90deg, transparent, #6ea8ff 30%, #6ea8ff 70%, transparent);
+  box-shadow: 0 0 8px #3b82f6, 0 0 18px rgba(59, 130, 246, 0.7);
+  opacity: 0.3;
+}
+
+.dark .uv-brut-card:hover::after {
+  opacity: 0.85;
+}
+
+.dark .uv-brut-card__noise {
+  background-image: radial-gradient(circle, #9dc2ff 1px, transparent 1px);
+}
+
+.dark .uv-brut-card__back {
+  background: #050b16;
+  border-color: #0b5ed7;
 }
