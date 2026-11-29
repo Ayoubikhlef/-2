@@ -27,6 +27,7 @@ import {
   RefreshCw,
   Rocket,
   Search,
+  MessageCircle,
   Settings,
   ShoppingBag,
   Trash2,
@@ -320,6 +321,34 @@ export function SiteFactoryTab() {
     }
   }
 
+  /** Order/service confirmation by WhatsApp, with the chosen site template
+   *  thumbnail as the image. Falls back to a ready wa.me link when no provider
+   *  is configured so the seller never has to phone the customer. */
+  async function confirmRequestByWhatsApp(id: string) {
+    try {
+      const res = await api.post<{ waUrl: string; sent: boolean }>('/whatsapp/confirmation', {
+        kind: 'site-request',
+        id,
+      });
+      if (res.sent) {
+        toast.success(t({
+          ar: 'تم إرسال تأكيد واتساب للزبون تلقائياً',
+          fr: 'Confirmation WhatsApp envoyée automatiquement',
+          en: 'WhatsApp confirmation sent automatically',
+        }));
+      } else {
+        window.open(res.waUrl, '_blank', 'noopener,noreferrer');
+        toast.info(t({
+          ar: 'واتساب جاهز برسالة وصورة الموقع — اضغط إرسال',
+          fr: 'WhatsApp prêt avec le message et l’image du site — appuyez sur envoyer',
+          en: 'WhatsApp ready with the message and site image — press send',
+        }));
+      }
+    } catch (error: any) {
+      toast.error(error?.message || t({ ar: 'تعذّر تجهيز رسالة واتساب', fr: 'Impossible de préparer WhatsApp', en: 'Could not prepare WhatsApp' }));
+    }
+  }
+
   async function changeStatus(status: RequestStatus) {
     if (!detail) return;
     setBusy(`status-${status}`);
@@ -332,6 +361,7 @@ export function SiteFactoryTab() {
           en: 'Request status updated.',
         }),
       );
+      if (status === 'confirmed') void confirmRequestByWhatsApp(detail.id);
       await Promise.all([refreshDetail(detail.id), loadRequests(), loadStats()]);
       if (view === 'sites') {
         const response = await api.siteFactory.admin.sites();
@@ -1613,6 +1643,15 @@ export function SiteFactoryTab() {
                     >
                       {busy === 'status-payment-review' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <FileText className="h-3.5 w-3.5" />}
                       {t({ ar: 'قيد مراجعة الوصل', fr: 'Reçu en vérification', en: 'Receipt review' })}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => confirmRequestByWhatsApp(detail.id)}
+                      disabled={!!busy}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20 disabled:opacity-50"
+                    >
+                      {busy === 'whatsapp' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <MessageCircle className="h-3.5 w-3.5" />}
+                      {t({ ar: 'واتساب', fr: 'WhatsApp', en: 'WhatsApp' })}
                     </button>
                     <button
                       type="button"

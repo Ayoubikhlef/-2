@@ -31,6 +31,7 @@ import { subscriptionRouter } from './routes/subscription';
 import { paypalRouter } from './routes/paypalCheckout';
 import { calculatorRouter } from './routes/calculator';
 import { visitRouter } from './routes/visits';
+import { whatsappRouter } from './routes/whatsapp';
 import { errorHandler } from './middleware/errorHandler';
 import { securityMonitor, securityRateLimitHandler } from './services/security';
 import { ensureSeedAdmin } from './services/adminBootstrap';
@@ -223,6 +224,9 @@ app.use('/api/subscription', subscriptionRouter);
 app.use('/api/paypal', paypalRouter);
 app.use('/api/calculator', calculatorRouter);
 app.use('/api/visits', visitLimiter, visitRouter);
+
+app.use('/api/whatsapp', generalLimiter);
+app.use('/api/whatsapp', whatsappRouter);
 
 app.get('/api/health', async (_req, res) => {
   try {

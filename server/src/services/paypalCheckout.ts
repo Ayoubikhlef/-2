@@ -8,6 +8,7 @@
  */
 import { prisma } from '../utils/prisma';
 import { getFactorySettings } from '../site-factory/service';
+import { sendOrderConfirmation, sendSiteConfirmation } from './confirmation';
 import {
   capturePaypalOrder,
   createPaypalOrder,
@@ -87,6 +88,10 @@ export async function completeOrderCheckout(orderId: string, paypalOrderId: stri
       checkoutUrl: null,
     },
   });
+  if (order.status === 'new') {
+    void sendOrderConfirmation(order.id).catch((err) =>
+      console.error('[PayPal] WhatsApp confirmation error:', err?.message || err));
+  }
   return { paid: true, reference: order.id, redirect: `${siteUrl()}/?paypal=success&kind=order&ref=${encodeURIComponent(order.id)}` };
 }
 
@@ -149,6 +154,10 @@ export async function completeSiteCheckout(ref: string, paypalOrderId: string) {
   await prisma.siteRequestEvent.create({
     data: { requestId: request.id, type: 'payment', message: 'PayPal deposit received; payment confirmed automatically.' },
   }).catch(() => null);
+  if (request.status !== 'confirmed') {
+    void sendSiteConfirmation(request.id).catch((err) =>
+      console.error('[PayPal] WhatsApp site confirmation error:', err?.message || err));
+  }
   return { paid: true, reference: request.ref, redirect: `${siteUrl()}/create-website?paypal=success&kind=site&ref=${encodeURIComponent(request.ref)}` };
 }
 

@@ -5,7 +5,7 @@ import { getStoredProducts, initializeProducts, pullProductsFromServer } from '.
 import { products as defaultProducts, type Product } from '../data/products';
 import { getStoredServices, initializeServices } from '../utils/serviceStorage';
 import { defaultServices, type ServiceCategory } from '../data/services';
-import { RefreshCw, Trash2, ChevronDown, Phone, MapPin, Mail, DollarSign, Package, Eye, EyeOff, Lock, Lightbulb, Wrench, FileText, Globe, Settings, Star, MailOpen, Download, Shield, ArrowRight, Sparkles } from 'lucide-react';
+import { RefreshCw, Trash2, ChevronDown, Phone, MapPin, Mail, DollarSign, Package, Eye, EyeOff, Lock, Lightbulb, Wrench, FileText, Globe, Settings, Star, MailOpen, Download, Shield, ArrowRight, Sparkles, MessageCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { isMaintenanceMode, setMaintenanceMode, getMaintenanceMessage, setMaintenanceMessage } from '../utils/maintenanceStorage';
 import { syncAllFromServer, getSyncStatus, getLastSyncTime } from '../utils/globalSync';
@@ -13,6 +13,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { useAuth } from '../contexts/AuthContext';
 import { brand } from '../config/brand';
 import { getPaymentLabel } from '../utils/paymentProvider';
+import { api } from '../utils/api';
 
 const ManageProductsTab = lazy(() => import('./ManageProductsTab').then(m => ({ default: m.ManageProductsTab })));
 const ManageServicesTab = lazy(() => import('./ManageServicesTab').then(m => ({ default: m.ManageServicesTab })));
@@ -270,6 +271,34 @@ export function Admin() {
     };
   }, [isAuthenticated, loadOrders]);
 
+  /** Send the confirmation with the product/service picture. When no WhatsApp
+   *  provider is configured the API returns a wa.me link and we open it, so the
+   *  seller only taps "send" instead of calling the customer. */
+  const confirmByWhatsApp = async (id: string) => {
+    try {
+      const res = await api.post<{ waUrl: string; sent: boolean; provider: string }>(
+        '/whatsapp/confirmation',
+        { kind: 'order', id }
+      );
+      if (res.sent) {
+        toast.success(t({
+          ar: 'تم إرسال تأكيد واتساب للزبون تلقائياً',
+          fr: 'Confirmation WhatsApp envoyée automatiquement',
+          en: 'WhatsApp confirmation sent automatically',
+        }));
+      } else {
+        window.open(res.waUrl, '_blank', 'noopener,noreferrer');
+        toast.info(t({
+          ar: 'واتساب جاهز برسالة وصورة المنتج — اضغط إرسال',
+          fr: 'WhatsApp prêt avec le message et la photo — appuyez sur envoyer',
+          en: 'WhatsApp ready with the message and image — press send',
+        }));
+      }
+    } catch (err: any) {
+      toast.error(err?.message || t({ ar: 'تعذّر تجهيز رسالة واتساب', fr: 'Impossible de préparer WhatsApp', en: 'Could not prepare WhatsApp' }));
+    }
+  };
+
   const handleStatusChange = (id: string, status: OrderStatus) => {
     updateOrderStatus(id, status);
     setOrders(prev => prev.map(o => o.id === id ? { ...o, status } : o));
@@ -281,6 +310,9 @@ export function Admin() {
         en: 'Order status updated',
       })
     );
+    if (status === 'processing' || status === 'completed') {
+      window.setTimeout(() => { void confirmByWhatsApp(id); }, 600);
+    }
   };
 
   const handleDeleteOrder = (id: string) => {
@@ -1248,6 +1280,15 @@ export function Admin() {
                         </p>
                         <p className="text-2xl font-bold text-primary">{(Number(order.total) || 0).toLocaleString()} د.ج</p>
                       </div>
+
+                      {/* WhatsApp confirmation with the product/service image */}
+                      <button
+                        onClick={() => confirmByWhatsApp(order.id)}
+                        title={t({ ar: 'إرسال تأكيد واتساب مع صورة المنتج', fr: 'Envoyer la confirmation WhatsApp avec la photo', en: 'Send WhatsApp confirmation with the image' })}
+                        className="p-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/25 text-emerald-300 transition-all"
+                      >
+                        <MessageCircle className="w-4 h-4" />
+                      </button>
 
                       {/* Status Dropdown */}
                       <div className="relative">

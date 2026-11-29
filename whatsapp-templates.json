@@ -1,6 +1,54 @@
 {
   "templates": [
     {
+      "name": "order_confirmation_ar",
+      "category": "UTILITY",
+      "language": "ar",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "IMAGE"
+        },
+        {
+          "type": "BODY",
+          "format": "TEXT",
+          "text": "مرحباً {{1}} 👋\nتم تأكيد {{2}} رقم #{{3}} ✅\n{{4}}\nالمجموع: {{5}}\nشكراً لثقتك بـ AOS Tech Store ❤️"
+        }
+      ]
+    },
+    {
+      "name": "order_confirmation_fr",
+      "category": "UTILITY",
+      "language": "fr",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "IMAGE"
+        },
+        {
+          "type": "BODY",
+          "format": "TEXT",
+          "text": "Bonjour {{1}} 👋\n{{2}} #{{3}} est confirmé ✅\n{{4}}\nMontant : {{5}}\nMerci de votre confiance en AOS Tech Store ❤️"
+        }
+      ]
+    },
+    {
+      "name": "order_confirmation_en",
+      "category": "UTILITY",
+      "language": "en",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "IMAGE"
+        },
+        {
+          "type": "BODY",
+          "format": "TEXT",
+          "text": "Hello {{1}} 👋\n{{2}} #{{3}} is confirmed ✅\n{{4}}\nTotal: {{5}}\nThank you for trusting AOS Tech Store ❤️"
+        }
+      ]
+    },
+    {
       "name": "order_status",
       "category": "UTILITY",
       "language": "ar",
