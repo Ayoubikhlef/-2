@@ -512,10 +512,10 @@ Next session should focus on:
 - ⚠️ `.agents/skills/`, `AGENTS.md` and `skills-lock.json` stay untracked — do NOT commit them (owner's local agent setup). No app code, routes, or deploy config changed.
 - Next: none required; skills load automatically when a matching task comes up.
 
-## Session 2026-11-29 — dark-mode plan cards (NOT deployed)
+## Session 2026-11-29 — dark-mode plan cards (DEPLOYED)
 - Owner: "حسن في شكل الموقع لانو البطاقات الجديدة تبع الباقات غير متناسقة مع خلفية اللون الأزرق تبع dark mode". The plan cards were white brutalist slabs (white body + black header + black borders) on the `#070c18` navy background, and the free tier was a separate soft white `PricingCard` — two card languages in one row.
 - ✅ `src/app/components/BrutalistCard.css`: new `.dark` block (light mode untouched) — body `#0d1a2d`, 2px `#26436e` border, blue-steel radial header, `#8fb6ff` icons, `#a8bad6` body copy, `#0b5ed7` action bar, blue offset shadow + blue scanline, dark back face, `border-width` pinned at 2px on hover so it no longer jumps 2→8px.
 - ✅ `src/app/components/SubscriptionPage.tsx`: free tier now uses `BrutalistCard` (Sparkles icon, same frame, `window.location.assign('/ai-tools')`), so all four plans share one card language; grid changed `lg:grid-cols-3` → `xl:grid-cols-4` so the four cards fill one row (no orphan card). `PricingCard.tsx` is now unused but left in the repo.
 - ✅ `src/app/components/BrutalistCard.css`: `.uv-brut-card--cta` keeps the action bar visible on ≤640px for the free card (paid cards stay whole-card-tap).
 - ✅ Verified with Playwright + mocked `/api/subscription/plans` at 1440/1280/1024/768/390, dark and light: equal card heights, one row at ≥1280, 2×2 below, no overflow, free card CTA visible on mobile. `npm run build` passes; `npx tsc --noEmit` shows only the known `capture-error.ts` errors.
-- ⚠️ Not committed / not deployed — waiting for «ارفع». Impeccable detector: only the two pre-existing findings in `BrutalistCard.css` (Helvetica font stack, bounce easing in the flip).
+- ✅ **Deployed 2026-11-29** after owner said «ارفع»: commit `f531111`, pushed to `origin/main`, Vercel prod deployment `aos-tech-store-cj729ac9e-ayoubikhlefs-projects.vercel.app` aliased to `https://aos-tech.store`. Production QA: 4 cards, `rgb(13, 26, 45)` body, `rgb(38, 67, 110) 2px` border, `.uv-brut-card--cta` present, dark CSS bundle live; checked at 1440px and 390px. Light mode unchanged. Impeccable detector: only the two pre-existing findings in `BrutalistCard.css` (Helvetica font stack, bounce easing in the flip).
