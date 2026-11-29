@@ -161,7 +161,7 @@ async function restoreStockForOrders(
   return changed ? catalog : null;
 }
 
-async function restoreOrderStock(
+export async function restoreOrderStock(
   tx: Prisma.TransactionClient,
   orderId: string,
 ): Promise<CatalogProduct[] | null> {

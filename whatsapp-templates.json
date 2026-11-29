@@ -5,14 +5,18 @@
       "category": "UTILITY",
       "language": "ar",
       "components": [
-        {
-          "type": "HEADER",
-          "format": "IMAGE"
-        },
+        { "type": "HEADER", "format": "IMAGE" },
         {
           "type": "BODY",
           "format": "TEXT",
-          "text": "مرحباً {{1}} 👋\nتم تأكيد {{2}} رقم #{{3}} ✅\n{{4}}\nالمجموع: {{5}}\nشكراً لثقتك بـ AOS Tech Store ❤️"
+          "text": "مرحباً {{1}}،\n{{2}} AOS Tech Store، مخصص للبيع بالتجزئة.\n{{3}}\nالسعر: {{4}} د.ج شامل الضريبة.\nرقم الطلب: #{{5}}\nتأكيد الطلب: ردّ بـ «تأكيد» أو «رفض».\nشكراً لثقتك بنا."
+        },
+        {
+          "type": "BUTTON",
+          "buttons": [
+            { "type": "QUICK_REPLY", "text": "تأكيد الطلب" },
+            { "type": "QUICK_REPLY", "text": "رفض الطلب" }
+          ]
         }
       ]
     },
@@ -21,14 +25,18 @@
       "category": "UTILITY",
       "language": "fr",
       "components": [
-        {
-          "type": "HEADER",
-          "format": "IMAGE"
-        },
+        { "type": "HEADER", "format": "IMAGE" },
         {
           "type": "BODY",
           "format": "TEXT",
-          "text": "Bonjour {{1}} 👋\n{{2}} #{{3}} est confirmé ✅\n{{4}}\nMontant : {{5}}\nMerci de votre confiance en AOS Tech Store ❤️"
+          "text": "Bonjour {{1}},\n{{2}} AOS Tech Store, réservé à la vente au détail.\n{{3}}\nPrix : {{4}} DA TTC.\nCommande : #{{5}}\nRépondez par «confirmer» ou «refuser».\nMerci de votre confiance."
+        },
+        {
+          "type": "BUTTON",
+          "buttons": [
+            { "type": "QUICK_REPLY", "text": "Confirmer" },
+            { "type": "QUICK_REPLY", "text": "Refuser" }
+          ]
         }
       ]
     },
@@ -37,14 +45,18 @@
       "category": "UTILITY",
       "language": "en",
       "components": [
-        {
-          "type": "HEADER",
-          "format": "IMAGE"
-        },
+        { "type": "HEADER", "format": "IMAGE" },
         {
           "type": "BODY",
           "format": "TEXT",
-          "text": "Hello {{1}} 👋\n{{2}} #{{3}} is confirmed ✅\n{{4}}\nTotal: {{5}}\nThank you for trusting AOS Tech Store ❤️"
+          "text": "Hello {{1}},\n{{2}} AOS Tech Store, for retail sale.\n{{3}}\nPrice: {{4}} DZD incl. tax.\nOrder: #{{5}}\nReply with \"confirm\" or \"reject\".\nThank you for your trust."
+        },
+        {
+          "type": "BUTTON",
+          "buttons": [
+            { "type": "QUICK_REPLY", "text": "Confirm" },
+            { "type": "QUICK_REPLY", "text": "Reject" }
+          ]
         }
       ]
     },
@@ -53,11 +65,7 @@
       "category": "UTILITY",
       "language": "ar",
       "components": [
-        {
-          "type": "HEADER",
-          "format": "TEXT",
-          "text": "تحديث طلبك 🛒"
-        },
+        { "type": "HEADER", "format": "TEXT", "text": "تحديث طلبك 🛒" },
         {
           "type": "BODY",
           "format": "TEXT",
@@ -70,11 +78,7 @@
       "category": "UTILITY",
       "language": "fr",
       "components": [
-        {
-          "type": "HEADER",
-          "format": "TEXT",
-          "text": "Mise à jour de votre commande 🛒"
-        },
+        { "type": "HEADER", "format": "TEXT", "text": "Mise à jour de votre commande 🛒" },
         {
           "type": "BODY",
           "format": "TEXT",

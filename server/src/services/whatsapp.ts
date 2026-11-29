@@ -1,3 +1,5 @@
+import { recordConfirmation, whatsappNumber } from './whatsappConfirmations';
+
 const STATUS_TRANSLATIONS: Record<string, { ar: string; fr: string; en: string }> = {
   new: { ar: 'جديد', fr: 'Nouveau', en: 'New' },
   processing: { ar: 'قيد المعالجة', fr: 'En cours', en: 'Processing' },
@@ -19,8 +21,7 @@ export async function sendWhatsAppNotification(phone: string, customer: string, 
   const frMsg = `Bonjour ${customer} 🙏\nVotre commande #${orderId.slice(0, 8)}: ${s.fr}${total ? `\nMontant: ${total.toLocaleString()} DZD` : ''}\nMerci d'avoir choisi AOS Tech Store ❤️`;
   const enMsg = `Hello ${customer} 🙏\nYour order #${orderId.slice(0, 8)}: ${s.en}${total ? `\nAmount: ${total.toLocaleString()} DZD` : ''}\nThank you for shopping at AOS Tech Store ❤️`;
 
-  const phoneClean = phone.replace(/[^0-9]/g, '');
-  const country = phoneClean.startsWith('213') ? phoneClean : `213${phoneClean.replace(/^0/, '')}`;
+  const country = whatsappNumber(phone);
   const waUrl = `https://wa.me/${country}?text=${encodeURIComponent(arMsg)}`;
 
   console.log(`[WhatsApp] Notification for ${phone.slice(0, 4)}****: order ${orderId.slice(0, 8)} → ${status}`);
@@ -90,6 +91,8 @@ export type ConfirmationInput = {
   total: number;
   imageUrl?: string;
   note?: string;
+  orderId?: string;
+  siteRequestId?: string;
 };
 
 export type ConfirmationResult = {
@@ -98,31 +101,34 @@ export type ConfirmationResult = {
   imageUrl?: string;
   sent: boolean;
   provider: 'graph' | 'webhook' | 'link';
+  messageId?: string;
   error?: string;
 };
 
 const KIND_LABELS: Record<ConfirmationKind, Record<ConfirmationLanguage, string>> = {
-  product: { ar: 'طلبك', fr: 'Votre commande', en: 'Your order' },
-  service: { ar: 'حجز خدمتك', fr: 'Votre réservation', en: 'Your service booking' },
-  site: { ar: 'طلب موقعك', fr: 'Votre demande de site', en: 'Your website request' },
+  product: { ar: 'هذا المنتج من متجرنا', fr: 'Ce produit vient de notre boutique', en: 'This product is from our store' },
+  service: { ar: 'هذه الخدمة من مكتبنا', fr: 'Ce service vient de notre bureau', en: 'This service is from our office' },
+  site: { ar: 'هذا الموقع من مصنعنا', fr: 'Ce site vient de notre atelier', en: 'This website is from our factory' },
 };
 
+/**
+ * Same shape as the reference screenshot: product picture on top, a short
+ * Arabic description with the price and order number, then two quick replies.
+ * No emoji — several WhatsApp desktop clients render them as empty squares.
+ */
 const messageFor = (input: ConfirmationInput): string => {
   const label = KIND_LABELS[input.kind][input.language];
-  const amount = Number(input.total || 0).toLocaleString(
-    input.language === 'fr' ? 'fr-FR' : input.language === 'en' ? 'en-US' : 'ar-DZ'
-  );
+  const amount = Number(input.total || 0).toLocaleString('en-US');
   const lines = input.itemLines.filter(Boolean).join('\n');
-  const note = input.note?.trim() ? `\n${input.note.trim()}\n` : '\n';
   const image = input.imageUrl ? `\n${input.imageUrl}\n` : '\n';
 
   if (input.language === 'fr') {
-    return `Bonjour ${input.customer} 👋\n${label} #${input.reference} est confirmé ✅\n${lines}\nMontant : ${amount} DZD\n${note}${image}Merci de votre confiance en AOS Tech Store ❤️`;
+    return `Bonjour ${input.customer},\n${label} AOS Tech Store, réservé à la vente au détail.\n${lines}\nPrix : ${amount} DA TTC.\nCommande : #${input.reference}\n${image}Répondez par «confirmer» ou «refuser».\nMerci de votre confiance.`;
   }
   if (input.language === 'en') {
-    return `Hello ${input.customer} 👋\n${label} #${input.reference} is confirmed ✅\n${lines}\nTotal: ${amount} DZD\n${note}${image}Thank you for trusting AOS Tech Store ❤️`;
+    return `Hello ${input.customer},\n${label} AOS Tech Store, for retail sale.\n${lines}\nPrice: ${amount} DZD incl. tax.\nOrder: #${input.reference}\n${image}Reply with "confirm" or "reject".\nThank you for your trust.`;
   }
-  return `مرحباً ${input.customer} 👋\nتم تأكيد ${label} رقم #${input.reference} ✅\n${lines}\nالمجموع: ${amount} د.ج\n${note}${image}شكراً لثقتك بـ AOS Tech Store ❤️`;
+  return `مرحباً ${input.customer}،\n${label} AOS Tech Store، مخصص للبيع بالتجزئة.\n${lines}\nالسعر: ${amount} د.ج شامل الضريبة.\nرقم الطلب: #${input.reference}\n${image}تأكيد الطلب: ردّ بـ «تأكيد» أو «رفض».\nشكراً لثقتك بنا.`;
 };
 
 /** `configured` is true when a message can leave the server by itself. */
@@ -137,8 +143,7 @@ export function getWhatsAppMode(): { configured: boolean; provider: 'graph' | 'w
 
 export async function sendConfirmation(input: ConfirmationInput): Promise<ConfirmationResult> {
   const message = messageFor(input);
-  const digits = input.phone.replace(/[^0-9]/g, '');
-  const to = digits.startsWith('213') ? digits : `213${digits.replace(/^0/, '')}`;
+  const to = whatsappNumber(input.phone);
   const waUrl = `https://wa.me/${to}?text=${encodeURIComponent(message)}`;
   const base: ConfirmationResult = {
     waUrl,
@@ -162,60 +167,112 @@ export async function sendConfirmation(input: ConfirmationInput): Promise<Confir
   }
 
   try {
-    // Official Cloud API: an approved template is required outside the 24h
-    // window. The image goes in the HEADER so the customer sees the actual
-    // product/service picture inside the chat, not just a link preview.
+    // Image header + caption + two quick replies = the same chat card as the
+    // reference screenshot. The buttons carry fixed payloads (Meta templates
+    // cannot take a dynamic quick-reply payload); the pending row is matched
+    // by the message id and by phone in the webhook.
     const graph = endpoint.includes('graph.facebook.com') && token;
+    const buttons = [
+      { type: 'button', sub_type: 'quick_reply', index: '0', parameters: [{ type: 'payload', payload: 'CONFIRM_ORDER' }] },
+      { type: 'button', sub_type: 'quick_reply', index: '1', parameters: [{ type: 'payload', payload: 'REJECT_ORDER' }] },
+    ];
+    const templateComponents = [
+      { type: 'header', parameters: [{ type: 'image', image: { link: input.imageUrl || `${process.env.PUBLIC_SITE_URL || 'https://aos-tech.store'}/aos-logo.png` } }] },
+      {
+        type: 'body',
+        parameters: [
+          { type: 'text', text: input.customer },
+          { type: 'text', text: KIND_LABELS[input.kind][input.language] },
+          { type: 'text', text: input.itemLines.filter(Boolean).join('\n') },
+          { type: 'text', text: Number(input.total || 0).toLocaleString('en-US') },
+          { type: 'text', text: input.reference },
+        ],
+      },
+      ...buttons,
+    ];
+
     const body = graph
-      ? (input.imageUrl
-          ? {
-              messaging_product: 'whatsapp',
-              to,
-              type: 'template',
-              template: {
-                name: `order_confirmation_${input.language}`,
-                language: { code: input.language },
-                components: [
-                  { type: 'header', parameters: [{ type: 'image', image: { link: input.imageUrl } }] },
-                  {
-                    type: 'body',
-                    parameters: [
-                      { type: 'text', text: input.customer },
-                      { type: 'text', text: KIND_LABELS[input.kind][input.language] },
-                      { type: 'text', text: input.reference },
-                      { type: 'text', text: input.itemLines.filter(Boolean).join('\n') },
-                      { type: 'text', text: `${Number(input.total || 0).toLocaleString('en-US')} DZD` },
-                    ],
-                  },
-                ],
-              },
-            }
-          : { messaging_product: 'whatsapp', to, type: 'text', text: { body: message } })
-      : ({
+      ? {
+          messaging_product: 'whatsapp',
+          to,
+          type: 'template',
+          template: {
+            name: `order_confirmation_${input.language}`,
+            language: { code: input.language },
+            components: templateComponents,
+          },
+        }
+      : {
           messaging_product: 'whatsapp',
           to,
           type: input.imageUrl ? 'image' : 'text',
-          ...(input.imageUrl
-            ? { image: { link: input.imageUrl, caption: message } }
-            : { text: { body: message } }),
+          ...(input.imageUrl ? { image: { link: input.imageUrl, caption: message } } : { text: { body: message } }),
+          // Gateways that support interactive messages show the two buttons;
+          // others simply send the caption above.
+          interactive: {
+            type: 'button',
+            body: { text: message.slice(0, 1024) },
+            action: {
+              buttons: [
+                { type: 'reply', reply: { id: `CONFIRM:${input.reference}`, title: 'تأكيد الطلب' } },
+                { type: 'reply', reply: { id: `REJECT:${input.reference}`, title: 'رفض الطلب' } },
+              ],
+            },
+          },
           waUrl,
-        } as Record<string, unknown>);
+        };
 
     const res = await fetch(endpoint, {
       method: 'POST',
       headers: getWebhookHeaders(),
       body: JSON.stringify(body),
     });
+    const payload: any = await res.json().catch(() => ({}));
     if (!res.ok) {
-      const detail = (await res.text().catch(() => '')).slice(0, 240);
+      const detail = JSON.stringify(payload).slice(0, 240);
       console.error(`[WhatsApp] Confirmation failed (${res.status}): ${detail}`);
       return { ...base, provider: graph ? 'graph' : 'webhook', error: `${res.status}: ${detail}` };
     }
+    const messageId: string | undefined = payload?.messages?.[0]?.id || payload?.messageId;
+    await recordConfirmation({
+      orderId: input.orderId,
+      siteRequestId: input.siteRequestId,
+      phone: to,
+      reference: input.reference,
+      messageId,
+    }).catch((err) => console.error('[WhatsApp] Failed to record pending confirmation:', err?.message || err));
     console.log(`[WhatsApp] Confirmation sent for ${input.reference} via ${graph ? 'graph' : 'webhook'}`);
-    return { ...base, sent: true, provider: graph ? 'graph' : 'webhook' };
+    return { ...base, sent: true, provider: graph ? 'graph' : 'webhook', messageId };
   } catch (err: any) {
     console.error('[WhatsApp] Confirmation error:', err?.message || err);
     return { ...base, error: err?.message || String(err) };
+  }
+}
+
+/** Simple follow-up after the customer answers (no template needed inside 24h). */
+export async function sendPlainWhatsApp(phone: string, text: string): Promise<boolean> {
+  const to = whatsappNumber(phone);
+  const webhook = process.env.WHATSAPP_WEBHOOK_URL?.trim();
+  const token = (process.env.WHATSAPP_CLOUD_TOKEN || process.env.WHATSAPP_ACCESS_TOKEN || '').trim();
+  const phoneId = process.env.WHATSAPP_PHONE_NUMBER_ID?.trim();
+  const endpoint = phoneId && token
+    ? `https://graph.facebook.com/v21.0/${phoneId}/messages`
+    : webhook;
+  if (!endpoint) {
+    console.log(`[WhatsApp] Follow-up link only for ${to.slice(0, 6)}****`);
+    return false;
+  }
+  try {
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: getWebhookHeaders(),
+      body: JSON.stringify({ messaging_product: 'whatsapp', to, type: 'text', text: { body: text } }),
+    });
+    if (!res.ok) console.error(`[WhatsApp] Follow-up failed (${res.status})`);
+    return res.ok;
+  } catch (err: any) {
+    console.error('[WhatsApp] Follow-up error:', err?.message || err);
+    return false;
   }
 }
 
@@ -262,8 +319,7 @@ ${deliveryLine}💰 المجموع: ${order.total.toLocaleString()} د.ج
     }
 
     const adminPhone = process.env.ADMIN_WHATSAPP || '213674113290';
-    const phoneClean = adminPhone.replace(/[^0-9]/g, '');
-    const to = phoneClean.startsWith('213') ? phoneClean : `213${phoneClean.replace(/^0/, '')}`;
+    const to = whatsappNumber(adminPhone);
 
     await fetch(webhookUrl, {
       method: 'POST',

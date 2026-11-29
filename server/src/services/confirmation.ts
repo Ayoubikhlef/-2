@@ -29,11 +29,11 @@ function absoluteUrl(url?: string | null): string | undefined {
   return `${SITE_URL}/${value.replace(/^\//, '')}`;
 }
 
+/** Arabic is the store's default; only an unmistakably French name switches. */
 function detectLanguage(value?: string | null): ConfirmationLanguage {
   const text = value || '';
-  if (/[\u0600-\u06FF]/.test(text)) return 'ar';
   if (/[àâäçéèêëîïöùûüÿœ]/i.test(text)) return 'fr';
-  return 'en';
+  return 'ar';
 }
 
 async function loadCatalog(): Promise<CatalogProduct[]> {
@@ -59,8 +59,8 @@ function productImage(catalog: CatalogProduct[], item: { catalogProductId: numbe
   return absoluteUrl(product?.image || product?.images?.[0]);
 }
 
-async function dispatch(input: ConfirmationInput): Promise<ConfirmationResult> {
-  const result = await sendConfirmation(input);
+async function dispatch(input: ConfirmationInput, ids: { orderId?: string; siteRequestId?: string }): Promise<ConfirmationResult> {
+  const result = await sendConfirmation({ ...input, ...ids });
   if (!result.sent) {
     // The wa.me link is the zero-setup safety net: the seller confirms with
     // one tap in Admin and WhatsApp opens the message with the image preview.
@@ -92,7 +92,7 @@ export async function sendOrderConfirmation(orderId: string): Promise<Confirmati
     itemLines: order.items.map((item) => `• ${item.name} × ${item.quantity}`),
     total: Number(order.total) || 0,
     imageUrl: firstImage || absoluteUrl('/aos-logo.png'),
-  });
+  }, { orderId });
 }
 
 /** Website-factory request confirmation (admin or PayPal deposit). */
@@ -116,7 +116,7 @@ export async function sendSiteConfirmation(requestId: string): Promise<Confirmat
     ],
     total: Number(request.price) || 0,
     imageUrl: thumb || cover || absoluteUrl('/aos-logo.png'),
-  });
+  }, { siteRequestId: requestId });
 }
 
 export function getConfirmationConfig() {

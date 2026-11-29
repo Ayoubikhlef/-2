@@ -32,6 +32,8 @@ import { paypalRouter } from './routes/paypalCheckout';
 import { calculatorRouter } from './routes/calculator';
 import { visitRouter } from './routes/visits';
 import { whatsappRouter } from './routes/whatsapp';
+import { whatsappWebhookRouter } from './routes/whatsappWebhook';
+import { ensureWhatsAppSchema } from './services/whatsappConfirmations';
 import { errorHandler } from './middleware/errorHandler';
 import { securityMonitor, securityRateLimitHandler } from './services/security';
 import { ensureSeedAdmin } from './services/adminBootstrap';
@@ -226,6 +228,7 @@ app.use('/api/calculator', calculatorRouter);
 app.use('/api/visits', visitLimiter, visitRouter);
 
 app.use('/api/whatsapp', generalLimiter);
+app.use('/api/whatsapp/webhook', whatsappWebhookRouter);
 app.use('/api/whatsapp', whatsappRouter);
 
 app.get('/api/health', async (_req, res) => {
@@ -450,6 +453,7 @@ async function startServer() {
   await ensureAuditLogTable();
   await ensureOrderDeliveryColumns();
   await ensureOrderHardeningSchema();
+  await ensureWhatsAppSchema();
   await ensureSeedAdmin();
   try {
     await ensureSiteFactoryDefaults();
