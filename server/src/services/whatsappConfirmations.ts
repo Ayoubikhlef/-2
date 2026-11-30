@@ -14,6 +14,7 @@ export async function ensureWhatsAppSchema() {
       "siteRequestId" TEXT,
       "phone" TEXT NOT NULL,
       "reference" TEXT NOT NULL,
+      "code" TEXT,
       "messageId" TEXT,
       "status" TEXT NOT NULL DEFAULT 'pending',
       "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -23,6 +24,8 @@ export async function ensureWhatsAppSchema() {
       ON "WhatsAppConfirmation"("phone", "status", "createdAt")`,
     `CREATE INDEX IF NOT EXISTS "WhatsAppConfirmation_messageId_idx"
       ON "WhatsAppConfirmation"("messageId")`,
+    // Older databases already have the table but not the tap-to-decision code.
+    `ALTER TABLE "WhatsAppConfirmation" ADD COLUMN IF NOT EXISTS "code" TEXT`,
   ];
   try {
     for (const sql of statements) await prisma.$executeRawUnsafe(sql);
@@ -38,6 +41,7 @@ export type PendingConfirmation = {
   siteRequestId: string | null;
   phone: string;
   reference: string;
+  code: string | null;
   messageId: string | null;
   status: string;
 };
@@ -50,14 +54,49 @@ export async function recordConfirmation(input: {
   messageId?: string | null;
 }) {
   const id = crypto.randomUUID();
+  const code = crypto.randomBytes(6).toString('base64url');
   await prisma.$executeRaw`
     INSERT INTO "WhatsAppConfirmation"
-      ("id", "orderId", "siteRequestId", "phone", "reference", "messageId", "status")
+      ("id", "code", "orderId", "siteRequestId", "phone", "reference", "messageId", "status")
     VALUES
-      (${id}, ${input.orderId ?? null}, ${input.siteRequestId ?? null}, ${input.phone},
+      (${id}, ${code}, ${input.orderId ?? null}, ${input.siteRequestId ?? null}, ${input.phone},
        ${input.reference}, ${input.messageId ?? null}, 'pending')
   `;
-  return id;
+  return { id, code };
+}
+
+export async function findConfirmationByCode(code: string): Promise<PendingConfirmation | null> {
+  const rows = await prisma.$queryRaw<PendingConfirmation[]>`
+    SELECT * FROM "WhatsAppConfirmation"
+    WHERE "code" = ${code} AND "status" = 'pending'
+    ORDER BY "createdAt" DESC LIMIT 1
+  `;
+  return rows[0] || null;
+}
+
+/**
+ * Short, signed capability link used when Meta's quick-reply buttons are not
+ * available (no Cloud API / WABA yet). The code is random and the HMAC stops
+ * anyone from turning a reject link into a confirm link.
+ */
+export function decisionToken(code: string, action: 'confirm' | 'reject'): string {
+  const secret = process.env.WHATSAPP_APP_SECRET?.trim()
+    || process.env.WHATSAPP_DECISION_SECRET?.trim()
+    || 'aos-decision-fallback';
+  const flag = action === 'confirm' ? 'c' : 'r';
+  const sig = crypto.createHmac('sha256', secret).update(`${code}:${flag}`).digest('base64url').slice(0, 12);
+  return `${code}.${flag}.${sig}`;
+}
+
+export function readDecisionToken(token: string): { code: string; action: 'confirm' | 'reject' } | null {
+  const [code, flag, sig] = String(token || '').split('.');
+  if (!code || !sig || (flag !== 'c' && flag !== 'r')) return null;
+  const action = flag === 'c' ? 'confirm' : 'reject';
+  const expected = decisionToken(code, action).split('.')[2];
+  const a = Buffer.from(sig);
+  const b = Buffer.from(expected);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
+  return { code, action };
 }
 
 export async function findConfirmation(messageId?: string | null, phone?: string | null): Promise<PendingConfirmation | null> {
@@ -76,6 +115,12 @@ export async function findConfirmation(messageId?: string | null, phone?: string
     return byPhone[0] || null;
   }
   return null;
+}
+
+export async function setConfirmationMessageId(id: string, messageId: string) {
+  await prisma.$executeRaw`
+    UPDATE "WhatsAppConfirmation" SET "messageId" = ${messageId} WHERE "id" = ${id}
+  `;
 }
 
 export async function markConfirmation(id: string, status: 'confirmed' | 'rejected') {

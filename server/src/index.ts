@@ -33,6 +33,7 @@ import { calculatorRouter } from './routes/calculator';
 import { visitRouter } from './routes/visits';
 import { whatsappRouter } from './routes/whatsapp';
 import { whatsappWebhookRouter } from './routes/whatsappWebhook';
+import { whatsappDecisionRouter } from './routes/whatsappDecision';
 import { ensureWhatsAppSchema } from './services/whatsappConfirmations';
 import { errorHandler } from './middleware/errorHandler';
 import { securityMonitor, securityRateLimitHandler } from './services/security';
@@ -229,6 +230,7 @@ app.use('/api/visits', visitLimiter, visitRouter);
 
 app.use('/api/whatsapp', generalLimiter);
 app.use('/api/whatsapp/webhook', whatsappWebhookRouter);
+app.use('/api/whatsapp/c', whatsappDecisionRouter);
 app.use('/api/whatsapp', whatsappRouter);
 
 app.get('/api/health', async (_req, res) => {

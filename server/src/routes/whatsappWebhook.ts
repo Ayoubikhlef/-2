@@ -49,7 +49,7 @@ function decision(payload: string): 'confirm' | 'reject' | null {
   return null;
 }
 
-async function applyDecision(row: PendingConfirmation, choice: 'confirm' | 'reject') {
+export async function applyDecision(row: PendingConfirmation, choice: 'confirm' | 'reject') {
   if (row.orderId) {
     const order = await prisma.order.findUnique({ where: { id: row.orderId } });
     if (!order || order.status === 'cancelled' || order.status === 'completed') return false;

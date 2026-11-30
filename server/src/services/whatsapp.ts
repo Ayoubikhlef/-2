@@ -1,4 +1,4 @@
-import { recordConfirmation, whatsappNumber } from './whatsappConfirmations';
+import { decisionToken, recordConfirmation, setConfirmationMessageId, whatsappNumber } from './whatsappConfirmations';
 
 const STATUS_TRANSLATIONS: Record<string, { ar: string; fr: string; en: string }> = {
   new: { ar: 'جديد', fr: 'Nouveau', en: 'New' },
@@ -116,19 +116,34 @@ const KIND_LABELS: Record<ConfirmationKind, Record<ConfirmationLanguage, string>
  * Arabic description with the price and order number, then two quick replies.
  * No emoji — several WhatsApp desktop clients render them as empty squares.
  */
-const messageFor = (input: ConfirmationInput): string => {
+export const messageFor = (input: ConfirmationInput, links?: { confirm: string; reject: string }): string => {
   const label = KIND_LABELS[input.kind][input.language];
   const amount = Number(input.total || 0).toLocaleString('en-US');
   const lines = input.itemLines.filter(Boolean).join('\n');
   const image = input.imageUrl ? `\n${input.imageUrl}\n` : '\n';
 
+  // Clickable decision links are always included: until Meta approves a WABA
+  // there are no native quick-reply buttons, so these are the only way a
+  // customer can answer without typing a WhatsApp message.
+  const choice = links
+    ? input.language === 'fr'
+      ? `\nConfirmer la commande : ${links.confirm}\nRefuser la commande : ${links.reject}\n(Sinon, répondez par «confirmer» ou «refuser».)`
+      : input.language === 'en'
+        ? `\nConfirm the order: ${links.confirm}\nReject the order: ${links.reject}\n(Or reply with "confirm" or "reject".)`
+        : `\nاضغط لتأكيد الطلب: ${links.confirm}\nأو اضغط لرفض الطلب: ${links.reject}\n(أو ردّ بـ «تأكيد» أو «رفض».)`
+    : input.language === 'fr'
+      ? '\nRépondez par «confirmer» ou «refuser».'
+      : input.language === 'en'
+        ? '\nReply with "confirm" or "reject".'
+        : '\nردّ بـ «تأكيد» أو «رفض».';
+
   if (input.language === 'fr') {
-    return `Bonjour ${input.customer},\n${label} AOS Tech Store, réservé à la vente au détail.\n${lines}\nPrix : ${amount} DA TTC.\nCommande : #${input.reference}\n${image}Répondez par «confirmer» ou «refuser».\nMerci de votre confiance.`;
+    return `Bonjour ${input.customer},\n${label} AOS Tech Store, réservé à la vente au détail.\n${lines}\nPrix : ${amount} DA TTC.\nCommande : #${input.reference}\n${image}${choice}\nMerci de votre confiance.`;
   }
   if (input.language === 'en') {
-    return `Hello ${input.customer},\n${label} AOS Tech Store, for retail sale.\n${lines}\nPrice: ${amount} DZD incl. tax.\nOrder: #${input.reference}\n${image}Reply with "confirm" or "reject".\nThank you for your trust.`;
+    return `Hello ${input.customer},\n${label} AOS Tech Store, for retail sale.\n${lines}\nPrice: ${amount} DZD incl. tax.\nOrder: #${input.reference}\n${image}${choice}\nThank you for your trust.`;
   }
-  return `مرحباً ${input.customer}،\n${label} AOS Tech Store، مخصص للبيع بالتجزئة.\n${lines}\nالسعر: ${amount} د.ج شامل الضريبة.\nرقم الطلب: #${input.reference}\n${image}تأكيد الطلب: ردّ بـ «تأكيد» أو «رفض».\nشكراً لثقتك بنا.`;
+  return `مرحباً ${input.customer}،\n${label} AOS Tech Store، مخصص للبيع بالتجزئة.\n${lines}\nالسعر: ${amount} د.ج شامل الضريبة.\nرقم الطلب: #${input.reference}\n${image}${choice}\nشكراً لثقتك بنا.`;
 };
 
 /** `configured` is true when a message can leave the server by itself. */
@@ -142,8 +157,26 @@ export function getWhatsAppMode(): { configured: boolean; provider: 'graph' | 'w
 }
 
 export async function sendConfirmation(input: ConfirmationInput): Promise<ConfirmationResult> {
-  const message = messageFor(input);
   const to = whatsappNumber(input.phone);
+  // Record the pending answer *before* building the message: even the plain
+  // wa.me fallback needs a signed decision link the customer can tap.
+  const pending = await recordConfirmation({
+    orderId: input.orderId,
+    siteRequestId: input.siteRequestId,
+    phone: to,
+    reference: input.reference,
+  }).catch((err) => {
+    console.error('[WhatsApp] Failed to record pending confirmation:', err?.message || err);
+    return null;
+  });
+  const site = (process.env.PUBLIC_SITE_URL || 'https://aos-tech.store').replace(/\/$/, '');
+  const links = pending
+    ? {
+        confirm: `${site}/api/whatsapp/c/${decisionToken(pending.code, 'confirm')}`,
+        reject: `${site}/api/whatsapp/c/${decisionToken(pending.code, 'reject')}`,
+      }
+    : undefined;
+  const message = messageFor(input, links);
   const waUrl = `https://wa.me/${to}?text=${encodeURIComponent(message)}`;
   const base: ConfirmationResult = {
     waUrl,
@@ -234,13 +267,10 @@ export async function sendConfirmation(input: ConfirmationInput): Promise<Confir
       return { ...base, provider: graph ? 'graph' : 'webhook', error: `${res.status}: ${detail}` };
     }
     const messageId: string | undefined = payload?.messages?.[0]?.id || payload?.messageId;
-    await recordConfirmation({
-      orderId: input.orderId,
-      siteRequestId: input.siteRequestId,
-      phone: to,
-      reference: input.reference,
-      messageId,
-    }).catch((err) => console.error('[WhatsApp] Failed to record pending confirmation:', err?.message || err));
+    if (pending && messageId) {
+      await setConfirmationMessageId(pending.id, messageId)
+        .catch((err) => console.error('[WhatsApp] Failed to save message id:', err?.message || err));
+    }
     console.log(`[WhatsApp] Confirmation sent for ${input.reference} via ${graph ? 'graph' : 'webhook'}`);
     return { ...base, sent: true, provider: graph ? 'graph' : 'webhook', messageId };
   } catch (err: any) {
