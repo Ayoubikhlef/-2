@@ -20,8 +20,10 @@ whatsappRouter.get('/preview/:code', async (req, res: Response) => {
   const row = await findConfirmationByCodeAny(String(req.params.code || '')).catch(() => null);
   const attr = (value: string) => String(value)
     .replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const requestedImage = String(req.query.img || '');
+  const imageFromLink = /^https:\/\//i.test(requestedImage) ? requestedImage : '';
   const title = attr(row?.title || 'AOS Tech Store');
-  const image = attr(row?.imageUrl || `${site}/aos-logo.png`);
+  const image = attr(row?.imageUrl || imageFromLink || `${site}/aos-logo.png`);
   const description = attr(`رقم الطلب #${row?.reference || ''} - AOS Tech Store`);
   return res.status(200).type('html').send(`<!doctype html>
 <html lang="ar" dir="rtl">

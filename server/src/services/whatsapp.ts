@@ -179,7 +179,9 @@ export async function sendConfirmation(input: ConfirmationInput): Promise<Confir
     ? {
         confirm: `${site}/api/whatsapp/c/${decisionToken(pending.code, 'confirm')}`,
         reject: `${site}/api/whatsapp/c/${decisionToken(pending.code, 'reject')}`,
-        preview: `${site}/api/whatsapp/preview/${encodeURIComponent(pending.code)}`,
+        // Carry the image in the link too: even if the pending row is gone or
+        // already answered, WhatsApp still shows the real product photo.
+        preview: `${site}/api/whatsapp/preview/${encodeURIComponent(pending.code)}?img=${encodeURIComponent(input.imageUrl || '')}`,
       }
     : undefined;
   const message = messageFor(input, links);
