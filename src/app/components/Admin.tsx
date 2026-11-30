@@ -38,7 +38,7 @@ const statusConfig: Record<OrderStatus, { label: Record<string, string>; color: 
     icon: '●',
   },
   processing: {
-    label: { ar: 'قيد المعالجة', fr: 'En cours', en: 'Processing' },
+    label: { ar: 'مؤكد - قيد المعالجة', fr: 'Confirmé - En cours', en: 'Confirmed - Processing' },
     color: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
     icon: '◐',
   },
@@ -406,7 +406,7 @@ export function Admin() {
     {
       key: 'processing',
       value: stats.processing,
-      label: t({ ar: 'قيد المعالجة', fr: 'En cours', en: 'Processing' }),
+      label: t({ ar: 'مؤكد - قيد المعالجة', fr: 'Confirmé - En cours', en: 'Confirmed - Processing' }),
       color: 'from-amber-600 to-amber-700',
       icon: RefreshCw,
     },
@@ -429,7 +429,7 @@ export function Admin() {
   const filters: { key: FilterMode; label: Record<string, string> }[] = [
     { key: 'all', label: { ar: 'الكل', fr: 'Tous', en: 'All' } },
     { key: 'new', label: { ar: 'جديد', fr: 'Nouveau', en: 'New' } },
-    { key: 'processing', label: { ar: 'قيد المعالجة', fr: 'En cours', en: 'Processing' } },
+    { key: 'processing', label: { ar: 'مؤكد - قيد المعالجة', fr: 'Confirmé - En cours', en: 'Confirmed - Processing' } },
     { key: 'completed', label: { ar: 'مكتمل', fr: 'Terminé', en: 'Completed' } },
     { key: 'cancelled', label: { ar: 'ملغي', fr: 'Annulé', en: 'Cancelled' } },
   ];

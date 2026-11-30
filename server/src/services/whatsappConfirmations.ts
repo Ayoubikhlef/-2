@@ -15,6 +15,8 @@ export async function ensureWhatsAppSchema() {
       "phone" TEXT NOT NULL,
       "reference" TEXT NOT NULL,
       "code" TEXT,
+      "imageUrl" TEXT,
+      "title" TEXT,
       "messageId" TEXT,
       "status" TEXT NOT NULL DEFAULT 'pending',
       "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -26,6 +28,8 @@ export async function ensureWhatsAppSchema() {
       ON "WhatsAppConfirmation"("messageId")`,
     // Older databases already have the table but not the tap-to-decision code.
     `ALTER TABLE "WhatsAppConfirmation" ADD COLUMN IF NOT EXISTS "code" TEXT`,
+    `ALTER TABLE "WhatsAppConfirmation" ADD COLUMN IF NOT EXISTS "imageUrl" TEXT`,
+    `ALTER TABLE "WhatsAppConfirmation" ADD COLUMN IF NOT EXISTS "title" TEXT`,
   ];
   try {
     for (const sql of statements) await prisma.$executeRawUnsafe(sql);
@@ -42,6 +46,8 @@ export type PendingConfirmation = {
   phone: string;
   reference: string;
   code: string | null;
+  imageUrl: string | null;
+  title: string | null;
   messageId: string | null;
   status: string;
 };
@@ -51,16 +57,18 @@ export async function recordConfirmation(input: {
   siteRequestId?: string | null;
   phone: string;
   reference: string;
+  imageUrl?: string | null;
+  title?: string | null;
   messageId?: string | null;
 }) {
   const id = crypto.randomUUID();
   const code = crypto.randomBytes(6).toString('base64url');
   await prisma.$executeRaw`
     INSERT INTO "WhatsAppConfirmation"
-      ("id", "code", "orderId", "siteRequestId", "phone", "reference", "messageId", "status")
+      ("id", "code", "orderId", "siteRequestId", "phone", "reference", "imageUrl", "title", "messageId", "status")
     VALUES
       (${id}, ${code}, ${input.orderId ?? null}, ${input.siteRequestId ?? null}, ${input.phone},
-       ${input.reference}, ${input.messageId ?? null}, 'pending')
+       ${input.reference}, ${input.imageUrl ?? null}, ${input.title ?? null}, ${input.messageId ?? null}, 'pending')
   `;
   return { id, code };
 }

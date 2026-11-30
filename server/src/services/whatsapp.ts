@@ -116,11 +116,14 @@ const KIND_LABELS: Record<ConfirmationKind, Record<ConfirmationLanguage, string>
  * Arabic description with the price and order number, then two quick replies.
  * No emoji — several WhatsApp desktop clients render them as empty squares.
  */
-export const messageFor = (input: ConfirmationInput, links?: { confirm: string; reject: string }): string => {
+export const messageFor = (input: ConfirmationInput, links?: { confirm: string; reject: string; preview?: string }): string => {
   const label = KIND_LABELS[input.kind][input.language];
   const amount = Number(input.total || 0).toLocaleString('en-US');
   const lines = input.itemLines.filter(Boolean).join('\n');
-  const image = input.imageUrl ? `\n${input.imageUrl}\n` : '\n';
+  // wa.me cannot attach media. A page with og:image makes WhatsApp render the
+  // product photo as a real preview card above the text (like the reference).
+  const imageUrl = links?.preview || input.imageUrl;
+  const image = imageUrl ? `\n${imageUrl}\n` : '\n';
 
   // Clickable decision links are always included: until Meta approves a WABA
   // there are no native quick-reply buttons, so these are the only way a
@@ -165,6 +168,8 @@ export async function sendConfirmation(input: ConfirmationInput): Promise<Confir
     siteRequestId: input.siteRequestId,
     phone: to,
     reference: input.reference,
+    imageUrl: input.imageUrl,
+    title: input.itemLines.filter(Boolean).join(' / ').replace(/^•\s*/, '') || input.reference,
   }).catch((err) => {
     console.error('[WhatsApp] Failed to record pending confirmation:', err?.message || err);
     return null;
@@ -174,6 +179,7 @@ export async function sendConfirmation(input: ConfirmationInput): Promise<Confir
     ? {
         confirm: `${site}/api/whatsapp/c/${decisionToken(pending.code, 'confirm')}`,
         reject: `${site}/api/whatsapp/c/${decisionToken(pending.code, 'reject')}`,
+        preview: `${site}/api/whatsapp/preview/${encodeURIComponent(pending.code)}`,
       }
     : undefined;
   const message = messageFor(input, links);
