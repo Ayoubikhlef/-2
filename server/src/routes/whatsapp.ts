@@ -6,7 +6,7 @@ import {
   sendOrderConfirmation,
   sendSiteConfirmation,
 } from '../services/confirmation';
-import { findConfirmationByCode } from '../services/whatsappConfirmations';
+import { findConfirmationByCodeAny } from '../services/whatsappConfirmations';
 
 export const whatsappRouter = Router();
 
@@ -17,7 +17,7 @@ export const whatsappRouter = Router();
  */
 whatsappRouter.get('/preview/:code', async (req, res: Response) => {
   const site = (process.env.PUBLIC_SITE_URL || 'https://aos-tech.store').replace(/\/$/, '');
-  const row = await findConfirmationByCode(String(req.params.code || '')).catch(() => null);
+  const row = await findConfirmationByCodeAny(String(req.params.code || '')).catch(() => null);
   const attr = (value: string) => String(value)
     .replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const title = attr(row?.title || 'AOS Tech Store');
@@ -35,6 +35,9 @@ whatsappRouter.get('/preview/:code', async (req, res: Response) => {
 <meta property="og:description" content="${description}">
 <meta property="og:image" content="${image}">
 <meta property="og:image:secure_url" content="${image}">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="800">
+<meta property="og:url" content="${site}/api/whatsapp/preview/${encodeURIComponent(String(req.params.code || ''))}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${image}">
 </head>

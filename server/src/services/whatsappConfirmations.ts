@@ -83,6 +83,20 @@ export async function findConfirmationByCode(code: string): Promise<PendingConfi
 }
 
 /**
+ * Link previews are fetched by WhatsApp when the message is sent, but can be
+ * re-fetched later. Do not require 'pending' here: a confirmed order must
+ * still show its product photo in the preview card.
+ */
+export async function findConfirmationByCodeAny(code: string): Promise<PendingConfirmation | null> {
+  const rows = await prisma.$queryRaw<PendingConfirmation[]>`
+    SELECT * FROM "WhatsAppConfirmation"
+    WHERE "code" = ${code}
+    ORDER BY "createdAt" DESC LIMIT 1
+  `;
+  return rows[0] || null;
+}
+
+/**
  * Short, signed capability link used when Meta's quick-reply buttons are not
  * available (no Cloud API / WABA yet). The code is random and the HMAC stops
  * anyone from turning a reject link into a confirm link.
