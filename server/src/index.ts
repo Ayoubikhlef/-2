@@ -35,6 +35,7 @@ import { whatsappRouter } from './routes/whatsapp';
 import { whatsappWebhookRouter } from './routes/whatsappWebhook';
 import { whatsappDecisionRouter } from './routes/whatsappDecision';
 import { ensureWhatsAppSchema } from './services/whatsappConfirmations';
+import { sendDueConfirmations } from './services/confirmationScheduler';
 import { errorHandler } from './middleware/errorHandler';
 import { securityMonitor, securityRateLimitHandler } from './services/security';
 import { ensureSeedAdmin } from './services/adminBootstrap';
@@ -456,6 +457,16 @@ async function startServer() {
   await ensureOrderDeliveryColumns();
   await ensureOrderHardeningSchema();
   await ensureWhatsAppSchema();
+  // Delayed WhatsApp confirmations are driven from the database, so a restart
+  // picks up whatever was missed. Run once at boot, then every 2 minutes.
+  void sendDueConfirmations().catch((err) => {
+    console.error('[WhatsApp] Initial auto-confirmation pass failed:', err?.message || err);
+  });
+  setInterval(() => {
+    void sendDueConfirmations().catch((err) => {
+      console.error('[WhatsApp] Auto-confirmation pass failed:', err?.message || err);
+    });
+  }, 2 * 60 * 1000).unref();
   await ensureSeedAdmin();
   try {
     await ensureSiteFactoryDefaults();
