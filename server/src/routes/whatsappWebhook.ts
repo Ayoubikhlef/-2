@@ -104,8 +104,18 @@ whatsappWebhookRouter.post('/', async (req: Request, res: Response) => {
   try {
     const changes = req.body?.entry?.flatMap((entry: any) => entry?.changes || []) || [];
     for (const change of changes) {
+      // Delivery reports: without these lines a 200 from the send API only
+      // means "accepted", not "delivered". Meta puts the real failure here.
+      for (const status of change?.value?.statuses || []) {
+        const error = status?.errors?.[0];
+        console.log(
+          `[WhatsApp] Status ${status?.status} for ${status?.recipient_id}` +
+          (error ? ` error ${error.code}: ${error.title || ''} ${error.message || ''}` : ''),
+        );
+      }
       const messages = change?.value?.messages || [];
       for (const message of messages) {
+        console.log(`[WhatsApp] Inbound ${message?.type || 'unknown'} from ${message?.from || '?'}`);
         const answer = answerFrom(message);
         if (!answer) continue;
         const choice = decision(answer.payload);
