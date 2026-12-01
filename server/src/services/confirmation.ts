@@ -59,8 +59,12 @@ function productImage(catalog: CatalogProduct[], item: { catalogProductId: numbe
   return absoluteUrl(product?.image || product?.images?.[0]);
 }
 
-async function dispatch(input: ConfirmationInput, ids: { orderId?: string; siteRequestId?: string }): Promise<ConfirmationResult> {
-  const result = await sendConfirmation({ ...input, ...ids });
+async function dispatch(
+  input: ConfirmationInput,
+  ids: { orderId?: string; siteRequestId?: string },
+  options?: { keepRowOnTemplateError?: boolean },
+): Promise<ConfirmationResult> {
+  const result = await sendConfirmation({ ...input, ...ids }, options);
   if (!result.sent) {
     // The wa.me link is the zero-setup safety net: the seller confirms with
     // one tap in Admin and WhatsApp opens the message with the image preview.
@@ -70,7 +74,10 @@ async function dispatch(input: ConfirmationInput, ids: { orderId?: string; siteR
 }
 
 /** Product / digital-service order confirmation. */
-export async function sendOrderConfirmation(orderId: string): Promise<ConfirmationResult | null> {
+export async function sendOrderConfirmation(
+  orderId: string,
+  options?: { keepRowOnTemplateError?: boolean },
+): Promise<ConfirmationResult | null> {
   const order = await prisma.order.findUnique({
     where: { id: orderId },
     include: { items: true },
@@ -92,11 +99,14 @@ export async function sendOrderConfirmation(orderId: string): Promise<Confirmati
     itemLines: order.items.map((item) => `• ${item.name} × ${item.quantity}`),
     total: Number(order.total) || 0,
     imageUrl: firstImage || absoluteUrl('/aos-logo.png'),
-  }, { orderId });
+  }, { orderId }, options);
 }
 
 /** Website-factory request confirmation (admin or PayPal deposit). */
-export async function sendSiteConfirmation(requestId: string): Promise<ConfirmationResult | null> {
+export async function sendSiteConfirmation(
+  requestId: string,
+  options?: { keepRowOnTemplateError?: boolean },
+): Promise<ConfirmationResult | null> {
   const request = await prisma.siteRequest.findUnique({ where: { id: requestId } });
   if (!request) return null;
 
@@ -116,7 +126,7 @@ export async function sendSiteConfirmation(requestId: string): Promise<Confirmat
     ],
     total: Number(request.price) || 0,
     imageUrl: thumb || cover || absoluteUrl('/aos-logo.png'),
-  }, { siteRequestId: requestId });
+  }, { siteRequestId: requestId }, options);
 }
 
 export function getConfirmationConfig() {

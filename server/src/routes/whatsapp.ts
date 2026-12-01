@@ -73,8 +73,8 @@ whatsappRouter.post(
       .object({ kind: z.enum(['order', 'site-request']), id: z.string().min(1) })
       .parse(req.body);
     const result = kind === 'order'
-      ? await sendOrderConfirmation(id)
-      : await sendSiteConfirmation(id);
+      ? await sendOrderConfirmation(id, { keepRowOnTemplateError: true })
+      : await sendSiteConfirmation(id, { keepRowOnTemplateError: true });
     if (!result) return res.status(404).json({ error: 'Not found' });
     res.json(result);
   }

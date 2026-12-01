@@ -159,7 +159,10 @@ export function getWhatsAppMode(): { configured: boolean; provider: 'graph' | 'w
   return { configured: false, provider: 'link' };
 }
 
-export async function sendConfirmation(input: ConfirmationInput): Promise<ConfirmationResult> {
+export async function sendConfirmation(
+  input: ConfirmationInput,
+  options?: { keepRowOnTemplateError?: boolean },
+): Promise<ConfirmationResult> {
   const to = whatsappNumber(input.phone);
   // Record the pending answer *before* building the message: even the plain
   // wa.me fallback needs a signed decision link the customer can tap.
@@ -274,7 +277,7 @@ export async function sendConfirmation(input: ConfirmationInput): Promise<Confir
       // forget the pending row so the DB-driven scheduler retries the order
       // once Meta approves (or the payload) instead of blocking it forever.
       const code = Number(payload?.error?.code || 0);
-      if (graph && pending && (code === 132001 || code === 132000)) {
+      if (graph && pending && !options?.keepRowOnTemplateError && (code === 132001 || code === 132000)) {
         await forgetConfirmation(pending.id)
           .catch((err) => console.error('[WhatsApp] Failed to clear retryable confirmation:', err?.message || err));
       }
