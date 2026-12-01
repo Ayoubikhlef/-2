@@ -9,10 +9,15 @@
         {
           "type": "BODY",
           "format": "TEXT",
-          "text": "مرحباً {{1}}،\n{{2}} AOS Tech Store، مخصص للبيع بالتجزئة.\n{{3}}\nالسعر: {{4}} د.ج شامل الضريبة.\nرقم الطلب: #{{5}}\nتأكيد الطلب: ردّ بـ «تأكيد» أو «رفض».\nشكراً لثقتك بنا."
+          "text": "مرحباً {{1}}،\n{{2}}\nمن AOS Tech Store — البيع بالتجزئة.\n{{3}}\nالسعر: {{4}} د.ج شامل الضريبة.\nرقم الطلب: #{{5}}\nاضغط «تأكيد الطلب» للتأكيد أو «رفض الطلب» للإلغاء.\nشكراً لثقتك بنا.",
+          "example": {
+            "body_text": [
+              ["أحمد", "هذا المنتج من متجرنا", "• آيفون 15 برو — 1 قطعة", "45,000", "AOS-1234"]
+            ]
+          }
         },
         {
-          "type": "BUTTON",
+          "type": "BUTTONS",
           "buttons": [
             { "type": "QUICK_REPLY", "text": "تأكيد الطلب" },
             { "type": "QUICK_REPLY", "text": "رفض الطلب" }
@@ -29,10 +34,15 @@
         {
           "type": "BODY",
           "format": "TEXT",
-          "text": "Bonjour {{1}},\n{{2}} AOS Tech Store, réservé à la vente au détail.\n{{3}}\nPrix : {{4}} DA TTC.\nCommande : #{{5}}\nRépondez par «confirmer» ou «refuser».\nMerci de votre confiance."
+          "text": "Bonjour {{1}},\n{{2}}\nchez AOS Tech Store — vente au détail.\n{{3}}\nPrix : {{4}} DA TTC.\nCommande : #{{5}}\nAppuyez sur « Confirmer » ou « Refuser ».\nMerci de votre confiance.",
+          "example": {
+            "body_text": [
+              ["Ahmed", "Ce produit vient de notre boutique", "• iPhone 15 Pro — 1 pièce", "45,000", "AOS-1234"]
+            ]
+          }
         },
         {
-          "type": "BUTTON",
+          "type": "BUTTONS",
           "buttons": [
             { "type": "QUICK_REPLY", "text": "Confirmer" },
             { "type": "QUICK_REPLY", "text": "Refuser" }
@@ -49,10 +59,15 @@
         {
           "type": "BODY",
           "format": "TEXT",
-          "text": "Hello {{1}},\n{{2}} AOS Tech Store, for retail sale.\n{{3}}\nPrice: {{4}} DZD incl. tax.\nOrder: #{{5}}\nReply with \"confirm\" or \"reject\".\nThank you for your trust."
+          "text": "Hello {{1}},\n{{2}}\nfrom AOS Tech Store — retail sale.\n{{3}}\nPrice: {{4}} DZD incl. tax.\nOrder: #{{5}}\nTap \"Confirm\" to accept or \"Reject\" to cancel.\nThank you for your trust.",
+          "example": {
+            "body_text": [
+              ["Ahmed", "This product is from our store", "• iPhone 15 Pro — 1 piece", "45,000", "AOS-1234"]
+            ]
+          }
         },
         {
-          "type": "BUTTON",
+          "type": "BUTTONS",
           "buttons": [
             { "type": "QUICK_REPLY", "text": "Confirm" },
             { "type": "QUICK_REPLY", "text": "Reject" }
@@ -65,11 +80,16 @@
       "category": "UTILITY",
       "language": "ar",
       "components": [
-        { "type": "HEADER", "format": "TEXT", "text": "تحديث طلبك 🛒" },
+        { "type": "HEADER", "format": "TEXT", "text": "تحديث طلبك" },
         {
           "type": "BODY",
           "format": "TEXT",
-          "text": "مرحباً {{1}} 🙏\nطلبك رقم #{{2}}: {{3}}\nالمبلغ: {{4}}\nشكراً لتسوقك مع AOS Tech Store ❤️"
+          "text": "مرحباً {{1}}\nطلبك رقم #{{2}}: {{3}}\nالمبلغ: {{4}}\nشكراً لتسوقك مع AOS Tech Store",
+          "example": {
+            "body_text": [
+              ["أحمد", "AOS-1234", "تم شحنه", "45,000 د.ج"]
+            ]
+          }
         }
       ]
     },
@@ -78,11 +98,16 @@
       "category": "UTILITY",
       "language": "fr",
       "components": [
-        { "type": "HEADER", "format": "TEXT", "text": "Mise à jour de votre commande 🛒" },
+        { "type": "HEADER", "format": "TEXT", "text": "Mise à jour de votre commande" },
         {
           "type": "BODY",
           "format": "TEXT",
-          "text": "Bonjour {{1}} 🙏\nVotre commande #{{2}}: {{3}}\nMontant: {{4}}\nMerci d'avoir choisi AOS Tech Store ❤️"
+          "text": "Bonjour {{1}}\nVotre commande #{{2}}: {{3}}\nMontant: {{4}}\nMerci d'avoir choisi AOS Tech Store",
+          "example": {
+            "body_text": [
+              ["Ahmed", "AOS-1234", "Expédiée", "45 000 DA"]
+            ]
+          }
         }
       ]
     },
@@ -94,7 +119,12 @@
         {
           "type": "BODY",
           "format": "TEXT",
-          "text": "رمز استرجاع كلمة المرور الخاص بك هو: {{1}}\nصالح لمدة 10 دقائق."
+          "text": "رمز استرجاع كلمة المرور الخاص بك هو: {{1}}\nصالح لمدة 10 دقائق.",
+          "example": {
+            "body_text": [
+              ["123456"]
+            ]
+          }
         }
       ]
     }

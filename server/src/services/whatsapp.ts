@@ -213,10 +213,9 @@ export async function sendConfirmation(input: ConfirmationInput): Promise<Confir
     // cannot take a dynamic quick-reply payload); the pending row is matched
     // by the message id and by phone in the webhook.
     const graph = endpoint.includes('graph.facebook.com') && token;
-    const buttons = [
-      { type: 'button', sub_type: 'quick_reply', index: '0', parameters: [{ type: 'payload', payload: 'CONFIRM_ORDER' }] },
-      { type: 'button', sub_type: 'quick_reply', index: '1', parameters: [{ type: 'payload', payload: 'REJECT_ORDER' }] },
-    ];
+    // Meta rejects button components for templates whose buttons are
+    // QUICK_REPLY (they carry no dynamic parameter). The customer's tap comes
+    // back as the button text, which the webhook already turns into a decision.
     const templateComponents = [
       { type: 'header', parameters: [{ type: 'image', image: { link: input.imageUrl || `${process.env.PUBLIC_SITE_URL || 'https://aos-tech.store'}/aos-logo.png` } }] },
       {
@@ -229,7 +228,6 @@ export async function sendConfirmation(input: ConfirmationInput): Promise<Confir
           { type: 'text', text: input.reference },
         ],
       },
-      ...buttons,
     ];
 
     const body = graph
