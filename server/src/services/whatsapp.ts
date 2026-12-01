@@ -1,4 +1,4 @@
-import { decisionToken, recordConfirmation, setConfirmationMessageId, whatsappNumber } from './whatsappConfirmations';
+import { decisionToken, forgetConfirmation, recordConfirmation, setConfirmationMessageId, whatsappNumber } from './whatsappConfirmations';
 
 const STATUS_TRANSLATIONS: Record<string, { ar: string; fr: string; en: string }> = {
   new: { ar: 'جديد', fr: 'Nouveau', en: 'New' },
@@ -270,6 +270,14 @@ export async function sendConfirmation(input: ConfirmationInput): Promise<Confir
     if (!res.ok) {
       const detail = JSON.stringify(payload).slice(0, 240);
       console.error(`[WhatsApp] Confirmation failed (${res.status}): ${detail}`);
+      // Template still in review (132001) or parameter mismatch (132000):
+      // forget the pending row so the DB-driven scheduler retries the order
+      // once Meta approves (or the payload) instead of blocking it forever.
+      const code = Number(payload?.error?.code || 0);
+      if (graph && pending && (code === 132001 || code === 132000)) {
+        await forgetConfirmation(pending.id)
+          .catch((err) => console.error('[WhatsApp] Failed to clear retryable confirmation:', err?.message || err));
+      }
       return { ...base, provider: graph ? 'graph' : 'webhook', error: `${res.status}: ${detail}` };
     }
     const messageId: string | undefined = payload?.messages?.[0]?.id || payload?.messageId;

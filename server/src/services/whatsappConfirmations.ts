@@ -151,6 +151,16 @@ export async function markConfirmation(id: string, status: 'confirmed' | 'reject
   `;
 }
 
+/**
+ * Drop a pending row whose send failed only because the template is not
+ * approved yet. The scheduler uses "no row" as its queue, so forgetting the
+ * row lets the order be retried once Meta approves the template instead of
+ * being stuck forever with a confirmation that never left the server.
+ */
+export async function forgetConfirmation(id: string) {
+  await prisma.$executeRaw`DELETE FROM "WhatsAppConfirmation" WHERE "id" = ${id}`;
+}
+
 /** Meta signs the exact raw bytes with HMAC-SHA256 (hex, sha256= prefix). */
 export function verifyWebhookSignature(rawBody: Buffer | string | undefined, header: string | null): boolean {
   const secret = process.env.WHATSAPP_APP_SECRET?.trim();
