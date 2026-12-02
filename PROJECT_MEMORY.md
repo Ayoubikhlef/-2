@@ -1,5 +1,17 @@
 ﻿# PROJECT MEMORY
 
+## Security audit — 2026-12-01 (read-only)
+
+- Scope: static review of the Express/Vercel code, authentication and authorization boundaries, payment/webhook paths, deployment configuration, tracked-secret patterns and npm's live advisory database. No production probes and no application-code changes were made.
+- Positive controls verified: bearer access tokens are checked against the current user role and token version; privileged routes use role middleware; site-owner cookies are HttpOnly/Secure in production and scoped to `/api/site-admin`; payment and WhatsApp webhooks verify signatures; generated-site rendering escapes normal HTML/attribute data; tracked files contain no matches for the common private-key, GitHub, AWS, Slack or OpenAI-key patterns tested.
+- Dependency findings: root lockfile includes `cross-spawn` 7.0.6 (npm reports a critical Windows batch-file command-injection advisory) through `@vercel/functions`; the server lockfile has network-exposed `engine.io` 6.6.11 (high-severity unauthenticated upgrade-error DoS; fixed in 6.6.12+). npm also reports high-severity dependency chains through Prisma 6.19.3 and `@xenova/transformers` 2.17.2 (including old `sharp`/`protobufjs`) plus moderate `ip-address` 10.7.0. The RAG service loads Transformers on the server, so its chain is deployed rather than merely a development artifact.
+- Code/configuration findings pending remediation:
+  1. `server/src/services/whatsappConfirmations.ts` has a public fallback HMAC key (`aos-decision-fallback`) for order-decision links. Production currently configures `WHATSAPP_APP_SECRET`, but the fallback makes a misconfigured future deployment forgeable. Fail closed when neither secret is configured.
+  2. `api/product-page.ts` inserts JSON-LD made from stored product/review fields directly into `<script>` tags without escaping `<`. A value containing `</script>` can break out into HTML. The global CSP reduces script execution, but serialization must still replace `<` with `\\u003c` before insertion.
+  3. `render.yaml` starts production with `prisma db push --accept-data-loss`. A bad schema deployment can silently make destructive database changes; use reviewed migrations and remove the destructive flag from the service start command.
+- Verification: `npm audit --omit=dev --package-lock-only --json` was run for the root and server (1 critical in root; 10 high + 1 moderate in server); server `npm run build` passed. Root `npm run typecheck` is currently blocked only by the pre-existing unused `src/lib/capture-error.ts` imports (`@sentry/nextjs` and Node `process` typings).
+- Exact next step: update and review the root/server lockfiles (first `engine.io` and the Vercel toolchain), implement the three code/configuration hardenings above, then rerun both npm audits, server build and root typecheck.
+
 ## Project
 AyoubWorkTechStore (AOS) - Algérie Office Services Tech Store
 
@@ -581,3 +593,12 @@ Typography-only refresh, per the owner's explicit direction: keep the existing l
 - Limitation: system-user creation returns `(#100) ... capability` and Business Suite’s «+ إضافة» is disabled while the portfolio is unverified, so the current token must be refreshed before it expires (or business verification completed for a permanent system-user token).
 - Next: template approval → `/api/whatsapp/config` should report `provider:'graph'` → one real confirmation + «تأكيد»/«رفض» test → verify `processing`/`cancelled` and stock restore.
 - Live status 2026-12-01: `/api/whatsapp/config` → `{"configured":true,"provider":"graph"}`; Render deploy `eb40760` Live. A direct Graph API text to the owner’s number returned HTTP 200 with a `wamid`, proving token + phone id + delivery. `eb40760` also deletes a pending row when Graph returns `132001`/`132000` (template still in review / parameter mismatch) so the scheduler retries the order after approval instead of blocking it. Templates remain `PENDING` with `rejected_reason: NONE`.
+
+## Session 2026-12-02 - WhatsApp fully wired (templates approved, app Live, token renewed)
+- All five templates are **APPROVED**: `order_confirmation_ar` `3777406945745539`, `order_confirmation_fr` `1859877591712944`, `order_confirmation_en` `1128705256797565`, `order_status` `925694287203810`, `order_status_fr` `1889492509074048`.
+- The Meta app is **Live** (developer alert + email "AOS Tech Store switched to live mode"). The dashboard header still displays "App Mode: Development" because of a Meta UI caching bug; the header toggle, the alert inbox and the email all say Live.
+- The 60-day user token was refreshed through `oauth/access_token` (expires ~**2027-01-30**), stored in `wa-token-long.txt` outside the repo, and saved on Render as `WHATSAPP_ACCESS_TOKEN`. A manual deploy of `db8060b` finished Live (2m 31s).
+- Webhook path verified on the new deploy: `GET /{app-id}/subscriptions` shows `whatsapp_business_account` active on `https://aos-tech.store/api/whatsapp/webhook` with `messages` v27.0; `GET /{waba}/subscribed_apps` lists the app; the dashboard "Send to server" sample arrived as `[WhatsApp] Inbound text from 16315551181`; a real status callback appeared as `[WhatsApp] Status delivered for 213674113290`; a signed synthetic POST returned 200.
+- Direct Graph template sends with the new token (TEST-001..004, image header + Arabic body) returned HTTP 200 and a `wamid` each time, so outbound messaging works. The four test messages were sent to the owner's number `+213 674 113 290`.
+- Still open: connecting the business portfolio `Royz الجزائري` is blocked by Meta's temporary account restriction ("Your account is restricted right now"); the final real-order test (scheduler send after 15 min, button tap, `processing`/`cancelled` + stock restore) has not been executed; the token must be renewed before 2027-01-30 unless a System User is created after business verification.
+- `public/privacy.html` is now tracked in git; it is required by Meta to keep the app Live and was already published at `https://aos-tech.store/privacy.html` (HTTP 200).

@@ -1,5 +1,15 @@
 ﻿# TASKS
 
+## Security audit — 2026-12-01 (completed, fixes pending)
+
+- [x] Reviewed privileged API authorization, authentication/session boundaries, webhooks, generated-site rendering, deployment settings and common tracked-secret patterns.
+- [x] Ran current npm production-dependency audits: root has 1 critical advisory (`cross-spawn` 7.0.6 through `@vercel/functions`); server has 10 high and 1 moderate advisory, including exposed Socket.IO `engine.io` 6.6.11.
+- [x] Confirmed server build passes. Root typecheck remains blocked by the pre-existing unused `src/lib/capture-error.ts` dependencies.
+- [ ] Remediate package advisories and regenerate both lockfiles; prioritize `engine.io` >= 6.6.12 and the Vercel toolchain.
+- [ ] Remove the WhatsApp decision-link fallback signing key; refuse to generate or validate links unless a configured secret exists.
+- [ ] Escape `<` in product-page JSON-LD serialization and replace `prisma db push --accept-data-loss` with reviewed production migrations.
+- Exact next step: implement these four remediations, then rerun both npm audits, server build and root typecheck.
+
 ## Completed ✅
 - [x] Memory system initialized (PROJECT_MEMORY.md, MEMORY.md, CLAUDE.md)
 - [x] Core configuration files inspected:
@@ -565,4 +575,14 @@ Next session should focus on:
   - ⏭️ Next: wait for template approval → confirm `/api/whatsapp/config` reports `provider:'graph'` → send one real confirmation and tap «تأكيد» / «رفض» → verify order `processing` / `cancelled` + stock restore.
   - ✅ `config` is live as `{"configured":true,"provider":"graph"}`; deploy `eb40760` Live. A direct Graph text to `+213 674113290` returned 200 with a `wamid` (test message «اختبار تقني من AOS Tech Store»), so the token + phone id + delivery path work.
   - ✅ `eb40760`: on a Graph failure caused by a template still in review (`132001`) or a parameter mismatch (`132000`), the pending row is deleted so the DB-driven scheduler retries the order after approval instead of leaving it stuck. Server `tsc` clean.
-  - ⏳ Templates still `PENDING` (rejected_reason NONE) — waiting on Meta review.
+  - ⏳ Templates still `PENDING` (rejected_reason NONE) - waiting on Meta review.
+
+## Session 2026-12-02 - WhatsApp templates approved + app Live + token renewed (DEPLOYED)
+- [x] All five templates are **APPROVED** (`rejected_reason: NONE`): `order_confirmation_ar` `3777406945745539`, `order_confirmation_fr` `1859877591712944`, `order_confirmation_en` `1128705256797565`, `order_status` `925694287203810`, `order_status_fr` `1889492509074048`.
+- [x] App switched to **Live**: Meta alert "AOS Tech Store switched to live mode" + confirmation email. Note: the dashboard header still renders "App Mode: Development" while the toggle/alert/email say Live - Meta UI bug; trust the alert/email.
+- [x] 60-day token renewed via `oauth/access_token` exchange (expires ~**2027-01-30**), saved to Render `WHATSAPP_ACCESS_TOKEN`; manual deploy `db8060b` finished Live at 09:15 (2m 31s). Direct Graph sends with the new token returned 200 + `wamid` (TEST-001..004).
+- [x] Webhook verified after deploy: app subscription `whatsapp_business_account` active on `https://aos-tech.store/api/whatsapp/webhook` with field `messages` v27.0; WABA `1829331348190709` subscribed; dashboard sample delivered (`[WhatsApp] Inbound text from 16315551181`); real status callback seen (`[WhatsApp] Status delivered for 213674113290`); signed synthetic POST -> 200.
+- [ ] Business portfolio `Royz الجزائري` still cannot be connected: Meta returns "Your account is restricted right now. You have been temporarily blocked from performing this action." (temporary account restriction; retry later).
+- [ ] Final end-to-end business test not run yet: create a clearly-labelled test order (or wait for a real one), let the scheduler send after `WHATSAPP_CONFIRM_DELAY_MINUTES` (default 15), tap «تأكيد الطلب» / «رفض الطلب», then verify order `processing` / `cancelled` + stock restore.
+- [ ] Renew the token (or create a System User after business verification) before **2027-01-30**.
+- Next step: retry the portfolio connection when the restriction clears, then run the test-order confirmation flow; keep `public/privacy.html` committed (required for Live mode).
