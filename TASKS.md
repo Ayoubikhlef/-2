@@ -606,3 +606,7 @@ px vercel@latest --prod --yes (add --force on etch failed) so https://aos-tech.
 ode scripts/generate-sitemap.mjs + 
 pm run build in deploy; confirm no licbplus.com.dz/car images in public/sitemap.xml.
 - (Unchanged) WhatsApp end-to-end test-order flow; Meta portfolio restriction; token renewal before 2027-01-30.
+
+## 2026-12-03 deploy result
+- [x] Vercel prod deploy READY (https://aos-tech.store). Live /templates/pharmacy/ + /templates/medical/ HTTP 200, no car images.
+- Exact next step (unchanged, separate): run the real WhatsApp test-order end-to-end; resolve Meta portfolio restriction; renew token before 2027-01-30.

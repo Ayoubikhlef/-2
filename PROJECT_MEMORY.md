@@ -635,3 +635,12 @@ Verification:
 - Root npm run typecheck still has pre-existing unused errors in src/lib/capture-error.ts (unrelated, documented in TASKS).
 
 Also this session: verified Claude Code's uncommitted work before pushing; NOT pushed .agents/skills/, AGENTS.md, skills-lock.json.
+
+## 2026-12-03 status
+- Committed 1a44ab9 on main; pushed to origin/main (b4f0656..1a44ab9).
+- Vercel production deploy started (npx vercel@latest --prod --yes); result pending.
+- Confirmed working-tree changes exclude .agents/skills/, AGENTS.md, skills-lock.json.
+
+## 2026-12-03 deploy result
+- Vercel production deploy READY: https://aos-tech.store (aos-tech-store-dcrackdl1-ayoubikhlefs-projects.vercel.app).
+- Re-verified live https://aos-tech.store/templates/pharmacy/ HTTP 200: NO car images; uses pharmacy + pharmacist photos. Live https://aos-tech.store/templates/medical/ HTTP 200: medical/doctor photos.
