@@ -76,12 +76,15 @@ export function TurnstileWidget({
   action = 'customer-login',
   resetKey = 0,
   className = '',
+  show = true,
 }: {
   language: TurnstileLanguage;
   onToken: (token: string) => void;
   action?: string;
   resetKey?: number;
   className?: string;
+  /** Only mount the heavy Cloudflare script when true (lazy load on focus). */
+  show?: boolean;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetRef = useRef<string | null>(null);
@@ -90,7 +93,7 @@ export function TurnstileWidget({
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    if (!TURNSTILE_SITE_KEY) return;
+    if (!show || !TURNSTILE_SITE_KEY) return;
     let cancelled = false;
     setFailed(false);
 
@@ -133,7 +136,7 @@ export function TurnstileWidget({
       }
       widgetRef.current = null;
     };
-  }, [action, language, resetKey]);
+  }, [action, language, resetKey, show]);
 
   if (!TURNSTILE_SITE_KEY) return null;
 

@@ -602,3 +602,36 @@ Typography-only refresh, per the owner's explicit direction: keep the existing l
 - Direct Graph template sends with the new token (TEST-001..004, image header + Arabic body) returned HTTP 200 and a `wamid` each time, so outbound messaging works. The four test messages were sent to the owner's number `+213 674 113 290`.
 - Still open: connecting the business portfolio `Royz الجزائري` is blocked by Meta's temporary account restriction ("Your account is restricted right now"); the final real-order test (scheduler send after 15 min, button tap, `processing`/`cancelled` + stock restore) has not been executed; the token must be renewed before 2027-01-30 unless a System User is created after business verification.
 - `public/privacy.html` is now tracked in git; it is required by Meta to keep the app Live and was already published at `https://aos-tech.store/privacy.html` (HTTP 200).
+
+
+## 2026-12-03 - Site template photos + sitemap image normalization (reviewed & completed)
+
+What Claude Code already did (committed in 250f380, already on main):
+- Added a verified Unsplash photo library in server/src/site-factory/images.ts with a category-specific group per type (pharmacy, medical, clinic, doctor, pharmacist, food, bakery, restaurant, law, estate, hotel, construction, car, cars, tech, ...). No new network dependency; URLs only.
+- demo.ts: per-template photo uniqueness. buildCoverMap gave every demo slug a distinct cover; overrideInterior rewrote cover + gallery + product images + team photos per slug; CATEGORY_GROUPS maps template category -> preferred photo groups.
+- 92 demo templates are rendered; 1104 preview files generated.
+- scripts/generate-sitemap.mjs: normalizeImageUrl() rewritten to convert known external image hosts (licbplus.com, wikimedia.org, placeholder.com, imgur.com, shopify.com, cloudflare.com, storage.googleapis.com) to local/Unsplash images; keyword->Unsplash category mapping (keyboard/mouse/headset/tech); local /products/* and valid absolute URLs kept. public/sitemap.xml regenerated (15 URLs, no external image hosts).
+
+BUG FOUND AND FIXED (this session, committed):
+- The original buildCoverMap assigned covers by index across ALL photo groups, ignoring template category, so non-automotive templates (pharmacy, medical, clinic, restaurant, store, visual, ...) got CAR covers/images. Live site confirmed car photos on /templates/pharmacy, /templates/medical, /templates/clinic, /templates/restaurant.
+- rotatedGroups rotated the preferred groups by slug hash and primary = groups[0], so even pharmacy/medical/restaurant could pick the secondary group (medical/bakery) first.
+- Product images rotated through secondary groups, e.g. pharmacy products got medical/doctor photos.
+- Team photos were overwritten with category (non-people) photos, e.g. pharmacy staff shown product/shelf images instead of pharmacist photos.
+- Uniqueness fallback picked any unused id across ALL groups, re-introducing car images.
+- 'car' was listed in CATEGORY_GROUPS.store; automotive/showroom included 'construction'.
+
+Fix in server/src/site-factory/demo.ts:
+- groupsFor(): no rotation; mapped category first; demo-only slugs (e.g. salon) infer group from seed cover; default = photo/tech/landing.
+- buildCoverMap(): only pick unused ids from the template's preferred (category-appropriate) groups; if all used, repeat a preferred photo; never leak a wrong-category id; keep global uniqueness when possible.
+- primary = groups[0]; product images always from the primary group; gallery uses preferred groups in order; team members whose photo is already a people group (person/doctor/pharmacist) keep a real person (varied per slug); others use preferred groups.
+- CATEGORY_GROUPS: store=['tech','office'] (removed 'car'); showroom=['car','cars']; automotive=['car','cars'] (removed 'construction').
+- Removed unused rotatedGroups.
+
+Verification:
+- npx tsc --noEmit (server): clean.
+- npm run build: success; 92 templates / 1104 files.
+- Script over dist/templates/*: NON-AUTO WITH CAR PHOTOS = none; BAD COVERS = none. Pharmacy: cover+gallery+products all 'pharmacy'; medical/clinic -> medical; restaurant -> food/bakery; ecommerce-dz -> tech/office; salon -> beauty.
+- Browser: /templates/pharmacy/ loads HTTP 200 with correct Arabic content (image viewing unavailable in this environment).
+- Root npm run typecheck still has pre-existing unused errors in src/lib/capture-error.ts (unrelated, documented in TASKS).
+
+Also this session: verified Claude Code's uncommitted work before pushing; NOT pushed .agents/skills/, AGENTS.md, skills-lock.json.

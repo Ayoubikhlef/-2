@@ -586,3 +586,23 @@ Next session should focus on:
 - [ ] Final end-to-end business test not run yet: create a clearly-labelled test order (or wait for a real one), let the scheduler send after `WHATSAPP_CONFIRM_DELAY_MINUTES` (default 15), tap «تأكيد الطلب» / «رفض الطلب», then verify order `processing` / `cancelled` + stock restore.
 - [ ] Renew the token (or create a System User after business verification) before **2027-01-30**.
 - Next step: retry the portfolio connection when the restriction clears, then run the test-order confirmation flow; keep `public/privacy.html` committed (required for Live mode).
+
+
+## 2026-12-03 - Site template photos (Claude Code review + car-image bug fix)
+
+### Completed
+- [x] Reviewed what Claude Code committed for per-template photos + content (commit 250f380: images.ts library, demo.ts uniqueness, sitemap image normalization). Verified working tree state; nothing from Claude Code's template work was uncommitted.
+- [x] Found & fixed: covers/images from wrong category (CAR images on pharmacy/medical/clinic/restaurant/store/visual templates). Root cause in server/src/site-factory/demo.ts buildCoverMap + rotation + secondary-group rotation + non-people team photos + ALL_COVER_IDS fallback. See PROJECT_MEMORY.md 2026-12-03.
+- [x] Pharmacy template now uses only pharmacy/medical photos; every template uses category-appropriate photos; verified across all 92 built templates (no car leaks for non-automotive).
+- [x] npx tsc --noEmit (server) clean; npm run build -> 92 templates / 1104 files; browser load /templates/pharmacy/ HTTP 200.
+- [x] Included Claude Code's uncommitted sitemap changes (scripts/generate-sitemap.mjs normalizeImageUrl + regenerated public/sitemap.xml) in this push.
+- [x] Included uncommitted LoginPage.tsx + TurnstileWidget.tsx changes (mobile-fast login, lazy Turnstile show prop); these were already deployed to Vercel earlier, not previously committed.
+- [x] NOT committed: .agents/skills/, AGENTS.md, skills-lock.json (per project rules).
+
+### Exact next step
+- Deploy: commit & push to main, then run 
+px vercel@latest --prod --yes (add --force on etch failed) so https://aos-tech.store serves corrected template images; re-verify /templates/pharmacy/ hero + products on live site.
+- Re-run 
+ode scripts/generate-sitemap.mjs + 
+pm run build in deploy; confirm no licbplus.com.dz/car images in public/sitemap.xml.
+- (Unchanged) WhatsApp end-to-end test-order flow; Meta portfolio restriction; token renewal before 2027-01-30.

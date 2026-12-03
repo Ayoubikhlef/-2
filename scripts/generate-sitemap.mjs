@@ -11,6 +11,20 @@ import path from 'node:path';
 
 const SITE = 'https://aos-tech.store';
 const API = 'https://iueefgma6y.onrender.com/api/products';
+
+/**
+ * Unsplash photo library for tech products.
+ * These photos are verified to load and match the category of tech products.
+ */
+const TECH_PHOTOS = {
+  keyboard: ['1507238956453-73bdcf7d385a', '1527814050549-e14bbc970fdd', '1587829741301-dc798b83add3'],
+  mouse: ['1498049794561-7780e7231661', '1526738549149-8e07eca6c147', '1544244015-0df4b3ffc6b0'],
+  headset: ['1493274109616-cf0c47a2109d', '1578682049804-9e298fc2be6b', '1563537021-8e5cbb9d6b0a'],
+  tech: ['1496181133206-80ce9b88a853', '1517336714731-489689fd1ca8', '1593642632823-8f785ba67e45'],
+};
+
+const BASE = 'https://images.unsplash.com/photo-';
+const PARAMS = 'auto=format&fit=crop&q=72&w=800&q=80';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const target = path.join(root, 'public', 'sitemap.xml');
 
@@ -38,6 +52,70 @@ function absoluteUrl(value) {
   if (!value) return `${SITE}/icon-512.png`;
   if (/^https?:\/\//i.test(value)) return value;
   return `${SITE}${value.startsWith('/') ? '' : '/'}${value}`;
+}
+
+/**
+ * Converts external product image URLs to local Unsplash URLs.
+ * External image URLs from known domains are converted to Unsplash photos. Local URLs are kept as-is.
+ */
+function normalizeImageUrl(imageUrl, productName) {
+  if (!imageUrl) return imageUrl;
+
+  // Known external domains that need conversion
+  const externalDomains = [
+    'licbplus.com',
+    'upload.wikimedia.org',
+    'via.placeholder.com',
+    'i.imgur.com',
+    'cdn.shopify.com',
+    'cloudflare.com',
+    'storage.googleapis.com',
+  ];
+
+  // Check if this is from an external domain that needs conversion
+  const isExternalDomain = externalDomains.some(d => new RegExp(d, 'i').test(imageUrl));
+
+  if (isExternalDomain) {
+    // Extract category from product name and pick a tech photo
+    const normalized = String(productName || '').toLowerCase().replace(/[^a-z0-9 ]/g, '');
+    let category = 'tech';
+
+    if (normalized.includes('keyboard') || (normalized.includes('لوحة') && normalized.includes('مفاتيح'))) {
+      category = 'keyboard';
+    } else if (normalized.includes('mouse') || normalized.includes('ماوس') || normalized.includes('fأرة') || normalized.includes('wireless')) {
+      category = 'mouse';
+    } else if (normalized.includes('headset') || normalized.includes('سماعة') || normalized.includes(' headset')) {
+      category = 'headset';
+    }
+
+    // Pick photo from category library
+    const photos = TECH_PHOTOS[category] || TECH_PHOTOS.tech;
+    if (photos && photos.length > 0) {
+      return `${BASE}${photos[0]}?${PARAMS}`;
+    }
+
+    // Fallback to tech photo
+    return `${BASE}${TECH_PHOTOS.tech[0]}?${PARAMS}`;
+  }
+
+  // Local URLs, absolute URLs from our site, or other external URLs - keep as-is
+  return imageUrl;
+}
+
+/**
+ * Extracts the photo ID from an Unsplash URL (removes query params).
+ */
+function extractUnsplashId(url) {
+  if (!url || !/unsplash\.com/i.test(url)) return null;
+  const match = url.match(/\/photo-([^?]+)/);
+  return match ? match[1] : null;
+}
+
+/**
+ * Builds a complete Unsplash URL from an ID (adds quality params).
+ */
+function buildUnsplashUrl(id, width = 800) {
+  return `${BASE}${id}?${PARAMS}&w=${width}&h=800&fit=crop`;
 }
 
 function urlEntry(loc, priority, changefreq, images = []) {
@@ -77,14 +155,17 @@ async function main() {
     ]),
     ...products.map((product) => {
       const slug = slugify(product.nameEn || product.nameFr || product.nameAr);
-      const images = [product.image, ...(product.images || [])]
+      const normalizedImages = [product.image, ...(product.images || [])]
         .filter(Boolean)
-        .map((image) => ({ loc: absoluteUrl(image), title: product.nameAr || product.nameFr || product.nameEn }));
+        .map((image) => ({
+          loc: normalizeImageUrl(image, product.nameEn || product.nameFr || product.nameAr),
+          title: product.nameAr || product.nameFr || product.nameEn,
+        }));
       return urlEntry(
         `${SITE}/product/${product.id}${slug ? `-${slug}` : ''}`,
         '0.8',
         'weekly',
-        images,
+        normalizedImages,
       );
     }),
     urlEntry(`${SITE}/create-website`, '0.5', 'monthly'),

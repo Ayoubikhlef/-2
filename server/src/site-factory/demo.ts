@@ -49,7 +49,7 @@ type ProductSeed = [string, number, string, string, string?];
  * already-verified Unsplash ids in ./images (no new network dependencies).
  * ------------------------------------------------------------------ */
 const CATEGORY_GROUPS: Record<string, PhotoGroup[]> = {
-  store: ['tech', 'fashion', 'beauty', 'car'],
+  store: ['tech', 'office'],
   boutique: ['fashion', 'beauty', 'photo'],
   fashion: ['fashion', 'beauty'],
   electronics: ['tech', 'photo'],
@@ -68,8 +68,8 @@ const CATEGORY_GROUPS: Record<string, PhotoGroup[]> = {
   construction: ['construction', 'office', 'travel'],
   saas: ['tech', 'design', 'landing'],
   nonprofit: ['charity', 'person', 'travel'],
-  showroom: ['car', 'cars', 'construction'],
-  automotive: ['car', 'cars', 'construction'],
+  showroom: ['car', 'cars'],
+  automotive: ['car', 'cars'],
   carrental: ['car', 'cars', 'travel'],
   realestate: ['estate', 'travel', 'hotel'],
   travel: ['travel', 'hotel', 'agriculture'],
@@ -97,25 +97,69 @@ function slugHash(slug: string): number {
   return h;
 }
 
-function preferredGroups(category: string, slug: string): PhotoGroup[] {
-  const groups = CATEGORY_GROUPS[category] || CATEGORY_GROUPS.default;
-  // Keep a stable, slug-specific rotation of the preferred groups.
-  const rotated = [...groups];
-  const shift = slugHash(slug) % rotated.length;
-  return rotated.slice(shift).concat(rotated.slice(0, shift));
+function groupIds(group: PhotoGroup): readonly string[] {
+  return PHOTOS[group] as readonly string[];
 }
 
+function groupOfPhotoUrl(url: string | null | undefined): PhotoGroup | null {
+  if (!url) return null;
+  const id = /photo-([^?]+)/.exec(url)?.[1];
+  if (!id) return null;
+  for (const group of Object.keys(PHOTOS) as PhotoGroup[]) {
+    if (groupIds(group).includes(id)) return group;
+  }
+  return null;
+}
+
+/**
+ * Pick the photo groups for a template. The catalog category is authoritative;
+ * when a demo-only slug has no catalog entry (e.g. `salon`) the group is
+ * inferred from the seed cover so the template still gets matching photos.
+ */
+function groupsFor(slug: string, category: string | undefined, seed: DemoSeed): PhotoGroup[] {
+  const mapped = category ? CATEGORY_GROUPS[category] : undefined;
+  if (mapped) return [...mapped];
+  const inferred = groupOfPhotoUrl(seed.cover);
+  return inferred
+    ? [inferred, ...CATEGORY_GROUPS.default.filter((group) => group !== inferred)]
+    : [...CATEGORY_GROUPS.default];
+}
+
+const PEOPLE_GROUPS = new Set<PhotoGroup>(['person', 'doctor', 'pharmacist']);
 const USED_GALLERY_SIGS = new Set<string>();
 const ALL_COVER_IDS = Array.from(new Set(Object.values(PHOTOS).flat()));
+const USED_COVER_IDS = new Set<string>();
 const COVER_FOR: Record<string, string> = {};
+
 function buildCoverMap() {
-  // Assign one distinct, already-verified Unsplash id to every demo slug.
-  // Index-based (not search-based) so uniqueness is guaranteed even when a
-  // preferred group is exhausted.
-  const slugs = [...DEMO_SLUGS];
-  slugs.forEach((slug, index) => {
-    COVER_FOR[slug] = ALL_COVER_IDS[index % ALL_COVER_IDS.length];
-  });
+  // Assign one distinct, already-verified Unsplash id to every demo slug, but
+  // only from photo groups that match the template category. The old
+  // index-over-everything approach could give a pharmacy a car cover.
+  for (const slug of DEMO_SLUGS) {
+    const template = TEMPLATES.find((item) => item.slug === slug);
+    const seed = DEMO[slug] || DEMO[resolveLayout(slug)] || DEMO.landing;
+    const groups = groupsFor(slug, template?.category, seed);
+    let chosen: string | undefined;
+    for (const group of groups) {
+      const list = groupIds(group);
+      const start = slugHash(slug) % list.length;
+      for (let i = 0; i < list.length && !chosen; i++) {
+        const candidate = list[(start + i) % list.length];
+        if (!USED_COVER_IDS.has(candidate)) chosen = candidate;
+      }
+      if (chosen) break;
+    }
+    // Only if every preferred photo is already used elsewhere repeat a
+    // category-appropriate photo — never leak a wrong-category (e.g. car)
+    // image just to keep covers unique.
+    if (!chosen) {
+      const preferredIds = groups.flatMap((group) => [...groupIds(group)]);
+      if (preferredIds.length > 0) chosen = preferredIds[slugHash(slug) % preferredIds.length];
+    }
+    if (!chosen) chosen = ALL_COVER_IDS[slugHash(slug) % ALL_COVER_IDS.length];
+    USED_COVER_IDS.add(chosen);
+    COVER_FOR[slug] = chosen;
+  }
 }
 
 let coverMapBuilt = false;
@@ -139,7 +183,7 @@ function distinctGallery(group: PhotoGroup, count: number, slug: string, startOf
 
 function overrideInterior(seed: DemoSeed, slug: string): { cover: string; gallery: string[]; products?: RenderProduct[]; team?: RenderTeamMember[] } {
   const template = TEMPLATES.find((item) => item.slug === slug);
-  const groups = preferredGroups(template?.category || 'default', slug);
+  const groups = groupsFor(slug, template?.category, seed);
   const primary = groups[0] || 'photo';
   const cover = uniqueCoverUrl(slug);
 
@@ -175,12 +219,19 @@ function overrideInterior(seed: DemoSeed, slug: string): { cover: string; galler
 
   const products = seed.products?.map((product, index) => {
     if (!product.imageUrl) return product;
-    const group = groups[(index + 1) % groups.length];
+    // Keep products inside the template's primary group: rotating through the
+    // secondary groups put doctor/clinic photos on pharmacy products.
+    const group = primary;
     return { ...product, imageUrl: photo(group, (slugHash(slug) + index * 5) % PHOTOS[group].length, 800, 800) };
   });
 
   const team = seed.team?.map((member, index) => {
-    const group = member.photoUrl?.includes('photo-') ? (groups[index % groups.length] as PhotoGroup) : groups[0];
+    const current = groupOfPhotoUrl(member.photoUrl);
+    if (current && PEOPLE_GROUPS.has(current)) {
+      // Keep real people on team cards, just vary the person per template.
+      return { ...member, photoUrl: photo(current, slugHash(slug) + index * 7, 700, 800) };
+    }
+    const group = groups[index % groups.length];
     return { ...member, photoUrl: photo(group, (slugHash(slug) + index * 7) % PHOTOS[group].length, 700, 800) };
   });
 

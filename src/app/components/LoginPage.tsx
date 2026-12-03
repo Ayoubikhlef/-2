@@ -177,10 +177,24 @@ const AUTH_STYLES = `
     .aos-auth-orb { animation: none !important; }
     .aos-auth-sweep::after { display: none; }
   }
+
+  /* Touch / coarse-pointer devices: freeze decorative animations so inputs stay responsive. */
+  @media (pointer: coarse) {
+    .aos-auth-orb,
+    .aos-auth-logo,
+    .aos-auth-security-scan,
+    .aos-auth-sweep::after {
+      animation: none !important;
+      display: none !important;
+    }
+    .aos-auth-card { animation-duration: 0.2s !important; }
+    .aos-auth-panel { animation-duration: 0.2s !important; }
+    .aos-auth-brand { animation-duration: 0.2s !important; }
+  }
 `;
 
 const inputClass =
-  'aos-auth-input h-[54px] w-full rounded-2xl border border-white/[0.08] bg-[#101010]/90 px-5 text-[15px] text-slate-100 outline-none transition duration-300 placeholder:text-slate-500 hover:border-white/[0.14] focus:border-sky-500/70 focus:bg-[#1a1a1a] focus:ring-4 focus:ring-sky-500/10';
+  'aos-auth-input h-[54px] w-full rounded-2xl border border-white/[0.08] bg-[#101010]/90 px-5 text-[15px] text-slate-100 outline-none transition duration-300 placeholder:text-slate-500 hover:border-white/[0.14] focus:border-sky-500/70 focus:bg-[#1a1a1a] focus:ring-4 focus:ring-sky-500/10 touch-manipulation';
 
 const primaryClass =
   'aos-auth-sweep flex h-[54px] w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 text-[16px] font-bold text-white shadow-[0_18px_40px_-14px_rgba(37,99,235,.95)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-14px_rgba(56,189,248,.8)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0';
@@ -228,6 +242,7 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
   const [oauthProvider, setOauthProvider] = useState<'google' | 'github' | null>(null);
   const [captchaToken, setCaptchaToken] = useState('');
   const [captchaReset, setCaptchaReset] = useState(0);
+  const [captchaFocused, setCaptchaFocused] = useState(false);
 
   // Password-reset links may still arrive as ?token=... on the storefront;
   // the "invalid link" page links back with ?forgot=1 to open recovery.
@@ -848,6 +863,10 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                   type="email"
                   value={form.email}
                   onChange={(event) => setForm({ ...form, email: event.target.value })}
+                  onFocus={(event) => {
+                    setCaptchaFocused(true);
+                    requestAnimationFrame(() => (event.target as HTMLElement).scrollIntoView({ behavior: 'smooth', block: 'center' }));
+                  }}
                   placeholder={t({ ar: 'البريد الإلكتروني', fr: 'E-mail', en: 'Email' })}
                   aria-label={t({ ar: 'البريد الإلكتروني', fr: 'E-mail', en: 'Email' })}
                   autoComplete="email"
@@ -914,6 +933,7 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                 onToken={setCaptchaToken}
                 resetKey={captchaReset}
                 className="pt-1"
+                show={captchaFocused}
               />
 
               <button type="submit" disabled={loading} className={primaryClass}>
@@ -962,6 +982,7 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                 onToken={setCaptchaToken}
                 resetKey={captchaReset}
                 className="pt-1"
+                show={captchaFocused}
               />
 
               <button type="submit" disabled={loading} className={primaryClass}>
@@ -1004,6 +1025,7 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                   type="email"
                   value={registerForm.email}
                   onChange={(event) => setRegisterForm({ ...registerForm, email: event.target.value })}
+                  onFocus={(event) => requestAnimationFrame(() => (event.target as HTMLElement).scrollIntoView({ behavior: 'smooth', block: 'center' }))}
                   placeholder={t({ ar: 'البريد الإلكتروني', fr: 'E-mail', en: 'Email' })}
                   aria-label={t({ ar: 'البريد الإلكتروني', fr: 'E-mail', en: 'Email' })}
                   autoComplete="email"
@@ -1106,6 +1128,7 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                   type="email"
                   value={forgotEmail}
                   onChange={(event) => setForgotEmail(event.target.value)}
+                  onFocus={(event) => requestAnimationFrame(() => (event.target as HTMLElement).scrollIntoView({ behavior: 'smooth', block: 'center' }))}
                   placeholder={t({ ar: 'البريد الإلكتروني', fr: 'E-mail', en: 'Email' })}
                   aria-label={t({ ar: 'البريد الإلكتروني', fr: 'E-mail', en: 'Email' })}
                   autoComplete="email"
