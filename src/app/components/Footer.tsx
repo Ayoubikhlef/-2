@@ -86,7 +86,7 @@ export function Footer() {
               <li>
                 <a href="/ai-tools" className="text-foreground/70 font-medium hover:text-primary text-sm transition-colors flex items-center gap-2">
                   <span className="w-1 h-1 rounded-full bg-sky-500 shrink-0" />
-                  {t({ ar: '13 أداة ذكاء اصطناعي', fr: '13 outils IA', en: '13 AI tools' })}
+                  {t({ ar: '14 أداة ذكاء اصطناعي', fr: '14 outils IA', en: '14 AI tools' })}
                 </a>
               </li>
               <li>

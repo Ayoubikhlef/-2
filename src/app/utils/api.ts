@@ -316,6 +316,7 @@ export type AiTool =
   | 'ad-copy'
   | 'product-page'
   | 'landing-page'
+  | 'product-video'
   | 'video-script'
   | 'customer-reply'
   | 'order-confirmation'

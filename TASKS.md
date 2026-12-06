@@ -610,3 +610,19 @@ pm run build in deploy; confirm no licbplus.com.dz/car images in public/sitemap.
 ## 2026-12-03 deploy result
 - [x] Vercel prod deploy READY (https://aos-tech.store). Live /templates/pharmacy/ + /templates/medical/ HTTP 200, no car images.
 - Exact next step (unchanged, separate): run the real WhatsApp test-order end-to-end; resolve Meta portfolio restriction; renew token before 2027-01-30.
+
+## 2026-12-06 - 14th AI tool (product video) + premium landing pages
+
+### Completed
+- [x] Added `product-video` as the 14th seller tool: upload one product photo, pick reel/square/wide, style and duration, then export MP4 (WebCodecs + mp4-muxer) or WebM fallback locally.
+- [x] AI is optional for this tool and writes only HOOK/TITLE/CTA/CAPTION/HASHTAGS; the photo is never sent to the server. Rendering/export stays available after the free trial; only AI copy is metered.
+- [x] Fixed composition after frame review: price is a typographic line in the copy column, CTA ring no longer clips, and long names/hooks step down to fit instead of overlapping. Stress-tested all three formats with ~68-char names and ~82-char hooks.
+- [x] Redesigned the landing-page generator: new `landingPageTemplate.ts`, five editorial themes (`aos`, `noir`, `editorial`, `sable`, `azure` + `auto`), script-free output, price integrated into the hero typography.
+- [x] Updated every 13 -> 14 count in the app/server copy, SEO metadata and subscription feature text.
+- [x] Tightened the landing-preview CSP: removed the unused jsDelivr/cdnjs script allowances.
+- [x] Verified: server `npx tsc --noEmit` clean; frontend `npm run build` passes; MP4 8 s/1080x1920 (~5.1 MB) and WebM fallback 6 s export; landing preview 11 sections, all five themes, no overflow; no console/page errors.
+- [x] Root `npm run typecheck` still only fails on pre-existing `src/lib/capture-error.ts` errors (`@sentry/nextjs`, `process`).
+
+### Exact next step
+- Commit and push this work, then deploy with `npx vercel@latest --prod --yes` and verify `/ai-tools` live: 14 cards, video studio export, landing theme picker and updated title.
+- Do not commit `.agents/skills/`, `AGENTS.md`, `skills-lock.json`, `test_prod_full_flow.cjs` or `server/scripts/wa-*.mjs` (local tooling/secrets tests, per project rules).

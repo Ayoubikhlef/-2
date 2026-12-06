@@ -36,6 +36,7 @@ export const AI_TOOLS = [
   'ad-copy',
   'product-page',
   'landing-page',
+  'product-video',
   'video-script',
   'customer-reply',
   'order-confirmation',
@@ -154,6 +155,9 @@ const FIELD_LABELS: Record<string, string> = {
   activity: 'What the business sells or offers',
   template: 'Chosen website template',
   needs: 'Sections to generate',
+  details: 'Product details, features and audience',
+  hook: 'Opening line',
+  cta: 'Call to action',
 };
 
 /**
@@ -171,6 +175,7 @@ const TOOL_FIELDS: Record<AiTool, string[]> = {
   'ad-copy': ['product', 'offer', 'audience', 'platform', 'tone', 'goal'],
   'product-page': ['productName', 'features', 'audience', 'price', 'guarantee', 'tone'],
   'landing-page': ['productName', 'productDetails', 'audience', 'price', 'offer', 'guarantee', 'contact', 'tone'],
+  'product-video': ['productName', 'details', 'price', 'hook', 'cta', 'contact'],
   'video-script': ['product', 'audience', 'duration', 'platform', 'tone'],
   'customer-reply': ['customerMessage', 'product', 'situation', 'tone'],
   'order-confirmation': ['storeName', 'product', 'customerName', 'price', 'deliveryTime', 'paymentMethod'],
@@ -191,6 +196,7 @@ const REQUIRED_FIELDS: Record<AiTool, string[]> = {
   'ad-copy': ['product', 'offer', 'audience'],
   'product-page': ['productName', 'features'],
   'landing-page': ['productName', 'productDetails'],
+  'product-video': ['productName'],
   'video-script': ['product', 'audience', 'duration'],
   'customer-reply': ['customerMessage'],
   'order-confirmation': ['product'],
@@ -344,7 +350,7 @@ Rules you must follow:
 
 type PromptSpec = { system: string; prompt: string; maxTokens: number; temperature: number };
 
-/** Prompts for the 13 seller tools on /ai-tools. */
+/** Prompts for the 14 seller tools on /ai-tools. */
 function buildGrowthPrompt(
   tool: Exclude<AiTool, 'cv' | 'post' | 'product'>,
   language: AiLanguage,
@@ -649,6 +655,30 @@ Rules:
 - The seller attaches a product photo that the page template places automatically. Do not describe the photo and do not add image markdown.`,
         maxTokens: 2800,
         temperature: 0.5,
+      };
+
+    case 'product-video':
+      return {
+        system,
+        prompt: `Task: write the short on-screen copy and caption for a product video the seller will render from one photo.
+
+${base}
+
+Return exactly these labelled blocks, in this order. Keep the English labels exactly as written; the values must be in the requested language.
+HOOK: one opening line, maximum 80 characters
+TITLE: the product name as it should appear on screen, maximum 45 characters
+CTA: one order button, maximum 30 characters
+CAPTION: 2 short sentences for the post caption, maximum 260 characters
+HASHTAGS: 5 to 8 relevant hashtags separated by spaces
+
+Rules:
+- The video is silent and 6 to 15 seconds long: one idea, no dialogue, no scene directions.
+- The hook must create curiosity in the first second without clickbait or false urgency.
+- Use only the supplied product name, price, features and contact. Never invent a discount, guarantee, delivery time, stock level or customer review.
+- If the seller supplied an opening line or a CTA, keep its meaning and improve it instead of replacing it with a generic slogan.
+- No emojis, no quotation marks around the values, no Markdown, no extra commentary.`,
+        maxTokens: 700,
+        temperature: 0.75,
       };
 
     case 'video-script':
@@ -1216,6 +1246,37 @@ function mockText(tool: AiTool, language: AiLanguage, fields: Record<string, str
       services: wantsServices ? sample.services : [],
       products: wantsProducts ? sample.products : [],
     });
+  }
+
+  if (tool === 'product-video') {
+    const samples: Record<AiLanguage, { hook: string; cta: string; caption: string; tags: string }> = {
+      ar: {
+        hook: 'تفصيل صغير يغيّر كل شيء',
+        cta: 'اطلبه الآن',
+        caption: 'اختيار عملي يستحق مكاناً في يومك. راسلنا لتأكيد الطلب والتوصيل.',
+        tags: '#الجزائر #تسوق_اونلاين #عروض #منتجات #توصيل',
+      },
+      fr: {
+        hook: 'Un détail qui change tout',
+        cta: 'Commandez',
+        caption: 'Un choix pratique qui mérite sa place dans votre quotidien. Écrivez-nous pour confirmer votre commande.',
+        tags: '#Algérie #AchatEnLigne #BonPlan #Produits #Livraison',
+      },
+      en: {
+        hook: 'One small detail changes everything',
+        cta: 'Order now',
+        caption: 'A practical choice that earns its place in your day. Message us to confirm your order and delivery.',
+        tags: '#Algeria #OnlineShopping #EverydayFinds #Products #Delivery',
+      },
+    };
+    const sample = samples[language];
+    return [
+      `HOOK: ${fields.hook || sample.hook}`,
+      `TITLE: ${fields.productName || '—'}`,
+      `CTA: ${fields.cta || sample.cta}`,
+      `CAPTION: ${sample.caption}`,
+      `HASHTAGS: ${sample.tags}`,
+    ].join('\n');
   }
 
   if (tool !== 'cv' && tool !== 'post' && tool !== 'product') {

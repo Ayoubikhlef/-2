@@ -201,7 +201,7 @@ export function AccountDashboard({ onSignIn }: { onSignIn?: () => void } = {}) {
                       {t({ ar: 'أدوات الذكاء الاصطناعي', fr: 'Outils IA', en: 'AI tools' })}
                     </p>
  <p className="mt-1 text-lg font-semibold text-foreground">
-                      {t({ ar: '13 أداة جاهزة لبيع منتجاتك', fr: '13 outils prêts pour vos ventes', en: '13 tools ready for your sales' })}
+                      {t({ ar: '14 أداة جاهزة لبيع منتجاتك', fr: '14 outils prêts pour vos ventes', en: '14 tools ready for your sales' })}
                     </p>
  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                       {t({

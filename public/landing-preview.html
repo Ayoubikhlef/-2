@@ -11,7 +11,7 @@
 <script>
 // The generated page is sent from the parent app. Nothing is uploaded: the
 // product photo and copy stay in this browser. This document is served from a
-// dedicated route with its own CSP so the optional 3D script can run.
+// dedicated route with its own CSP so the generated page can render safely.
 addEventListener('message', function (event) {
   var data = event.data;
   if (!data || data.type !== 'aos-landing-preview' || typeof data.html !== 'string') return;

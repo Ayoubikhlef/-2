@@ -13,6 +13,7 @@ import {
   PackageCheck,
   Rocket,
   Swords,
+  Video,
 } from 'lucide-react';
 import type { AiTool } from '../utils/api';
 
@@ -601,6 +602,69 @@ export const aiSellerTools: AiSellerTool[] = [
         label: { ar: 'النبرة', fr: 'Ton', en: 'Tone' },
         placeholder: { ar: 'مباشر، فكاهي، احترافي…', fr: 'Direct, drôle, professionnel…', en: 'Direct, funny, professional…' },
         maxLength: 80,
+      },
+    ],
+  },
+  {
+    id: 'product-video',
+    icon: Video,
+    stage: 'create',
+    badge: J,
+    needsImage: true,
+    name: { ar: 'فيديو المنتج جاهز للنشر', fr: 'Vidéo produit prête à publier', en: 'Ready-to-Post Product Video' },
+    tagline: {
+      ar: 'ارفع صورة المنتج، واحصل على فيديو إعلاني حقيقي.',
+      fr: 'Importez la photo produit et obtenez une vraie vidéo publicitaire.',
+      en: 'Upload the product photo and get a real ad video.',
+    },
+    description: {
+      ar: 'مونتاج تلقائي داخل متصفحك: حركة كاميرا، إضاءة، نص على الشاشة، وغلاف. صدّر MP4 بجودة 1080p لريلز أو المنشورات أو يوتيوب.',
+      fr: 'Un montage automatique dans votre navigateur : mouvement, lumière, texte à l’écran et couverture. Export MP4 1080p pour Reels, posts ou YouTube.',
+      en: 'Automatic editing in your browser: camera motion, lighting, on-screen text and a cover. Export 1080p MP4 for Reels, posts or YouTube.',
+    },
+    fields: [
+      {
+        key: 'productName',
+        label: { ar: 'اسم المنتج', fr: 'Nom du produit', en: 'Product name' },
+        placeholder: { ar: 'ساعة ذكية رياضية', fr: 'Montre connectée sport', en: 'Sports smartwatch' },
+        required: true,
+        maxLength: 90,
+      },
+      {
+        key: 'price',
+        label: { ar: 'السعر (اختياري)', fr: 'Prix (facultatif)', en: 'Price (optional)' },
+        placeholder: { ar: '5 900 دج', fr: '5 900 DA', en: 'DZD 5,900' },
+        maxLength: 50,
+      },
+      {
+        key: 'hook',
+        label: { ar: 'جملة الافتتاح (اختياري)', fr: 'Accroche (facultatif)', en: 'Opening line (optional)' },
+        placeholder: { ar: 'اختيار يستحق الاكتشاف', fr: 'Un choix qui mérite le détour', en: 'A choice worth discovering' },
+        maxLength: 90,
+      },
+      {
+        key: 'cta',
+        label: { ar: 'زر الطلب (اختياري)', fr: 'Bouton d’action (facultatif)', en: 'Call to action (optional)' },
+        placeholder: { ar: 'اطلبه الآن', fr: 'Commandez', en: 'Order now' },
+        maxLength: 40,
+      },
+      {
+        key: 'details',
+        label: { ar: 'ما يميز المنتج (اختياري)', fr: 'Points forts (facultatif)', en: 'What makes it special (optional)' },
+        placeholder: {
+          ar: 'المميزات، الخامة، الاستعمال، الجمهور…',
+          fr: 'Les points forts, la matière, l’usage, le public…',
+          en: 'Key features, material, use, audience…',
+        },
+        multiline: true,
+        maxLength: 600,
+        rows: 3,
+      },
+      {
+        key: 'contact',
+        label: { ar: 'واتساب أو هاتف (اختياري)', fr: 'WhatsApp ou téléphone (facultatif)', en: 'WhatsApp or phone (optional)' },
+        placeholder: { ar: '+213 5xx xx xx xx', fr: '+213 5xx xx xx xx', en: '+213 5xx xx xx xx' },
+        maxLength: 60,
       },
     ],
   },

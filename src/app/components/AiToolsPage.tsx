@@ -15,6 +15,7 @@ import {
   Loader2,
   Lock,
   LogIn,
+  Play,
   ShieldCheck,
   Sparkles,
   Trash2,
@@ -43,6 +44,18 @@ import {
   resolveLandingTheme,
   type LandingThemeChoice,
 } from '../utils/landingThemes';
+import {
+  PRODUCT_VIDEO_FORMATS,
+  PRODUCT_VIDEO_STYLES,
+  createProductVideoRenderer,
+  ensureVideoFonts,
+  exportProductVideo,
+  parseProductVideoCopy,
+  videoFileName,
+  type ProductVideoContent,
+  type ProductVideoFormatId,
+  type ProductVideoStyleId,
+} from '../utils/productVideo';
 
 type LandingMeta = {
   productName: string;
@@ -266,6 +279,24 @@ export function AiToolsPage() {
   } | null>(null);
   const [resultView, setResultView] = useState<'preview' | 'text'>('preview');
   const [landingTheme, setLandingTheme] = useState<LandingThemeChoice>('aos');
+  const [videoFormat, setVideoFormat] = useState<ProductVideoFormatId>('reel');
+  const [videoStyle, setVideoStyle] = useState<ProductVideoStyleId>('atelier');
+  const [videoDuration, setVideoDuration] = useState(8);
+  const [videoImage, setVideoImage] = useState<HTMLImageElement | null>(null);
+  const [videoFontsReady, setVideoFontsReady] = useState(false);
+  const [videoExport, setVideoExport] = useState<{
+    url: string;
+    poster: string;
+    filename: string;
+    extension: 'mp4' | 'webm';
+    width: number;
+    height: number;
+    duration: number;
+  } | null>(null);
+  const [videoRendering, setVideoRendering] = useState(false);
+  const [videoProgress, setVideoProgress] = useState(0);
+  const [videoError, setVideoError] = useState<string | null>(null);
+  const videoCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [slow, setSlow] = useState(false);
@@ -330,6 +361,153 @@ export function AiToolsPage() {
     return () => frame.removeEventListener('load', post);
   }, [landingHtml, previewKey]);
 
+  const videoTool = activeId === 'product-video';
+  const usesProductPhoto = activeId === 'landing-page' || activeId === 'product-video';
+  const videoValues = values['product-video'];
+  const videoLanguage = result?.tool === 'product-video' ? result.language : outputLang;
+  const videoCopy = useMemo(
+    () => parseProductVideoCopy(result?.tool === 'product-video' ? result.text : '', videoLanguage),
+    [result, videoLanguage],
+  );
+  const videoContent = useMemo<ProductVideoContent>(
+    () => ({
+      productName: (videoValues?.productName || '').trim(),
+      price: (videoValues?.price || '').trim(),
+      contact: (videoValues?.contact || '').trim(),
+      hook: (videoValues?.hook || videoCopy.hook || '').trim(),
+      cta: (videoValues?.cta || videoCopy.cta || '').trim(),
+      language: videoLanguage,
+    }),
+    [videoValues, videoCopy, videoLanguage],
+  );
+  useEffect(() => {
+    void ensureVideoFonts().then(() => setVideoFontsReady(true));
+  }, []);
+
+  useEffect(() => {
+    const data = images['product-video'];
+    setVideoImage(null);
+    if (!data) return;
+    let cancelled = false;
+    const image = new Image();
+    image.decoding = 'async';
+    image.onload = () => {
+      if (!cancelled) setVideoImage(image);
+    };
+    image.onerror = () => {
+      if (!cancelled) setVideoImage(null);
+    };
+    image.src = data;
+    return () => {
+      cancelled = true;
+    };
+  }, [images]);
+
+  useEffect(() => {
+    return () => {
+      if (videoExport?.url) URL.revokeObjectURL(videoExport.url);
+    };
+  }, [videoExport]);
+
+  // Any edit to the copy or price invalidates the exported file: keep the
+  // download in sync with what the seller sees on screen.
+  useEffect(() => {
+    setVideoExport(null);
+    setVideoError(null);
+    setVideoProgress(0);
+  }, [videoContent]);
+
+  useEffect(() => {
+    if (activeId !== 'product-video' || !videoImage || !videoFontsReady) return;
+    const canvas = videoCanvasRef.current;
+    if (!canvas) return;
+    let renderer: ((time: number) => void) | null = null;
+    try {
+      renderer = createProductVideoRenderer(canvas, {
+        format: videoFormat,
+        style: videoStyle,
+        duration: videoDuration,
+        content: videoContent,
+        image: videoImage,
+        scale: 0.5,
+      });
+    } catch {
+      return;
+    }
+    let frame = 0;
+    const started = performance.now();
+    const tick = (now: number) => {
+      const elapsed = ((now - started) / 1000) % videoDuration;
+      renderer?.(Math.min(elapsed, videoDuration - 0.02));
+      frame = window.requestAnimationFrame(tick);
+    };
+    frame = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(frame);
+  }, [activeId, videoImage, videoFontsReady, videoFormat, videoStyle, videoDuration, videoContent]);
+
+  const renderVideo = async () => {
+    if (!videoImage || videoRendering) return;
+    setVideoRendering(true);
+    setVideoProgress(0);
+    setVideoError(null);
+    try {
+      const data = await exportProductVideo(
+        {
+          format: videoFormat,
+          style: videoStyle,
+          duration: videoDuration,
+          content: videoContent,
+          image: videoImage,
+        },
+        setVideoProgress,
+      );
+      setVideoExport({
+        url: URL.createObjectURL(data.blob),
+        poster: data.poster,
+        filename: videoFileName(videoContent, videoFormat, data.extension),
+        extension: data.extension,
+        width: data.width,
+        height: data.height,
+        duration: data.duration,
+      });
+      setVideoProgress(1);
+      toast.success(
+        t({
+          ar: 'الفيديو جاهز — نزّله وانشره',
+          fr: 'Vidéo prête — téléchargez et publiez',
+          en: 'Video ready — download and publish',
+        }),
+      );
+    } catch (err: any) {
+      setVideoError(
+        err?.message === 'recorder_unsupported' || err?.message === 'encoder_unsupported'
+          ? t({
+              ar: 'متصفحك لا يدعم تصدير الفيديو. جرّب Chrome أو Edge على الحاسوب.',
+              fr: 'Votre navigateur ne prend pas en charge l’export vidéo. Essayez Chrome ou Edge sur ordinateur.',
+              en: 'This browser cannot export video. Try Chrome or Edge on a computer.',
+            })
+          : t({
+              ar: 'تعذّر رندر الفيديو. أعد المحاولة بصورة أخف أو متصفح آخر.',
+              fr: 'Le rendu a échoué. Réessayez avec une photo plus légère ou un autre navigateur.',
+              en: 'Video rendering failed. Try a lighter photo or another browser.',
+            }),
+      );
+    } finally {
+      setVideoRendering(false);
+    }
+  };
+
+  const copyVideoCaption = async () => {
+    const text = [videoCopy.caption, videoCopy.hashtags].filter(Boolean).join('\n\n');
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.success(t({ ar: 'تم نسخ الوصف', fr: 'Légende copiée', en: 'Caption copied' }));
+    } catch {
+      toast.error(t({ ar: 'تعذر النسخ', fr: 'Copie impossible', en: 'Could not copy' }));
+    }
+  };
+
   const refreshEntitlement = useCallback(async () => {
     if (!user) {
       setAccount(null);
@@ -379,7 +557,6 @@ export function AiToolsPage() {
   const subscribed = Boolean(account?.subscribed);
   const showGuestPaywall = Boolean(used && !user);
   const showMemberPaywall = Boolean(user && blockedByServer);
-  const showForm = !showGuestPaywall && !showMemberPaywall;
 
   const grouped = useMemo(
     () =>
@@ -401,9 +578,9 @@ export function AiToolsPage() {
     meta.setAttribute(
       'content',
       t({
-        ar: `${TOOL_COUNT} أداة ذكاء اصطناعي مجانية لأصحاب المتاجر: فاحص المنتج، صانع العروض، تحليل المنافس، الإعلانات، صفحة المنتج، صفحة الهبوط، سيناريو الفيديو، تحليل الحملات والمزيد.`,
-        fr: `${TOOL_COUNT} outils IA pour les e-commerçants : analyse produit, offres, concurrents, publicités, page produit, page de vente, script vidéo et audit de campagne.`,
-        en: `${TOOL_COUNT} AI tools for online sellers: product checks, offers, competitor analysis, ads, product pages, landing pages, video scripts and campaign audits.`,
+        ar: `${TOOL_COUNT} أداة ذكاء اصطناعي لأصحاب المتاجر: فاحص المنتج، صانع العروض، تحليل المنافس، الإعلانات، صفحة المنتج، صفحة الهبوط، فيديو المنتج من صورة واحدة، سيناريو الفيديو، تحليل الحملات والمزيد.`,
+        fr: `${TOOL_COUNT} outils IA pour les e-commerçants : analyse produit, offres, concurrents, publicités, page produit, page de vente, vidéo produit depuis une photo, script vidéo et audit de campagne.`,
+        en: `${TOOL_COUNT} AI tools for online sellers: product checks, offers, competitor analysis, ads, product pages, landing pages, product video from one photo, video scripts and campaign audits.`,
       }),
     );
     return () => meta.setAttribute('content', previous);
@@ -430,6 +607,11 @@ export function AiToolsPage() {
     if (tool.id === 'landing-page') {
       setLandingTheme(record?.meta?.theme || 'aos');
     }
+    if (tool.id === 'product-video') {
+      setVideoExport(null);
+      setVideoError(null);
+      setVideoProgress(0);
+    }
     window.setTimeout(() => {
       workspaceRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 80);
@@ -442,6 +624,9 @@ export function AiToolsPage() {
     setImageError(null);
     setCopied(false);
     setResultView('preview');
+    setVideoExport(null);
+    setVideoError(null);
+    setVideoProgress(0);
   };
 
   const selectLandingTheme = (theme: LandingThemeChoice) => {
@@ -672,15 +857,21 @@ export function AiToolsPage() {
           ar:
             activeTool.id === 'landing-page'
               ? 'ارفع صورة المنتج أولاً لأنها تظهر داخل صفحة الهبوط.'
-              : 'ارفع صورة الإعلان أولاً.',
+              : activeTool.id === 'product-video'
+                ? 'ارفع صورة المنتج أولاً؛ الفيديو يُبنى حولها.'
+                : 'ارفع صورة الإعلان أولاً.',
           fr:
             activeTool.id === 'landing-page'
               ? 'Importez d’abord la photo du produit : elle apparaîtra sur la page de vente.'
-              : 'Importez d’abord l’image de la publicité.',
+              : activeTool.id === 'product-video'
+                ? 'Importez d’abord la photo du produit : la vidéo est construite autour.'
+                : 'Importez d’abord l’image de la publicité.',
           en:
             activeTool.id === 'landing-page'
               ? 'Upload the product photo first; it will appear on the landing page.'
-              : 'Upload the ad image first.',
+              : activeTool.id === 'product-video'
+                ? 'Upload the product photo first; the video is built around it.'
+                : 'Upload the ad image first.',
         }),
       );
       return;
@@ -697,6 +888,7 @@ export function AiToolsPage() {
 
     try {
       const isLandingPage = activeTool.id === 'landing-page';
+      const isProductVideo = activeTool.id === 'product-video';
       const selectedValues = values[activeTool.id] || {};
       const resolvedTheme = isLandingPage
         ? resolveLandingTheme(
@@ -713,10 +905,10 @@ export function AiToolsPage() {
           }
         : undefined;
       if (resolvedTheme) setLandingTheme(resolvedTheme);
-      // The landing page keeps the photo in the browser: the AI only writes the
-      // copy, and the photo is embedded directly in the generated HTML. Other
-      // image tools send it because the model must actually see the picture.
-      const sendImage = activeTool.needsImage && !isLandingPage;
+      // The landing page and the video keep the photo in the browser: the AI
+      // only writes the copy. Other image tools send it because the model must
+      // actually see the picture.
+      const sendImage = activeTool.needsImage && !isLandingPage && !isProductVideo;
 
       const data = await api.ai.generate({
         tool: activeTool.id,
@@ -731,6 +923,19 @@ export function AiToolsPage() {
         mock: Boolean(data.mock),
         meta: landingMeta,
       });
+      if (isProductVideo) {
+        // Put the generated lines in the fields so the seller can fine-tune
+        // them and watch the preview update immediately.
+        const copy = parseProductVideoCopy(data.text, outputLang);
+        setValues((previous) => ({
+          ...previous,
+          'product-video': {
+            ...previous['product-video'],
+            ...(copy.hook ? { hook: copy.hook } : {}),
+            ...(copy.cta ? { cta: copy.cta } : {}),
+          },
+        }));
+      }
 
       // A demo answer must not consume the real free trial.
       if (!data.mock) {
@@ -1113,7 +1318,7 @@ export function AiToolsPage() {
 
             <div className="grid grid-cols-1 lg:grid-cols-2">
               <div className="p-6 sm:p-8 lg:border-e lg:border-border">
-                {showGuestPaywall ? (
+                {showGuestPaywall && !videoTool ? (
                   <div className="space-y-4">
                     <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm">
                       <div className="flex items-center gap-2 font-bold text-amber-700 dark:text-amber-300">
@@ -1157,7 +1362,7 @@ export function AiToolsPage() {
                       })}
                     </p>
                   </div>
-                ) : showMemberPaywall ? (
+                ) : showMemberPaywall && !videoTool ? (
                   <div className="space-y-4">
                     <div className="rounded-2xl border border-indigo-500/30 bg-indigo-500/10 p-4 text-sm">
                       <div className="flex items-center gap-2 font-bold text-indigo-700 dark:text-indigo-300">
@@ -1247,9 +1452,9 @@ export function AiToolsPage() {
                         <div className="flex items-center gap-2 text-sm font-bold">
                           <ImageUp className="h-4 w-4 text-primary" />
                           {t({
-                            ar: activeTool.id === 'landing-page' ? 'صورة المنتج' : 'صورة الإعلان',
-                            fr: activeTool.id === 'landing-page' ? 'Photo du produit' : 'Image de la publicité',
-                            en: activeTool.id === 'landing-page' ? 'Product photo' : 'Ad image',
+                            ar: usesProductPhoto ? 'صورة المنتج' : 'صورة الإعلان',
+                            fr: usesProductPhoto ? 'Photo du produit' : 'Image de la publicité',
+                            en: usesProductPhoto ? 'Product photo' : 'Ad image',
                           })}
                           <span className="text-destructive">*</span>
                         </div>
@@ -1258,9 +1463,9 @@ export function AiToolsPage() {
                             <img
                               src={images[activeTool.id]}
                               alt={t({
-                                ar: activeTool.id === 'landing-page' ? 'معاينة صورة المنتج' : 'معاينة الإعلان',
-                                fr: activeTool.id === 'landing-page' ? 'Aperçu de la photo produit' : 'Aperçu de la publicité',
-                                en: activeTool.id === 'landing-page' ? 'Product photo preview' : 'Ad preview',
+                                ar: usesProductPhoto ? 'معاينة صورة المنتج' : 'معاينة الإعلان',
+                                fr: usesProductPhoto ? 'Aperçu de la photo produit' : 'Aperçu de la publicité',
+                                en: usesProductPhoto ? 'Product photo preview' : 'Ad preview',
                               })}
                               className="h-28 w-28 rounded-xl border border-border object-cover"
                             />
@@ -1269,33 +1474,45 @@ export function AiToolsPage() {
                                 <CheckCircle2 className="h-3.5 w-3.5" />
                                 {t({
                                   ar:
-                                    activeTool.id === 'landing-page'
-                                      ? 'الصورة جاهزة وستظهر في الصفحة'
-                                      : 'الصورة جاهزة للتحليل',
+                                    activeTool.id === 'product-video'
+                                      ? 'الصورة جاهزة لبناء الفيديو'
+                                      : usesProductPhoto
+                                        ? 'الصورة جاهزة وستظهر في الصفحة'
+                                        : 'الصورة جاهزة للتحليل',
                                   fr:
-                                    activeTool.id === 'landing-page'
-                                      ? 'La photo est prête et apparaîtra sur la page'
-                                      : 'Image prête pour l’analyse',
+                                    activeTool.id === 'product-video'
+                                      ? 'La photo est prête pour la vidéo'
+                                      : usesProductPhoto
+                                        ? 'La photo est prête et apparaîtra sur la page'
+                                        : 'Image prête pour l’analyse',
                                   en:
-                                    activeTool.id === 'landing-page'
-                                      ? 'The photo is ready and will appear on the page'
-                                      : 'Image ready for analysis',
+                                    activeTool.id === 'product-video'
+                                      ? 'The photo is ready for the video'
+                                      : usesProductPhoto
+                                        ? 'The photo is ready and will appear on the page'
+                                        : 'Image ready for analysis',
                                 })}
                               </p>
                               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                                 {t({
                                   ar:
-                                    activeTool.id === 'landing-page'
-                                      ? 'نضغطها تلقائياً وتبقى داخل صفحتك؛ لا تُرسل إلى مزوّد الذكاء الاصطناعي.'
-                                      : 'نضغطها تلقائياً قبل الإرسال حتى يبقى الطلب سريعاً.',
+                                    activeTool.id === 'product-video'
+                                      ? 'نضغطها تلقائياً وتبقى داخل متصفحك؛ لا تُرسل إلى أي خادم.'
+                                      : usesProductPhoto
+                                        ? 'نضغطها تلقائياً وتبقى داخل صفحتك؛ لا تُرسل إلى مزوّد الذكاء الاصطناعي.'
+                                        : 'نضغطها تلقائياً قبل الإرسال حتى يبقى الطلب سريعاً.',
                                   fr:
-                                    activeTool.id === 'landing-page'
-                                      ? 'Elle est compressée et reste dans votre page ; elle n’est pas envoyée au fournisseur IA.'
-                                      : 'Elle est compressée automatiquement avant l’envoi pour garder la requête rapide.',
+                                    activeTool.id === 'product-video'
+                                      ? 'Elle est compressée et reste dans votre navigateur ; elle n’est envoyée à aucun serveur.'
+                                      : usesProductPhoto
+                                        ? 'Elle est compressée et reste dans votre page ; elle n’est pas envoyée au fournisseur IA.'
+                                        : 'Elle est compressée automatiquement avant l’envoi pour garder la requête rapide.',
                                   en:
-                                    activeTool.id === 'landing-page'
-                                      ? 'It is compressed and stays inside your page; it is not sent to the AI provider.'
-                                      : 'It is compressed automatically before sending to keep the request fast.',
+                                    activeTool.id === 'product-video'
+                                      ? 'It is compressed and stays in your browser; it is never sent to a server.'
+                                      : usesProductPhoto
+                                        ? 'It is compressed and stays inside your page; it is not sent to the AI provider.'
+                                        : 'It is compressed automatically before sending to keep the request fast.',
                                 })}
                               </p>
                               <button
@@ -1330,23 +1547,23 @@ export function AiToolsPage() {
                               {uploading
                                 ? t({ ar: 'جارٍ تجهيز الصورة…', fr: 'Préparation de l’image…', en: 'Preparing the image…' })
                                 : t({
-                                    ar: activeTool.id === 'landing-page' ? 'ارفع صورة المنتج' : 'ارفع صورة الإعلان',
-                                    fr: activeTool.id === 'landing-page' ? 'Importer la photo du produit' : 'Importer l’image de la pub',
-                                    en: activeTool.id === 'landing-page' ? 'Upload the product photo' : 'Upload the ad image',
+                                    ar: usesProductPhoto ? 'ارفع صورة المنتج' : 'ارفع صورة الإعلان',
+                                    fr: usesProductPhoto ? 'Importer la photo du produit' : 'Importer l’image de la pub',
+                                    en: usesProductPhoto ? 'Upload the product photo' : 'Upload the ad image',
                                   })}
                             </span>
                             <span className="text-xs text-muted-foreground">
                               {t({
                                 ar:
-                                  activeTool.id === 'landing-page'
+                                  usesProductPhoto
                                     ? 'صورة واضحة للمنتج — PNG أو JPG أو WebP حتى 15 ميغابايت'
                                     : 'PNG أو JPG أو WebP — حتى 15 ميغابايت',
                                 fr:
-                                  activeTool.id === 'landing-page'
+                                  usesProductPhoto
                                     ? 'Une photo nette du produit — PNG, JPG ou WebP jusqu’à 15 Mo'
                                     : 'PNG, JPG ou WebP — jusqu’à 15 Mo',
                                 en:
-                                  activeTool.id === 'landing-page'
+                                  usesProductPhoto
                                     ? 'A clear product photo — PNG, JPG or WebP up to 15 MB'
                                     : 'PNG, JPG or WebP — up to 15 MB',
                               })}
@@ -1451,16 +1668,57 @@ export function AiToolsPage() {
                       </div>
                     )}
 
-                    <button
-                      type="submit"
-                      disabled={loading || uploading}
-                      className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
-                    >
-                      {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-                      {loading
-                        ? t({ ar: 'جارٍ التوليد…', fr: 'Génération…', en: 'Generating…' })
-                        : t({ ar: 'ولّد النتيجة', fr: 'Générer le résultat', en: 'Generate result' })}
-                    </button>
+                    {videoTool && (showGuestPaywall || showMemberPaywall) ? (
+                      <div className="mt-5 rounded-2xl border border-indigo-500/30 bg-indigo-500/10 p-4">
+                        <p className="flex items-center gap-2 text-sm font-bold text-indigo-800 dark:text-indigo-200">
+                          <Crown className="h-4 w-4" />
+                          {t({
+                            ar: 'الرندر والتصدير مجانيان، لكن الكتابة بالذكاء الاصطناعي تحتاج حساباً',
+                            fr: 'Le rendu et l’export restent gratuits ; la rédaction IA demande un compte',
+                            en: 'Rendering and export stay free; AI copy needs an account',
+                          })}
+                        </p>
+                        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                          {t({
+                            ar: 'يمكنك متابعة تعديل النص على الشاشة وإخراج الفيديو من اليمين. سجّل الدخول أو اشترك لتوليد نص جديد بالذكاء الاصطناعي.',
+                            fr: 'Vous pouvez continuer à modifier le texte à l’écran et exporter la vidéo à droite. Connectez-vous ou abonnez-vous pour générer un nouveau texte IA.',
+                            en: 'You can keep editing the on-screen text and export the video on the right. Sign in or subscribe to generate new AI copy.',
+                          })}
+                        </p>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          {showGuestPaywall && (
+                            <button
+                              type="button"
+                              onClick={() => setAuthOpen(true)}
+                              className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground transition hover:bg-primary/90"
+                            >
+                              <LogIn className="h-3.5 w-3.5" />
+                              {t({ ar: 'تسجيل الدخول', fr: 'Se connecter', en: 'Sign in' })}
+                            </button>
+                          )}
+                          <a
+                            href="/subscription"
+                            className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-xs font-bold transition hover:bg-muted"
+                          >
+                            <Crown className="h-3.5 w-3.5" />
+                            {t({ ar: 'خطط الاشتراك', fr: 'Voir les formules', en: 'View plans' })}
+                          </a>
+                        </div>
+                      </div>
+                    ) : (
+                      <button
+                        type="submit"
+                        disabled={loading || uploading}
+                        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
+                      >
+                        {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
+                        {loading
+                          ? t({ ar: 'جارٍ التوليد…', fr: 'Génération…', en: 'Generating…' })
+                          : videoTool
+                            ? t({ ar: 'اكتب نص الفيديو بالذكاء الاصطناعي', fr: 'Rédiger le texte avec l’IA', en: 'Write the copy with AI' })
+                            : t({ ar: 'ولّد النتيجة', fr: 'Générer le résultat', en: 'Generate result' })}
+                      </button>
+                    )}
 
                     <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
                       {loading && slow
@@ -1469,7 +1727,13 @@ export function AiToolsPage() {
                             fr: 'La génération peut prendre jusqu’à 30 secondes. Ne fermez pas la page.',
                             en: 'Generation can take up to 30 seconds. Do not close the page.',
                           })
-                        : t(
+                        : videoTool && !showGuestPaywall && !showMemberPaywall
+                          ? t({
+                              ar: 'الرندر والتصدير داخل متصفحك مجانيان. زر الكتابة يستهلك تجربتك المجانية هنا فقط.',
+                              fr: 'Le rendu et l’export dans votre navigateur sont gratuits. Le bouton de rédaction consomme votre essai gratuit ici seulement.',
+                              en: 'Rendering and export in your browser are free. The copy button uses your free trial for this tool only.',
+                            })
+                          : t(
                             accessMode === 'subscribed'
                               ? {
                                   ar: 'اشتراكك نشط: ولّد ما تحتاجه ضمن الاستخدام العادل. النتيجة إرشادية — راجعها قبل النشر.',
@@ -1496,18 +1760,28 @@ export function AiToolsPage() {
               <div className="border-t border-border p-6 sm:p-8 lg:border-t-0">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h3 className="text-lg font-semibold">{t({ ar: 'النتيجة', fr: 'Résultat', en: 'Result' })}</h3>
+                    <h3 className="text-lg font-semibold">
+                      {videoTool
+                        ? t({ ar: 'استوديو الفيديو', fr: 'Studio vidéo', en: 'Video studio' })
+                        : t({ ar: 'النتيجة', fr: 'Résultat', en: 'Result' })}
+                    </h3>
                     <p className="text-xs text-muted-foreground">
-                      {result?.tool === 'landing-page'
+                      {videoTool
                         ? t({
-                            ar: 'معاينة حية وملف HTML جاهز',
-                            fr: 'Aperçu en direct et fichier HTML prêt',
-                            en: 'Live preview and a ready HTML file',
+                            ar: 'معاينة حية وتصدير MP4 من متصفحك',
+                            fr: 'Aperçu en direct et export MP4 depuis votre navigateur',
+                            en: 'Live preview and MP4 export from your browser',
                           })
-                        : t({ ar: 'جاهزة للنسخ والتنزيل', fr: 'Prête à copier et télécharger', en: 'Ready to copy and download' })}
+                        : result?.tool === 'landing-page'
+                          ? t({
+                              ar: 'معاينة حية وملف HTML جاهز',
+                              fr: 'Aperçu en direct et fichier HTML prêt',
+                              en: 'Live preview and a ready HTML file',
+                            })
+                          : t({ ar: 'جاهزة للنسخ والتنزيل', fr: 'Prête à copier et télécharger', en: 'Ready to copy and download' })}
                     </p>
                   </div>
-                  {result && (
+                  {result && !videoTool && (
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
@@ -1535,7 +1809,304 @@ export function AiToolsPage() {
                   )}
                 </div>
 
-                {result ? (
+                {videoTool ? (
+                  <div className="mt-4 space-y-4">
+                    {result?.tool === 'product-video' && (
+                      <div className="rounded-2xl border border-primary/25 bg-primary/5 p-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <p className="inline-flex items-center gap-2 text-xs font-bold text-primary">
+                            <Sparkles className="h-3.5 w-3.5" />
+                            {t({
+                              ar: 'نص الفيديو من الذكاء الاصطناعي',
+                              fr: 'Texte de la vidéo par IA',
+                              en: 'AI video copy',
+                            })}
+                          </p>
+                          {(videoCopy.caption || videoCopy.hashtags) && (
+                            <button
+                              type="button"
+                              onClick={() => void copyVideoCaption()}
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background/60 px-2.5 py-1.5 text-[11px] font-bold transition hover:bg-muted"
+                            >
+                              <Copy className="h-3 w-3" />
+                              {t({ ar: 'نسخ الوصف', fr: 'Copier la légende', en: 'Copy caption' })}
+                            </button>
+                          )}
+                        </div>
+                        {videoCopy.caption && (
+                          <p
+                            dir="auto"
+                            className="mt-2 text-sm leading-relaxed text-foreground/90"
+                          >
+                            {videoCopy.caption}
+                          </p>
+                        )}
+                        {videoCopy.hashtags && (
+                          <p dir="auto" className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                            {videoCopy.hashtags}
+                          </p>
+                        )}
+                      </div>
+                    )}
+
+                    {!videoImage ? (
+                      <div className="rounded-2xl border border-dashed border-border bg-muted/20 p-8 text-center">
+                        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                          <ImageUp className="h-7 w-7" />
+                        </span>
+                        <p className="mt-3 text-sm font-bold">
+                          {t({ ar: 'ارفع صورة المنتج لتبدأ', fr: 'Importez la photo produit pour commencer', en: 'Upload the product photo to start' })}
+                        </p>
+                        <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-muted-foreground">
+                          {t({
+                            ar: 'الاستوديو يبني الفيديو حول الصورة تلقائياً: حركة كاميرا، إضاءة، نص على الشاشة وغلاف. لا تحتاج تصويراً ولا مونتاجاً.',
+                            fr: 'Le studio construit la vidéo autour de la photo : mouvement, lumière, texte à l’écran et couverture. Aucun tournage ni montage.',
+                            en: 'The studio builds the video around the photo: camera motion, lighting, on-screen text and a cover. No filming or editing needed.',
+                          })}
+                        </p>
+                      </div>
+                    ) : (
+                      <>
+                        <div>
+                          <p className="mb-2 text-[11px] font-bold text-muted-foreground">
+                            {t({ ar: 'الصيغة', fr: 'Format', en: 'Format' })}
+                          </p>
+                          <div className="grid grid-cols-3 gap-2">
+                            {PRODUCT_VIDEO_FORMATS.map((format) => {
+                              const selected = videoFormat === format.id;
+                              return (
+                                <button
+                                  key={format.id}
+                                  type="button"
+                                  aria-pressed={selected}
+                                  onClick={() => {
+                                    setVideoFormat(format.id);
+                                    setVideoExport(null);
+                                  }}
+                                  className={`rounded-xl border p-2.5 text-start transition ${
+                                    selected
+                                      ? 'border-primary bg-primary/10 ring-1 ring-primary/30'
+                                      : 'border-border bg-background/50 hover:border-primary/40'
+                                  }`}
+                                >
+                                  <span className="flex items-center justify-between gap-1 text-[11px] font-bold">
+                                    {t(format.name)}
+                                    <span className="font-mono text-[10px] text-muted-foreground">{format.ratio}</span>
+                                  </span>
+                                  <span className="mt-0.5 block text-[10px] leading-snug text-muted-foreground">
+                                    {t(format.hint)}
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+
+                        <div>
+                          <p className="mb-2 text-[11px] font-bold text-muted-foreground">
+                            {t({ ar: 'الاتجاه الفني', fr: 'Direction artistique', en: 'Art direction' })}
+                          </p>
+                          <div className="flex flex-wrap gap-2">
+                            {PRODUCT_VIDEO_STYLES.map((style) => {
+                              const selected = videoStyle === style.id;
+                              return (
+                                <button
+                                  key={style.id}
+                                  type="button"
+                                  aria-pressed={selected}
+                                  title={t(style.hint)}
+                                  onClick={() => {
+                                    setVideoStyle(style.id);
+                                    setVideoExport(null);
+                                  }}
+                                  className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] font-bold transition ${
+                                    selected
+                                      ? 'border-primary bg-primary text-primary-foreground'
+                                      : 'border-border text-muted-foreground hover:border-primary/40'
+                                  }`}
+                                >
+                                  <span className="flex -space-x-1 rtl:space-x-reverse" aria-hidden="true">
+                                    {style.swatches.map((swatch) => (
+                                      <span
+                                        key={swatch}
+                                        className="h-3 w-3 rounded-full ring-1 ring-black/20"
+                                        style={{ background: swatch }}
+                                      />
+                                    ))}
+                                  </span>
+                                  {t(style.name)}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+
+                        <div
+                          className={`mx-auto w-full overflow-hidden rounded-2xl border border-border bg-black shadow-sm ${
+                            videoFormat === 'reel'
+                              ? 'max-w-[270px]'
+                              : videoFormat === 'square'
+                                ? 'max-w-[420px]'
+                                : 'max-w-full'
+                          }`}
+                        >
+                          <canvas ref={videoCanvasRef} className="block h-auto w-full" />
+                        </div>
+
+                        <div className="flex flex-wrap items-end justify-between gap-3">
+                          <div>
+                            <p className="mb-2 text-[11px] font-bold text-muted-foreground">
+                              {t({ ar: 'المدة', fr: 'Durée', en: 'Duration' })}
+                            </p>
+                            <div className="inline-flex rounded-xl border border-border bg-background p-1">
+                              {[6, 8, 10, 12, 15].map((seconds) => (
+                                <button
+                                  key={seconds}
+                                  type="button"
+                                  aria-pressed={videoDuration === seconds}
+                                  onClick={() => {
+                                    setVideoDuration(seconds);
+                                    setVideoExport(null);
+                                  }}
+                                  className={`rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition ${
+                                    videoDuration === seconds
+                                      ? 'bg-primary text-primary-foreground'
+                                      : 'text-muted-foreground hover:bg-muted'
+                                  }`}
+                                >
+                                  {seconds}s
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => void renderVideo()}
+                            disabled={videoRendering}
+                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
+                          >
+                            {videoRendering ? (
+                              <Loader2 className="h-4 w-4 animate-spin" />
+                            ) : (
+                              <Play className="h-4 w-4" />
+                            )}
+                            {videoRendering
+                              ? t({
+                                  ar: `جارٍ الرندر… ${Math.round(videoProgress * 100)}%`,
+                                  fr: `Rendu… ${Math.round(videoProgress * 100)} %`,
+                                  en: `Rendering… ${Math.round(videoProgress * 100)}%`,
+                                })
+                              : t({ ar: 'أخرج الفيديو', fr: 'Exporter la vidéo', en: 'Export the video' })}
+                          </button>
+                        </div>
+
+                        {videoRendering && (
+                          <div className="h-1.5 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(videoProgress * 100)}>
+                            <div
+                              className="h-full rounded-full bg-primary transition-[width] duration-200"
+                              style={{ width: `${Math.max(3, Math.round(videoProgress * 100))}%` }}
+                            />
+                          </div>
+                        )}
+
+                        {videoError && (
+                          <p className="flex items-start gap-2 rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-xs font-bold leading-relaxed text-destructive">
+                            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                            <span>{videoError}</span>
+                          </p>
+                        )}
+
+                        {videoExport && (
+                          <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-3">
+                            <video
+                              key={videoExport.url}
+                              src={videoExport.url}
+                              poster={videoExport.poster}
+                              controls
+                              playsInline
+                              className="mx-auto max-h-[460px] w-full rounded-xl bg-black"
+                            />
+                            <div className="mt-3 flex flex-wrap items-center gap-2">
+                              <a
+                                href={videoExport.url}
+                                download={videoExport.filename}
+                                className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-emerald-700"
+                              >
+                                <Download className="h-3.5 w-3.5" />
+                                {t({
+                                  ar: `تنزيل ${videoExport.extension.toUpperCase()}`,
+                                  fr: `Télécharger ${videoExport.extension.toUpperCase()}`,
+                                  en: `Download ${videoExport.extension.toUpperCase()}`,
+                                })}
+                              </a>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  saveDataUrl(
+                                    videoExport.poster,
+                                    videoExport.filename.replace(/\.(mp4|webm)$/i, '-cover.jpg'),
+                                  )
+                                }
+                                className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-xs font-bold transition hover:bg-muted"
+                              >
+                                <Download className="h-3.5 w-3.5" />
+                                {t({ ar: 'تنزيل الغلاف', fr: 'Télécharger la couverture', en: 'Download the cover' })}
+                              </button>
+                              <span className="ms-auto text-[11px] text-muted-foreground" dir="ltr">
+                                {videoExport.width}×{videoExport.height} · {videoExport.duration}s · 30 fps
+                              </span>
+                            </div>
+                          </div>
+                        )}
+
+                        <p className="text-xs leading-relaxed text-muted-foreground">
+                          {t({
+                            ar: 'فيديو صامت جاهز للنشر. التصدير يتم داخل متصفحك: MP4 عند دعم WebCodecs، وإلا WebM تلقائياً. الصورة لا تغادر جهازك.',
+                            fr: 'Vidéo silencieuse prête à publier. L’export se fait dans votre navigateur : MP4 avec WebCodecs, sinon WebM automatiquement. La photo ne quitte pas votre appareil.',
+                            en: 'A silent, ready-to-post video. Export happens in your browser: MP4 with WebCodecs, otherwise WebM automatically. The photo never leaves your device.',
+                          })}
+                        </p>
+                      </>
+                    )}
+
+                    {result?.mock && (
+                      <p className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs font-bold text-amber-700 dark:text-amber-300">
+                        {t({
+                          ar: 'نص الفيديو هذا نسخة تجريبية من الخادم ولم يستهلك تجربتك.',
+                          fr: 'Ce texte est un exemple de démonstration ; votre essai n’a pas été consommé.',
+                          en: 'This copy is a server demo sample; your free trial was not consumed.',
+                        })}
+                      </p>
+                    )}
+                    {lastPreview && accessMode !== 'subscribed' && (
+                      <div className="rounded-2xl border border-indigo-500/30 bg-indigo-500/10 p-4">
+                        <p className="flex items-center gap-2 text-sm font-bold text-indigo-800 dark:text-indigo-200">
+                          <Crown className="h-4 w-4" />
+                          {t({
+                            ar: 'هذه كانت معاينتك المجانية الأخيرة',
+                            fr: 'C’était votre dernière preview gratuite',
+                            en: 'That was your last free preview',
+                          })}
+                        </p>
+                        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                          {t({
+                            ar: 'الفيديو والتصدير يظلان متاحين. اشترك لتوليد نصوص جديدة بالذكاء الاصطناعي في كل الأدوات.',
+                            fr: 'La vidéo et l’export restent disponibles. Abonnez-vous pour générer de nouveaux textes IA dans tous les outils.',
+                            en: 'The video and export stay available. Subscribe to generate new AI copy in every tool.',
+                          })}
+                        </p>
+                        <a
+                          href="/subscription"
+                          className="mt-3 inline-flex items-center gap-2 rounded-full bg-indigo-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-indigo-700"
+                        >
+                          <Crown className="h-3.5 w-3.5" />
+                          {t({ ar: 'عرض خطط الاشتراك', fr: 'Voir les formules', en: 'View subscription plans' })}
+                          <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                ) : result ? (
                   <div className="mt-4">
                     {result.tool === 'landing-page' && landingHtml ? (
                       <>
@@ -1635,9 +2206,9 @@ export function AiToolsPage() {
                         )}
                         <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                           {t({
-                            ar: 'هذه معاينة حية للصفحة الكاملة بمشهد ثلاثي الأبعاد تفاعلي. اختر الشكل من الأعلى لتغيير التصميم، ثم نزّل ملف HTML وارفعه على متجرك — الصورة مضمّنة داخل الملف.',
-                            fr: 'Aperçu en direct de la page complète avec une scène 3D interactive. Choisissez le style ci-dessus, puis téléchargez le fichier HTML — la photo est intégrée au fichier.',
-                            en: 'Live preview of the complete page with an interactive 3D scene. Pick a style above, then download the HTML file — the photo is embedded in the file.',
+                            ar: 'معاينة حية للصفحة الكاملة: مرّر داخلها كما لو كانت منشورة. اختر الشكل من الأعلى لتغيير التصميم، ثم نزّل ملف HTML وارفعه على متجرك — الصورة مضمّنة داخل الملف.',
+                            fr: 'Aperçu en direct de la page complète : faites défiler comme si elle était en ligne. Choisissez le style ci-dessus, puis téléchargez le fichier HTML — la photo est intégrée au fichier.',
+                            en: 'Live preview of the complete page: scroll through it as if it were live. Pick a style above, then download the HTML file — the photo is embedded in the file.',
                           })}
                         </p>
                         {!images[result.tool] && (
