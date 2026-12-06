@@ -241,7 +241,7 @@ export async function createVideoJob(input: { scenario: VideoScenario; imageUrl:
   if (!apiKey) {
     throw new Error('Video generation is not configured on the server');
   }
-  const model = env('VIDEO_MODEL') || 'google/veo-3.1-lite';
+  const model = env('VIDEO_MODEL') || 'google/gemini-omni-1.2-flash';
   const origin = openrouterOrigin();
   const response = await fetch(`${origin}/api/v1/videos`, {
     method: 'POST',

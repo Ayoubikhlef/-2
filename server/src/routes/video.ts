@@ -64,7 +64,7 @@ videoRouter.get('/status', (_req: Request, res: Response) => {
     available: isAiAvailable(),
     mock: isAiMock(),
     keyless: isAiKeyless(),
-    videoModel: (process.env.VIDEO_MODEL || '').trim(),
+    videoModel: (process.env.VIDEO_MODEL || 'google/gemini-omni-1.2-flash').trim(),
   });
 });
 
