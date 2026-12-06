@@ -1448,3 +1448,184 @@ export async function generateContent(input: GenerateInput): Promise<GenerateRes
 
   throw lastError instanceof AiError ? lastError : new AiError('ai_upstream', 502, 'AI provider request failed');
 }
+
+interface ProviderChainResult {
+  text: string;
+  model: string;
+}
+
+/**
+ * Shared provider chain: tries the resolved providers in order and returns the
+ * first successful answer. A provider failure is never surfaced to the visitor
+ * directly; it falls through to the next one inside the deadline budget.
+ */
+async function runProviderChain(
+  providers: ProviderConfig[],
+  options: { system: string; prompt: string; maxTokens: number; temperature: number; image?: string },
+  deadline: number,
+): Promise<ProviderChainResult> {
+  let lastError: unknown = null;
+  for (const provider of providers) {
+    try {
+      const text = await callProvider(provider, options, deadline);
+      return { text, model: provider.model };
+    } catch (error) {
+      if (!(error instanceof AiError)) throw error;
+      lastError = error;
+      if (Date.now() >= deadline - 1500) break;
+      console.warn(`[AI] Provider ${provider.provider} failed (${error.code}); trying the next one`);
+    }
+  }
+  throw lastError instanceof AiError ? lastError : new AiError('ai_upstream', 502, 'AI provider request failed');
+}
+
+/* -------------------------------------------------------------------------
+ * Generative product ad scenario (video)
+ * ---------------------------------------------------------------------- */
+
+export interface AdScenarioResult {
+  text: string;
+  model?: string;
+  mock: boolean;
+}
+
+/**
+ * Writes the full AI ad scenario for a product video from the product photo:
+ * hook, scene-by-scene visuals, narration and on-screen text, plus the final
+ * call to action. The browser then turns this script into a real video job.
+ */
+export async function generateAdScenario(input: {
+  language: AiLanguage;
+  fields: Record<string, string>;
+  image?: string;
+}): Promise<AdScenarioResult> {
+  const mock = isAiMock();
+  let providers = mock ? [] : resolveProviders();
+  if (!mock && providers.length === 0) {
+    throw new AiError('ai_not_configured', 503, 'AI generation is not configured');
+  }
+
+  // The scenario is written from the product photo, so vision-capable providers
+  // are required when an image is supplied.
+  let image: string | undefined;
+  if (input.image) {
+    if (input.image.length > MAX_IMAGE_LENGTH || !IMAGE_DATA_URL.test(input.image)) {
+      throw new AiError('ai_invalid_image', 400, 'The image format or size is not supported');
+    }
+    image = input.image;
+    if (!mock) {
+      providers = providers.filter((provider) => VISION_PROVIDERS.has(provider.provider));
+      if (providers.length === 0) {
+        throw new AiError('ai_image_unavailable', 503, 'Image analysis is not available without a vision-capable provider key');
+      }
+    }
+  }
+
+  const allowed = new Set(TOOL_FIELDS['product-video']);
+  const fields: Record<string, string> = {};
+  for (const [key, value] of Object.entries(input.fields || {})) {
+    if (!allowed.has(key) || !FIELD_LABELS[key]) continue;
+    const cleaned = cleanValue(value);
+    if (cleaned) fields[key] = cleaned;
+  }
+  const missing = REQUIRED_FIELDS['product-video'].filter((key) => !fields[key]);
+  if (missing.length > 0) {
+    throw new AiError('ai_missing_fields', 400, 'Some required fields are missing', missing);
+  }
+  const totalLength = Object.values(fields).reduce((sum, value) => sum + value.length, 0);
+  if (totalLength > 5000) {
+    throw new AiError('ai_input_too_long', 400, 'Input is too long');
+  }
+
+  if (mock) {
+    return { text: mockAdScenarioText(input.language, fields), mock: true };
+  }
+
+  consumeBudget();
+
+  const options = { ...buildScenarioPrompt(input.language, fields), image };
+  const deadline = Date.now() + 55000;
+  const result = await runProviderChain(providers, options, deadline);
+  return { text: result.text, model: result.model, mock: false };
+}
+
+function buildScenarioPrompt(language: AiLanguage, fields: Record<string, string>): PromptSpec {
+  const details = Object.entries(fields)
+    .map(([key, value]) => `${FIELD_LABELS[key] || key}: ${value}`)
+    .join('\n');
+  const base = `Data supplied by the seller:\n${details}`;
+  return {
+    system: systemPrompt(language),
+    prompt: `Task: write the complete AI ad scenario for a short product video generated from one product photo.
+
+${base}
+
+Return exactly these labelled blocks, in this order. Keep the English labels exactly as written; the values must be in the requested language.
+
+HOOK (0-3s)
+Visual: ...
+Voiceover: ...
+On-screen text: ...
+
+SCENE 1 (3-8s)
+Visual: ...
+Voiceover: ...
+On-screen text: ...
+
+SCENE 2 (8-13s)
+Visual: ...
+Voiceover: ...
+On-screen text: ...
+
+CTA (last 3-5s)
+Visual: ...
+Voiceover: ...
+On-screen text: ...
+
+CAPTION: ...
+HASHTAGS: ...
+
+Rules:
+- The final video is 6 to 15 seconds long and generated from the product photo as the first frame, with camera motion added by the video model.
+- The HOOK block covers seconds 0-3, each SCENE block covers its own window, and the CTA block covers the final 3-5 seconds.
+- The VOICEOVER must be a complete spoken sentence or short phrase that fits the block, written in ${LANGUAGE_NAMES[language]}.
+- The first seconds must work without sound; the VOICEOVER is the narration track added later.
+- On-screen text must be short and readable, maximum 8 words per block, without punctuation that breaks reading.
+- Use only the supplied product name, price, features and contact. Never invent a discount, guarantee, delivery time, stock level or customer review.
+- If the seller supplied an opening line or a CTA, keep its meaning and improve it instead of replacing it with a generic slogan.
+- No emojis, no Markdown, no quotation marks around the values, no extra commentary.`,
+    maxTokens: 1600,
+    temperature: 0.8,
+  };
+}
+
+function mockAdScenarioText(language: AiLanguage, fields: Record<string, string>): string {
+  const product = fields.productName || (language === 'fr' ? 'votre produit' : language === 'en' ? 'your product' : 'منتجك');
+  const fallback = language === 'fr' ? 'Un détail qui change tout' : language === 'en' ? 'Small details make the biggest difference' : 'تفاصيل صغيرة تغير كل شيء';
+  const sceneLines = [0, 1, 2]
+    .map((index) => {
+      const start = Math.round(3 + index * 3.5);
+      const end = Math.round(start + 3.5);
+      return `SCENE ${index + 1} (${start}-${end}s)
+Visual: A slow cinematic push-in on the product in warm light.
+Voiceover: ${fallback}.
+On-screen text: ${product}.`;
+    })
+    .join('\n\n');
+  return [
+    'HOOK (0-3s)',
+    `Visual: Close-up of the product in warm light.`,
+    `Voiceover: ${fallback}.`,
+    'On-screen text: Show the product name.',
+    '',
+    sceneLines,
+    '',
+    `CTA (last 3-5s)
+Visual: The product framed for the purchase decision.
+Voiceover: Order now and we will confirm your delivery.`,
+    'On-screen text: Order now.',
+    '',
+    `CAPTION: ${product} — اختيار عملي يستحق الاكتشاف. راسلنا لتأكيد الطلب.`,
+    `HASHTAGS: #${language === 'ar' ? 'الجزائر' : 'Algeria'} #منتجات #تسوق`,
+  ].join('\n');
+}

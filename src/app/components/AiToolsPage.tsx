@@ -5,6 +5,7 @@ import {
   Calculator,
   Check,
   CheckCircle2,
+  Clapperboard,
   Copy,
   Crown,
   Download,
@@ -32,7 +33,7 @@ import {
   aiSellerTools,
   type AiSellerTool,
 } from '../data/aiTools';
-import { api, type AiStudioLanguage, type AiTool } from '../utils/api';
+import { api, type AiStudioLanguage, type AiTool, type VideoScenario } from '../utils/api';
 import {
   buildFallbackLandingHtml,
   buildLandingPageHtml,
@@ -47,10 +48,12 @@ import {
 import {
   PRODUCT_VIDEO_FORMATS,
   PRODUCT_VIDEO_STYLES,
+  composeAiAdVideo,
   createProductVideoRenderer,
   ensureVideoFonts,
   exportProductVideo,
   parseProductVideoCopy,
+  parseProductVideoScenario,
   videoFileName,
   type ProductVideoContent,
   type ProductVideoFormatId,
@@ -296,6 +299,9 @@ export function AiToolsPage() {
   const [videoRendering, setVideoRendering] = useState(false);
   const [videoProgress, setVideoProgress] = useState(0);
   const [videoError, setVideoError] = useState<string | null>(null);
+  const [videoAiPhase, setVideoAiPhase] = useState<'idle' | 'scenario' | 'job' | 'polling' | 'tts' | 'composing' | 'done'>('idle');
+  const [videoJobId, setVideoJobId] = useState<string | null>(null);
+  const [videoScenario, setVideoScenario] = useState<VideoScenario | null>(null);
   const videoCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -494,6 +500,120 @@ export function AiToolsPage() {
       );
     } finally {
       setVideoRendering(false);
+    }
+  };
+
+  /**
+   * Real generative ad video: AI scenario from the product photo -> OpenRouter
+   * image-to-video (photo as first frame) -> Arabic speech -> final MP4 mix.
+   */
+  const generateAiAdVideo = async () => {
+    if (!videoImage || videoRendering) return;
+    const selectedValues = values['product-video'] || {};
+    if (!(selectedValues.productName || '').trim()) {
+      setError(
+        t({
+          ar: 'أضف اسم المنتج أولاً حتى يكتب الذكاء الاصطناعي السيناريو.',
+          fr: 'Ajoutez d’abord le nom du produit pour que l’IA rédige le scénario.',
+          en: 'Add the product name first so the AI can write the ad scenario.',
+        }),
+      );
+      return;
+    }
+    setVideoRendering(true);
+    setVideoProgress(0);
+    setVideoError(null);
+    setVideoExport(null);
+    setVideoAiPhase('scenario');
+    try {
+      const data = await api.video.scenario({
+        language: videoLanguage,
+        fields: selectedValues,
+        image: images['product-video'] || undefined,
+      });
+      const scenario = parseProductVideoScenario(data.text, videoLanguage);
+      setVideoScenario(scenario);
+      setResult({ tool: 'product-video', text: data.text, language: videoLanguage, mock: Boolean(data.mock) });
+      if (!data.mock) {
+        const record: TrialRecord = {
+          at: Date.now(),
+          result: data.text.slice(0, MAX_SAVED_RESULT),
+          language: videoLanguage,
+          mock: Boolean(data.mock),
+        };
+        setTrials((previous) => {
+          const next = { ...previous, 'product-video': record };
+          persistTrials(next);
+          return next;
+        });
+        if (user) {
+          const exhausted = data.previewRemaining === 0 && !data.subscribed;
+          setAccount((previous) => ({
+            subscribed: Boolean(data.subscribed),
+            remaining: typeof data.previewRemaining === 'number' ? data.previewRemaining : previous?.remaining ?? null,
+            used: previous?.used ?? 0,
+            limit: previous?.limit ?? 1,
+          }));
+          setLastPreview(exhausted);
+          void refreshEntitlement();
+        }
+      }
+
+      setVideoAiPhase('job');
+      if (data.mock) {
+        // Demo mode: no provider, no job, no cost. Surface the sample scenario.
+        setVideoAiPhase('done');
+        return;
+      }
+      const upload = await api.video.uploadImage({ image: images['product-video'] as string });
+      const job = await api.video.createJob({ scenario: { ...scenario, language: videoLanguage }, imageUrl: upload.url });
+      setVideoJobId(job.jobId);
+      setVideoAiPhase('polling');
+
+      const startedAt = Date.now();
+      let videoBlob: Blob | null = null;
+      while (Date.now() - startedAt < 15 * 60 * 1000) {
+        const currentJob = await api.video.getJob(job.jobId);
+        if (currentJob.status === 'completed') {
+          const download = await api.video.download(job.jobId);
+          videoBlob = download.blob;
+          break;
+        }
+        if (currentJob.status === 'failed') throw new Error(currentJob.error || 'Video generation failed');
+        setVideoProgress(0.2);
+        await new Promise((resolve) => window.setTimeout(resolve, 5000));
+      }
+      if (!videoBlob) throw new Error('Video generation timed out. Please try again.');
+
+      setVideoAiPhase('tts');
+      const speech = await api.video.speech({
+        text: scenario.scenes.map((scene) => scene.voiceover).filter(Boolean).join(' ').trim(),
+      });
+      setVideoAiPhase('composing');
+      const composition = await composeAiAdVideo({ videoBlob, audioBase64: speech.audio || undefined, duration: scenario.duration });
+      const url = URL.createObjectURL(composition.blob);
+      setVideoExport({
+        url,
+        poster: '',
+        filename: videoFileName(videoContent, videoFormat, composition.extension),
+        extension: composition.extension,
+        width: 1080,
+        height: 1920,
+        duration: composition.duration,
+      });
+      setVideoAiPhase('done');
+      toast.success(
+        t({
+          ar: 'الفيديو الاحترافي جاهز',
+          fr: 'La vidéo pro est prête',
+          en: 'The pro video is ready',
+        }),
+      );
+    } catch (err: any) {
+      setVideoError(err?.message ? String(err.message) : describeError(err));
+    } finally {
+      setVideoRendering(false);
+      setVideoAiPhase('idle');
     }
   };
 
@@ -905,10 +1025,11 @@ export function AiToolsPage() {
           }
         : undefined;
       if (resolvedTheme) setLandingTheme(resolvedTheme);
-      // The landing page and the video keep the photo in the browser: the AI
-      // only writes the copy. Other image tools send it because the model must
-      // actually see the picture.
-      const sendImage = activeTool.needsImage && !isLandingPage && !isProductVideo;
+      // The landing page keeps the photo in the browser: the AI only writes the
+      // copy around it. The product video is different: the AI must actually see
+      // the product photo to write a real ad scenario, so it is sent to the
+      // provider (compressed) for the generative flow.
+      const sendImage = activeTool.needsImage && !isLandingPage;
 
       const data = await api.ai.generate({
         tool: activeTool.id,
@@ -1706,18 +1827,45 @@ export function AiToolsPage() {
                         </div>
                       </div>
                     ) : (
-                      <button
-                        type="submit"
-                        disabled={loading || uploading}
-                        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
-                      >
-                        {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-                        {loading
-                          ? t({ ar: 'جارٍ التوليد…', fr: 'Génération…', en: 'Generating…' })
-                          : videoTool
-                            ? t({ ar: 'اكتب نص الفيديو بالذكاء الاصطناعي', fr: 'Rédiger le texte avec l’IA', en: 'Write the copy with AI' })
-                            : t({ ar: 'ولّد النتيجة', fr: 'Générer le résultat', en: 'Generate result' })}
-                      </button>
+                      <>
+                        {videoTool && !showGuestPaywall && !showMemberPaywall && videoImage && !videoExport ? (
+                          <button
+                            type="button"
+                            onClick={() => void generateAiAdVideo()}
+                            disabled={videoRendering || loading}
+                            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
+                          >
+                            {videoAiPhase === 'scenario' || videoAiPhase === 'job' || videoAiPhase === 'polling' || videoAiPhase === 'tts' || videoAiPhase === 'composing' ? (
+                              <Loader2 className="h-4 w-4 animate-spin" />
+                            ) : (
+                              <Clapperboard className="h-4 w-4" />
+                            )}
+                            {videoAiPhase === 'scenario'
+                              ? t({ ar: 'جارٍ كتابة السيناريو…', fr: 'Rédaction du scénario…', en: 'Writing the scenario…' })
+                              : videoAiPhase === 'job'
+                                ? t({ ar: 'جارٍ توليد الفيديو…', fr: 'Génération de la vidéo…', en: 'Generating the video…' })
+                                : videoAiPhase === 'polling'
+                                  ? t({ ar: 'جارٍ انتظار الفيديو…', fr: 'Attente de la vidéo…', en: 'Waiting for the video…' })
+                                  : videoAiPhase === 'tts'
+                                    ? t({ ar: 'جارٍ توليد الصوت…', fr: 'Synthèse vocale…', en: 'Synthesizing speech…' })
+                                    : videoAiPhase === 'composing'
+                                      ? t({ ar: 'جارٍ دمج الفيديو والصوت…', fr: 'Mixage vidéo + voix…', en: 'Mixing video + speech…' })
+                                      : t({ ar: 'ولّد الفيديو الاحترافي بالذكاء الاصطناعي', fr: 'Générer la vidéo pro avec l’IA', en: 'Generate the pro video with AI' })}
+                          </button>
+                        ) : null}
+                        <button
+                          type="submit"
+                          disabled={loading || uploading}
+                          className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
+                        >
+                          {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
+                          {loading
+                            ? t({ ar: 'جارٍ التوليد…', fr: 'Génération…', en: 'Generating…' })
+                            : videoTool
+                              ? t({ ar: 'اكتب نص الفيديو بالذكاء الاصطناعي', fr: 'Rédiger le texte avec l’IA', en: 'Write the copy with AI' })
+                              : t({ ar: 'ولّد النتيجة', fr: 'Générer le résultat', en: 'Generate result' })}
+                        </button>
+                      </>
                     )}
 
                     <p className="mt-3 text-xs leading-relaxed text-muted-foreground">

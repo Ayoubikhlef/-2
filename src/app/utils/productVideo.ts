@@ -1,5 +1,5 @@
 import { ArrayBufferTarget, Muxer } from 'mp4-muxer';
-import type { AiStudioLanguage } from './api';
+import type { AiStudioLanguage, VideoScenario, VideoScenarioScene } from './api';
 
 /**
  * Product-video studio.
@@ -1425,4 +1425,280 @@ export function parseProductVideoCopy(text: string, _language: AiStudioLanguage)
   out.caption = cleanCopyLine(buckets.caption.join(' ')).slice(0, 320);
   out.hashtags = cleanCopyLine(buckets.hashtags.join(' ')).slice(0, 140);
   return out;
+}
+
+/* -------------------------------------------------------------------------
+ * Generative AI ad scenario + speech composition
+ * ---------------------------------------------------------------------- */
+
+export type AiAdCompositionInput = {
+  videoBlob: Blob;
+  /** Arabic (or FR/EN) narration as a base64 MP3 from the server TTS. */
+  audioBase64?: string;
+  duration?: number;
+};
+
+export type AiAdComposition = {
+  blob: Blob;
+  mime: string;
+  extension: 'mp4' | 'webm';
+  duration: number;
+};
+
+const AI_VIDEO_FPS = 30;
+const AI_AUDIO_SAMPLE_RATE = 48000;
+
+function audioBytesFromBase64(base64: string): Uint8Array {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+  return bytes;
+}
+
+/**
+ * Mixes a generated AI video file (Blob) with the server speech track and
+ * exports a final MP4 with an AAC audio track. Uses WebCodecs + mp4-muxer; when
+ * the browser cannot encode (older Safari / insecure context) the generated video
+ * is returned as-is so the ad is never lost.
+ */
+export async function composeAiAdVideo(input: AiAdCompositionInput): Promise<AiAdComposition> {
+  const fallback: AiAdComposition = { blob: input.videoBlob, mime: 'video/mp4', extension: 'mp4', duration: input.duration || 0 };
+  if (!input.audioBase64) return fallback;
+  if (typeof AudioEncoder === 'undefined' || typeof AudioContext === 'undefined' || typeof VideoEncoder === 'undefined') {
+    return fallback;
+  }
+
+  const bytes = audioBytesFromBase64(input.audioBase64);
+  const videoUrl = URL.createObjectURL(input.videoBlob);
+  const video = document.createElement('video');
+  video.muted = true;
+  video.playsInline = true;
+  video.preload = 'auto';
+  video.src = videoUrl;
+  document.body.appendChild(video);
+  try {
+    await new Promise<void>((resolve, reject) => {
+      video.onloadedmetadata = () => resolve();
+      video.onerror = () => reject(new Error('ai_video_load'));
+    });
+
+    const width = video.videoWidth || 1080;
+    const height = video.videoHeight || 1920;
+    const duration = Math.max(1, input.duration || video.duration || 8);
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext('2d');
+    if (!context) return fallback;
+
+    const target = new ArrayBufferTarget();
+    const muxer = new Muxer({
+      target,
+      video: { codec: 'avc', width, height },
+      audio: { codec: 'aac', numberOfChannels: 2, sampleRate: AI_AUDIO_SAMPLE_RATE },
+      fastStart: 'in-memory',
+      firstTimestampBehavior: 'offset',
+    });
+    let encoderError: unknown = null;
+    const encoder = new VideoEncoder({
+      output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
+      error: (error) => {
+        encoderError = error;
+      },
+    });
+    const candidates = ['avc1.640028', 'avc1.4D4028', 'avc1.420028', 'avc1.42001f'];
+    let codec = '';
+    for (const candidate of candidates) {
+      try {
+        const support = await VideoEncoder.isConfigSupported({
+          codec: candidate,
+          width,
+          height,
+          bitrate: Math.round(width * height * 4.6),
+          framerate: AI_VIDEO_FPS,
+        });
+        if (support.supported) {
+          codec = candidate;
+          break;
+        }
+      } catch {
+        // Try the next codec candidate.
+      }
+    }
+    if (!codec) return fallback;
+    encoder.configure({ codec, width, height, bitrate: Math.round(width * height * 4.6), framerate: AI_VIDEO_FPS, latencyMode: 'quality' });
+
+    let frames = 0;
+    await new Promise<void>((resolve) => {
+      const callback = (_now: number, meta: VideoFrameCallbackMetadata) => {
+        if (encoderError) return resolve();
+        context.drawImage(video, 0, 0, width, height);
+        const frame = new VideoFrame(canvas, { timestamp: Math.round(meta.mediaTime * 1e6), duration: Math.round(1e6 / AI_VIDEO_FPS) });
+        encoder.encode(frame, { keyFrame: frames === 0 });
+        frame.close();
+        frames += 1;
+        if (!video.ended) {
+          video.requestVideoFrameCallback(callback);
+        } else {
+          resolve();
+        }
+      };
+      video.requestVideoFrameCallback(callback);
+      window.setTimeout(resolve, 120000);
+    });
+    await encoder.flush();
+    if (encoderError) throw encoderError;
+
+    const audioContext = new AudioContext();
+    const audioBuffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
+    const decoded = await audioContext.decodeAudioData(audioBuffer);
+    const offline = new OfflineAudioContext(2, Math.max(1, Math.ceil(duration * AI_AUDIO_SAMPLE_RATE)), AI_AUDIO_SAMPLE_RATE);
+    const source = offline.createBufferSource();
+    source.buffer = decoded;
+    source.connect(offline.destination);
+    source.start(0);
+    const rendered = await offline.startRendering();
+    const audioEncoder = new AudioEncoder({
+      output: (chunk, meta) => muxer.addAudioChunk(chunk, meta),
+      error: (error) => {
+        encoderError = error;
+      },
+    });
+    const audioSupport = await AudioEncoder.isConfigSupported({
+      codec: 'mp4a.40.2',
+      sampleRate: AI_AUDIO_SAMPLE_RATE,
+      numberOfChannels: 2,
+      bitrate: 128000,
+    });
+    if (!audioSupport.supported) throw new Error('aac_unsupported');
+    audioEncoder.configure({ codec: 'mp4a.40.2', sampleRate: AI_AUDIO_SAMPLE_RATE, numberOfChannels: 2, bitrate: 128000 });
+    const block = 1024;
+    const left = rendered.getChannelData(0);
+    const right = rendered.getChannelData(1);
+    for (let offset = 0; offset < rendered.length; offset += block) {
+      const count = Math.min(block, rendered.length - offset);
+      const data = new Float32Array(count * 2);
+      data.set(left.subarray(offset, offset + count), 0);
+      data.set(right.subarray(offset, offset + count), count);
+      const audioData = new AudioData({
+        format: 'f32-planar',
+        sampleRate: AI_AUDIO_SAMPLE_RATE,
+        numberOfFrames: count,
+        numberOfChannels: 2,
+        timestamp: Math.round((offset * 1e6) / AI_AUDIO_SAMPLE_RATE),
+        data,
+      });
+      audioEncoder.encode(audioData);
+      audioData.close();
+    }
+    await audioEncoder.flush();
+    if (encoderError) throw encoderError;
+    muxer.finalize();
+    const composition = { blob: new Blob([target.buffer], { type: 'video/mp4' }), mime: 'video/mp4', extension: 'mp4' as const, duration };
+    await audioContext.close();
+    return composition;
+  } finally {
+    try {
+      video.remove();
+    } catch {
+      // Already removed.
+    }
+    URL.revokeObjectURL(videoUrl);
+  }
+}
+
+/**
+ * Client-side tolerant parser for the AI ad scenario: HOOK / SCENE n / CTA
+ * blocks with voiceover and on-screen text, plus CAPTION and HASHTAGS.
+ */
+export function parseProductVideoScenario(text: string, language: AiStudioLanguage): VideoScenario {
+  const fallback = language === 'fr' ? 'Un détail qui change tout' : language === 'en' ? 'Small details make the biggest difference' : 'تفاصيل صغيرة تغير كل شيء';
+  const scenes: VideoScenarioScene[] = [];
+  let current: VideoScenarioScene | null = null;
+  let section: string | null = null;
+  const hookLines: string[] = [];
+  const ctaLines: string[] = [];
+  const captionLines: string[] = [];
+  const hashtagLines: string[] = [];
+
+  const headingMatch = /^\s*(HOOK|SCENE|CTA|CAPTION|HASHTAGS|TITLE|SCRIPT)\b/i;
+  const fieldMatch = /^\s*(visual|scene|shot|plan|camera|voiceover|vo|narration|on[-\s]?screen\s*text|on-screen text|screen text|text|cta|hook)\s*[:\-]?\s*(.*)$/i;
+
+  for (const rawLine of (text || '').replace(/\r\n?/g, '\n').split('\n')) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    const heading = headingMatch.exec(line);
+    if (heading) {
+      const label = heading[1].toUpperCase();
+      if (label === 'HOOK') {
+        section = 'hook';
+        current = null;
+      } else if (label === 'CTA') {
+        section = 'cta';
+        current = null;
+      } else if (label === 'CAPTION') {
+        section = 'caption';
+        current = null;
+      } else if (label === 'HASHTAGS') {
+        section = 'hashtags';
+        current = null;
+      } else if (label === 'SCENE') {
+        const index = Number(/SCENE\s+(\d+)/i.exec(line)?.[1] || scenes.length + 1);
+        const windowMatch = /(\d{1,2})\s*[-–]\s*(\d{1,2})\s*s/i.exec(line);
+        current = {
+          index,
+          start: windowMatch ? Number(windowMatch[1]) : 3,
+          end: windowMatch ? Number(windowMatch[2]) : 8,
+          visual: '',
+          voiceover: '',
+          onScreenText: '',
+        };
+        scenes.push(current);
+        section = 'scene';
+      } else {
+        section = null;
+        current = null;
+      }
+      continue;
+    }
+    const field = fieldMatch.exec(line);
+    const key = field ? field[1].toLowerCase().replace(/[^a-z]/g, '') : '';
+    const value = (field ? field[2] || '' : line).trim();
+    if (!value) continue;
+    if (!current) {
+      if (section === 'hook') hookLines.push(value);
+      else if (section === 'cta') ctaLines.push(value);
+      else if (section === 'caption') captionLines.push(value);
+      else if (section === 'hashtags') hashtagLines.push(value);
+      continue;
+    }
+    if (key.includes('voice') || key === 'vo' || key === 'narration') current.voiceover = value;
+    else if (key.includes('visual') || key.includes('scene') || key.includes('shot') || key.includes('plan') || key.includes('camera')) current.visual = value;
+    else if (key.includes('screen') || key.includes('text') || key.includes('cta') || key.includes('hook')) current.onScreenText = value;
+  }
+
+  const fallbackScenes: VideoScenarioScene[] = [0, 1, 2].map((offset) => ({
+    index: offset + 1,
+    start: Math.round(3 + offset * 3.5),
+    end: Math.round(6.5 + offset * 3.5),
+    visual: fallback,
+    voiceover: '',
+    onScreenText: '',
+  }));
+
+  const scenesResolved: VideoScenarioScene[] = scenes.length
+    ? scenes.map((scene) => ({ ...scene, voiceover: scene.voiceover || fallback, visual: scene.visual || fallback, onScreenText: scene.onScreenText || '' }))
+    : fallbackScenes;
+
+  return {
+    duration: scenes.length ? Math.min(15, Math.max(6, Math.round(scenes[scenes.length - 1].end || 8))) : 8,
+    language,
+    scenes: scenesResolved,
+    hook: hookLines.join(' ').trim() || fallback,
+    cta: ctaLines.join(' ').trim() || 'اطلبه الآن',
+    caption: captionLines.join(' ').trim(),
+    hashtags: hashtagLines.join(' ').trim(),
+    script: text || '',
+    title: '',
+  };
 }

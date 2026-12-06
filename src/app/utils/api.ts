@@ -356,6 +356,44 @@ export type SiteCopyResult = {
   previewRemaining?: number | null;
 };
 
+/* Generative product ad video (OpenRouter image-to-video + Edge TTS speech) */
+
+export type VideoScenarioScene = {
+  index: number;
+  start: number;
+  end: number;
+  visual: string;
+  voiceover: string;
+  onScreenText: string;
+};
+
+export type VideoScenario = {
+  duration: number;
+  language: AiStudioLanguage;
+  scenes: VideoScenarioScene[];
+  hook: string;
+  cta: string;
+  caption: string;
+  hashtags: string;
+  script: string;
+  title: string;
+};
+
+export type VideoJobStatus = 'pending' | 'in_progress' | 'completed' | 'failed' | 'cancelled' | 'expired';
+
+export type VideoJob = {
+  jobId: string;
+  status: VideoJobStatus;
+  model?: string;
+  error?: string;
+};
+
+export type VideoSpeech = {
+  audio: string;
+  contentType: string;
+  durationSec: number;
+};
+
 /* ------------------------------------------------------------------ */
 /* AI subscriptions                                                    */
 /* ------------------------------------------------------------------ */
@@ -543,6 +581,30 @@ export const api = {
         true,
         60000,
       ),
+  },
+
+  video: {
+    status: () =>
+      request<{ available: boolean; mock: boolean; keyless: boolean; videoModel: string }>('/video/status', {}, true, 15000),
+    /** Writes the AI ad scenario (hook + scenes + voiceover + CTA) from the photo. */
+    scenario: (data: { language: AiStudioLanguage; fields: Record<string, string>; image?: string }) =>
+      request<{
+        scenario: VideoScenario;
+        text: string;
+        model?: string;
+        mock: boolean;
+        previewRemaining?: number | null;
+        subscribed?: boolean;
+      }>('/video/scenario', { method: 'POST', body: JSON.stringify(data) }, true, 120000),
+    /** Submits an OpenRouter image-to-video job; the client polls until completed. */
+    createJob: (data: { scenario: VideoScenario; imageUrl: string }) =>
+      request<{ jobId: string; status: string; model: string }>('/video/jobs', { method: 'POST', body: JSON.stringify(data) }, true, 30000),
+    getJob: (jobId: string) => request<VideoJob>(`/video/jobs/${encodeURIComponent(jobId)}`, {}, true, 30000),
+    download: (jobId: string) => requestBlob(`/video/jobs/${encodeURIComponent(jobId)}/content`, {}, true),
+    uploadImage: (data: { image: string }) =>
+      request<{ filename: string; url: string }>('/video/upload', { method: 'POST', body: JSON.stringify({ image: data.image }) }, true, 30000),
+    speech: (data: { text: string; voice?: string }) =>
+      request<VideoSpeech>('/video/speech', { method: 'POST', body: JSON.stringify(data) }, true, 90000),
   },
 
   subscription: {

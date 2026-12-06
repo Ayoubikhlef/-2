@@ -118,6 +118,19 @@ Project inspection complete. All major configuration files and API routes have b
 ## Session 2026-11-18 - defensive review of a recon attempt
 - ? Only Vercel edge exposed; `.env`, `.git/config`, `vercel.json` all 404; no secrets in the JS bundle; strict CORS allowlist on the Render API; `boot-guard.js` is only an asset-reload helper
 - ? Google Forms formResponse is a secondary order sheet; real orders still go through the rate-limited server API
+
+## Session 2026-12-06 - generative AI product ad video
+
+- ? New server pipeline: `POST /api/video/scenario` -> `POST /api/video/upload` -> `POST /api/video/jobs` -> poll -> `GET /api/video/jobs/:id/content` -> `POST /api/video/speech` -> client mix (`composeAiAdVideo`)
+- ? New `server/src/services/videoProvider.ts`: OpenRouter async video job (POST `/api/v1/videos`, poll `polling_url`, download `unsigned_urls[0]`), image upload storage, msedge-tts speech
+- ? New `server/src/routes/video.ts` mounted at `/api/video` (rate limited `videoLimiter` 12/h); AI trial/subscription gates reused for scenario + job spend
+- ? New AI prompt in `aiProvider.ts`: `generateAdScenario` writes HOOK + SCENE n + CTA blocks (Visual/Voiceover/On-screen text) + CAPTION/HASHTAGS; vision-only provider filter when image present
+- ? Client `generateAiAdVideo` in AiToolsPage: scenario -> upload -> job -> poll -> tts -> compose -> `videoExport` (MP4 + AAC)
+- ? Client `composeAiAdVideo` in productVideo.ts: WebCodecs video encode + mp4-muxer audio aac + OfflineAudioContext TTS render; fallback to silent AI video
+- ? Canvas product-video studio kept as free fallback (manual copy + export)
+- ? Server + frontend typecheck, server tsc, frontend production build all pass (only pre-existing `capture-error.ts` errors remain)
+- ? Pending: set Render env `VIDEO_MODEL`, `VIDEO_RESOLUTION`, `VIDEO_ASPECT_RATIO`, `VIDEO_TTS_ENABLED`, `VIDEO_TTS_VOICE`, `PUBLIC_MEDIA_BASE`; run ONE controlled live generation; deploy (`git push origin main`) and verify production
+- ? OpenRouter is on a $5 lifetime limit; monitor usage before heavy traffic to it
 - ? Dead Railway API (`Application not found`) removed from both CSPs and the admin live-feed fallback; live feed now uses the verified Render Socket.IO endpoint - `aeee887`
 
 ## Session 2026-11-19 - edge block + IP attribution fix

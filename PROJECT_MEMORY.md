@@ -136,6 +136,24 @@ Timeouts: `AI_TIMEOUT_MS` (default 20 s) per keyed provider, 25 s for the free p
 
 Provider order is deliberate: the paid/limited OpenRouter key is tried first while the free keyless provider acts as the safety net, so extra cost only happens when Claude is actually reachable.
 
+## Generative Product Ad Video Pipeline (2026-12-06)
+
+Goal: from the seller uploading ONE product photo, generate a real professional ad video with speech - not a canvas template.
+
+Flow (client `src/app/components/AiToolsPage.tsx` -> `generateAiAdVideo`):
+
+1. `POST /api/video/scenario` (`server/src/routes/video.ts`) - body `{ language, fields, image }`. Runs the new `generateAdScenario` in `aiProvider.ts` (prompt: HOOK/SCENE n/CTA blocks with Visual + Voiceover + On-screen text, plus CAPTION/HASHTAGS). Vision providers only (openrouter/gemini/openai) when an image is sent. Same AI trial/subscription/daily gates + `recordAiUsage` as `/api/ai/generate` (tool `product-video`).
+2. Client parses the answer (`parseProductVideoScenario` in `src/app/utils/productVideo.ts`).
+3. `POST /api/video/upload` - stores the compressed image data URL on the server (`server/uploads/`) and returns a public media URL for the OpenRouter `first_frame`.
+4. `POST /api/video/jobs` - submits OpenRouter async video job (`POST /api/v1/videos`, `model` from `VIDEO_MODEL` default `google/veo-3.1-lite`, `duration` from scenario, `resolution` from `VIDEO_RESOLUTION` default `720p`, `aspect_ratio` from `VIDEO_ASPECT_RATIO` default `9:16`, `generate_audio: false`, `frame_images[{frame_type:"first_frame", image_url:{url}}]`). Server background-polls `polling_url` via `waitForJobVideo` and keeps the finished buffer in memory.
+5. Client polls `GET /api/video/jobs/:jobId` until `completed`/`failed`, then downloads via `GET /api/video/jobs/:jobId/content`.
+6. `POST /api/video/speech` - `msedge-tts` (`MsEdgeTTS.setMetadata(voice, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3)`, `toFile`) -> base64 MP3.
+7. Client mixes (`composeAiAdVideo` in `src/app/utils/productVideo.ts`): WebCodecs VideoEncoder (avc) from the generated video -> mp4-muxer (video avc + audio aac, `firstTimestampBehavior: 'offset'`) + OfflineAudioContext render -> AAC audio -> final MP4 Blob. Falls back to the raw generated video when audio encoding is unavailable.
+
+Cost/access: one AI generation consumes the existing AI trial bucket (guest 1/tool, signed-in 1 preview, subscription unlimited); the video provider job itself costs OpenRouter credit (~0.40 USD for veo-3.1-lite 720p/8s at the time of writing).
+
+Existing canvas product-video studio is untouched and remains the free fallback (manual copy + export).
+
 ## Premium Services Page (`/premium-services`)
 
 - Served by the Vite SPA (`src/app/components/PremiumServicesPage.tsx`), not Next.js. Vercel rewrites `/premium-services` and `/Premium-services` to `/index.html` with `no-store` headers; the route is detected in `App.tsx` via `readPremiumRoute()` and rendered lazily with Header + Footer.

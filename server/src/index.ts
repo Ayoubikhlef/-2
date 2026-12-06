@@ -12,6 +12,7 @@ import http from 'http';
 import { authRouter } from './routes/auth';
 import { chatRouter } from './routes/chat';
 import { aiRouter } from './routes/ai';
+import { videoRouter } from './routes/video';
 import { productRouter } from './routes/products';
 import { orderRouter, cancelStaleOrders } from './routes/orders';
 import { customersRouter } from './routes/customers';
@@ -171,6 +172,7 @@ const snapshotLimiter = limiter({ windowMs: 60 * 60 * 1000, max: 6, handler: sec
 // The public counter is called once per page load; this cap stops a script
 // from inflating the number with repeated POSTs.
 const visitLimiter = limiter({ windowMs: 60 * 1000, max: 30, handler: securityRateLimitHandler('visits') });
+const videoLimiter = limiter({ windowMs: 60 * 60 * 1000, max: 12, handler: securityRateLimitHandler('video') });
 app.use('/api/auth', authLimiter);
 app.use('/api/auth/admin-gate', adminGateLimiter);
 app.use('/api/auth/forgot-password', passwordResetLimiter);
@@ -186,6 +188,7 @@ app.use('/api/newsletter', generalLimiter);
 app.use('/api/contact', contactLimiter);
 app.use('/api/chat', generalLimiter);
 app.use('/api/ai/generate', aiLimiter);
+app.use('/api/video', videoLimiter);
 app.use('/api/subscription/checkout', checkoutLimiter);
 app.use('/api/subscription', generalLimiter);
 app.use('/api/paypal', checkoutLimiter);
@@ -203,6 +206,7 @@ app.use('/api/payment', orderLimiter);
 app.use('/api/auth', authRouter);
 app.use('/api/chat', chatRouter);
 app.use('/api/ai', aiRouter);
+app.use('/api/video', videoRouter);
 app.use('/api/products', productRouter);
 app.use('/api/orders', orderRouter);
 app.use('/api/customers', customersRouter);
