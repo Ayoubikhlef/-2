@@ -623,6 +623,10 @@ pm run build in deploy; confirm no licbplus.com.dz/car images in public/sitemap.
 - [x] Verified: server `npx tsc --noEmit` clean; frontend `npm run build` passes; MP4 8 s/1080x1920 (~5.1 MB) and WebM fallback 6 s export; landing preview 11 sections, all five themes, no overflow; no console/page errors.
 - [x] Root `npm run typecheck` still only fails on pre-existing `src/lib/capture-error.ts` errors (`@sentry/nextjs`, `process`).
 
+### Deployed
+- [x] Committed `95ba23c`, pushed to `origin/main`, deployed `npx vercel@latest --prod --yes` (deployment `dpl_5WMu8TW1vTTixWJWhJADHUNrjUMY`), aliased to `https://aos-tech.store`.
+- [x] Live verification: title "14 أداة ذكاء اصطناعي", 14 `.uv-brut-card` cards, live video studio exported a 6 s 1080x1920 MP4, landing preview rendered with the product image and all 6 theme chips (switch to `noir` worked), `/api/ai/generate` accepted `product-video` with 200 `mock:false`, preview CSP is `script-src 'unsafe-inline'`, main CSP has `media-src 'self' blob: data:`.
+- [x] Do not commit `.agents/skills/`, `AGENTS.md`, `skills-lock.json`, `test_prod_full_flow.cjs` or `server/scripts/wa-*.mjs` (local tooling/secrets tests, per project rules).
+
 ### Exact next step
-- Commit and push this work, then deploy with `npx vercel@latest --prod --yes` and verify `/ai-tools` live: 14 cards, video studio export, landing theme picker and updated title.
-- Do not commit `.agents/skills/`, `AGENTS.md`, `skills-lock.json`, `test_prod_full_flow.cjs` or `server/scripts/wa-*.mjs` (local tooling/secrets tests, per project rules).
+- None for this feature. Optional follow-up: add `https://static.cloudflareinsights.com` to the global CSP `script-src` if the owner wants to silence the known Cloudflare Insights console notice.
