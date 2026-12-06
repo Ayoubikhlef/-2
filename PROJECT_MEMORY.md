@@ -689,3 +689,10 @@ Also this session: verified Claude Code's uncommitted work before pushing; NOT p
 - Local export button already existed and remains unchanged.
 - Verified: npx tsc --noEmit shows only pre-existing src/lib/capture-error.ts errors.
 - Files changed for this fix: src/app/components/AiToolsPage.tsx only. Not committed: package.json metadata edits (unrelated), .agents/skills/, AGENTS.md, skills-lock.json, server/scripts/wa-*.mjs, server/uploads/, test_prod_full_flow.cjs.
+
+## 2026-12-06 - Product video: "complete ad" (no VIDEO_MODEL)
+
+- User asked to make generated product videos complete ads like reference MP4 (C:\Users\PC\Downloads\ad01349b-e456-4cbf-a743-e4a52af06111.mp4). ffprobe: 15.77s, 720x1280 (9:16), 30fps H.264, AAC stereo audio.
+- Changes in src/app/components/AiToolsPage.tsx: default duration 15s; local export/generate path now tries TTS (api.video.speech, no VIDEO_MODEL) and composes narration with composeAiAdVideo into the rendered canvas video; if TTS fails keeps silent video. Manual Export button also adds narration when available.
+- This keeps generation working without VIDEO_MODEL (local canvas render + optional TTS). Server OpenRouter video job remains optional fallback path.
+- Not deployed in this note; needs commit/push/deploy.

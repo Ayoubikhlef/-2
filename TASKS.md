@@ -650,3 +650,8 @@ pm run build in deploy; confirm no licbplus.com.dz/car images in public/sitemap.
 - [x] Kept existing local Export button behavior.
 - [x] Typecheck: only pre-existing src/lib/capture-error.ts errors remain.
 - Next step: deploy this commit to Vercel and manually test /ai-tools product-video with image+description when server VIDEO_MODEL is absent.
+
+## 2026-12-06 - Complete ad video
+
+- [x] Made local product-video output closer to a complete ad: default 15s, adds narration audio via TTS+compose when available, still works without VIDEO_MODEL.
+- [ ] Manual QA on live /ai-tools: upload product image + description, export video, confirm 9:16 ad plays with audio and CTA.

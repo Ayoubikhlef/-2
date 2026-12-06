@@ -284,7 +284,7 @@ export function AiToolsPage() {
   const [landingTheme, setLandingTheme] = useState<LandingThemeChoice>('aos');
   const [videoFormat, setVideoFormat] = useState<ProductVideoFormatId>('reel');
   const [videoStyle, setVideoStyle] = useState<ProductVideoStyleId>('atelier');
-  const [videoDuration, setVideoDuration] = useState(8);
+  const [videoDuration, setVideoDuration] = useState(15);
   const [videoImage, setVideoImage] = useState<HTMLImageElement | null>(null);
   const [videoFontsReady, setVideoFontsReady] = useState(false);
   const [videoExport, setVideoExport] = useState<{
@@ -467,33 +467,56 @@ export function AiToolsPage() {
         },
         setVideoProgress,
       );
+      let finalBlob: Blob = data.blob;
+      let finalExt: 'mp4' | 'webm' = data.extension;
+      let finalDuration = data.duration;
+      // Add narration when available to produce a complete ad (no VIDEO_MODEL required).
+      try {
+        const speechText = [
+          videoContent.hook,
+          videoContent.productName,
+          videoValues?.details || '',
+          videoContent.cta,
+        ].filter(Boolean).join('. ').trim();
+        if (speechText) {
+          const speech = await api.video.speech({ text: speechText.slice(0, 900) });
+          if (speech?.audio) {
+            const composition = await composeAiAdVideo({ videoBlob: data.blob, audioBase64: speech.audio, duration: data.duration });
+            finalBlob = composition.blob;
+            finalExt = composition.extension;
+            finalDuration = composition.duration || data.duration;
+          }
+        }
+      } catch (speechErr) {
+        console.warn('[product-video] TTS skipped, keeping silent video:', speechErr);
+      }
       setVideoExport({
-        url: URL.createObjectURL(data.blob),
+        url: URL.createObjectURL(finalBlob),
         poster: data.poster,
-        filename: videoFileName(videoContent, videoFormat, data.extension),
-        extension: data.extension,
+        filename: videoFileName(videoContent, videoFormat, finalExt),
+        extension: finalExt,
         width: data.width,
         height: data.height,
-        duration: data.duration,
+        duration: finalDuration,
       });
       setVideoProgress(1);
       toast.success(
         t({
-          ar: 'الفيديو جاهز — نزّله وانشره',
-          fr: 'Vidéo prête — téléchargez et publiez',
-          en: 'Video ready — download and publish',
+          ar: 'الفيديو جاهز — يمكنك تنزيله ونشره',
+          fr: 'Vidéo prête - téléchargez et publiez',
+          en: 'Video ready - download and publish',
         }),
       );
     } catch (err: any) {
       setVideoError(
         err?.message === 'recorder_unsupported' || err?.message === 'encoder_unsupported'
           ? t({
-              ar: 'متصفحك لا يدعم تصدير الفيديو. جرّب Chrome أو Edge على الحاسوب.',
-              fr: 'Votre navigateur ne prend pas en charge l’export vidéo. Essayez Chrome ou Edge sur ordinateur.',
+              ar: 'هذا المتصفح لا يدعم تصدير الفيديو. جرّب Chrome أو Edge على الكمبيوتر.',
+              fr: "Votre navigateur ne prend pas en charge l'export vidéo. Essayez Chrome ou Edge sur ordinateur.",
               en: 'This browser cannot export video. Try Chrome or Edge on a computer.',
             })
           : t({
-              ar: 'تعذّر رندر الفيديو. أعد المحاولة بصورة أخف أو متصفح آخر.',
+              ar: 'فشل تصدير الفيديو. جرّب بصورة أخف أو متصفح آخر.',
               fr: 'Le rendu a échoué. Réessayez avec une photo plus légère ou un autre navigateur.',
               en: 'Video rendering failed. Try a lighter photo or another browser.',
             }),
@@ -508,7 +531,7 @@ export function AiToolsPage() {
    * image-to-video (photo as first frame) -> Arabic speech -> final MP4 mix.
    */
   const exportLocalAdVideo = async (contentOverride?: ProductVideoContent) => {
-    if (!videoImage) return;
+    if (!videoImage) return null;
     const content = contentOverride || videoContent;
     const data = await exportProductVideo(
       {
@@ -520,23 +543,7 @@ export function AiToolsPage() {
       },
       setVideoProgress,
     );
-    setVideoExport({
-      url: URL.createObjectURL(data.blob),
-      poster: data.poster,
-      filename: videoFileName(content, videoFormat, data.extension),
-      extension: data.extension,
-      width: data.width,
-      height: data.height,
-      duration: data.duration,
-    });
-    setVideoProgress(1);
-    toast.success(
-      t({
-        ar: 'الفيديو جاهز — يمكنك تنزيله ونشره',
-        fr: 'Vidéo prête - téléchargez et publiez',
-        en: 'Video ready - download and publish',
-      }),
-    );
+    return { data, content };
   };
 
   const generateAiAdVideo = async () => {
@@ -657,7 +664,6 @@ export function AiToolsPage() {
         console.warn('[product-video] scenario skipped, rendering locally:', scenarioErr);
       }
 
-      const scenarioCopy = parseProductVideoCopy(result?.tool === 'product-video' ? result.text : '', videoLanguage);
       const effectiveContent = {
         productName: (selectedValues.productName || '').trim(),
         price: (selectedValues.price || '').trim(),
@@ -667,8 +673,49 @@ export function AiToolsPage() {
         language: videoLanguage,
       };
       setVideoAiPhase('composing');
-      await exportLocalAdVideo(effectiveContent);
+      const local = await exportLocalAdVideo(effectiveContent);
+      if (local) {
+        let finalBlob: Blob = local.data.blob;
+        let finalExt: 'mp4' | 'webm' = local.data.extension;
+        let finalDuration = local.data.duration;
+        // Try to add narration audio so the ad feels complete (no VIDEO_MODEL).
+        try {
+          const speechText = [
+            scenario?.hook,
+            ...(scenario?.scenes?.map((scene) => scene.voiceover).filter(Boolean) || []),
+            scenario?.cta,
+          ].filter(Boolean).join(' ').trim() || [effectiveContent.hook, effectiveContent.productName, effectiveContent.cta].filter(Boolean).join('. ');
+          if (speechText) {
+            const speech = await api.video.speech({ text: speechText.slice(0, 900) });
+            if (speech?.audio) {
+              const composition = await composeAiAdVideo({ videoBlob: local.data.blob, audioBase64: speech.audio, duration: local.data.duration });
+              finalBlob = composition.blob;
+              finalExt = composition.extension;
+              finalDuration = composition.duration || local.data.duration;
+            }
+          }
+        } catch (speechErr) {
+          console.warn('[product-video] TTS skipped, keeping silent video:', speechErr);
+        }
+        const poster = local.data.poster;
+        setVideoExport({
+          url: URL.createObjectURL(finalBlob),
+          poster,
+          filename: videoFileName(local.content, videoFormat, finalExt),
+          extension: finalExt,
+          width: local.data.width,
+          height: local.data.height,
+          duration: finalDuration,
+        });
+      }
       setVideoAiPhase('done');
+      toast.success(
+        t({
+          ar: 'الفيديو جاهز — يمكنك تنزيله ونشره',
+          fr: 'Vidéo prête - téléchargez et publiez',
+          en: 'Video ready - download and publish',
+        }),
+      );
     } catch (err: any) {
       setVideoError(err?.message ? String(err.message) : describeError(err));
     } finally {
