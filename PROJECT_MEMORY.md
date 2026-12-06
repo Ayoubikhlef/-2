@@ -680,3 +680,12 @@ Also this session: verified Claude Code's uncommitted work before pushing; NOT p
 - The old Three.js/GSAP hero and the `aurora`/`neon` themes are gone. `vercel.json` preview CSP no longer allows jsDelivr/cdnjs scripts; `public/landing-preview.html` still receives HTML through `postMessage`.
 - Verified with mocked copy: 11 sections, embedded product image, no horizontal overflow, all five themes switch without reload; HTML download ~70 KB. Build passes.
 - Committed `95ba23c`, pushed to `origin/main`, deployed to Vercel production (`dpl_5WMu8TW1vTTixWJWhJADHUNrjUMY`, aliased to `https://aos-tech.store`). Live checks: `/ai-tools` title "14 أداة ذكاء اصطناعي", 14 `.uv-brut-card` cards including video + landing; 6 s 1080x1920 MP4 exported from the live video studio; landing mock rendered 9 sections + image, all 6 theme chips present, switching to `noir` worked; `/api/ai/generate` with `product-video` returned 200 `mock:false`; preview CSP is `script-src 'unsafe-inline'` and main CSP has `media-src 'self' blob: data:`. Only the known Cloudflare Insights CSP console message remains.
+
+## 2026-12-06 - Product video tool: generate without VIDEO_MODEL
+
+- User reported product-video tool should generate from product image + description without requiring VIDEO_MODEL.
+- Root cause: "Generate pro video with AI" path in src/app/components/AiToolsPage.tsx called server /api/video scenario+jobs (OpenRouter video job) which requires server video provider/key (VIDEO_MODEL/OpenRouter). When not configured it failed.
+- Fix: generateAiAdVideo now tries scenario (optional) then tries server video job; on config-missing/not-configured/401/403 video-provider errors it falls back to local browser rendering (exportProductVideo, Canvas/WebCodecs/mp4-muxer) using product image + description/fields. If scenario generation fails, local render still runs from image+description.
+- Local export button already existed and remains unchanged.
+- Verified: npx tsc --noEmit shows only pre-existing src/lib/capture-error.ts errors.
+- Files changed for this fix: src/app/components/AiToolsPage.tsx only. Not committed: package.json metadata edits (unrelated), .agents/skills/, AGENTS.md, skills-lock.json, server/scripts/wa-*.mjs, server/uploads/, test_prod_full_flow.cjs.

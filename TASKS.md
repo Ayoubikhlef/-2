@@ -643,3 +643,10 @@ pm run build in deploy; confirm no licbplus.com.dz/car images in public/sitemap.
 
 ### Exact next step
 - None for this feature. Optional follow-up: add `https://static.cloudflareinsights.com` to the global CSP `script-src` if the owner wants to silence the known Cloudflare Insights console notice.
+
+## 2026-12-06 - Product video without VIDEO_MODEL
+
+- [x] Made product-video generation work without VIDEO_MODEL/server video provider by falling back to local browser render (image + description -> exported video) when server video job is unavailable/not configured.
+- [x] Kept existing local Export button behavior.
+- [x] Typecheck: only pre-existing src/lib/capture-error.ts errors remain.
+- Next step: deploy this commit to Vercel and manually test /ai-tools product-video with image+description when server VIDEO_MODEL is absent.
