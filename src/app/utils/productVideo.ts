@@ -1666,6 +1666,11 @@ export function parseProductVideoScenario(text: string, language: AiStudioLangua
     const value = (field ? field[2] || '' : line).trim();
     if (!value) continue;
     if (!current) {
+      // Scene directions (Visual / shot / camera) only belong to a scene block;
+      // they must not leak into the hook, CTA or caption buckets.
+      const isDirection =
+        key.includes('visual') || key.includes('scene') || key.includes('shot') || key.includes('plan') || key.includes('camera');
+      if (isDirection) continue;
       if (section === 'hook') hookLines.push(value);
       else if (section === 'cta') ctaLines.push(value);
       else if (section === 'caption') captionLines.push(value);
