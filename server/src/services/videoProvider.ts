@@ -356,6 +356,28 @@ export async function getVideoJobBuffer(jobId: string): Promise<Buffer | null> {
 
 const IMAGE_DATA_URL_PATTERN = /^data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+/=]+$/;
 
+async function cleanupOldUploads(maxAgeMs = 2 * 60 * 60 * 1000): Promise<void> {
+  try {
+    const entries = await fs.promises.readdir(UPLOAD_DIR);
+    const now = Date.now();
+    await Promise.all(
+      entries.map(async (name) => {
+        const full = path.join(UPLOAD_DIR, name);
+        try {
+          const stat = await fs.promises.stat(full);
+          if (now - stat.mtimeMs > maxAgeMs) {
+            await fs.promises.unlink(full);
+          }
+        } catch {
+          // Ignore per-file cleanup errors.
+        }
+      }),
+    );
+  } catch {
+    // Ignore cleanup errors (directory may not exist yet).
+  }
+}
+
 export async function saveUploadedImage(dataUrl: string): Promise<{ filename: string; url: string }> {
   const match = IMAGE_DATA_URL_PATTERN.exec(dataUrl || '');
   if (!match) {
@@ -368,6 +390,7 @@ export async function saveUploadedImage(dataUrl: string): Promise<{ filename: st
     throw new Error('Empty image');
   }
   await fs.promises.mkdir(UPLOAD_DIR, { recursive: true });
+  await cleanupOldUploads().catch(() => undefined);
   const filename = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}.${mime === 'jpeg' ? 'jpg' : mime === 'png' ? 'png' : 'webp'}`;
   await fs.promises.writeFile(path.join(UPLOAD_DIR, filename), buffer);
   const publicBase = env('PUBLIC_MEDIA_BASE') || 'https://iueefgma6y.onrender.com';

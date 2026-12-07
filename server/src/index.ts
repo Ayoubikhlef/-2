@@ -122,7 +122,15 @@ const standardJson = express.json({
 const factoryJson = express.json({ limit: '12mb' });
 app.use((req, res, next) => {
   const path = req.path || '';
-  if (path.startsWith('/api/site-factory') || path.startsWith('/api/site-admin')) return factoryJson(req, res, next);
+  // Site-factory carries receipt images as data URLs; AI/video carry product
+  // photos as data URLs. Give those routes a larger JSON limit.
+  if (
+    path.startsWith('/api/site-factory') ||
+    path.startsWith('/api/site-admin') ||
+    path.startsWith('/api/video') ||
+    path.startsWith('/api/ai') ||
+    path.startsWith('/api/subscription')
+  ) return factoryJson(req, res, next);
   return standardJson(req, res, next);
 });
 app.use(cookieParser());
