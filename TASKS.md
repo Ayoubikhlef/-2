@@ -655,3 +655,16 @@ pm run build in deploy; confirm no licbplus.com.dz/car images in public/sitemap.
 
 - [x] Made local product-video output closer to a complete ad: default 15s, adds narration audio via TTS+compose when available, still works without VIDEO_MODEL.
 - [ ] Manual QA on live /ai-tools: upload product image + description, export video, confirm 9:16 ad plays with audio and CTA.
+
+## 2026-12-08 - Phone entrance loader (neon GIF, once per tab)
+
+### Completed
+- [x] Replaced the phone loader card with the full-screen neon GIF entrance: centered `contain` GIF over a blurred still backdrop, dark bottom gradient, green/teal progress bar 0-100 and percentage, tagline removed.
+- [x] Added `public/entry-guard.js` (sessionStorage `aos-entry-shown-v1`) and `html[data-aos-entry]` gating so the loader appears only on the first entry per tab; internal navigation and reloads skip it and do not fetch the GIF.
+- [x] Kept it phone-only: desktop removes the loader while parsing and never requests the GIF or backdrop.
+- [x] Service worker v16 with `/entry-guard.js` precached; the 633 KB GIF is intentionally not precached.
+- [x] Verified locally at 320x568, 360x800, 390x844, 412x915 and 568x320 (layout, OCR, GIF requests, no overflow) and on production mobile/desktop; `npm run build` passes; no page errors.
+- [x] Committed `f0fc2ed`, pushed to `origin/main`, deployed `dpl_4xTJk9H58P6f5g5sJD9jFgsivkjb` to https://aos-tech.store.
+
+### Exact next step
+- None for this feature. Optional: if the 633 KB GIF feels heavy on slow mobile connections, re-encode it smaller or show a lightweight poster until it loads.
