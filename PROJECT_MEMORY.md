@@ -726,3 +726,18 @@ Also this session: verified Claude Code's uncommitted work before pushing; NOT p
 - `public/sw.js` is v18 and precaches only `offline.html`, `favicon-192.png`, `icon-512.png` and `manifest.json`. Loader scripts are no longer precached. The loader files stay on disk but are unreferenced.
 - Verified locally and on production: zero `#aos-loader`/canvas nodes, zero requests for loader assets on mobile, desktop and `/create-website`, the app mounts and renders its own H1, and the built HTML contains no loader references.
 - Committed `74efe7b`, pushed to `origin/main`, deployed `aos-tech-store-lcoz3fqi6-ayoubikhlefs-projects.vercel.app` to https://aos-tech.store (service worker v18 live).
+
+## 2026-12-08 14:30 - APLTech CSV product import (live)
+
+- Imported C:\Users\PC\Desktop\product-scraper\exports\products_20261208_134235.csv (564 rows) into production os_products (Setting table) using server/scripts/import-apltech-products.ts.
+- Result: 564 added, 0 updated, total products in DB/API became 572. All 564 imported products have image URLs from the CSV (image + images[]), SKU APL-<csv row #>, stock 10, hidden false.
+- 97 rows without their own image were variant rows; importer kept them as products with inherited parent image and combined name (e.g. PC PRE BUILD HELIOS - WITH 16GB RAM). Categories were auto-guessed.
+- Verified via production API GET https://iueefgma6y.onrender.com/api/products returning 572 products / 564 APL SKUs.
+- Import script is local/uncommitted (server/scripts/import-apltech-products.ts); it reads CSV, is idempotent by SKU, and preserves existing product IDs/stocks on rerun. No secrets stored.
+
+## 2026-12-08 14:56 - Products pagination UI
+
+- Replaced the products pagination in src/app/components/Products.tsx from "render every page number + text Previous/Next" to a compact windowed pagination (first/last/current neighbors + ellipsis, icon prev/next buttons, RTL-safe chevrons).
+- Fixes overflow/inconsistency on mobile and desktop when product count is large (572 products = 48 pages).
+- Verified on production after deploy: desktop and mobile show compact 1 2 3 4 ... 48 pagination.
+- Commit 6382dd4, deployed to https://aos-tech.store.

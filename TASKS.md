@@ -689,3 +689,12 @@ pm run build in deploy; confirm no licbplus.com.dz/car images in public/sitemap.
 
 ### Exact next step
 - None. The entrance loader is fully removed.
+
+## 2026-12-08 14:30 - APLTech product import
+
+- [x] Imported 564 CSV products (with images) into live store DB; verified 572 total products in production API.
+- [ ] Review imported category guesses/names in admin panel (some items defaulted to accessories; variant rows were merged as separate products with inherited image).
+
+## 2026-12-08 14:56 - Products pagination
+
+- [x] Made pagination compact/consistent (windowed pages + ellipsis + icon arrows, responsive). Deployed and verified on mobile/desktop.
