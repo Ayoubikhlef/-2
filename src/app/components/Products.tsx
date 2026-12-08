@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect, useCallback, useRef, memo } from 'react';
 import { createPortal } from 'react-dom';
-import { ShoppingCart, Plus, Minus, X, User, Phone, Mail, MapPin, CheckCircle, Info, Heart, Search, Camera, Share2, Eye, Banknote, Home, Store, SlidersHorizontal, RotateCcw } from 'lucide-react';
+import { ShoppingCart, Plus, Minus, X, User, Phone, Mail, MapPin, CheckCircle, Info, Heart, Search, Camera, Share2, Eye, Banknote, Home, Store, SlidersHorizontal, RotateCcw, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { products as defaultProducts, wilayas, getMunicipalities, type Product } from '../data/products';
 import { getStoredProducts, loadProductsFromServer } from '../utils/productStorage';
@@ -318,6 +318,20 @@ export function Products() {
   }, [debouncedSearch, products]);
   const totalPages = Math.ceil(filteredProducts.length / perPage);
   const paginatedProducts = filteredProducts.slice((page - 1) * perPage, page * perPage);
+
+  const pageItems = useMemo(() => {
+    if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1);
+    const pages = new Set<number>([1, totalPages, page - 1, page, page + 1]);
+    if (page <= 3) [2, 3, 4].forEach((n) => pages.add(n));
+    if (page >= totalPages - 2) [totalPages - 1, totalPages - 2, totalPages - 3].forEach((n) => pages.add(n));
+    const sorted = [...pages].filter((n) => n >= 1 && n <= totalPages).sort((a, b) => a - b);
+    const out: Array<number | '...'> = [];
+    for (let i = 0; i < sorted.length; i++) {
+      if (i > 0 && sorted[i] - sorted[i - 1] > 1) out.push('...');
+      out.push(sorted[i]);
+    }
+    return out;
+  }, [page, totalPages]);
   const [orderData, setOrderData] = useState<OrderData>({
     fullName: '',
     phone: '',
@@ -784,24 +798,52 @@ export function Products() {
         </div>
         {/* Pagination */}
         {totalPages > 1 && (
-          <div className="flex justify-center items-center gap-3 mt-8" role="navigation" aria-label="Pagination">
-            <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1}
-              className="px-4 py-2 rounded-xl border border-border bg-card hover:bg-muted transition disabled:opacity-40">
-              {t({ ar: 'السابق', fr: 'Précédent', en: 'Previous' })}
-            </button>
-            {Array.from({ length: totalPages }).map((_, i) => (
-              <button key={i} onClick={() => setPage(i + 1)}
-                className={`w-10 h-10 rounded-xl font-bold transition ${
-                  page === i + 1 ? 'bg-primary text-primary-foreground' : 'border border-border bg-card hover:bg-muted'
-                }`}>
-                {i + 1}
+          <nav className="mt-10 flex items-center justify-center" aria-label={t({ ar: 'ترقيم الصفحات', fr: 'Pagination', en: 'Pagination' })}>
+            <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+              <button
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                disabled={page === 1}
+                aria-label={t({ ar: 'الصفحة السابقة', fr: 'Page précédente', en: 'Previous page' })}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-foreground transition hover:bg-muted disabled:pointer-events-none disabled:opacity-40 sm:h-10 sm:w-10"
+              >
+                <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
               </button>
-            ))}
-            <button onClick={() => setPage(p => Math.min(totalPages, p + 1))} disabled={page === totalPages}
-              className="px-4 py-2 rounded-xl border border-border bg-card hover:bg-muted transition disabled:opacity-40">
-              {t({ ar: 'التالي', fr: 'Suivant', en: 'Next' })}
-            </button>
-          </div>
+
+              {pageItems.map((item, idx) =>
+                item === '...' ? (
+                  <span
+                    key={`ellipsis-${idx}`}
+                    className="inline-flex h-9 w-9 items-center justify-center text-sm text-muted-foreground sm:h-10 sm:w-10"
+                    aria-hidden="true"
+                  >
+                    ...
+                  </span>
+                ) : (
+                  <button
+                    key={item}
+                    onClick={() => setPage(item)}
+                    aria-current={page === item ? 'page' : undefined}
+                    className={`inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-2 text-sm font-semibold transition sm:h-10 sm:min-w-10 ${
+                      page === item
+                        ? 'bg-primary text-primary-foreground shadow-sm'
+                        : 'border border-border bg-card text-foreground hover:bg-muted'
+                    }`}
+                  >
+                    {item}
+                  </button>
+                )
+              )}
+
+              <button
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                disabled={page === totalPages}
+                aria-label={t({ ar: 'الصفحة التالية', fr: 'Page suivante', en: 'Next page' })}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-foreground transition hover:bg-muted disabled:pointer-events-none disabled:opacity-40 sm:h-10 sm:w-10"
+              >
+                <ChevronRight className="h-4 w-4 rtl:rotate-180" />
+              </button>
+            </div>
+          </nav>
         )}
       </>
       )}
