@@ -5,12 +5,19 @@
  * animation must not depend on an inline <script>. It waits for both the page
  * and the React app before finishing, so a cached document with dead assets
  * never hides the SEO fallback behind a "finished" loader. Once the counter
- * reaches 100% the site is handed over immediately (short door fade), never
- * left waiting on a long animation.
+ * reaches 100% the site is handed over immediately (short fade), never left
+ * waiting on a long animation.
  */
 (function () {
   var loader = document.getElementById('aos-loader');
   if (!loader) return;
+
+  // Entrance only: internal full-page navigations must not replay the loader.
+  // entry-guard.js sets this attribute synchronously in <head>.
+  if (document.documentElement.getAttribute('data-aos-entry') !== 'show') {
+    loader.parentNode.removeChild(loader);
+    return;
+  }
 
   // Phones only: on desktop the store must be visible immediately, with no
   // entrance animation at all. This runs while the page is still parsing, so
@@ -31,7 +38,6 @@
 
   var bar = document.getElementById('aosBar');
   var pct = document.getElementById('aosPct');
-  var tag = loader.querySelector('[data-loader-tag]');
   var hint = loader.querySelector('[data-boot-hint]');
 
   var lang = 'ar';
@@ -41,17 +47,11 @@
   } catch (e) {
     /* private mode */
   }
-  var taglines = {
-    ar: 'إعلام آلي وخدمات رقمية وذكاء اصطناعي',
-    fr: 'Automatisation, services numériques et IA',
-    en: 'Automation, digital services & AI',
-  };
   var hints = {
     ar: 'جارٍ تحميل المتجر...',
     fr: 'Chargement de la boutique...',
     en: 'Loading the store...',
   };
-  if (tag) tag.textContent = taglines[lang];
   if (hint) hint.textContent = hints[lang];
   loader.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
 
