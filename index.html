@@ -49,7 +49,7 @@
       #seo-fallback a { color: #2563eb; font-weight: 700; text-decoration: none; }
       html.dark #seo-fallback a { color: #60a5fa; }
 
-      /* AOS entry loader: brand-blue doors, owner portrait, progress bar. */
+      /* AOS entry loader: brand-blue doors, neon secure-connection animation. */
       #aos-loader { position: fixed; inset: 0; z-index: 99999; overflow: hidden; perspective: 1600px; font-family: 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif; direction: rtl; color: #fff; text-align: center; background: #061a3d; transition: background .26s ease, opacity .26s ease; }
       #aos-loader[dir='ltr'] { direction: ltr; }
       #aos-loader.open { pointer-events: none; background: rgba(6,26,61,0); opacity: 0; }
@@ -64,18 +64,14 @@
       #aos-loader .content { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 16px; transition: opacity .18s ease; }
       #aos-loader.fade .content { opacity: 0; }
       #aos-loader .floor { position: absolute; left: -50%; width: 200%; bottom: -10%; height: 55%; background-image: linear-gradient(rgba(140,180,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(140,180,255,.2) 1px,transparent 1px); background-size: 70px 70px; transform: perspective(500px) rotateX(62deg); -webkit-mask-image: linear-gradient(to top,#000 20%,transparent 90%); mask-image: linear-gradient(to top,#000 20%,transparent 90%); }
-      #aos-loader .scene { position: relative; width: 380px; max-width: 100%; height: 230px; display: flex; align-items: center; justify-content: center; }
-      #aos-loader .avatar { position: relative; width: min(200px,54vw); height: min(200px,54vw); border-radius: 50%; padding: 4px; background: linear-gradient(145deg,#a9ccff,#1f6fe5); box-shadow: 0 0 45px rgba(60,130,255,.65); animation: aosFloat 4s ease-in-out infinite; }
-      #aos-loader .avatar img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 18%; border: 3px solid #0a3d91; background: #0a3d91; }
-      #aos-loader .orbit { position: absolute; left: 50%; top: 50%; width: min(380px,96vw); height: 150px; transform: translate(-50%,-50%); }
-      #aos-loader .o1 { transform: translate(-50%,-50%) rotate(-14deg); }
-      #aos-loader .o2 { transform: translate(-50%,-50%) rotate(32deg) scale(.9); }
-      #aos-loader .ring { position: absolute; inset: 0; border: 1px solid rgba(170,200,255,.4); border-radius: 50%; }
-      #aos-loader .dotx, #aos-loader .doty { position: absolute; inset: 0; }
-      #aos-loader .dotx { animation: aosOx 6s ease-in-out infinite alternate; }
-      #aos-loader .doty { animation: aosOy 6s ease-in-out infinite alternate; animation-delay: -1.5s; }
-      #aos-loader .o2 .dotx, #aos-loader .o2 .doty { animation-duration: 8s; }
-      #aos-loader .dot { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #fff; box-shadow: 0 0 18px 6px rgba(150,190,255,.85); }
+      #aos-loader .scene { position: relative; width: auto; height: clamp(160px, 30vh, 250px); max-width: 78vw; aspect-ratio: 398 / 430; border-radius: 18px; background-color: #04140d; background-position: center; background-size: cover; background-repeat: no-repeat; box-shadow: 0 0 0 1px rgba(74,222,128,.35), 0 0 28px rgba(16,185,129,.35), 0 0 80px rgba(16,185,129,.18); }
+      /* The neon animation is a phone-only asset: desktop never downloads it. */
+      @media (pointer: coarse) {
+        #aos-loader .scene { background-image: url('/aos-loader-neon.gif'); }
+      }
+      @supports not (aspect-ratio: 1 / 1) {
+        #aos-loader .scene { width: 184px; height: 199px; }
+      }
       #aos-loader .name { font-size: clamp(26px,7vw,40px); font-weight: 800; margin: 24px 0 6px; letter-spacing: .5px; }
       #aos-loader .tag { font-size: clamp(12px,3.4vw,16px); color: rgba(210,225,255,.75); margin: 0; }
       #aos-loader .progress { position: absolute; bottom: 20%; width: min(86%,520px); display: flex; align-items: center; gap: 18px; }
@@ -87,15 +83,11 @@
       #aos-loader .foot button { display: inline-flex; align-items: center; justify-content: center; margin-top: 10px; padding: 10px 22px; border: 0; border-radius: 999px; background: #2563eb; color: #fff; font-family: inherit; font-size: .9rem; font-weight: 800; cursor: pointer; }
       #aos-loader .foot button:hover { background: #1d4ed8; }
       #aos-loader .foot button[hidden] { display: none; }
-      @keyframes aosFloat { 50% { transform: translateY(-10px); } }
-      @keyframes aosOx { from { transform: translateX(-50%); } to { transform: translateX(50%); } }
-      @keyframes aosOy { from { transform: translateY(-50%); } to { transform: translateY(50%); } }
       /* Safety net: even before the loader script runs, a desktop never shows it. */
       @media (hover: hover) and (pointer: fine) {
         #aos-loader { display: none !important; }
       }
       @media (prefers-reduced-motion: reduce) {
-        #aos-loader .avatar, #aos-loader .dotx, #aos-loader .doty { animation: none; }
         #aos-loader .door, #aos-loader .door::after, #aos-loader .content { transition-duration: .01ms; }
       }
     </style>
@@ -257,11 +249,7 @@
       <div class="door r" aria-hidden="true"></div>
       <div class="content">
         <div class="floor" aria-hidden="true"></div>
-        <div class="scene">
-          <div class="orbit o1" aria-hidden="true"><div class="ring"></div><div class="dotx"><div class="doty"><span class="dot"></span></div></div></div>
-          <div class="avatar"><img src="/aos-loader-avatar.jpg" alt="" /></div>
-          <div class="orbit o2" aria-hidden="true"><div class="ring"></div><div class="dotx"><div class="doty"><span class="dot"></span></div></div></div>
-        </div>
+        <div class="scene" aria-hidden="true"></div>
         <h1 class="name">AOS Tech Store</h1>
         <p class="tag" data-loader-tag>إعلام آلي وخدمات رقمية وذكاء اصطناعي</p>
         <div class="progress"><div class="bar"><i id="aosBar"></i></div><span class="pct" id="aosPct">0%</span></div>
