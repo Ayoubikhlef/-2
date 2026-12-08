@@ -196,8 +196,8 @@ function routeSeoPages() {
         page = page.replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${title}$2`);
         page = page.replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${description}$2`);
         page = page.replace(
-          /(<div id="seo-fallback"[^>]*>)[\s\S]*?(<\/div>\s*<div id="aos-loader")/,
-          `$1${route.fallback}\n      $2`,
+          /(<div id="seo-fallback"[^>]*>)[\s\S]*?<\/div>\s*(<!-- aos-seo-fallback-end -->)/,
+          `$1${route.fallback}\n      </div>\n      $2`,
         );
 
         const target = path.join(dist, route.path.replace(/^\//, ''), 'index.html');

@@ -1,12 +1,9 @@
-const CACHE = 'aos-cache-v16';
-const STATIC_CACHE = 'aos-static-v16';
+const CACHE = 'aos-cache-v18';
+const STATIC_CACHE = 'aos-static-v18';
 const OFFLINE_URL = '/offline.html';
 
 const PRECACHE_URLS = [
   OFFLINE_URL,
-  '/boot-guard.js',
-  '/entry-guard.js',
-  '/aos-loader.js',
   '/favicon-192.png',
   '/icon-512.png',
   '/manifest.json',
