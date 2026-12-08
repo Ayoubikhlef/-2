@@ -708,3 +708,21 @@ Also this session: verified Claude Code's uncommitted work before pushing; NOT p
 - Committed `f0fc2ed` (on top of `3c015a0`), pushed to `origin/main`, Vercel production `dpl_4xTJk9H58P6f5g5sJD9jFgsivkjb` READY and aliased to `https://aos-tech.store`.
 - Live verification on the alias with an iPhone 13 profile: `data-aos-entry=show`, overlay 390x664, GIF 200, 0 page errors; navigating to `/create-website` afterwards removed the loader and made 0 GIF requests; desktop 1440x900 removed the loader, made 0 GIF/backdrop requests and rendered the H1.
 - Caveats: the GIF is 633 KB and is fetched once per tab (then browser-cached); `contain` intentionally leaves blurred backdrop bands on tall phones. `package.json` metadata edits remain uncommitted and unrelated.
+
+## 2026-12-08 - loader redesign v2 (local, awaiting approval)
+
+- The owner rejected the bitmap GIF entrance as inconsistent and asked for a smooth 4K-quality result. The source GIF is only 398x430, so full-screen use upscales it; a literal 4K video would be tens of MB and delay the first phone paint.
+- Replaced the GIF/backdrop with a procedural canvas scene inside `public/aos-loader.js`: vector shield, lock and check badge, orbital rings and ticks, data particles/streams, scanline, pulse rings and "SECURE CONNECTION / ESTABLISHED" status text. It renders at `min(devicePixelRatio, 3)`, so it is native-sharp on high-density phones and scales to 4K displays, with zero image requests.
+- Markup now uses `<canvas id="aosNeon">`; CSS keeps it full-screen under the existing gradient, title, progress bar and hint. `aos-loader-neon.gif` and `aos-loader-neon-bg.jpg` are no longer referenced (kept on disk).
+- Compact landscape uses a smaller shield and a single ring; portrait places the status text below the outer ring. Reduced-motion draws a single completed frame.
+- Verified locally: build passes; 320x568, 360x800, 390x844, 412x915 and 568x320 render without overlap; zero GIF/bitmap requests; loader removes itself after mount; internal navigation removes it; desktop removes it and renders the H1. Preview API 500s come from the absent backend and are unrelated.
+- Not committed or deployed yet; waiting for the owner's feedback on the visual direction.
+
+## 2026-12-08 - entrance loader removed completely
+
+- The owner rejected both the GIF and the canvas versions and asked to remove the screen entirely ("انزع التعديل لا تضع اي شيء خليه يدخل على طول"); there is no replacement animation.
+- `index.html` no longer loads `entry-guard.js`, `boot-guard.js` or `aos-loader.js`; the `#aos-loader` markup, its CSS and the `data-aos-entry` gate are gone. The app mounts directly on the normal page background.
+- Build-time SEO fallback rewriting now anchors on a new `<!-- aos-seo-fallback-end -->` marker instead of the removed `<div id="aos-loader">`, in both `vite.config.ts` (route pages) and `api/product-page.ts` (product pages).
+- `public/sw.js` is v18 and precaches only `offline.html`, `favicon-192.png`, `icon-512.png` and `manifest.json`. Loader scripts are no longer precached. The loader files stay on disk but are unreferenced.
+- Verified locally and on production: zero `#aos-loader`/canvas nodes, zero requests for loader assets on mobile, desktop and `/create-website`, the app mounts and renders its own H1, and the built HTML contains no loader references.
+- Committed `74efe7b`, pushed to `origin/main`, deployed `aos-tech-store-lcoz3fqi6-ayoubikhlefs-projects.vercel.app` to https://aos-tech.store (service worker v18 live).

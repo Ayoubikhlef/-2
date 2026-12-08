@@ -668,3 +668,24 @@ pm run build in deploy; confirm no licbplus.com.dz/car images in public/sitemap.
 
 ### Exact next step
 - None for this feature. Optional: if the 633 KB GIF feels heavy on slow mobile connections, re-encode it smaller or show a lightweight poster until it loads.
+
+## 2026-12-08 - Loader redesign v2 (local, awaiting approval)
+
+### In progress
+- [x] Replaced the low-resolution GIF with a procedural canvas scene (vector shield/lock/check, rings, particles, scanline, status text) drawn at the device pixel ratio up to 3x.
+- [x] Kept the first-entry-per-tab gate, phone-only behavior, progress bar and no-tagline rule.
+- [x] Verified 320x568, 360x800, 390x844, 412x915 and 568x320; no bitmap requests; desktop and internal navigation unaffected.
+- [ ] Owner review of the new visual direction. Current proposal is local only and not deployed.
+- Exact next step: collect feedback (keep the shield or change the motif, English status text or remove it, motion level), then commit/push/deploy if approved.
+
+## 2026-12-08 - Entrance loader removed
+
+### Completed
+- [x] Owner asked to remove the entrance screen and enter the site directly. Deleted the `#aos-loader` markup/CSS, the `entry-guard`/`boot-guard`/`aos-loader` script tags and the `data-aos-entry` gate.
+- [x] Moved the SEO fallback rewrite anchor to `<!-- aos-seo-fallback-end -->` in `vite.config.ts` and `api/product-page.ts`.
+- [x] Service worker v18; no loader scripts in precache.
+- [x] Verified locally and live: no loader node, no loader asset requests on mobile/desktop/internal navigation, app renders normally.
+- [x] Committed `74efe7b`, pushed to `origin/main`, deployed to https://aos-tech.store.
+
+### Exact next step
+- None. The entrance loader is fully removed.
