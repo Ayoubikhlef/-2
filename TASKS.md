@@ -698,3 +698,25 @@ pm run build in deploy; confirm no licbplus.com.dz/car images in public/sitemap.
 ## 2026-12-08 14:56 - Products pagination
 
 - [x] Made pagination compact/consistent (windowed pages + ellipsis + icon arrows, responsive). Deployed and verified on mobile/desktop.
+
+## 2026-12-08 15:12 - APL-564
+
+- [x] Removed APL-564 from live products DB; restored 40 APL rows lost to a stale overwrite before deletion; final API count 571.
+
+## 2026-12-09 - Scroll performance + order sheet + catalog restore
+
+### Completed
+- [x] Removed the continuous `animate-blob` background animation and reduced its blur; removed `backdrop-blur-xl` from the sticky header.
+- [x] Rewrote `ScrollProgress` to update the DOM through a ref instead of re-rendering on every scroll frame.
+- [x] Limited `TiltedCard` 3D/perspective/will-change and pointer handlers to fine-pointer devices; removed the ambient `BrutalistCard` scanline animation.
+- [x] Removed decorative backdrop blurs and the product-image `mix-blend-mode: multiply`; bumped the service worker to v19.
+- [x] Hardened the order sheet: `minmax(0,1fr)_360px` grid, `min-w-0` on columns/fields, `overflow-x: hidden`, `border-s` divider, `max-w-5xl`.
+- [x] Playwright performance check (4x CPU, full-page scroll): desktop long tasks 329 -> 0 ms, p95 50 -> 27.9 ms; mobile long tasks 587 -> 51 ms, p95 50 -> 33.3 ms.
+- [x] Verified order sheet at 1156, 1024 and 390 px: columns 662/360, 614/360 and 388/388, no horizontal overflow. Production matches.
+- [x] Restored the catalog from 445 to 571 products with `--only-missing`; 563 APL SKUs, no `APL-564`, 0 missing images, all 563 CSV rows present, no duplicate IDs.
+- [x] Committed `2738e19`, pushed to `origin/main`, deployed `dpl_B7bsuZ4Bc3AVyiGGpciJHHxrMVoa` to https://aos-tech.store, verified service worker v19 and 48 pagination pages live.
+- [ ] Review imported category guesses/names in the admin panel (still open from 2026-12-08).
+- [ ] Remember the admin stale-save risk: refresh the admin catalog before saving after any direct DB import.
+
+### Exact next step
+- None for this fix. Optional follow-up: review the auto-guessed categories in the admin panel, then save once from a freshly refreshed tab.
