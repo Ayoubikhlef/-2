@@ -319,6 +319,20 @@ export function Products() {
   const totalPages = Math.ceil(filteredProducts.length / perPage);
   const paginatedProducts = filteredProducts.slice((page - 1) * perPage, page * perPage);
 
+  const goToPage = (next: number) => {
+    const safePage = Math.max(1, Math.min(totalPages, next));
+    if (safePage === page) return;
+    setPage(safePage);
+    window.requestAnimationFrame(() => {
+      const el = document.getElementById('products');
+      if (!el) return;
+      const headerOffset = 96;
+      const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      window.scrollTo({ top: Math.max(0, top), behavior });
+    });
+  };
+
   const pageItems = useMemo(() => {
     if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1);
     const pages = new Set<number>([1, totalPages, page - 1, page, page + 1]);
@@ -801,7 +815,7 @@ export function Products() {
           <nav className="mt-10 flex items-center justify-center" aria-label={t({ ar: 'ترقيم الصفحات', fr: 'Pagination', en: 'Pagination' })}>
             <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 sm:gap-2">
               <button
-                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                onClick={() => goToPage(page - 1)}
                 disabled={page === 1}
                 aria-label={t({ ar: 'الصفحة السابقة', fr: 'Page précédente', en: 'Previous page' })}
                 className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-foreground transition hover:bg-muted disabled:pointer-events-none disabled:opacity-40 sm:h-10 sm:w-10"
@@ -821,7 +835,7 @@ export function Products() {
                 ) : (
                   <button
                     key={item}
-                    onClick={() => setPage(item)}
+                    onClick={() => goToPage(item)}
                     aria-current={page === item ? 'page' : undefined}
                     className={`inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-2 text-sm font-semibold transition sm:h-10 sm:min-w-10 ${
                       page === item
@@ -835,7 +849,7 @@ export function Products() {
               )}
 
               <button
-                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                onClick={() => goToPage(page + 1)}
                 disabled={page === totalPages}
                 aria-label={t({ ar: 'الصفحة التالية', fr: 'Page suivante', en: 'Next page' })}
                 className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-foreground transition hover:bg-muted disabled:pointer-events-none disabled:opacity-40 sm:h-10 sm:w-10"
