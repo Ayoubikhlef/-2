@@ -723,6 +723,7 @@ pm run build in deploy; confirm no licbplus.com.dz/car images in public/sitemap.
 - [x] When changing product page number, the page scrolls to the start of the `#products` section (96px header offset, reduced-motion aware).
 - [x] Verified locally and on production (`afterY` scroll to ~1047, `#products` top 96px, active page updated).
 - [x] Commit `dc6b589`, deployed to https://aos-tech.store.
+- [x] Follow-up: scroll target changed to the first product row (`.product-grid .product-card`) instead of the section heading; verified locally and on production (`cardTop` 96px). Commit `797f05f`, deployed.
 
 ### Exact next step
 - None for this fix. Optional follow-up: review the auto-guessed categories in the admin panel, then save once from a freshly refreshed tab.
