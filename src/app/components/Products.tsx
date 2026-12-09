@@ -324,12 +324,14 @@ export function Products() {
     if (safePage === page) return;
     setPage(safePage);
     window.requestAnimationFrame(() => {
-      const el = document.getElementById('products');
-      if (!el) return;
-      const headerOffset = 96;
-      const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
-      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-      window.scrollTo({ top: Math.max(0, top), behavior });
+      window.requestAnimationFrame(() => {
+        const el = document.querySelector<HTMLElement>('.product-grid .product-card');
+        if (!el) return;
+        const headerOffset = 96;
+        const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
+        const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        window.scrollTo({ top: Math.max(0, top), behavior });
+      });
     });
   };
 
