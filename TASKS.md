@@ -718,5 +718,11 @@ pm run build in deploy; confirm no licbplus.com.dz/car images in public/sitemap.
 - [ ] Review imported category guesses/names in the admin panel (still open from 2026-12-08).
 - [ ] Remember the admin stale-save risk: refresh the admin catalog before saving after any direct DB import.
 
+## 2026-12-09 - Pagination scroll to products
+
+- [x] When changing product page number, the page scrolls to the start of the `#products` section (96px header offset, reduced-motion aware).
+- [x] Verified locally and on production (`afterY` scroll to ~1047, `#products` top 96px, active page updated).
+- [x] Commit `dc6b589`, deployed to https://aos-tech.store.
+
 ### Exact next step
 - None for this fix. Optional follow-up: review the auto-guessed categories in the admin panel, then save once from a freshly refreshed tab.
