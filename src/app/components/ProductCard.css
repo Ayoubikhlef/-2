@@ -78,7 +78,9 @@
   height: 100%;
   padding: 16px;
   border-radius: 0;
-  mix-blend-mode: multiply;
+  /* The media panel is solid white, so multiply and normal paint the same
+     result — but multiply forced an extra blend pass on every product card. */
+  mix-blend-mode: normal;
 }
 
 .product-card__image .tilted-card-skeleton {

@@ -60,7 +60,7 @@ export function NewsletterForm() {
           <div className="absolute inset-0 bg-grid-white/5 [mask-image:radial-gradient(ellipse_at_center,white,transparent_70%)]" />
           <div className="relative px-6 py-14 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
             <div className="max-w-xl mx-auto">
-              <div className="flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/15 backdrop-blur-sm mb-6 mx-auto">
+              <div className="flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/15 mb-6 mx-auto">
                 <Mail className="w-7 h-7 sm:w-8 sm:h-8 text-white" />
               </div>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white text-center mb-3 leading-tight">
@@ -87,7 +87,7 @@ export function NewsletterForm() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={t({ ar: 'بريدك الإلكتروني', fr: 'Votre adresse email', en: 'Your email address' })}
-                    className="w-full rounded-xl border-0 bg-white/15 backdrop-blur-sm text-white placeholder-blue-200/60 px-12 py-4 text-base outline-none transition focus:bg-white/25 focus:ring-2 focus:ring-white/30"
+                    className="w-full rounded-xl border-0 bg-white/15 text-white placeholder-blue-200/60 px-12 py-4 text-base outline-none transition focus:bg-white/25 focus:ring-2 focus:ring-white/30"
                   />
                 </div>
                 <button

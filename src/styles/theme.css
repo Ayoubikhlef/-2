@@ -426,6 +426,9 @@ body.modal-open {
   max-height: 90vh;
   max-height: 90dvh;
   overflow-y: auto;
+  /* A single wide select or long unbroken value must never turn the sheet
+     into a horizontally scrollable surface that clips the other column. */
+  overflow-x: hidden;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 }

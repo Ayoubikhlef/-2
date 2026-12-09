@@ -1,5 +1,5 @@
-const CACHE = 'aos-cache-v18';
-const STATIC_CACHE = 'aos-static-v18';
+const CACHE = 'aos-cache-v19';
+const STATIC_CACHE = 'aos-static-v19';
 const OFFLINE_URL = '/offline.html';
 
 const PRECACHE_URLS = [

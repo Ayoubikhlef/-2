@@ -36,6 +36,19 @@ export default function TiltedCard({
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
+  // The tilt is a pointer effect. On touch screens it never runs, but the
+  // perspective, preserve-3d and per-card motion values still created twelve
+  // expensive compositing contexts while the page was scrolled. Only opt into
+  // the 3D path when a fine pointer can actually drive it.
+  const [interactive, setInteractive] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const sync = () => setInteractive(media.matches);
+    sync();
+    media.addEventListener?.('change', sync);
+    return () => media.removeEventListener?.('change', sync);
+  }, []);
+
   // A failed URL or a new product must not keep stale state.
   useEffect(() => {
     setLoaded(false);
@@ -152,13 +165,14 @@ export default function TiltedCard({
     <figure
       ref={ref}
       className="tilted-card-figure"
+      data-interactive={interactive}
       style={{
         height: containerHeight,
         width: containerWidth
       }}
-      onMouseMove={handleMouse}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      onMouseMove={interactive ? handleMouse : undefined}
+      onMouseEnter={interactive ? handleMouseEnter : undefined}
+      onMouseLeave={interactive ? handleMouseLeave : undefined}
     >
       {showMobileWarning && (
         <div className="tilted-card-mobile-alert">This effect is not optimized for mobile. Check on desktop.</div>
@@ -169,9 +183,7 @@ export default function TiltedCard({
         style={{
           width: imageWidth,
           height: imageHeight,
-          rotateX,
-          rotateY,
-          scale
+          ...(interactive ? { rotateX, rotateY, scale } : {}),
         }}
       >
         {!failed ? (

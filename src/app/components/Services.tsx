@@ -58,7 +58,7 @@ export function Services() {
                     className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
                   />
                   
-                  <div className="absolute top-4 left-4 bg-background/90 backdrop-blur-sm p-3 rounded-xl">
+                  <div className="absolute top-4 left-4 bg-background p-3 rounded-xl">
                     <Icon className="w-6 h-6 text-primary" />
                   </div>
                 </div>
@@ -97,7 +97,7 @@ export function Services() {
                       </div>
                     </div>
                   )}
-                  <div className="absolute top-4 left-4 bg-background/90 backdrop-blur-sm p-3 rounded-xl">
+                  <div className="absolute top-4 left-4 bg-background p-3 rounded-xl">
                     <Icon className="w-6 h-6 text-primary" />
                   </div>
                 </div>

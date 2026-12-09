@@ -27,9 +27,22 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
+    // Update only when the header actually changes state. A blur behind the
+    // sticky header would force it to re-sample the page on every scroll
+    // frame, so the compact state uses an opaque background instead.
+    let frame = 0;
+    const handleScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        setScrolled(window.scrollY > 20);
+      });
+    };
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
   const navLinks = settings.settings.headerNavLinks;
@@ -52,7 +65,7 @@ export function Header() {
   };
 
   return (
-    <header className={`sticky top-0 z-[var(--z-header)] transition-all duration-300 ${scrolled ? 'bg-white/95 dark:bg-background/95 backdrop-blur-xl shadow-lg shadow-black/5 border-b border-border/50' : 'bg-white dark:bg-background border-b border-border/30'}`}>
+    <header className={`sticky top-0 z-[var(--z-header)] transition-shadow duration-300 ${scrolled ? 'bg-white dark:bg-background shadow-lg shadow-black/5 border-b border-border/50' : 'bg-white dark:bg-background border-b border-border/30'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 2xl:max-w-[1700px] 2xl:px-6">
         <div className="flex justify-between items-center h-16 md:h-20">
           {/* Logo */}

@@ -88,7 +88,8 @@
   box-shadow: 0 0 8px #fff, 0 0 16px #fff, 0 0 24px rgba(255, 255, 255, 0.8);
   opacity: 0.6;
   z-index: 10;
-  animation: uv-brut-scanline 4s linear infinite;
+  /* The ambient scanline animated `top` on every card forever, which forced a
+     layout + paint pass while the page was scrolled. Keep it for hover only. */
 }
 
 .uv-brut-card:hover::after {

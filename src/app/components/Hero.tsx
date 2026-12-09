@@ -86,7 +86,7 @@ export function Hero() {
               </a>
               <a
                 href="#products"
-                className="inline-flex items-center gap-2 bg-primary/5 backdrop-blur-sm text-slate-800 border border-primary/25 px-8 py-4 rounded-xl font-semibold hover:bg-primary/10 transition-all text-base dark:bg-white/10 dark:text-white dark:border-white/20 dark:hover:bg-white/20"
+                className="inline-flex items-center gap-2 bg-primary/5 text-slate-800 border border-primary/25 px-8 py-4 rounded-xl font-semibold hover:bg-primary/10 transition-all text-base dark:bg-white/10 dark:text-white dark:border-white/20 dark:hover:bg-white/20"
               >
                 {t({ ar: 'تصفح المنتجات', fr: 'Voir nos produits', en: 'View our products' })}
               </a>
@@ -111,7 +111,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.65, duration: 0.5 }}
-              className="group card-copy mt-8 flex w-full max-w-xl items-center gap-3 rounded-2xl border border-primary/20 bg-white/80 p-3 shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:shadow-xl dark:border-white/20 dark:bg-white/10"
+              className="group card-copy mt-8 flex w-full max-w-xl items-center gap-3 rounded-2xl border border-primary/20 bg-white/95 p-3 shadow-sm transition hover:-translate-y-0.5 hover:shadow-xl dark:border-white/20 dark:bg-slate-900/80"
             >
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <Sparkles className="h-5 w-5" />

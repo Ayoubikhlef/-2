@@ -1015,7 +1015,7 @@ export function Products() {
             aria-modal="true"
             aria-label={t({ ar: 'نموذج طلب', fr: 'Formulaire de commande', en: 'Order Form' })}
             tabIndex={-1}
-            className="aos-order-sheet aos-sheet w-full sm:max-w-4xl rounded-t-[28px] sm:rounded-[40px] border border-border bg-background shadow-2xl outline-none"
+            className="aos-order-sheet aos-sheet w-full sm:max-w-5xl rounded-t-[28px] sm:rounded-[40px] border border-border bg-background shadow-2xl outline-none"
             onClick={(e) => e.stopPropagation()}
           >
             {submitted ? (
@@ -1171,11 +1171,11 @@ export function Products() {
                 </div>
 
                 {/* Form body */}
-                <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_0.9fr] gap-0">
+                <div className="grid grid-cols-1 gap-0 lg:grid-cols-[minmax(0,1fr)_360px]">
                   {/* Left: Form fields */}
-                  <div className="p-6 sm:p-8 space-y-6">
+                  <div className="min-w-0 p-6 sm:p-8 space-y-6">
                     {/* Section 1: Customer Info */}
-                    <div>
+                    <div className="min-w-0">
                       <div className="flex items-center gap-3 mb-5">
                         <div className="w-10 h-10 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
                           <User className="w-5 h-5" />
@@ -1186,8 +1186,8 @@ export function Products() {
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
+                      <div className="grid min-w-0 grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="min-w-0">
                           <label className="block text-base font-bold mb-2">
                             {t({ ar: 'الاسم الكامل', fr: 'Nom complet', en: 'Full Name' })}
                             <span className="text-destructive mr-1">*</span>
@@ -1200,7 +1200,7 @@ export function Products() {
                             className="w-full rounded-2xl border-2 border-border bg-background px-5 py-4 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                           />
                         </div>
-                        <div>
+                        <div className="min-w-0">
                           <label className="block text-base font-bold mb-2">
                             {t({ ar: 'رقم الهاتف', fr: 'Numéro de téléphone', en: 'Phone Number' })}
                             <span className="text-destructive mr-1">*</span>
@@ -1217,7 +1217,7 @@ export function Products() {
                     </div>
 
                     {/* Section 2: Address */}
-                    <div>
+                    <div className="min-w-0">
                       <div className="flex items-center gap-3 mb-5">
                         <div className="w-10 h-10 rounded-2xl bg-amber-400/10 text-amber-600 flex items-center justify-center">
                           <MapPin className="w-5 h-5" />
@@ -1228,8 +1228,8 @@ export function Products() {
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-                        <div>
+                      <div className="grid min-w-0 grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <div className="min-w-0">
                           <label className="block text-base font-bold mb-2">{t({ ar: 'الولاية', fr: 'Wilaya', en: 'Wilaya' })}</label>
                           <select
                             name="wilaya"
@@ -1244,7 +1244,7 @@ export function Products() {
                             ))}
                           </select>
                         </div>
-                        <div>
+                        <div className="min-w-0">
                           <label className="block text-base font-bold mb-2">{t({ ar: 'البلدية', fr: 'Commune', en: 'Municipality' })}</label>
                           <select
                             name="municipality"
@@ -1265,7 +1265,7 @@ export function Products() {
                         <label className="block text-base font-bold mb-2">
                           {t({ ar: 'طريقة التوصيل', fr: 'Mode de livraison', en: 'Delivery method' })}
                         </label>
-                        <div className="grid grid-cols-2 gap-3">
+                        <div className="grid min-w-0 grid-cols-2 gap-3">
                           {([
                             { id: 'home' as const, icon: Home, label: t({ ar: 'توصيل للمنزل', fr: 'À domicile', en: 'Home delivery' }) },
                             { id: 'desk' as const, icon: Store, label: t({ ar: 'مكتب التوصيل', fr: 'Point relais', en: 'Stop desk' }) },
@@ -1308,7 +1308,7 @@ export function Products() {
                     </div>
 
                     {/* Section 3: Contact & Notes */}
-                    <div>
+                    <div className="min-w-0">
                       <div className="flex items-center gap-3 mb-5">
                         <div className="w-10 h-10 rounded-2xl bg-blue-500/10 text-blue-600 flex items-center justify-center">
                           <Mail className="w-5 h-5" />
@@ -1319,8 +1319,8 @@ export function Products() {
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
+                      <div className="grid min-w-0 grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="min-w-0">
                           <label className="block text-base font-bold mb-2">{t({ ar: 'البريد الإلكتروني', fr: 'E-mail', en: 'Email' })}</label>
                           <input
                             type="email"
@@ -1331,7 +1331,7 @@ export function Products() {
                             className="w-full rounded-2xl border-2 border-border bg-background px-5 py-4 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                           />
                         </div>
-                        <div>
+                        <div className="min-w-0">
                           <label className="block text-base font-bold mb-2">{t({ ar: 'الكمية', fr: 'Quantité', en: 'Quantity' })}</label>
                           <div className="flex items-center gap-3 rounded-2xl border-2 border-border bg-background px-4 py-3">
                             <button
@@ -1368,7 +1368,7 @@ export function Products() {
                   </div>
 
                   {/* Right: Order Summary Sidebar */}
-                  <div className="p-6 sm:p-8 border-t lg:border-t-0 lg:border-r border-border bg-gradient-to-b from-muted/30 to-background">
+                  <div className="min-w-0 p-6 sm:p-8 border-t lg:border-t-0 lg:border-s border-border bg-gradient-to-b from-muted/30 to-background">
                     <div className="sticky top-8 space-y-6">
                       <div>
                         <div className="flex items-center gap-3 mb-5">
