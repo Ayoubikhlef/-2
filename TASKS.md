@@ -725,5 +725,11 @@ pm run build in deploy; confirm no licbplus.com.dz/car images in public/sitemap.
 - [x] Commit `dc6b589`, deployed to https://aos-tech.store.
 - [x] Follow-up: scroll target changed to the first product row (`.product-grid .product-card`) instead of the section heading; verified locally and on production (`cardTop` 96px). Commit `797f05f`, deployed.
 
+## 2026-12-09 - Duplicate product cleanup
+
+- [x] Checked live catalog: 559 products, no `APL Tech` brand/name text, but 49 duplicate-image groups (92 duplicate rows).
+- [x] Removed 92 duplicate products from production `aos_products` (kept one base product per shared image). Result: 467 products, 0 duplicate-image groups, 0 missing images.
+- [ ] If the admin panel is still open from before cleanup, refresh it before saving to avoid re-uploading duplicates.
+
 ### Exact next step
 - None for this fix. Optional follow-up: review the auto-guessed categories in the admin panel, then save once from a freshly refreshed tab.

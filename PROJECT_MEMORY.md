@@ -787,3 +787,11 @@ Measured with Playwright/Chrome, 4x CPU throttle, 300-step full-page scroll, bef
 - Verified locally and on production: changing to page 2/3 moves the viewport to the products section top (`#products` top = 96px) and updates the active page.
 - Commit `dc6b589` (`fix(products): scroll to product list on page change`), deployed to https://aos-tech.store (`dpl_4LGu48vkwwdaDj2F7p5Vp9dzuT69`).
 - Follow-up requested by owner: scroll target should be the first product row, not the section heading. Updated `goToPage()` to scroll to `.product-grid .product-card` (same 96px offset, after a second rAF so the new page renders). Verified locally and on production (`cardTop` = 96px, active page updated). Commit `797f05f`, deployed `dpl_2QMcGD7ozN1f9bJWFjWsEqiW8rnW`.
+
+## 2026-12-09 - Duplicate product cleanup (production DB)
+
+- User reported duplicate products / "APL Tech" name in product interface and opened Brave admin panel.
+- Checked production catalog: 559 products, 0 names/brands containing `APL Tech`/`apltech` text, but 49 duplicate-image groups (141 rows total, 92 removable duplicates). Duplicates were mostly APLTech-imported color variants sharing the same image/SKU base.
+- Dry-run then cleaned `aos_products` in production DB by keeping one base product per image group (lowest id / non-variant shorter name) and removing 92 duplicate rows.
+- Result verified on production API: 467 products, 0 duplicate-image groups, 0 `APL Tech` name matches, 0 products without image.
+- Admin panel tabs opened before cleanup must be refreshed before any save, or they can re-upload the old catalog.
