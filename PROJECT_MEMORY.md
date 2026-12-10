@@ -795,3 +795,32 @@ Measured with Playwright/Chrome, 4x CPU throttle, 300-step full-page scroll, bef
 - Dry-run then cleaned `aos_products` in production DB by keeping one base product per image group (lowest id / non-variant shorter name) and removing 92 duplicate rows.
 - Result verified on production API: 467 products, 0 duplicate-image groups, 0 `APL Tech` name matches, 0 products without image.
 - Admin panel tabs opened before cleanup must be refreshed before any save, or they can re-upload the old catalog.
+
+## 2026-12-10 - Scaling hardening + catalog restore
+
+### Scaling layer (deployed)
+- Commit `c68bf4e` (`feat(scale): cache public reads, queue side effects, and add resilience`), 23 files, pushed to `origin/main` and deployed to Render (`srv-d912u77avr4c739677og`, live `c68bf4e`).
+- Added `server/src/utils/cache.ts` stale-while-revalidate plus single-flight, public CDN headers (`server/src/middleware/httpCache.ts`), optional `Idempotency-Key` replay (`server/src/middleware/idempotency.ts`), durable `BackgroundJob` queue (`server/src/utils/jobs.ts`, `services/jobHandlers.ts`), DB scheduler leases (`server/src/utils/schedulerLock.ts`), circuit breakers/timeouts/retries (`server/src/utils/resilience.ts`), bounded metrics with `X-Request-Id` and Prometheus output (`server/src/utils/metrics.ts`).
+- `server/src/index.ts`: readiness/details/metrics endpoints, 1500/min `/api` safety net, queue worker, scheduler-locked stale-order/WhatsApp/backup jobs, `keepAliveTimeout=65s`, `headersTimeout=70s`, graceful SIGTERM drain, idempotency on orders/contact/newsletter/reviews.
+- `orders.ts` now enqueues Telegram/Discord/WhatsApp alerts with a per-order/channel dedupe key and falls back to the direct send if the queue is unavailable. Telegram, Discord, Resend, PayPal, WhatsApp, Turnstile, Chargily and the keep-alive ping use `fetchWithResilience`.
+- Prisma schema: indexes on orders/items/reviews/newsletter/audit/settings plus `BackgroundJob`, `IdempotencyKey`, `SchedulerLock`; `initDb()` creates the same indexes idempotently.
+- Architecture decisions for the 15 topics are in `docs/SCALING.md` (load balancing, CDN, caching, rate limiting, horizontal scaling, indexing, replication, sharding, consistent hashing, eventual consistency, queues, idempotency, microservices, circuit breakers, observability). Replication/sharding/microservices remain deliberate non-goals at this size; the queue/locks are multi-instance safe.
+
+### Production verification
+- `GET /api/ready` 200 `{"status":"ready",...}`.
+- `/api/products` 402,580 bytes, 474 products, `Cache-Control: public, max-age=0, s-maxage=60, stale-while-revalidate=300`, `CDN-Cache-Control` 60s, `Vary: Origin, Accept-Encoding`, `X-Request-Id` present.
+- Same URL: `x-vercel-cache` MISS then HIT with growing `age` and unchanged `X-Request-Id`, so Vercel's edge absorbs bursts; `If-None-Match` returns 304 with 0 bytes.
+- `/api/data/aos_site_settings` shared TTL 120s; `/api/metrics` and `/api/health/details` return 404 without `METRICS_TOKEN`.
+- `/api/products?fresh=1` and `/api/data/aos_products?fresh=1` both return 474; the site shows 40 pages (12 per page) and the new products render.
+
+### Catalog restore (456 -> 474)
+- Before restore, production had 456 products but the CSV has 467 unique images. 18 CSV image groups (19 rows minus variants, excluding `APL-564`) were missing entirely: `APL-2`, `APL-4`, `APL-10`, `APL-57`, `APL-58`, `APL-59`, `APL-62`, `APL-65`, `APL-150`, `APL-154`, `APL-357`, `APL-358`, `APL-359`, `APL-360`, `APL-361`, `APL-364`, `APL-370`, `APL-536`.
+- Restored one base product per missing image from the CSV with new ids 742-759 (stock 10, same fields as the importer) directly in production `aos_products`. Result: 474 products = 466 kept CSV images + 8 legacy store products; 0 duplicate image groups, 0 products without image, no `APL-564`.
+- Likely cause again: a stale admin tab saved a whole-array catalog snapshot taken before the earlier cleanup. The admin panel still has no shrink guard; refresh it before saving and never save a tab opened before a direct DB import.
+- The 18 restored products use the original APLTech CDN image URLs; sampled URLs return HTTP 200.
+
+### Left uncommitted
+- `package.json` and `public/sitemap.xml` (pre-existing, unrelated), `.agents/skills/`, `AGENTS.md`, `skills-lock.json`, `server/scripts/wa-*.mjs`, `server/uploads/`, `test_prod_full_flow.cjs`.
+
+### Next step
+- Add a catalog shrink guard to `POST /api/data/save` (reject a drop of more than a few products unless the admin confirms), then refresh the admin tab and verify a normal edit still saves.

@@ -27,7 +27,8 @@ and what remains a deliberate non-goal at the current size.
 
 - Anonymous `GET /api/products` returns
   `Cache-Control: public, max-age=0, s-maxage=60, stale-while-revalidate=300`
-  plus `CDN-Cache-Control`, `Vercel-CDN-Cache-Control` and `Surrogate-Control`.
+  plus `CDN-Cache-Control` and `Surrogate-Control`. Vercel consumes
+  `Vercel-CDN-Cache-Control` for its edge cache and does not echo it back.
 - Anonymous `GET /api/data/:key` for site settings/content/services/digital
   catalog uses a 120s shared TTL.
 - Responses are always private/no-store when the request carries
@@ -35,6 +36,11 @@ and what remains a deliberate non-goal at the current size.
 - Express computes a weak ETag for the JSON body, so browsers revalidate with
   `If-None-Match` and get a cheap 304 instead of downloading the full catalog.
 - `Vary: Origin, Accept-Encoding` keeps CORS and compression variants apart.
+- Verified on production: the first anonymous request to a new URL is
+  `x-vercel-cache: MISS`, the next ones are `HIT` with a growing `age` and the
+  same `X-Request-Id`; `If-None-Match` returns `304` with a 0-byte body.
+  Cloudflare passes the request through (`cf-cache-status: DYNAMIC`), so the
+  shared cache that matters is Vercel's edge, not Cloudflare's.
 
 ## 3. Caching
 
@@ -183,6 +189,14 @@ read-only/token calls may retry.
   pipeline replaces it.
 - After a direct database import, refresh the admin tab before saving; the
   panel still sends a whole-array catalog snapshot.
+- The complete catalog invariant is: 466 unique CSV images (row `APL-564` is
+  intentionally deleted) plus 8 legacy store products = 474 products, with no
+  duplicate image groups and no product without an image. Verified on
+  2026-12-10 after restoring 18 CSV groups that a stale admin save had dropped.
 - The CDN copy cannot be purged from the app. A catalog change becomes visible
   to anonymous visitors within the configured shared TTL (60-120s); admin
   reads and `?fresh=1` bypass it immediately.
+- Follow-up: the admin save endpoint still accepts a smaller whole-array
+  snapshot without confirmation. A shrink guard (reject a drop of more than a
+  few products unless explicitly confirmed) would prevent a stale tab from
+  deleting imported products again.

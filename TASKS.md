@@ -1,6 +1,16 @@
 ﻿# TASKS
 
-## Security audit — 2026-12-01 (completed, fixes pending)
+## Scaling hardening - 2026-12-10 (completed, follow-up pending)
+
+- [x] Added stale-while-revalidate caching, public CDN headers, ETag revalidation, optional `Idempotency-Key`, durable `BackgroundJob` queue, DB scheduler locks, circuit breakers/timeouts, bounded metrics with `X-Request-Id`, readiness/details/metrics endpoints, extra indexes and graceful shutdown.
+- [x] Wrapped order notifications in the queue with direct-send fallback and applied `fetchWithResilience` to Telegram, Discord, Resend, PayPal, WhatsApp, Turnstile and Chargily.
+- [x] Commit `c68bf4e`, pushed and deployed to Render; production verified: `/api/ready` 200, `/api/products` 474 with `max-age=0, s-maxage=60`, Vercel edge MISS -> HIT, `If-None-Match` 304, `/api/metrics` and `/api/health/details` 404 without a token.
+- [x] Restored 18 CSV product groups that were missing (456 -> 474), verified 0 duplicate image groups, 0 products without image, `APL-564` still deleted.
+- [ ] Add a catalog shrink guard to `POST /api/data/save` so a stale admin tab cannot replace the whole catalog with an older, smaller snapshot.
+- [ ] Refresh the admin tab before any future catalog save; never save a tab opened before a direct DB import.
+- Exact next step: implement the shrink guard (reject a drop of more than a few products unless explicitly confirmed), then verify a normal admin edit still saves and the public catalog refreshes.
+
+## Security audit - 2026-12-01 (completed, fixes pending)
 
 - [x] Reviewed privileged API authorization, authentication/session boundaries, webhooks, generated-site rendering, deployment settings and common tracked-secret patterns.
 - [x] Ran current npm production-dependency audits: root has 1 critical advisory (`cross-spawn` 7.0.6 through `@vercel/functions`); server has 10 high and 1 moderate advisory, including exposed Socket.IO `engine.io` 6.6.11.
