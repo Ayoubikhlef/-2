@@ -39,6 +39,14 @@ import { ensureWhatsAppSchema } from './services/whatsappConfirmations';
 import { sendDueConfirmations } from './services/confirmationScheduler';
 import { errorHandler } from './middleware/errorHandler';
 import { securityMonitor, securityRateLimitHandler } from './services/security';
+import { requestObservability, runtimeSummary, routeSummary, renderPrometheus, isMetricsAuthorized } from './utils/metrics';
+import { circuitSnapshots } from './utils/resilience';
+import { cacheStats } from './utils/cache';
+import { ensureJobsTable, startJobWorker, drainJobs, pruneJobs } from './utils/jobs';
+import { registerJobHandlers } from './services/jobHandlers';
+import { ensureSchedulerLockTable, runWithSchedulerLock } from './utils/schedulerLock';
+import { ensureIdempotencyTable, idempotency, pruneIdempotencyKeys } from './middleware/idempotency';
+import { setNoStore, appendVary } from './middleware/httpCache';
 import { ensureSeedAdmin } from './services/adminBootstrap';
 import { initLive } from './services/live';
 import { initRAG } from './services/rag';
@@ -52,6 +60,15 @@ import { ensureSiteFactoryDefaults } from './site-factory/service';
 const app = express();
 const server = http.createServer(app);
 const PORT = Number(process.env.PORT) || 3001;
+
+// Node defaults (5s keep-alive) are shorter than the idle timeout of the
+// Cloudflare/Vercel proxy in front of Render, which produces sporadic 502s
+// when a pooled connection is reused just as Node closes it. Keep sockets
+// alive longer than the proxy and bound the time a slow client can hold a
+// request header/body open.
+server.keepAliveTimeout = 65_000;
+server.headersTimeout = 70_000;
+server.requestTimeout = 120_000;
 
 // Vercel/Render terminate TLS in front of the API and may forward through
 // more than one internal hop. Trust only private hops so the real client IP is
@@ -146,11 +163,17 @@ app.use(
   express.urlencoded({ extended: false, limit: '8kb' })
 );
 
+app.use(requestObservability);
 app.use(securityMonitor);
 
-app.use((_req, res, next) => {
-  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
-  res.setHeader('Surrogate-Control', 'no-store');
+// The API defaults to private/no-store. The public catalog and site-settings
+// handlers override this with an explicit CDN policy, so a route that forgets
+// to opt in can never leak a user-specific response into a shared cache.
+app.use((req, res, next) => {
+  appendVary(res, 'Origin');
+  if (req.path.startsWith('/api') || (req.method !== 'GET' && req.method !== 'HEAD')) {
+    setNoStore(res);
+  }
   next();
 });
 
@@ -160,7 +183,13 @@ app.use((_req, res, next) => {
 // every limiter on the resolved visitor instead.
 const visitorKey = (req: Request): string => resolveClientIp(req) || 'unknown';
 const limiter = (options: Parameters<typeof rateLimit>[0]) =>
-  rateLimit({ ...options, keyGenerator: visitorKey, validate: { xForwardedForHeader: false } });
+  rateLimit({
+    ...options,
+    keyGenerator: visitorKey,
+    standardHeaders: 'draft-7',
+    legacyHeaders: false,
+    validate: { xForwardedForHeader: false },
+  });
 
 const authLimiter = limiter({ windowMs: 15 * 60 * 1000, max: 100, handler: securityRateLimitHandler('auth') });
 const adminGateLimiter = limiter({ windowMs: 15 * 60 * 1000, max: 20, handler: securityRateLimitHandler('admin-gate') });
@@ -169,6 +198,10 @@ const passwordResetLimiter = limiter({ windowMs: 15 * 60 * 1000, max: 10, handle
 const registerLimiter = limiter({ windowMs: 60 * 60 * 1000, max: 5, handler: securityRateLimitHandler('register') });
 const orderLimiter = limiter({ windowMs: 60 * 1000, max: 600, handler: securityRateLimitHandler('orders') });
 const generalLimiter = limiter({ windowMs: 60 * 1000, max: 600, handler: securityRateLimitHandler('general') });
+// Final safety net for routes that do not have a dedicated limiter (factory,
+// metrics, WhatsApp webhooks). Higher than the per-route caps so it only stops
+// a real flood.
+const apiWideLimiter = limiter({ windowMs: 60 * 1000, max: 1500, handler: securityRateLimitHandler('api-wide') });
 const contactLimiter = limiter({ windowMs: 10 * 60 * 1000, max: 12, handler: securityRateLimitHandler('contact') });
 // Generation costs a provider quota, so the public generator is stricter than
 // the general API limit. Subscribers share the same per-visitor cap (fair use).
@@ -210,6 +243,16 @@ app.use('/api/data', generalLimiter);
 app.use('/api/maintenance', generalLimiter);
 app.use('/api/email', generalLimiter);
 app.use('/api/payment', orderLimiter);
+app.use('/api', apiWideLimiter);
+
+// Replay-safe mutations when the caller supplies Idempotency-Key. Kept opt-in
+// so existing clients keep their exact behaviour.
+const postOnly = (handler: typeof idempotency) => (req: Request, res: any, next: any) =>
+  req.method === 'POST' ? handler(req, res, next) : next();
+app.use('/api/orders', postOnly(idempotency));
+app.use('/api/contact', postOnly(idempotency));
+app.use('/api/newsletter', postOnly(idempotency));
+app.use('/api/reviews', postOnly(idempotency));
 
 app.use('/api/auth', authRouter);
 app.use('/api/chat', chatRouter);
@@ -257,6 +300,48 @@ app.get('/api/health', async (_req, res) => {
   }
 });
 
+// Load-balancer readiness: same database check, explicit 503 so a rolling
+// deploy does not send traffic to an instance that cannot reach Postgres.
+app.get('/api/ready', async (_req, res) => {
+  try {
+    await prisma.$queryRaw`SELECT 1`;
+    res.json({ status: 'ready', timestamp: new Date().toISOString() });
+  } catch (err: any) {
+    console.error('[Ready] Database check failed:', err?.message || err);
+    res.status(503).json({ status: 'not-ready', timestamp: new Date().toISOString() });
+  }
+});
+
+app.get('/api/health/details', (req, res) => {
+  if (!isMetricsAuthorized(req)) return res.status(404).json({ error: 'Not found' });
+  res.json({
+    status: 'ok',
+    runtime: runtimeSummary(),
+    routes: routeSummary(25),
+    circuits: circuitSnapshots(),
+    cache: cacheStats(),
+    timestamp: new Date().toISOString(),
+  });
+});
+
+// Prometheus text format for an external uptime/monitoring collector. It is
+// disabled unless METRICS_TOKEN is set, so the endpoint is never public by
+// accident.
+app.get('/api/metrics', (req, res) => {
+  if (!isMetricsAuthorized(req)) return res.status(404).json({ error: 'Not found' });
+  const runtime = runtimeSummary();
+  res.setHeader('Content-Type', 'text/plain; version=0.0.4; charset=utf-8');
+  res.send(
+    renderPrometheus({
+      cache_hits: cacheStats().hits,
+      cache_misses: cacheStats().misses,
+      circuits_open: circuitSnapshots().filter((breaker) => breaker.state === 'open').length,
+      http_requests: runtime.http.requests,
+      http_5xx: runtime.http.responses5xx,
+    })
+  );
+});
+
 const distPath = path.resolve(__dirname, '../../dist');
 const fs = require('fs');
 if (fs.existsSync(distPath)) {
@@ -269,11 +354,25 @@ if (fs.existsSync(distPath)) {
 app.use(errorHandler);
 
 async function initDb() {
+  // The Prisma schema now includes this column; older databases need it
+  // before findMany() (which selects every column) can run.
+  try {
+    await prisma.$executeRawUnsafe(
+      `ALTER TABLE "Setting" ADD COLUMN IF NOT EXISTS "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP`
+    );
+  } catch { /* table may not exist yet */ }
+
   try {
     await prisma.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS idx_orders_created ON "Order" ("createdAt" DESC)`);
     await prisma.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS idx_orders_status ON "Order" (status)`);
     await prisma.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS idx_orders_phone ON "Order" (phone)`);
     await prisma.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS idx_orders_email ON "Order" (email)`);
+    await prisma.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS idx_orders_status_created ON "Order" (status, "createdAt" DESC)`);
+    await prisma.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS idx_order_items_order ON "OrderItem" ("orderId")`);
+    await prisma.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS idx_order_items_catalog ON "OrderItem" ("catalogProductId")`);
+    await prisma.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS idx_reviews_product_created ON "Review" ("productId", "createdAt" DESC)`);
+    await prisma.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS idx_product_reviews_public ON "ProductReview" ("productId", "approved", "createdAt" DESC)`);
+    await prisma.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS idx_settings_updated ON "Setting" ("updatedAt" DESC)`);
   } catch { /* table may not exist yet */ }
 }
 
@@ -469,16 +568,29 @@ async function startServer() {
   await ensureOrderDeliveryColumns();
   await ensureOrderHardeningSchema();
   await ensureWhatsAppSchema();
+  await ensureIdempotencyTable();
+  await ensureJobsTable();
+  await ensureSchedulerLockTable();
+  registerJobHandlers();
+  await initDb();
+  void fixMojibakeSettings();
   // Delayed WhatsApp confirmations are driven from the database, so a restart
   // picks up whatever was missed. Run once at boot, then every 2 minutes.
-  void sendDueConfirmations().catch((err) => {
+  void runWithSchedulerLock('whatsapp-confirmations', sendDueConfirmations, 3 * 60_000).catch((err) => {
     console.error('[WhatsApp] Initial auto-confirmation pass failed:', err?.message || err);
   });
   setInterval(() => {
-    void sendDueConfirmations().catch((err) => {
+    void runWithSchedulerLock('whatsapp-confirmations', sendDueConfirmations, 3 * 60_000).catch((err) => {
       console.error('[WhatsApp] Auto-confirmation pass failed:', err?.message || err);
     });
   }, 2 * 60 * 1000).unref();
+  // Queue workers: drain provider notifications and housekeeping. Safe to run
+  // on every instance because claims use FOR UPDATE SKIP LOCKED.
+  startJobWorker();
+  setInterval(() => {
+    void pruneIdempotencyKeys().catch(() => undefined);
+    void pruneJobs().catch(() => undefined);
+  }, 60 * 60 * 1000).unref();
   await ensureSeedAdmin();
   try {
     await ensureSiteFactoryDefaults();
@@ -486,8 +598,6 @@ async function startServer() {
   } catch (err) {
     console.error('[AOS] Website factory defaults failed (run prisma db push):', err);
   }
-  void fixMojibakeSettings();
-  initDb();
 
   server.listen(PORT, '0.0.0.0', () => {
     const networkInterfaces: any[] = Object.values(require('os').networkInterfaces()).flat();
@@ -495,14 +605,17 @@ async function startServer() {
     console.log(`[AOS Server] Running on http://localhost:${PORT}`);
     startKeepAlive();
     startBackupScheduler();
+    // Pick up jobs left by the previous instance immediately instead of
+    // waiting for the first interval.
+    void drainJobs(20).catch((err) => console.error('[Jobs] Initial drain failed:', err?.message || err));
 
     // Unconfirmed product orders reserve stock; release it after the timeout
     // instead of leaving the catalog permanently drained.
-    void cancelStaleOrders().catch((err) => {
+    void runWithSchedulerLock('stale-orders', cancelStaleOrders, 10 * 60_000).catch((err) => {
       console.error('[AOS] Initial stale-order cleanup failed:', err);
     });
     setInterval(() => {
-      void cancelStaleOrders().catch((err) => {
+      void runWithSchedulerLock('stale-orders', cancelStaleOrders, 10 * 60_000).catch((err) => {
         console.error('[AOS] Stale-order cleanup failed:', err);
       });
     }, 60 * 60 * 1000).unref();
@@ -510,3 +623,36 @@ async function startServer() {
 }
 
 void startServer();
+
+/**
+ * Render sends SIGTERM before replacing an instance. Stop accepting new
+ * connections, let in-flight requests finish, then close the Prisma pool. A
+ * hard deadline prevents a stuck socket from blocking the deploy forever.
+ */
+let shuttingDown = false;
+function shutdown(signal: string) {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  console.log(`[AOS] ${signal} received; draining connections`);
+  const force = setTimeout(() => {
+    console.error('[AOS] Forced exit after drain timeout');
+    process.exit(1);
+  }, 25_000);
+  force.unref();
+
+  server.close(() => {
+    void prisma
+      .$disconnect()
+      .catch(() => undefined)
+      .finally(() => {
+        clearTimeout(force);
+        console.log('[AOS] Shutdown complete');
+        process.exit(0);
+      });
+  });
+  // Node 18+: stop keeping idle sockets open so the close callback fires.
+  (server as any).closeIdleConnections?.();
+}
+
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));

@@ -9,6 +9,8 @@
  * when the captcha provider is down).
  */
 
+import { fetchWithResilience } from '../utils/resilience';
+
 const SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const MAX_TOKEN_LENGTH = 4096;
 
@@ -41,14 +43,16 @@ export async function verifyTurnstileToken(
   body.set('response', response);
   if (remoteIp && remoteIp !== 'unknown') body.set('remoteip', remoteIp);
 
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 5000);
   try {
-    const res = await fetch(SITEVERIFY_URL, {
+    const res = await fetchWithResilience(SITEVERIFY_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body,
-      signal: controller.signal,
+    }, {
+      label: 'turnstile.siteverify',
+      timeoutMs: 5_000,
+      attempts: 2,
+      breaker: 'turnstile',
     });
     if (!res.ok) {
       console.error(`[Turnstile] siteverify returned HTTP ${res.status}`);
@@ -69,7 +73,5 @@ export async function verifyTurnstileToken(
   } catch (err: any) {
     console.error(`[Turnstile] verification failed: ${err?.name || 'Error'}`);
     return { ok: false, unavailable: true };
-  } finally {
-    clearTimeout(timer);
   }
 }

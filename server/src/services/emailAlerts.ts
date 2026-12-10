@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer';
+import { fetchWithResilience } from '../utils/resilience';
 
 const EMAIL_PATTERN = /^[^\s@<>()[\]\\,;:]+@[^\s@<>()[\]\\,;:]+\.[^\s@<>()[\]\\,;:]{2,}$/;
 const RESEND_API_URL = 'https://api.resend.com/emails';
@@ -93,7 +94,7 @@ export async function sendTransactionalEmail(
 
   try {
     if (resendApiKey()) {
-      const response = await fetch(RESEND_API_URL, {
+      const response = await fetchWithResilience(RESEND_API_URL, {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${resendApiKey()}`,
@@ -106,6 +107,10 @@ export async function sendTransactionalEmail(
           text,
           html,
         }),
+      }, {
+        label: 'resend.transactional',
+        timeoutMs: 10_000,
+        breaker: 'resend',
       });
       if (!response.ok) {
         const body = await response.text().catch(() => '');
@@ -183,7 +188,7 @@ async function sendViaResend(
     (process.env.SECURITY_ALERT_FROM || '').trim() ||
     'AOS Security <onboarding@resend.dev>';
 
-  const response = await fetch(RESEND_API_URL, {
+  const response = await fetchWithResilience(RESEND_API_URL, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${resendApiKey()}`,
@@ -196,6 +201,10 @@ async function sendViaResend(
       text,
       html,
     }),
+  }, {
+    label: 'resend.alert',
+    timeoutMs: 10_000,
+    breaker: 'resend',
   });
 
   if (!response.ok) {

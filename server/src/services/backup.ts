@@ -2,6 +2,7 @@ import crypto from 'crypto';
 import fs from 'fs/promises';
 import path from 'path';
 import { prisma } from '../utils/prisma';
+import { runWithSchedulerLock } from '../utils/schedulerLock';
 import {
   BACKUP_KEY_MIN_LENGTH,
   isValidBackupKey,
@@ -325,8 +326,10 @@ let schedulerStarted = false;
 
 async function runScheduledBackup(reason: string): Promise<void> {
   try {
-    const result = await runBackup();
-    console.log(`[Backup] ${reason}: stored ${result.filename} (${result.size} bytes) at ${result.storedAt}`);
+    await runWithSchedulerLock('daily-backup', async () => {
+      const result = await runBackup();
+      console.log(`[Backup] ${reason}: stored ${result.filename} (${result.size} bytes) at ${result.storedAt}`);
+    }, 30 * 60_000);
   } catch (err) {
     console.error(`[Backup] ${reason} failed:`, err instanceof Error ? err.message : err);
   }

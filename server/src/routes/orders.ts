@@ -14,6 +14,7 @@ import { fixMojibakeData } from '../utils/encoding';
 import { quoteOrderDelivery, parseLocalityIdFromLabel } from '../services/delivery';
 import type { PricedItemInput } from '../data/deliveryTariff';
 import { findActiveBlock } from '../services/customerFlags';
+import { enqueueJob } from '../utils/jobs';
 
 export const orderRouter = Router();
 
@@ -65,6 +66,69 @@ function finiteStock(product: CatalogProduct): number | null {
 
 function productLabel(product: CatalogProduct): string {
   return product.nameAr || product.nameEn || product.nameFr || `#${product.id}`;
+}
+
+/**
+ * Owner alerts go through the durable queue. Enqueue is deduplicated per
+ * order/channel, so a retry or a second instance cannot send the same alert
+ * twice. If the queue table is unavailable, fall back to the old direct send
+ * so the owner is never silently left without a notification.
+ */
+function queueOrderAlerts(order: {
+  id: string;
+  customer: string;
+  phone: string;
+  wilaya: string;
+  municipality: string;
+  address: string;
+  total: number;
+  subtotal?: number | null;
+  deliveryFee?: number;
+  deliveryMethod?: string | null;
+  items: { name: string; quantity: number }[];
+}) {
+  const payload = {
+    id: order.id,
+    customer: order.customer,
+    phone: order.phone,
+    wilaya: order.wilaya,
+    municipality: order.municipality,
+    address: order.address,
+    total: order.total,
+    subtotal: order.subtotal,
+    deliveryFee: order.deliveryFee,
+    deliveryMethod: order.deliveryMethod,
+    items: order.items.map((item) => ({ name: item.name, quantity: item.quantity })),
+  };
+
+  const channels = [
+    {
+      type: 'order.notify.telegram',
+      key: `order-telegram:${order.id}`,
+      direct: () => sendNewOrderTelegramAlert(payload),
+    },
+    {
+      type: 'order.notify.discord',
+      key: `order-discord:${order.id}`,
+      direct: () => sendNewOrderDiscordAlert(payload),
+    },
+    {
+      type: 'order.notify.whatsapp',
+      key: `order-whatsapp:${order.id}`,
+      direct: () => sendNewOrderAlert(payload),
+    },
+  ];
+
+  for (const channel of channels) {
+    void enqueueJob(channel.type, payload, { dedupeKey: channel.key })
+      .then((queued) => {
+        if (queued) return;
+        void channel.direct();
+      })
+      .catch(() => {
+        void channel.direct();
+      });
+  }
 }
 
 /** Order identity used to absorb a double submit that generated two ids. */
@@ -654,45 +718,7 @@ orderRouter.post('/', createOrderLimiter, async (req: Request, res: Response) =>
     console.log(`[Orders] Created order ${order.id} (${order.total} DZD)`);
     clearCache('orders:list');
     emitNewOrder(order);
-    sendNewOrderAlert({
-      id: order.id,
-      customer: order.customer,
-      phone: order.phone,
-      wilaya: order.wilaya,
-      municipality: order.municipality,
-      address: order.address,
-      total: order.total,
-      subtotal: order.subtotal,
-      deliveryFee: order.deliveryFee,
-      deliveryMethod: order.deliveryMethod,
-      items: order.items,
-    });
-    sendNewOrderTelegramAlert({
-      id: order.id,
-      customer: order.customer,
-      phone: order.phone,
-      wilaya: order.wilaya,
-      municipality: order.municipality,
-      address: order.address,
-      total: order.total,
-      subtotal: order.subtotal,
-      deliveryFee: order.deliveryFee,
-      deliveryMethod: order.deliveryMethod,
-      items: order.items,
-    });
-    sendNewOrderDiscordAlert({
-      id: order.id,
-      customer: order.customer,
-      phone: order.phone,
-      wilaya: order.wilaya,
-      municipality: order.municipality,
-      address: order.address,
-      total: order.total,
-      subtotal: order.subtotal,
-      deliveryFee: order.deliveryFee,
-      deliveryMethod: order.deliveryMethod,
-      items: order.items,
-    });
+    queueOrderAlerts(order);
     res.status(201).json(order);
   } catch (err) {
     if (err instanceof z.ZodError) {

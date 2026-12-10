@@ -1,3 +1,5 @@
+import { fetchWithResilience } from '../utils/resilience';
+
 /**
  * PayPal checkout for subscription payments.
  *
@@ -38,13 +40,18 @@ let cachedToken: { value: string; expiresAt: number } | null = null;
 async function accessToken(): Promise<string> {
   if (cachedToken && cachedToken.expiresAt > Date.now() + 30_000) return cachedToken.value;
   const basic = Buffer.from(`${clientId()}:${secret()}`).toString('base64');
-  const res = await fetch(`${API}/v1/oauth2/token`, {
+  const res = await fetchWithResilience(`${API}/v1/oauth2/token`, {
     method: 'POST',
     headers: {
       Authorization: `Basic ${basic}`,
       'Content-Type': 'application/x-www-form-urlencoded',
     },
     body: 'grant_type=client_credentials',
+  }, {
+    label: 'paypal.token',
+    timeoutMs: 10_000,
+    attempts: 2,
+    breaker: 'paypal',
   });
   const body: any = await res.json().catch(() => ({}));
   if (!res.ok || !body?.access_token) {
@@ -59,13 +66,17 @@ async function accessToken(): Promise<string> {
 
 async function paypal<T = any>(path: string, init: RequestInit = {}): Promise<T> {
   const token = await accessToken();
-  const res = await fetch(`${API}${path}`, {
+  const res = await fetchWithResilience(`${API}${path}`, {
     ...init,
     headers: {
       Authorization: `Bearer ${token}`,
       'Content-Type': 'application/json',
       ...(init.headers as Record<string, string> | undefined),
     },
+  }, {
+    label: `paypal.${path}`,
+    timeoutMs: 15_000,
+    breaker: 'paypal',
   });
   const body: any = await res.json().catch(() => ({}));
   if (!res.ok) {

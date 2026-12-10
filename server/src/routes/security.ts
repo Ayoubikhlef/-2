@@ -10,13 +10,23 @@ import {
   sendTestSecurityAlert,
   unblockIp,
 } from '../services/security';
+import { runtimeSummary, routeSummary } from '../utils/metrics';
+import { cacheStats } from '../utils/cache';
+import { circuitSnapshots } from '../utils/resilience';
 
 export const securityRouter = Router();
 
 securityRouter.use(requireAuth, requireRole('SUPER_ADMIN', 'ADMIN'));
 
 securityRouter.get('/status', (_req, res: Response) => {
-  res.json(getSecurityStatus());
+  // Additive fields: existing admin consumers keep reading the same shape.
+  res.json({
+    ...getSecurityStatus(),
+    runtime: runtimeSummary(),
+    routes: routeSummary(10),
+    circuits: circuitSnapshots(),
+    cache: cacheStats(),
+  });
 });
 
 securityRouter.get('/events', async (req: AuthRequest, res: Response) => {

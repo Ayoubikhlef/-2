@@ -517,6 +517,7 @@ export function securityRateLimitHandler(label: string) {
       details: `Rate limit exceeded: ${label}`,
       autoBlock: false,
     });
+    res.setHeader('Retry-After', '60');
     res.status(429).json({ error: 'Too many requests' });
   };
 }

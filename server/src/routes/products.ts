@@ -1,10 +1,11 @@
-import { Router, Response } from 'express';
+import { Router, Request, Response } from 'express';
 import { z } from 'zod';
 import { prisma } from '../utils/prisma';
 import { syncProducts, isReady, type ProductRecord } from '../services/rag';
 import { requireAuth, requireRole, type AuthRequest } from '../middleware/auth';
-import { getCached, setCache } from '../utils/cache';
+import { cached, clearCache, setCache, getStaleCached } from '../utils/cache';
 import { fixMojibakeData } from '../utils/encoding';
+import { isPrivateRequest, setNoStore, setPublicApiCache } from '../middleware/httpCache';
 
 export const productRouter = Router();
 
@@ -45,6 +46,28 @@ const syncSchema = z.object({
 });
 
 const SETTINGS_KEY_PRODUCTS = 'aos_products';
+const PRODUCTS_CACHE_KEY = 'products';
+const PRODUCTS_TTL_MS = 60_000;
+const PRODUCTS_STALE_MS = 10 * 60_000;
+
+export async function loadProductCatalogSnapshot(): Promise<{ products: any[] }> {
+  const setting = await prisma.setting.findUnique({ where: { key: SETTINGS_KEY_PRODUCTS } });
+  if (!setting) return { products: [] };
+
+  const parsed = JSON.parse(setting.value);
+  const fixed = fixMojibakeData(parsed);
+
+  const fixedJson = JSON.stringify(fixed);
+  if (fixedJson !== setting.value) {
+    console.log('[Products] Mojibake detected and fixed, re-saving to database');
+    await prisma.setting.update({
+      where: { key: SETTINGS_KEY_PRODUCTS },
+      data: { value: fixedJson },
+    });
+  }
+
+  return { products: fixed };
+}
 
 productRouter.post('/sync', requireAuth, requireRole('SUPER_ADMIN', 'ADMIN'), async (req: AuthRequest, res: Response) => {
   try {
@@ -67,6 +90,7 @@ productRouter.post('/sync', requireAuth, requireRole('SUPER_ADMIN', 'ADMIN'), as
       brand: p.brand,
     }));
     await syncProducts(ragProducts);
+    clearCache(PRODUCTS_CACHE_KEY);
     res.json({ ok: true, indexed: products.length });
   } catch (err) {
     if (err instanceof z.ZodError) {
@@ -77,32 +101,42 @@ productRouter.post('/sync', requireAuth, requireRole('SUPER_ADMIN', 'ADMIN'), as
   }
 });
 
-productRouter.get('/', async (_req, res: Response) => {
+productRouter.get('/', async (req: Request, res: Response) => {
+  const wantsFresh =
+    isPrivateRequest(req) ||
+    req.query.fresh === '1' ||
+    req.query.fresh === 'true' ||
+    typeof req.query.v === 'string' && req.query.v.length > 0;
+
+  if (wantsFresh) setNoStore(res);
+  else setPublicApiCache(req, res, {
+    // max-age=0 keeps every browser on the ETag revalidation path (a 304 is
+    // tiny), so an admin change is visible on the next page load while the
+    // shared edge still absorbs the traffic spike for a minute.
+    browserMaxAge: 0,
+    edgeMaxAge: 60,
+    staleWhileRevalidate: 300,
+    staleIfError: 3600,
+  });
+
   try {
-    const cached = getCached<{ products: any[] }>('products');
-    if (cached) return res.json(cached);
+    const data = wantsFresh
+      ? await loadProductCatalogSnapshot()
+      : await cached(PRODUCTS_CACHE_KEY, PRODUCTS_TTL_MS, loadProductCatalogSnapshot, {
+          staleTtl: PRODUCTS_STALE_MS,
+        });
 
-    const setting = await prisma.setting.findUnique({ where: { key: SETTINGS_KEY_PRODUCTS } });
-    if (!setting) {
-      return res.json({ products: [] });
-    }
-    const parsed = JSON.parse(setting.value);
-    const fixed = fixMojibakeData(parsed);
-
-    const fixedJson = JSON.stringify(fixed);
-    if (fixedJson !== setting.value) {
-      console.log('[Products] Mojibake detected and fixed, re-saving to database');
-      await prisma.setting.update({
-        where: { key: SETTINGS_KEY_PRODUCTS },
-        data: { value: fixedJson },
-      });
-    }
-
-    const data = { products: fixed };
-    setCache('products', data, 30_000);
+    if (!wantsFresh) setCache(PRODUCTS_CACHE_KEY, data, PRODUCTS_TTL_MS, PRODUCTS_STALE_MS);
     res.json(data);
   } catch (err) {
     console.error('[Products Fetch Error]', err);
+    // A stale copy is better than an empty storefront during a database blip.
+    const stale = getStaleCached<{ products: any[] }>(PRODUCTS_CACHE_KEY);
+    if (!wantsFresh && stale) {
+      res.setHeader('X-Cache-Fallback', 'stale');
+      return res.json(stale);
+    }
+    setNoStore(res);
     res.status(500).json({ error: 'Failed to fetch products' });
   }
 });

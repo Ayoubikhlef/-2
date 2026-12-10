@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import { prisma } from '../utils/prisma';
+import { fetchWithResilience } from '../utils/resilience';
 
 /* -------------------------------------------------------------------------
  * Plans
@@ -373,7 +374,7 @@ export async function createChargilyCheckout(input: {
     throw error;
   }
 
-  const response = await fetch(`${CHARGILY_API}/checkouts`, {
+  const response = await fetchWithResilience(`${CHARGILY_API}/checkouts`, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${key}`,
@@ -392,6 +393,10 @@ export async function createChargilyCheckout(input: {
         { key: 'reference', value: input.reference },
       ],
     }),
+  }, {
+    label: 'chargily.checkout',
+    timeoutMs: 15_000,
+    breaker: 'chargily',
   });
 
   const body: any = await response.json().catch(() => ({}));

@@ -1,3 +1,5 @@
+import { fetchWithResilience } from '../utils/resilience';
+
 const TELEGRAM_API = 'https://api.telegram.org';
 
 function getBotToken(): string | null {
@@ -19,10 +21,14 @@ export async function sendTelegramMessage(text: string): Promise<boolean> {
   }
 
   try {
-    const res = await fetch(`${TELEGRAM_API}/bot${token}/sendMessage`, {
+    const res = await fetchWithResilience(`${TELEGRAM_API}/bot${token}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ chat_id: chatId, text, parse_mode: 'HTML' }),
+    }, {
+      label: 'telegram.sendMessage',
+      timeoutMs: 8_000,
+      breaker: 'telegram',
     });
     if (!res.ok) {
       const body = await res.text().catch(() => '');
@@ -117,10 +123,14 @@ export async function sendDiscordWebhook(text: string): Promise<boolean> {
   }
 
   try {
-    const res = await fetch(webhookUrl, {
+    const res = await fetchWithResilience(webhookUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ content: text }),
+    }, {
+      label: 'discord.webhook',
+      timeoutMs: 8_000,
+      breaker: 'discord',
     });
     if (!res.ok) {
       const body = await res.text().catch(() => '');

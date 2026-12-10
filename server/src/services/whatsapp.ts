@@ -1,4 +1,5 @@
 import { decisionToken, forgetConfirmation, recordConfirmation, setConfirmationMessageId, whatsappNumber } from './whatsappConfirmations';
+import { fetchWithResilience } from '../utils/resilience';
 
 const STATUS_TRANSLATIONS: Record<string, { ar: string; fr: string; en: string }> = {
   new: { ar: 'جديد', fr: 'Nouveau', en: 'New' },
@@ -54,10 +55,14 @@ export async function sendWhatsAppNotification(phone: string, customer: string, 
               }],
             },
           };
-      await fetch(webhookUrl, {
+      await fetchWithResilience(webhookUrl, {
         method: 'POST',
         headers: getWebhookHeaders(),
         body: JSON.stringify(body),
+      }, {
+        label: 'whatsapp.webhook',
+        timeoutMs: 10_000,
+        breaker: 'whatsapp',
       });
     }
   } catch (err) {
@@ -264,10 +269,14 @@ export async function sendConfirmation(
           waUrl,
         };
 
-    const res = await fetch(endpoint, {
+    const res = await fetchWithResilience(endpoint, {
       method: 'POST',
       headers: getWebhookHeaders(),
       body: JSON.stringify(body),
+    }, {
+      label: 'whatsapp.confirmation',
+      timeoutMs: 10_000,
+      breaker: 'whatsapp',
     });
     const payload: any = await res.json().catch(() => ({}));
     if (!res.ok) {
@@ -310,10 +319,14 @@ export async function sendPlainWhatsApp(phone: string, text: string): Promise<bo
     return false;
   }
   try {
-    const res = await fetch(endpoint, {
+    const res = await fetchWithResilience(endpoint, {
       method: 'POST',
       headers: getWebhookHeaders(),
       body: JSON.stringify({ messaging_product: 'whatsapp', to, type: 'text', text: { body: text } }),
+    }, {
+      label: 'whatsapp.followup',
+      timeoutMs: 10_000,
+      breaker: 'whatsapp',
     });
     if (!res.ok) console.error(`[WhatsApp] Follow-up failed (${res.status})`);
     return res.ok;
@@ -368,7 +381,7 @@ ${deliveryLine}💰 المجموع: ${order.total.toLocaleString()} د.ج
     const adminPhone = process.env.ADMIN_WHATSAPP || '213674113290';
     const to = whatsappNumber(adminPhone);
 
-    await fetch(webhookUrl, {
+    await fetchWithResilience(webhookUrl, {
       method: 'POST',
       headers: getWebhookHeaders(),
       body: JSON.stringify({
@@ -377,6 +390,10 @@ ${deliveryLine}💰 المجموع: ${order.total.toLocaleString()} د.ج
         type: 'text',
         text: { body: message },
       }),
+    }, {
+      label: 'whatsapp.order-alert',
+      timeoutMs: 10_000,
+      breaker: 'whatsapp',
     });
   } catch (err) {
     console.error('[WhatsApp] Admin alert error:', err);

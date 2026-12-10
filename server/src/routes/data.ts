@@ -3,8 +3,9 @@ import { z } from 'zod';
 import type { Prisma } from '@prisma/client';
 import { prisma } from '../utils/prisma';
 import { requireAuth, requireRole, type AuthRequest } from '../middleware/auth';
-import { getCached, setCache, clearCache } from '../utils/cache';
+import { cached, setCache, clearCache } from '../utils/cache';
 import { fixMojibakeData } from '../utils/encoding';
+import { isPrivateRequest, setNoStore, setPublicApiCache } from '../middleware/httpCache';
 
 export const dataRouter = Router();
 
@@ -19,6 +20,16 @@ const ALLOWED_KEYS = new Set([
 
 const PRODUCTS_KEY = 'aos_products';
 const TX_OPTIONS = { maxWait: 10_000, timeout: 20_000 };
+const DATA_TTL_MS = 60_000;
+const DATA_STALE_MS = 10 * 60_000;
+
+/** Keys safe to serve through a shared CDN cache to anonymous visitors. */
+const PUBLIC_KEYS = new Set([
+  'aos_services',
+  'aos_site_settings',
+  'aos_site_content',
+  'aos_digital_catalog',
+]);
 
 const saveSchema = z.object({
   key: z.string().min(1).max(64),
@@ -165,31 +176,53 @@ dataRouter.get('/:key', async (req: Request, res: Response) => {
     if (!ALLOWED_KEYS.has(key)) {
       return res.status(400).json({ error: 'Unknown data key' });
     }
-    const cacheKey = `data:${key}`;
-    const cached = getCached<{ value: any }>(cacheKey);
-    if (cached) return res.json(cached);
 
-    const setting = await prisma.setting.findUnique({ where: { key } });
-    if (!setting) {
-      return res.json({ value: null });
-    }
-    const parsed = JSON.parse(setting.value);
-    const fixed = fixMojibakeData(parsed);
+    const wantsFresh =
+      isPrivateRequest(req) ||
+      req.query.fresh === '1' ||
+      req.query.fresh === 'true' ||
+      (typeof req.query.v === 'string' && req.query.v.length > 0);
 
-    const fixedJson = JSON.stringify(fixed);
-    if (fixedJson !== setting.value) {
-      console.log(`[Data] Mojibake detected in ${key}, re-saving to database`);
-      await prisma.setting.update({
-        where: { key },
-        data: { value: fixedJson },
+    if (!wantsFresh && PUBLIC_KEYS.has(key)) {
+      setPublicApiCache(req, res, {
+        browserMaxAge: 60,
+        edgeMaxAge: 120,
+        staleWhileRevalidate: 600,
+        staleIfError: 3600,
       });
+    } else {
+      setNoStore(res);
     }
 
-    const data = { value: fixed };
-    setCache(cacheKey, data, 30_000);
+    const cacheKey = `data:${key}`;
+    const load = async () => {
+      const setting = await prisma.setting.findUnique({ where: { key } });
+      if (!setting) return { value: null };
+
+      const parsed = JSON.parse(setting.value);
+      const fixed = fixMojibakeData(parsed);
+
+      const fixedJson = JSON.stringify(fixed);
+      if (fixedJson !== setting.value) {
+        console.log(`[Data] Mojibake detected in ${key}, re-saving to database`);
+        await prisma.setting.update({
+          where: { key },
+          data: { value: fixedJson },
+        });
+      }
+
+      return { value: fixed };
+    };
+
+    const data = wantsFresh
+      ? await load()
+      : await cached(cacheKey, DATA_TTL_MS, load, { staleTtl: DATA_STALE_MS });
+
+    if (!wantsFresh) setCache(cacheKey, data, DATA_TTL_MS, DATA_STALE_MS);
     res.json(data);
   } catch (err) {
     console.error('[Data] Fetch error:', err);
+    setNoStore(res);
     res.status(500).json({ error: 'Failed to fetch data' });
   }
 });
@@ -198,6 +231,9 @@ dataRouter.delete('/:key', requireAuth, requireRole('SUPER_ADMIN', 'ADMIN'), asy
   try {
     const { key } = req.params;
     await prisma.setting.delete({ where: { key } });
+    clearCache(`data:${key}`);
+    if (key === PRODUCTS_KEY) clearCache('products');
+    if (key === 'aos_site_settings') clearCache('delivery:');
     console.log(`[Data] Deleted ${key}`);
     res.json({ deleted: true, key });
   } catch (err: any) {
