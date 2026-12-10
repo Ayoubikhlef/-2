@@ -196,7 +196,8 @@ read-only/token calls may retry.
 - The CDN copy cannot be purged from the app. A catalog change becomes visible
   to anonymous visitors within the configured shared TTL (60-120s); admin
   reads and `?fresh=1` bypass it immediately.
-- Follow-up: the admin save endpoint still accepts a smaller whole-array
-  snapshot without confirmation. A shrink guard (reject a drop of more than a
-  few products unless explicitly confirmed) would prevent a stale tab from
-  deleting imported products again.
+- `POST /api/data/save` now rejects a suspicious products-catalog shrink
+  (more than 5 items and more than 2% of the catalog) unless the request sets
+  `confirmShrink: true`. This blocks stale admin tabs from replacing a newer
+  catalog with an older smaller snapshot while still allowing normal edits and
+  small deletions.

@@ -823,4 +823,10 @@ Measured with Playwright/Chrome, 4x CPU throttle, 300-step full-page scroll, bef
 - `package.json` and `public/sitemap.xml` (pre-existing, unrelated), `.agents/skills/`, `AGENTS.md`, `skills-lock.json`, `server/scripts/wa-*.mjs`, `server/uploads/`, `test_prod_full_flow.cjs`.
 
 ### Next step
-- Add a catalog shrink guard to `POST /api/data/save` (reject a drop of more than a few products unless the admin confirms), then refresh the admin tab and verify a normal edit still saves.
+- Deploy the shrink-guard change, then verify a normal admin product edit still saves and that a stale smaller snapshot is rejected with 409.
+
+## 2026-12-10 - Catalog shrink guard
+
+- Added `confirmShrink` to `POST /api/data/save` schema and a guard for `aos_products`: if the current catalog has >= 20 items and the incoming snapshot drops by more than 5 items and more than 2%, the API returns 409 `catalog_shrink_blocked` unless `confirmShrink: true`.
+- This blocks stale-admin-tab overwrites like the 92/18-product incidents while allowing normal edits and small deletions.
+- `server/src/routes/data.ts` typechecked (`npx tsc --noEmit`).

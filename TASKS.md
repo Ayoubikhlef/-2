@@ -1,14 +1,14 @@
 ﻿# TASKS
 
-## Scaling hardening - 2026-12-10 (completed, follow-up pending)
+## Scaling hardening - 2026-12-10 (completed)
 
 - [x] Added stale-while-revalidate caching, public CDN headers, ETag revalidation, optional `Idempotency-Key`, durable `BackgroundJob` queue, DB scheduler locks, circuit breakers/timeouts, bounded metrics with `X-Request-Id`, readiness/details/metrics endpoints, extra indexes and graceful shutdown.
 - [x] Wrapped order notifications in the queue with direct-send fallback and applied `fetchWithResilience` to Telegram, Discord, Resend, PayPal, WhatsApp, Turnstile and Chargily.
 - [x] Commit `c68bf4e`, pushed and deployed to Render; production verified: `/api/ready` 200, `/api/products` 474 with `max-age=0, s-maxage=60`, Vercel edge MISS -> HIT, `If-None-Match` 304, `/api/metrics` and `/api/health/details` 404 without a token.
 - [x] Restored 18 CSV product groups that were missing (456 -> 474), verified 0 duplicate image groups, 0 products without image, `APL-564` still deleted.
-- [ ] Add a catalog shrink guard to `POST /api/data/save` so a stale admin tab cannot replace the whole catalog with an older, smaller snapshot.
+- [x] Added a catalog shrink guard to `POST /api/data/save`: suspicious drops (>5 and >2%) return 409 unless `confirmShrink: true`.
 - [ ] Refresh the admin tab before any future catalog save; never save a tab opened before a direct DB import.
-- Exact next step: implement the shrink guard (reject a drop of more than a few products unless explicitly confirmed), then verify a normal admin edit still saves and the public catalog refreshes.
+- Exact next step: after deploy, verify a normal admin product edit still saves and that a stale smaller snapshot is rejected with 409.
 
 ## Security audit - 2026-12-01 (completed, fixes pending)
 

@@ -34,6 +34,10 @@ const PUBLIC_KEYS = new Set([
 const saveSchema = z.object({
   key: z.string().min(1).max(64),
   value: z.any(),
+  // Required only when intentionally shrinking the products catalog by a
+  // suspicious amount. Protects against stale admin tabs overwriting a newer
+  // catalog snapshot.
+  confirmShrink: z.boolean().optional(),
 });
 
 const stockAdjustSchema = z.object({
@@ -134,7 +138,7 @@ dataRouter.post('/products/stock', requireAuth, requireRole('SUPER_ADMIN', 'ADMI
 
 dataRouter.post('/save', requireAuth, requireRole('SUPER_ADMIN', 'ADMIN'), async (req: AuthRequest, res: Response) => {
   try {
-    const { key, value } = saveSchema.parse(req.body);
+    const { key, value, confirmShrink } = saveSchema.parse(req.body);
     if (!ALLOWED_KEYS.has(key)) {
       return res.status(400).json({ error: 'Unknown data key' });
     }
@@ -142,6 +146,27 @@ dataRouter.post('/save', requireAuth, requireRole('SUPER_ADMIN', 'ADMIN'), async
     if (serialized.length > 5_000_000) {
       return res.status(413).json({ error: 'Value too large (max 5MB)' });
     }
+
+    // A stale admin tab can send a whole-array catalog snapshot from before an
+    // import/cleanup. Reject suspicious shrinks unless the admin confirms.
+    if (key === PRODUCTS_KEY && Array.isArray(value) && !confirmShrink) {
+      const currentRow = await prisma.setting.findUnique({ where: { key: PRODUCTS_KEY } });
+      const currentCatalog = currentRow ? parseCatalog(currentRow.value) : null;
+      const currentCount = currentCatalog?.length ?? 0;
+      const incomingCount = value.length;
+      const shrink = currentCount - incomingCount;
+      const suspiciousShrink = currentCount >= 20 && shrink > 5 && shrink > Math.ceil(currentCount * 0.02);
+      if (suspiciousShrink) {
+        console.warn(`[Data] Rejected suspicious products shrink ${currentCount} -> ${incomingCount} (confirmShrink=false)`);
+        return res.status(409).json({
+          error: 'Refusing to replace the catalog with a much smaller snapshot. Refresh the admin catalog, then save again.',
+          code: 'catalog_shrink_blocked',
+          currentCount,
+          incomingCount,
+        });
+      }
+    }
+
     clearCache(`data:${key}`);
     clearCache(`data:all`);
     if (key === PRODUCTS_KEY) clearCache('products');
