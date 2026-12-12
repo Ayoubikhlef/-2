@@ -1434,7 +1434,6 @@ export function AiToolsPage() {
 
               <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
                 {group.tools.map((tool) => {
-                  const ToolIcon = tool.icon;
                   const isActive = tool.id === activeId;
                   const isUsed = Boolean(trials[tool.id]);
                   return (
@@ -1460,7 +1459,6 @@ export function AiToolsPage() {
                             : t({ ar: 'ابدأ الآن', fr: 'Commencer', en: 'Start now' })
                       }
                       backLabel={t({ ar: 'الأداة جاهزة', fr: 'Outil prêt', en: 'Tool ready' })}
-                      icon={<ToolIcon className="h-14 w-14 text-white" />}
                     />
                   );
                 })}

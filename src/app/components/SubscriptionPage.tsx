@@ -8,7 +8,6 @@ import {
   Clock3,
   Copy,
   CreditCard,
-  Crown,
   Globe,
   Landmark,
   Loader2,
@@ -19,7 +18,6 @@ import {
   Smartphone,
   Sparkles,
   Upload,
-  Wallet,
   X,
 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -510,7 +508,6 @@ export function SubscriptionPage() {
             })}
             actionLabel={t({ ar: 'ابدأ مجاناً', fr: 'Commencer gratuitement', en: 'Start for free' })}
             backLabel={t({ ar: 'افتح الأدوات', fr: 'Ouvrir les outils', en: 'Open the tools' })}
-            icon={<Sparkles className="h-14 w-14 text-white" />}
             onClick={() => window.location.assign('/ai-tools')}
           />
 
@@ -543,9 +540,6 @@ export function SubscriptionPage() {
                   ? t({ ar: 'تمديد الاشتراك', fr: 'Prolonger', en: 'Extend subscription' })
                   : t({ ar: 'اشترك الآن', fr: 'S’abonner', en: 'Subscribe now' })}
                 backLabel={t({ ar: 'الخطة مختارة', fr: 'Formule choisie', en: 'Plan selected' })}
-                icon={plan.popular
-                  ? <Crown className="h-14 w-14 text-white" />
-                  : <Wallet className="h-14 w-14 text-white" />}
               >
                 <div className="uv-brut-card__features">
                   <ul>

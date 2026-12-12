@@ -2,39 +2,27 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import {
   ArrowRight,
-  BarChart3,
   Bot,
-  Calculator,
   Check,
   CheckCircle2,
   ChevronDown,
   Clock3,
   FileCheck,
-  GraduationCap,
   Headphones,
-  Image,
   KeyRound,
-  Languages,
   Loader2,
   Mail,
   MapPin,
-  Megaphone,
   MessageCircle,
-  MessageSquare,
-  Mic,
-  Palette,
   Phone,
   Presentation,
   Search,
   Send,
   Server,
   ShieldCheck,
-  ShoppingCart,
   Sparkles,
   Video,
   Wallet,
-  Wifi,
-  Workflow,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { toast } from 'sonner';
@@ -53,7 +41,6 @@ import {
   QUOTE_BUDGETS,
   QUOTE_DEADLINES,
   type DigitalServiceCategory,
-  type DigitalServiceIcon,
   type LangText,
 } from '../data/digitalServices';
 import {
@@ -61,26 +48,6 @@ import {
   loadDigitalCatalogFromServer,
   type DigitalCatalog,
 } from '../utils/digitalCatalogStorage';
-
-const serviceIcons: Record<DigitalServiceIcon, LucideIcon> = {
-  store: ShoppingCart,
-  social: Megaphone,
-  hosting: Server,
-  pos: Calculator,
-  network: Wifi,
-  training: GraduationCap,
-  ai: Sparkles,
-  design: Palette,
-  content: MessageSquare,
-  photo: Image,
-  video: Video,
-  voice: Mic,
-  translation: Languages,
-  chatbot: Bot,
-  automation: Workflow,
-  presentation: Presentation,
-  analytics: BarChart3,
-};
 
 const guaranteeIcons: Record<string, LucideIcon> = {
   shield: ShieldCheck,
@@ -689,7 +656,6 @@ export function DigitalServices() {
 
           <div id="digital-services-grid" className="grid grid-cols-2 gap-5 xl:grid-cols-3">
             {visibleServices.map((service, index) => {
-              const Icon = serviceIcons[service.icon];
               return (
                 <BrutalistCard
                   key={service.id}
@@ -706,7 +672,6 @@ export function DigitalServices() {
                     </>
                   }
                   badge={service.badge ? t(service.badge) : undefined}
-                  icon={<Icon className="h-14 w-14 text-white" />}
                   onClick={() => openQuote(service.bookingValue)}
                   actionLabel={service.category === 'ai'
                     ? t({ ar: 'اطلب الآن', fr: 'Commander', en: 'Order now' })
@@ -780,7 +745,6 @@ export function DigitalServices() {
                   ? t({ ar: 'الأكثر طلباً', fr: 'Le plus demandé', en: 'Most popular' })
                   : undefined}
                 active={pkg.featured}
-                icon={<Sparkles className="h-14 w-14 text-white" />}
                 onClick={() => openQuote(pkg.bookingValue, pkg.id)}
                 actionLabel={t(pkg.cta)}
                 backLabel={t({ ar: 'الباقة مختارة', fr: 'Pack choisi', en: 'Pack selected' })}
