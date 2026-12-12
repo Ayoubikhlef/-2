@@ -520,7 +520,12 @@ export const api = {
       body: JSON.stringify({ products }),
     }),
 
-  fetchProducts: () => request<{ products: any[] }>('/products'),
+  fetchProducts: (opts: { fresh?: boolean } = {}) => {
+    // A cache-busting version keeps a just-deleted product from being served
+    // out of the CDN to the admin panel during the short stale window.
+    const query = opts.fresh ? `?fresh=1&v=${Date.now()}` : '';
+    return request<{ products: any[] }>(`/products${query}`, {}, true, 45_000);
+  },
 
   visits: {
     // POST records this browser once per day (deduped on the server) and
@@ -671,11 +676,18 @@ export const api = {
 
   data: {
     save: (key: string, value: any) =>
-      request<{ ok: boolean }>('/data/save', { method: 'POST', body: JSON.stringify({ key, value }) }),
+      // Catalogue payloads are large and Render may be waking up, so allow
+      // more than the default 20s before aborting the save.
+      request<{ ok: boolean }>('/data/save', { method: 'POST', body: JSON.stringify({ key, value }) }, true, 45_000),
     get: (key: string) =>
       request<{ value: any }>(`/data/${encodeURIComponent(key)}`),
     delete: (key: string) =>
       request<{ deleted: boolean }>(`/data/${encodeURIComponent(key)}`, { method: 'DELETE' }),
+    deleteProduct: (id: number) =>
+      request<{ deleted: boolean; id: number; remaining: number }>('/data/products/delete', {
+        method: 'POST',
+        body: JSON.stringify({ id }),
+      }, true, 45_000),
     updateProductStock: (id: number, delta: number) =>
       request<{ id: number; stock: number }>('/data/products/stock', {
         method: 'POST',

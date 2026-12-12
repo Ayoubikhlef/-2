@@ -45,6 +45,10 @@ const stockAdjustSchema = z.object({
   delta: z.number().int().min(-1_000_000).max(1_000_000),
 });
 
+const productDeleteSchema = z.object({
+  id: z.number().int().positive(),
+});
+
 function parseCatalog(value: string): any[] | null {
   try {
     const parsed = JSON.parse(value);
@@ -133,6 +137,56 @@ dataRouter.post('/products/stock', requireAuth, requireRole('SUPER_ADMIN', 'ADMI
     }
     console.error('[Data] Stock update error:', err);
     res.status(500).json({ error: 'Failed to update stock' });
+  }
+});
+
+// Delete one product atomically. The admin editor can no longer rely on a
+// whole-array snapshot: a slow catalogue read or a second admin tab could
+// re-save a copy that still contains the row. The row is locked here, so the
+// deletion wins and the next snapshot cannot bring the product back.
+dataRouter.post('/products/delete', requireAuth, requireRole('SUPER_ADMIN', 'ADMIN'), async (req: AuthRequest, res: Response) => {
+  try {
+    const { id } = productDeleteSchema.parse(req.body);
+
+    const result = await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
+      const rows = await tx.$queryRaw<Array<{ value: string }>>`
+        SELECT "value" FROM "Setting" WHERE "key" = ${PRODUCTS_KEY} FOR UPDATE
+      `;
+      const catalog = rows.length > 0 ? parseCatalog(rows[0].value) : null;
+      if (!catalog) return { deleted: false, remaining: 0 };
+
+      const next = catalog.filter((entry) => Number(entry?.id) !== id);
+      if (next.length === catalog.length) {
+        return { deleted: false, remaining: catalog.length };
+      }
+
+      await tx.setting.update({
+        where: { key: PRODUCTS_KEY },
+        data: { value: JSON.stringify(next) },
+      });
+
+      return { deleted: true, remaining: next.length };
+    }, TX_OPTIONS);
+
+    // Clear even when the row was already absent: a stale in-memory copy must
+    // not keep serving a product that is gone from the database.
+    clearCache('products');
+    clearCache(`data:${PRODUCTS_KEY}`);
+    clearCache('data:all');
+
+    if (result.deleted) {
+      console.log(`[Data] Product ${id} deleted; ${result.remaining} products remaining`);
+    } else {
+      console.log(`[Data] Product ${id} was already absent`);
+    }
+
+    res.json({ deleted: result.deleted, id, remaining: result.remaining });
+  } catch (err) {
+    if (err instanceof z.ZodError) {
+      return res.status(400).json({ error: 'Validation failed', details: err.issues });
+    }
+    console.error('[Data] Product delete error:', err);
+    res.status(500).json({ error: 'Failed to delete product' });
   }
 });
 

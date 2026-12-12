@@ -10,6 +10,11 @@ const DATA_VERSION_KEY = 'aos_data_version';
 const CURRENT_DATA_VERSION = 3;
 
 let _lastLocalWrite = 0;
+// Every local catalogue write bumps this. A server read that started before
+// the write must not replace the newer local copy when it finally resolves
+// (Render can take tens of seconds to wake up).
+let _catalogRevision = 0;
+let _pendingServerWrites = 0;
 
 function checkAndClearCorruptedData(): void {
   try {
@@ -23,7 +28,7 @@ function checkAndClearCorruptedData(): void {
 }
 
 export function isPendingLocalWrite(): boolean {
-  return Date.now() - _lastLocalWrite < 5000;
+  return _pendingServerWrites > 0 || Date.now() - _lastLocalWrite < 5000;
 }
 
 function dispatchChange() {
@@ -77,18 +82,44 @@ export function saveProducts(
 ): void {
   const { sync = true, dispatch = true } = opts;
   _lastLocalWrite = Date.now();
+  _catalogRevision += 1;
   localStorage.setItem(STORAGE_KEY_LOCAL, JSON.stringify(products));
   if (dispatch) dispatchChange();
-  if (sync) syncToServer(SERVER_KEY, products);
+  if (sync) {
+    _pendingServerWrites += 1;
+    void syncToServer(SERVER_KEY, products).finally(() => {
+      _pendingServerWrites = Math.max(0, _pendingServerWrites - 1);
+    });
+  }
 }
 
-export function addProduct(product: Omit<Product, 'id'>): Product {
+/**
+ * Save locally, then wait for the server. If the server refuses the write we
+ * restore the previous catalogue and report failure, so the admin never sees
+ * a "saved" confirmation for a change that will disappear on the next pull.
+ */
+async function saveProductsAndSync(next: Product[], previous: Product[]): Promise<boolean> {
+  saveProducts(next, { sync: false });
+  _pendingServerWrites += 1;
+  let ok = false;
+  try {
+    ok = await syncToServer(SERVER_KEY, next);
+  } finally {
+    _pendingServerWrites = Math.max(0, _pendingServerWrites - 1);
+  }
+  if (!ok) {
+    saveProducts(previous, { sync: false });
+  }
+  return ok;
+}
+
+export async function addProduct(product: Omit<Product, 'id'>): Promise<Product | null> {
   const products = getStoredProducts([]);
   const maxId = products.reduce((max, p) => Math.max(max, p.id), 0);
   const newProduct: Product = { ...product, id: maxId + 1 };
-  products.push(newProduct);
-  saveProducts(products);
-  return newProduct;
+  const next = [...products, newProduct];
+  const saved = await saveProductsAndSync(next, products);
+  return saved ? newProduct : null;
 }
 
 export function updateProduct(
@@ -99,38 +130,73 @@ export function updateProduct(
   const products = getStoredProducts([]);
   const idx = products.findIndex((p) => p.id === id);
   if (idx === -1) return false;
-  products[idx] = { ...products[idx], ...updates };
-  saveProducts(products, opts);
+  const next = products.slice();
+  next[idx] = { ...next[idx], ...updates };
+  saveProducts(next, opts);
   return true;
 }
 
-export function deleteProduct(id: number): boolean {
+/** Edit a product and wait for the server, rolling back if the save fails. */
+export async function updateProductAndSync(id: number, updates: Partial<Product>): Promise<boolean> {
   const products = getStoredProducts([]);
-  const filtered = products.filter((p) => p.id !== id);
-  if (filtered.length === products.length) return false;
-  saveProducts(filtered);
-  return true;
+  const idx = products.findIndex((p) => p.id === id);
+  if (idx === -1) return false;
+  const next = products.slice();
+  next[idx] = { ...next[idx], ...updates };
+  return saveProductsAndSync(next, products);
 }
 
-export function copyProduct(id: number): Product | null {
+export type DeleteProductResult = {
+  ok: boolean;
+  status?: number;
+  error?: string;
+};
+
+/**
+ * Delete from the server first, then locally. The old flow deleted locally and
+ * fired a background save; a slow/cold API or a failed request meant the
+ * product came back on the next sync while the UI had already said "deleted".
+ */
+export async function deleteProduct(id: number): Promise<DeleteProductResult> {
+  const products = getStoredProducts([]);
+  if (!products.some((p) => p.id === id)) {
+    return { ok: false, error: 'not_found' };
+  }
+
+  try {
+    await api.data.deleteProduct(id);
+  } catch (err: any) {
+    return { ok: false, status: err?.status, error: err?.message || 'delete_failed' };
+  }
+
+  try {
+    saveProducts(products.filter((p) => p.id !== id), { sync: false });
+  } catch {
+    // The server row is already gone; report success even if localStorage is
+    // unavailable (private mode / quota) so the UI does not claim otherwise.
+  }
+  return { ok: true };
+}
+
+export async function copyProduct(id: number): Promise<Product | null> {
   const products = getStoredProducts([]);
   const source = products.find((p) => p.id === id);
   if (!source) return null;
   const maxId = products.reduce((max, p) => Math.max(max, p.id), 0);
   const { id: _, ...rest } = source;
   const newProduct: Product = { ...rest, id: maxId + 1 };
-  products.push(newProduct);
-  saveProducts(products);
-  return newProduct;
+  const next = [...products, newProduct];
+  const saved = await saveProductsAndSync(next, products);
+  return saved ? newProduct : null;
 }
 
-export function toggleProductVisibility(id: number): boolean {
+export async function toggleProductVisibility(id: number): Promise<boolean> {
   const products = getStoredProducts([]);
   const idx = products.findIndex((p) => p.id === id);
   if (idx === -1) return false;
-  products[idx] = { ...products[idx], hidden: !products[idx].hidden };
-  saveProducts(products);
-  return true;
+  const next = products.slice();
+  next[idx] = { ...next[idx], hidden: !next[idx].hidden };
+  return saveProductsAndSync(next, products);
 }
 
 export function getProductBySku(sku: string): Product | undefined {
@@ -145,15 +211,22 @@ export function getProductsOnSale(products: Product[]): Product[] {
   );
 }
 
-export async function loadProductsFromServer(defaults: Product[]): Promise<Product[]> {
+export async function loadProductsFromServer(
+  defaults: Product[],
+  opts: { fresh?: boolean } = {}
+): Promise<Product[]> {
   if (isPendingLocalWrite()) return getStoredProducts(defaults);
+  const revisionAtStart = _catalogRevision;
   try {
-    const result = await api.fetchProducts();
+    const result = await api.fetchProducts({ fresh: opts.fresh });
     if (result.products && result.products.length > 0) {
-      if (!isPendingLocalWrite()) {
-        localStorage.setItem(STORAGE_KEY_LOCAL, JSON.stringify(result.products));
-        localStorage.setItem(INIT_KEY, 'true');
+      // A local delete/edit happened while this request was in flight: the
+      // server response is already outdated.
+      if (_catalogRevision !== revisionAtStart || isPendingLocalWrite()) {
+        return getStoredProducts(defaults);
       }
+      localStorage.setItem(STORAGE_KEY_LOCAL, JSON.stringify(result.products));
+      localStorage.setItem(INIT_KEY, 'true');
       return result.products.map(normalizeProduct) as Product[];
     }
   } catch {
@@ -163,8 +236,13 @@ export async function loadProductsFromServer(defaults: Product[]): Promise<Produ
 }
 
 /** The server copy is what visitors actually see — treat it as the truth. */
-export async function pullProductsFromServer(defaults: Product[]): Promise<Product[]> {
-  const products = await loadProductsFromServer(defaults);
+export async function pullProductsFromServer(
+  defaults: Product[],
+  opts: { fresh?: boolean } = {}
+): Promise<Product[]> {
+  // Admin pulls bypass the CDN by default so a fresh delete/edit is visible
+  // immediately instead of after the shared-cache window.
+  const products = await loadProductsFromServer(defaults, { fresh: opts.fresh ?? true });
   dispatchChange();
   return products;
 }

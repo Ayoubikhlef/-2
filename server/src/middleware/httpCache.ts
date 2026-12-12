@@ -76,6 +76,9 @@ export function setPublicApiCache(
   res.setHeader('CDN-Cache-Control', shared);
   res.setHeader('Vercel-CDN-Cache-Control', shared);
   res.setHeader('Surrogate-Control', `max-age=${edge}, stale-while-revalidate=${swr}`);
-  appendVary(res, 'Origin, Accept-Encoding');
+  // Keep authenticated admin reads out of the anonymous CDN entry. Without
+  // this, a shared cache can return a stale public catalogue to the admin
+  // panel right after a delete or edit.
+  appendVary(res, 'Origin, Accept-Encoding, Authorization');
   return true;
 }

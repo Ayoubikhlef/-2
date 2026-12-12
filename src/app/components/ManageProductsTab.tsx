@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
-import { addProduct, updateProduct, deleteProduct, copyProduct, toggleProductVisibility, pullProductsFromServer } from '../utils/productStorage';
+import { addProduct, updateProduct, updateProductAndSync, deleteProduct, copyProduct, toggleProductVisibility, pullProductsFromServer } from '../utils/productStorage';
 import { api } from '../utils/api';
 import { getAllCategories, getBuiltInCategories, getCustomCategories, addCustomCategory, removeCustomCategory, type CustomCategory } from '../utils/categoryStorage';
 import { normalizeImageUrl, isImageUrl } from '../utils/imageUrl';
 import { products as defaultProducts, type Product, type ProductSpec } from '../data/products';
-import { Plus, Minus, Edit3, Trash2, Save, X, Tag, Copy, Eye, EyeOff } from 'lucide-react';
+import { Plus, Minus, Edit3, Trash2, Save, X, Tag, Copy, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 
 const builtIn = getBuiltInCategories();
@@ -44,6 +44,8 @@ export function ManageProductsTab({ products, onUpdate }: { products: Product[];
   const [showForm, setShowForm] = useState(false);
   const [specs, setSpecs] = useState<ProductSpec[]>([]);
   const [imageBroken, setImageBroken] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [deletingId, setDeletingId] = useState<number | null>(null);
 
   const handleEdit = (product: Product) => {
     setEditing(product);
@@ -59,24 +61,56 @@ export function ManageProductsTab({ products, onUpdate }: { products: Product[];
     setShowForm(true);
   };
 
-  const handleDelete = (id: number) => {
-    if (confirm(t({ ar: 'هل أنت متأكد من حذف هذا المنتج؟', fr: 'Êtes-vous sûr de vouloir supprimer ce produit?', en: 'Are you sure you want to delete this product?' }))) {
-      deleteProduct(id);
-      onUpdate();
-      toast.success(t({ ar: 'تم حذف المنتج', fr: 'Produit supprimé', en: 'Product deleted' }));
+  const deleteErrorMessage = (result: { status?: number; error?: string }) => {
+    if (result.error === 'not_found') {
+      return t({ ar: 'هذا المنتج لم يعد موجودًا في القائمة', fr: 'Ce produit n’existe plus dans la liste', en: 'This product is no longer in the list' });
     }
+    if (result.status === 401 || result.status === 403) {
+      return t({ ar: 'انتهت جلسة الدخول. أعد تسجيل الدخول ثم حاول مجددًا', fr: 'Session expirée. Reconnectez-vous puis réessayez', en: 'Session expired. Sign in again and retry' });
+    }
+    return t({ ar: 'تعذّر حذف المنتج من الخادم، لذلك لم يتم حذفه. تحقّق من الاتصال وأعد المحاولة', fr: 'Le serveur n’a pas supprimé le produit. Vérifiez la connexion et réessayez', en: 'The server did not delete the product. Check your connection and retry' });
   };
 
-  const handleCopy = (id: number) => {
-    copyProduct(id);
+  const handleDelete = async (id: number) => {
+    if (deletingId !== null) return;
+    if (!confirm(t({ ar: 'هل أنت متأكد من حذف هذا المنتج؟', fr: 'Êtes-vous sûr de vouloir supprimer ce produit?', en: 'Are you sure you want to delete this product?' }))) {
+      return;
+    }
+    setDeletingId(id);
+    const result = await deleteProduct(id);
+    setDeletingId(null);
+    if (!result.ok) {
+      toast.error(deleteErrorMessage(result));
+      return;
+    }
+    onUpdate();
+    toast.success(t({ ar: 'تم حذف المنتج', fr: 'Produit supprimé', en: 'Product deleted' }));
+  };
+
+  const handleCopy = async (id: number) => {
+    if (saving) return;
+    setSaving(true);
+    const copy = await copyProduct(id);
+    setSaving(false);
+    if (!copy) {
+      toast.error(t({ ar: 'تعذّر نسخ المنتج. تحقّق من الاتصال وأعد المحاولة', fr: 'Impossible de dupliquer le produit. Vérifiez la connexion', en: 'Could not duplicate the product. Check your connection and retry' }));
+      return;
+    }
     onUpdate();
     toast.success(t({ ar: 'تم نسخ المنتج', fr: 'Produit dupliqué', en: 'Product duplicated' }));
   };
 
   /** Hide/show one product from the main store; the change syncs to visitors. */
-  const handleVisibility = (product: Product) => {
+  const handleVisibility = async (product: Product) => {
+    if (saving) return;
     const next = !product.hidden;
-    toggleProductVisibility(product.id);
+    setSaving(true);
+    const ok = await toggleProductVisibility(product.id);
+    setSaving(false);
+    if (!ok) {
+      toast.error(t({ ar: 'تعذّر تحديث ظهور المنتج. تحقّق من الاتصال وأعد المحاولة', fr: 'Impossible de modifier la visibilité. Vérifiez la connexion', en: 'Could not change product visibility. Check your connection and retry' }));
+      return;
+    }
     onUpdate();
     toast.success(
       next
@@ -122,7 +156,7 @@ export function ManageProductsTab({ products, onUpdate }: { products: Product[];
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!editing) return;
+    if (!editing || saving) return;
     if (!editing.nameAr || !editing.nameFr || !editing.nameEn || !editing.price) {
       toast.error(t({ ar: 'الرجاء ملء الحقول المطلوبة', fr: 'Veuillez remplir les champs obligatoires', en: 'Please fill required fields' }));
       return;
@@ -174,17 +208,30 @@ export function ManageProductsTab({ products, onUpdate }: { products: Product[];
       relatedIds: editing.relatedIds || [],
     };
 
-    if (existing) {
-      updateProduct(existing.id, productData);
-      toast.success(t({ ar: 'تم تحديث المنتج', fr: 'Produit mis à jour', en: 'Product updated' }));
-      if (desiredStock !== originalStock) {
-        await pushStockDelta(existing.id, desiredStock - originalStock);
+    setSaving(true);
+    try {
+      if (existing) {
+        const ok = await updateProductAndSync(existing.id, productData);
+        if (!ok) {
+          toast.error(t({ ar: 'تعذّر حفظ التعديلات على الخادم، لذلك لم يتم حفظها. تحقّق من الاتصال وأعد المحاولة', fr: 'Le serveur n’a pas enregistré les modifications. Vérifiez la connexion et réessayez', en: 'The server did not save the changes. Check your connection and retry' }));
+          return;
+        }
+        toast.success(t({ ar: 'تم تحديث المنتج', fr: 'Produit mis à jour', en: 'Product updated' }));
+        if (desiredStock !== originalStock) {
+          await pushStockDelta(existing.id, desiredStock - originalStock);
+        }
+      } else {
+        const created = await addProduct(productData);
+        if (!created) {
+          toast.error(t({ ar: 'تعذّر إضافة المنتج على الخادم، لذلك لم يتم حفظه. تحقّق من الاتصال وأعد المحاولة', fr: 'Le serveur n’a pas ajouté le produit. Vérifiez la connexion et réessayez', en: 'The server did not add the product. Check your connection and retry' }));
+          return;
+        }
+        toast.success(t({ ar: 'تم إضافة المنتج', fr: 'Produit ajouté', en: 'Product added' }));
       }
-    } else {
-      addProduct(productData);
-      toast.success(t({ ar: 'تم إضافة المنتج', fr: 'Produit ajouté', en: 'Product added' }));
+      onUpdate();
+    } finally {
+      setSaving(false);
     }
-    onUpdate();
   };
 
   const addSpec = () => {
@@ -456,12 +503,14 @@ export function ManageProductsTab({ products, onUpdate }: { products: Product[];
             className="px-6 py-3 rounded-xl border border-white/10 text-white/70 hover:bg-slate-800 transition-all text-sm font-semibold">
             {t({ ar: 'إلغاء', fr: 'Annuler', en: 'Cancel' })}
           </button>
-          <button type="submit"
-            className="inline-flex items-center gap-2 rounded-xl bg-primary text-slate-950 px-6 py-3 text-sm font-bold hover:bg-primary/90 transition-all">
-            <Save className="w-4 h-4" />
-            {editing?.id
-              ? t({ ar: 'حفظ التعديلات', fr: 'Enregistrer', en: 'Save Changes' })
-              : t({ ar: 'إضافة المنتج', fr: 'Ajouter', en: 'Add Product' })}
+          <button type="submit" disabled={saving}
+            className="inline-flex items-center gap-2 rounded-xl bg-primary text-slate-950 px-6 py-3 text-sm font-bold hover:bg-primary/90 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+            {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+            {saving
+              ? t({ ar: 'جارٍ الحفظ...', fr: 'Enregistrement...', en: 'Saving...' })
+              : editing?.id
+                ? t({ ar: 'حفظ التعديلات', fr: 'Enregistrer', en: 'Save Changes' })
+                : t({ ar: 'إضافة المنتج', fr: 'Ajouter', en: 'Add Product' })}
           </button>
         </div>
       </form>
@@ -571,9 +620,13 @@ export function ManageProductsTab({ products, onUpdate }: { products: Product[];
                 className="p-2 sm:p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 transition-all border border-white/10">
                 <Edit3 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </button>
-              <button onClick={() => handleDelete(product.id)}
-                className="p-2 sm:p-2.5 rounded-xl bg-red-500/20 text-red-400 hover:bg-red-500/30 transition-all border border-red-500/20">
-                <Trash2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <button type="button" onClick={() => void handleDelete(product.id)} disabled={deletingId !== null}
+                title={t({ ar: 'حذف المنتج', fr: 'Supprimer le produit', en: 'Delete product' })}
+                aria-label={t({ ar: 'حذف المنتج', fr: 'Supprimer le produit', en: 'Delete product' })}
+                className="p-2 sm:p-2.5 rounded-xl bg-red-500/20 text-red-400 hover:bg-red-500/30 transition-all border border-red-500/20 disabled:opacity-50 disabled:cursor-not-allowed">
+                {deletingId === product.id
+                  ? <Loader2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-spin" />
+                  : <Trash2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
               </button>
             </div>
           </div>
