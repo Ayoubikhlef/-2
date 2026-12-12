@@ -847,3 +847,15 @@ Measured with Playwright/Chrome, 4x CPU throttle, 300-step full-page scroll, bef
 - `GET /api/products` returns 456 products with `Cache-Control: public, max-age=0, s-maxage=60, stale-while-revalidate=300` and `Vary: Origin, Accept-Encoding, Authorization`. A `?fresh=1` request is `no-store`.
 - Current production catalogue at the time of the fix: 456 products, down from 474. The 18-product drop happened before this fix; it is not reverted by this change.
 - Pending: with an admin session, delete one product, reload, run a catalogue refresh, and confirm it stays gone. The route itself is deployed and rejects unauthenticated requests correctly.
+
+## 2026-12-12 - Full package cards, card icon panel removed
+
+- Reported: after choosing a package in the site factory, the card looked cut (features list and part of the action bar were hidden), and a white hexagonal drawing was shown at the top of every brutalist card.
+- Root cause: `BrutalistCard` reserved 150px (100px on mobile) for the decorative icon panel. The factory package cards kept the default 340px height, leaving only 180px for title, price, description, four features and the button. The features list collapsed to 0px and the button was clipped.
+- Removed the icon/media panel from `BrutalistCard` front and back, deleted the default hexagonal SVG and the `icon` prop, and removed the now-unused icon imports from `SubscriptionPage`, `AiToolsPage` and `DigitalServices`.
+- Card content now fills 100% of the card height. The action button is pinned to the bottom with `margin-top: auto`; the description no longer grows and pushes the features down.
+- The mobile feature list no longer caps at 64px, so all package features are visible on phones.
+- Verified with Playwright at 390x844 and 1280/1440 wide, in both dark and light themes: factory step 4 content `scrollHeight == clientHeight`, features fully visible, selected state updates the summary and the button label, subscription and digital-service cards render fully.
+- Root `npx vite build` passed; `npx tsc --noEmit` still reports only the pre-existing `src/lib/capture-error.ts` errors.
+- Commit `dc791d4` (`fix(ui): show full package cards and drop the card icon panel`), pushed to `origin/main`.
+- Note: the mobile/tablet product-order page redesign from the earlier request is still not started.

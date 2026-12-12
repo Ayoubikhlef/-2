@@ -1,5 +1,16 @@
 # TASKS
 
+## Package cards + card icon cleanup - 2026-12-12
+
+- [x] Removed the white icon/media panel from `BrutalistCard` (front and back) and deleted the default hexagon SVG.
+- [x] Removed the `icon` prop and updated `SubscriptionPage`, `AiToolsPage` and `DigitalServices` call sites/imports.
+- [x] Card content fills the card; the action button is pinned to the bottom; features no longer collapse.
+- [x] Mobile feature list no longer capped at 64px, so the full package card is visible on phones.
+- [x] Verified factory step 4, subscription and digital-service cards at mobile and desktop widths in light and dark themes.
+- [x] Root Vite build passed; commit `dc791d4` pushed.
+- [ ] Verify the live Vercel deployment serves the new CSS/JS and the factory package step shows complete cards.
+- Exact next step: open `/create-website`, complete steps 1-3, and confirm step 4 shows every feature and the "اختر الباقة" button without clipping.
+
 ## Product deletion fix - 2026-12-12
 
 - [x] Added atomic `POST /api/data/products/delete` with auth, row lock and cache invalidation.
