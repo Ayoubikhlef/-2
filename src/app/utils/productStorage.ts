@@ -7,14 +7,33 @@ const STORAGE_KEY_LOCAL = 'aos_products';
 const INIT_KEY = 'aos_products_initialized';
 const SERVER_KEY = 'aos_products';
 const DATA_VERSION_KEY = 'aos_data_version';
+const REVISION_KEY = 'aos_products_revision';
 const CURRENT_DATA_VERSION = 3;
 
 let _lastLocalWrite = 0;
 // Every local catalogue write bumps this. A server read that started before
 // the write must not replace the newer local copy when it finally resolves
-// (Render can take tens of seconds to wake up).
+// (Render can take tens of seconds to wake up). The counter is mirrored in
+// localStorage so a race between two admin tabs is detected too.
 let _catalogRevision = 0;
 let _pendingServerWrites = 0;
+
+function readCatalogRevision(): number {
+  try {
+    const stored = Number(localStorage.getItem(REVISION_KEY));
+    if (Number.isFinite(stored) && stored > _catalogRevision) {
+      _catalogRevision = stored;
+    }
+  } catch {}
+  return _catalogRevision;
+}
+
+function bumpCatalogRevision(): void {
+  _catalogRevision = readCatalogRevision() + 1;
+  try {
+    localStorage.setItem(REVISION_KEY, String(_catalogRevision));
+  } catch {}
+}
 
 function checkAndClearCorruptedData(): void {
   try {
@@ -82,7 +101,7 @@ export function saveProducts(
 ): void {
   const { sync = true, dispatch = true } = opts;
   _lastLocalWrite = Date.now();
-  _catalogRevision += 1;
+  bumpCatalogRevision();
   localStorage.setItem(STORAGE_KEY_LOCAL, JSON.stringify(products));
   if (dispatch) dispatchChange();
   if (sync) {
@@ -216,13 +235,13 @@ export async function loadProductsFromServer(
   opts: { fresh?: boolean } = {}
 ): Promise<Product[]> {
   if (isPendingLocalWrite()) return getStoredProducts(defaults);
-  const revisionAtStart = _catalogRevision;
+  const revisionAtStart = readCatalogRevision();
   try {
     const result = await api.fetchProducts({ fresh: opts.fresh });
     if (result.products && result.products.length > 0) {
       // A local delete/edit happened while this request was in flight: the
       // server response is already outdated.
-      if (_catalogRevision !== revisionAtStart || isPendingLocalWrite()) {
+      if (readCatalogRevision() !== revisionAtStart || isPendingLocalWrite()) {
         return getStoredProducts(defaults);
       }
       localStorage.setItem(STORAGE_KEY_LOCAL, JSON.stringify(result.products));
