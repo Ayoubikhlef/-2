@@ -1,4 +1,16 @@
-﻿# TASKS
+# TASKS
+
+## Product deletion fix - 2026-12-12
+
+- [x] Added atomic `POST /api/data/products/delete` with auth, row lock and cache invalidation.
+- [x] Made admin deletion wait for the server, show a spinner, and keep the product when the request fails.
+- [x] Added catalogue revision tracking (mirrored in localStorage) so a slow server pull or another admin tab cannot restore a just-deleted product.
+- [x] Admin add/edit/copy/visibility now wait for the server and roll back on failure; saves use a 45s timeout for Render cold starts.
+- [x] Admin pulls bypass the CDN, and public cache responses vary on `Authorization`.
+- [x] Server build and root Vite build passed; commit `d4583f9` pushed.
+- [x] Verified Render exposes the new delete route (`401` without a token, not `404`) and the Vercel bundle/chunk contain the new code.
+- [ ] With an admin session, delete a product, reload, run a catalogue refresh, and confirm it stays deleted.
+- Exact next step: after Render finishes deploying, open the admin products tab, delete one test product, refresh the page and the catalogue, then confirm the product is still gone.
 
 ## Scaling hardening - 2026-12-10 (completed)
 

@@ -830,3 +830,20 @@ Measured with Playwright/Chrome, 4x CPU throttle, 300-step full-page scroll, bef
 - Added `confirmShrink` to `POST /api/data/save` schema and a guard for `aos_products`: if the current catalog has >= 20 items and the incoming snapshot drops by more than 5 items and more than 2%, the API returns 409 `catalog_shrink_blocked` unless `confirmShrink: true`.
 - This blocks stale-admin-tab overwrites like the 92/18-product incidents while allowing normal edits and small deletions.
 - `server/src/routes/data.ts` typechecked (`npx tsc --noEmit`).
+
+## 2026-12-12 - Durable product deletion
+
+- Reported bug: deleting a product in the admin panel appeared to work, then the product returned after a reload/sync.
+- Root cause: `deleteProduct()` removed the row from localStorage and fired a background `POST /api/data/save` without waiting. If Render was cold, the request timed out or failed, the toast still said success, and the next catalogue pull restored the server copy. A slow pull could also resolve after the local delete and overwrite localStorage with the old list.
+- Added `POST /api/data/products/delete` (auth + role protected). It locks the `aos_products` setting row in a transaction, removes the one id, clears the product/data caches and returns `{ deleted, id, remaining }`. Deleting an already-absent id is idempotent.
+- `deleteProduct()` now calls the server first and only removes the local row after the server confirms. Failures show a real error and keep the product. The delete button has a spinner and is disabled while the request runs.
+- Added a catalogue revision counter to `productStorage`: a server read that started before a local delete/edit cannot overwrite the newer local catalogue when it resolves. `isPendingLocalWrite()` now also stays true while a catalogue write is in flight, not just for 5 seconds.
+- Follow-up commit `cc5799d` mirrors the revision counter in localStorage (`aos_products_revision`), so a pull in one tab can detect a delete/edit made in another tab before overwriting the shared catalogue.
+- Admin add/edit/copy/visibility now wait for the server and roll back the local catalogue on failure. Saves use a 45s timeout because Render Free can take tens of seconds to wake.
+- Admin pulls use `/api/products?fresh=1&v=<ts>` so the CDN cannot return a pre-delete catalogue. Public cache responses now include `Vary: Authorization`, keeping authenticated admin reads out of the anonymous CDN entry.
+- Validation: `server npm run build` passed; root `npx vite build` passed; root `npx tsc --noEmit` still reports only the pre-existing `src/lib/capture-error.ts` (`@sentry/nextjs`, `process`) errors.
+- Commits `d4583f9` (`fix(products): make admin deletion durable and ignore stale pulls`) and `cc5799d` (`fix(products): detect cross-tab catalog changes before pulls`), pushed to `origin/main`. Vercel served the first bundle: `/assets/index-8zmGZsZe.js` contains `products/delete`, and the lazy `ManageProductsTab-ByE-KhWM.js` chunk contains the new delete/save error strings.
+- Render deployment verified: `POST /api/data/products/delete` now returns `401 {"error":"No token provided"}` instead of 404.
+- `GET /api/products` returns 456 products with `Cache-Control: public, max-age=0, s-maxage=60, stale-while-revalidate=300` and `Vary: Origin, Accept-Encoding, Authorization`. A `?fresh=1` request is `no-store`.
+- Current production catalogue at the time of the fix: 456 products, down from 474. The 18-product drop happened before this fix; it is not reverted by this change.
+- Pending: with an admin session, delete one product, reload, run a catalogue refresh, and confirm it stays gone. The route itself is deployed and rejects unauthenticated requests correctly.
