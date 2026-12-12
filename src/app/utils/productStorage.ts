@@ -189,7 +189,9 @@ export async function deleteProduct(id: number): Promise<DeleteProductResult> {
   }
 
   try {
-    saveProducts(products.filter((p) => p.id !== id), { sync: false });
+    // Re-read after the server round trip so another tab's add/edit is kept.
+    const latest = getStoredProducts(products);
+    saveProducts(latest.filter((p) => p.id !== id), { sync: false });
   } catch {
     // The server row is already gone; report success even if localStorage is
     // unavailable (private mode / quota) so the UI does not claim otherwise.
