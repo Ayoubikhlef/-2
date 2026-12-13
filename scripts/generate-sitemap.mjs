@@ -158,7 +158,7 @@ async function main() {
       const normalizedImages = [product.image, ...(product.images || [])]
         .filter(Boolean)
         .map((image) => ({
-          loc: normalizeImageUrl(image, product.nameEn || product.nameFr || product.nameAr),
+          loc: absoluteUrl(normalizeImageUrl(image, product.nameEn || product.nameFr || product.nameAr)),
           title: product.nameAr || product.nameFr || product.nameEn,
         }));
       return urlEntry(

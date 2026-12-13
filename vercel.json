@@ -12,7 +12,7 @@
     },
     {
       "source": "/create-website",
-      "destination": "/index.html"
+      "destination": "/create-website/index.html"
     },
     {
       "source": "/login",
