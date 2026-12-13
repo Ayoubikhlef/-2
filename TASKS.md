@@ -1,5 +1,17 @@
 # TASKS
 
+## Google Search Console + SEO - 2026-12-13
+
+- [x] Confirmed the `sc-domain:aos-tech.store` property exists and is verified via the HTML meta tag.
+- [x] Diagnosed the sitemap's 9 "Invalid URL" errors: relative `<image:loc>` values; fixed `scripts/generate-sitemap.mjs` to absolutize them.
+- [x] Resubmitted the sitemap: Google re-read it the same day and reports **Success**, 459 pages, 0 errors.
+- [x] Gave `/create-website` its own prerendered shell (canonical, title, description, OG/Twitter, no-JS fallback) and updated the Vercel rewrite; verified on production.
+- [x] Confirmed indexed: `/`, `/create-website`, `/ai-tools`, `/subscription`, `/security-checklist` and 2 product pages.
+- [x] Requested indexing for `/`, `/premium-services` and `/ai-tools/calculator`.
+- [ ] Request indexing for a few high-value product pages over the next days and recheck the Pages report once it refreshes.
+- [ ] Optional: allow `static.cloudflareinsights.com` in the CSP so the Cloudflare Web Analytics beacon is not blocked.
+- Exact next step: resume the mobile/tablet product-order page redesign.
+
 ## Maintenance page - 2026-12-13
 
 - [x] Rebuilt the light maintenance page from the Nicepage reference with Lato/Roboto/Montserrat/Open Sans and English copy with Arabic underneath.
