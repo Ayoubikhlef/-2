@@ -1,5 +1,15 @@
 # TASKS
 
+## Maintenance page - 2026-12-13
+
+- [x] Rebuilt the light maintenance page from the Nicepage reference with Lato/Roboto/Montserrat/Open Sans and English copy with Arabic underneath.
+- [x] Kept an original SVG illustration in the reference style and wired the newsletter form.
+- [x] Verified 1440/390/360, `npx vite build` passed, commit `388d962` pushed and the production bundle/page rendered with maintenance mocked on.
+- [ ] If requested, enable maintenance mode briefly from the admin panel to confirm the live page, then disable it.
+- [ ] Resume the mobile/tablet product-order page redesign using the four reference screenshots on the Desktop.
+- [ ] Ask whether to restore the 17 missing products (IDs `742-757`, `759`).
+- Exact next step: start the mobile/tablet product-order page redesign (fixed purchase bar and order page), then ask about the missing products.
+
 ## Package cards + card icon cleanup - 2026-12-12
 
 - [x] Removed the white icon/media panel from `BrutalistCard` (front and back) and deleted the default hexagon SVG.

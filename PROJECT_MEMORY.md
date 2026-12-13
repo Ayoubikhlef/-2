@@ -859,3 +859,17 @@ Measured with Playwright/Chrome, 4x CPU throttle, 300-step full-page scroll, bef
 - Root `npx vite build` passed; `npx tsc --noEmit` still reports only the pre-existing `src/lib/capture-error.ts` errors.
 - Commit `dc791d4` (`fix(ui): show full package cards and drop the card icon panel`), pushed to `origin/main`.
 - Note: the mobile/tablet product-order page redesign from the earlier request is still not started.
+
+## 2026-12-13 - Maintenance page rebuilt from the Nicepage reference
+
+- Replaced the old dark maintenance screen with `MaintenancePage` (`src/app/components/MaintenancePage.tsx` plus `MaintenancePage.css`), rendered only when `isMaintenanceMode()` is true and outside `#hqpanel`.
+- Matched the reference measurements: 80px header, 521x474 illustration slot, Lato 700 72px/2px headline, Roboto 400 italic 20px/2px description, Montserrat 30px notify line, 564px form (356px `#e5e5e5` input, 197px `#f1c50e` button) and the dark `#333` footer.
+- Every line is English with the Arabic translation underneath. The illustration is an original flat SVG in the same construction style (two workers, barrier, cones), not the Freepik asset.
+- The notify form posts to the existing `/newsletter` endpoint, keeps native email validation and shows bilingual success/error messages.
+- Added a font-inheritance reset inside `.mt-page`: the site-wide Tailwind `* { font-family }` rule was overriding Lato/Roboto/Montserrat/Open Sans on nested spans.
+- Removed an invalid `import './styles/tailwind.css'` from `App.tsx` that was present only in the working tree; `src/styles/index.css` already imports Tailwind and the bad path broke the dev server and build.
+- Verified with Playwright at 1440x900, 390x844 and 360x800: no horizontal overflow, all reference fonts load, the form success path works, and the form stacks below 380px.
+- `npx vite build` passed; `npx tsc --noEmit` still reports only the pre-existing `src/lib/capture-error.ts` errors.
+- Committed `388d962` (`feat(maintenance): rebuild the under-construction page in light theme`) and pushed to `origin/main`. Vercel serves `assets/index-Xb3MEDAw.js` and `assets/index-BEC6eeLu.css`; a production Playwright run with a mocked maintenance flag rendered the page correctly at 1440 and 390. Real production maintenance is still disabled (`/api/maintenance` returns `enabled:false`), so the public site is unchanged until switched on.
+- The working tree still contains unrelated uncommitted changes (`Header.tsx`, `Hero.tsx`, `styles/tailwind.css`, public pages, `package.json`); leave them untouched.
+- Next step: resume the mobile/tablet product-order page redesign, and ask before restoring the 17 missing products (IDs `742-757`, `759`).
