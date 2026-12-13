@@ -1,0 +1,551 @@
+/*
+ * Maintenance page - reference-locked to Nicepage "Maintenance block 307627".
+ * White canvas, 80px header, centred flat illustration, Lato 72px headline,
+ * Roboto italic description, Montserrat notify line, 564px form with the
+ * #f1c50e button and the #333 footer. Arabic translations sit under every
+ * English line as requested; the illustration is an original SVG.
+ */
+
+.mt-page {
+  --mt-ink: #111111;
+  --mt-yellow: #f1c50e;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  color: var(--mt-ink);
+  font-family: 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.mt-page *,
+.mt-page *::before,
+.mt-page *::after {
+  box-sizing: border-box;
+  /* The site-wide Tailwind base sets the font on every element; without this
+     reset the English spans would fall back to SF Pro instead of Lato/Roboto. */
+  font-family: inherit;
+}
+
+/* Header ---------------------------------------------------------------- */
+
+.mt-header {
+  flex: 0 0 auto;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  padding: 12px clamp(20px, 5.5vw, 71px);
+  background: #ffffff;
+}
+
+.mt-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--mt-ink);
+  text-decoration: none;
+}
+
+.mt-logo img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.mt-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.mt-logo-aos {
+  font-family: 'Lato', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.mt-logo-rest {
+  margin-top: 5px;
+  font-size: 0.6875rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #8a8a8a;
+}
+
+/* Main ------------------------------------------------------------------ */
+
+.mt-main {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 43px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.mt-illustration {
+  width: 521px;
+  max-width: 100%;
+  height: 474px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mt-illustration-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mt-title {
+  width: 100%;
+  max-width: 922px;
+  margin: 20px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Lato', sans-serif;
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 2px;
+  color: var(--mt-ink);
+}
+
+.mt-title .mt-ar {
+  margin-top: 2px;
+  font-family: 'Tajawal', 'Noto Sans Arabic', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.mt-subtitle {
+  width: 630px;
+  max-width: 100%;
+  margin: 10px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Roboto', sans-serif;
+  font-size: 1.25rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 2px;
+  color: var(--mt-ink);
+}
+
+.mt-subtitle .mt-ar {
+  margin-top: 6px;
+  font-family: 'Tajawal', 'Noto Sans Arabic', sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  line-height: 1.8;
+  letter-spacing: 0;
+  color: #4a4a4a;
+}
+
+.mt-notify-title {
+  width: 467px;
+  max-width: 100%;
+  margin: 32px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.875rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: normal;
+  color: var(--mt-ink);
+}
+
+.mt-notify-title .mt-ar {
+  margin-top: 3px;
+  font-family: 'Tajawal', 'Noto Sans Arabic', sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #444444;
+}
+
+/* Form ------------------------------------------------------------------ */
+
+.mt-form {
+  width: 564px;
+  max-width: 100%;
+  height: 56px;
+  margin: 20px auto 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.mt-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mt-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  height: 54px;
+  padding: 10px 16px;
+  border: 1px solid #e5e5e5;
+  border-radius: 0;
+  background: #e5e5e5;
+  color: var(--mt-ink);
+  font-family: 'Open Sans', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 32px;
+  text-transform: uppercase;
+  outline: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.mt-input::placeholder {
+  color: #8f8f8f;
+  opacity: 1;
+  letter-spacing: 0;
+}
+
+.mt-input:focus {
+  background: #ededed;
+  border-color: var(--mt-ink);
+}
+
+.mt-button {
+  flex: 0 0 auto;
+  min-width: 197px;
+  height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 7px 24px;
+  border: 1px solid var(--mt-yellow);
+  border-radius: 0;
+  background: var(--mt-yellow);
+  color: var(--mt-ink);
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.mt-btn-en {
+  font-size: 1.25rem;
+  line-height: 1.1;
+  letter-spacing: 1px;
+}
+
+.mt-btn-ar {
+  font-family: 'Tajawal', 'Noto Sans Arabic', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.mt-button:hover:not(:disabled),
+.mt-button:focus-visible {
+  background: var(--mt-ink);
+  border-color: var(--mt-ink);
+  color: var(--mt-yellow);
+}
+
+.mt-button:focus-visible {
+  outline: 2px solid var(--mt-ink);
+  outline-offset: 3px;
+}
+
+.mt-button:disabled {
+  opacity: 0.75;
+  cursor: wait;
+}
+
+.mt-form-message {
+  width: 564px;
+  max-width: 100%;
+  margin: 14px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.mt-form-message .mt-ar {
+  font-family: 'Tajawal', 'Noto Sans Arabic', sans-serif;
+  font-size: 0.8125rem;
+}
+
+.mt-form-message--ok {
+  color: #1a7f37;
+}
+
+.mt-form-message--error {
+  color: #c0392b;
+}
+
+/* Signature ------------------------------------------------------------- */
+
+.mt-signature {
+  width: 640px;
+  max-width: 100%;
+  margin: 74px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  letter-spacing: 1.5px;
+  color: var(--mt-ink);
+}
+
+.mt-signature .mt-ar {
+  font-family: 'Tajawal', 'Noto Sans Arabic', sans-serif;
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  color: #555555;
+}
+
+/* Footer ---------------------------------------------------------------- */
+
+.mt-footer {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 24px 26px;
+  background: #333333;
+  color: #ffffff;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.mt-footer p {
+  margin: 0;
+  color: inherit;
+}
+
+.mt-footer .mt-ar {
+  margin-top: 3px;
+  font-family: 'Tajawal', 'Noto Sans Arabic', sans-serif;
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.mt-footer-bottom {
+  margin-top: 26px !important;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.mt-footer a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mt-footer a:hover,
+.mt-footer a:focus-visible {
+  color: var(--mt-yellow);
+}
+
+/* Responsive ------------------------------------------------------------ */
+
+@media (max-width: 1199px) {
+  .mt-title {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 991px) {
+  .mt-title {
+    font-size: 3.75rem;
+  }
+
+  .mt-title .mt-ar {
+    font-size: 1.75rem;
+  }
+
+  .mt-illustration {
+    height: 419px;
+  }
+}
+
+@media (max-width: 767px) {
+  .mt-header {
+    min-height: 64px;
+    padding: 10px 20px;
+  }
+
+  .mt-logo img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .mt-main {
+    padding: 32px 20px 40px;
+  }
+
+  .mt-illustration {
+    height: 360px;
+  }
+
+  .mt-title {
+    margin-top: 18px;
+    font-size: 3rem;
+    letter-spacing: 1.5px;
+  }
+
+  .mt-title .mt-ar {
+    font-size: 1.625rem;
+  }
+
+  .mt-subtitle {
+    width: auto;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .mt-notify-title {
+    width: auto;
+  }
+
+  .mt-form {
+    width: 540px;
+  }
+
+  .mt-signature {
+    margin-top: 37px;
+  }
+
+  .mt-footer {
+    padding: 26px 20px 24px;
+  }
+}
+
+@media (max-width: 575px) {
+  .mt-header {
+    min-height: 60px;
+  }
+
+  .mt-main {
+    padding: 26px 18px 36px;
+  }
+
+  .mt-illustration {
+    height: 300px;
+  }
+
+  .mt-title {
+    margin-top: 16px;
+    font-size: 1.875rem;
+    line-height: 1.15;
+    letter-spacing: 1.5px;
+  }
+
+  .mt-title .mt-ar {
+    font-size: 1.25rem;
+  }
+
+  .mt-subtitle {
+    font-size: 1.125rem;
+    line-height: 1.5;
+    letter-spacing: 1px;
+  }
+
+  .mt-subtitle .mt-ar {
+    font-size: 0.9375rem;
+    line-height: 1.8;
+  }
+
+  .mt-notify-title {
+    margin-top: 26px;
+    font-size: 1.375rem;
+  }
+
+  .mt-notify-title .mt-ar {
+    font-size: 1rem;
+  }
+
+  .mt-form {
+    width: 340px;
+    gap: 8px;
+  }
+
+  .mt-button {
+    min-width: 170px;
+    padding: 6px 14px;
+  }
+
+  .mt-btn-en {
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+  }
+
+  .mt-form-message {
+    width: 340px;
+  }
+
+  .mt-signature {
+    width: 340px;
+    margin-top: 34px;
+    letter-spacing: 1px;
+  }
+
+  .mt-footer {
+    padding: 24px 18px 22px;
+    font-size: 0.8125rem;
+  }
+
+  .mt-footer-bottom {
+    margin-top: 20px !important;
+    font-size: 0.6875rem;
+  }
+}
+
+@media (max-width: 379px) {
+  .mt-form {
+    width: 100%;
+    height: auto;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .mt-input,
+  .mt-button {
+    width: 100%;
+    height: 52px;
+  }
+
+  .mt-form-message,
+  .mt-signature {
+    width: 100%;
+  }
+}
