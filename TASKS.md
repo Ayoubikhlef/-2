@@ -8,9 +8,13 @@
 - [x] Gave `/create-website` its own prerendered shell (canonical, title, description, OG/Twitter, no-JS fallback) and updated the Vercel rewrite; verified on production.
 - [x] Confirmed indexed: `/`, `/create-website`, `/ai-tools`, `/subscription`, `/security-checklist` and 2 product pages.
 - [x] Requested indexing for `/`, `/premium-services` and `/ai-tools/calculator`.
-- [ ] Request indexing for a few high-value product pages over the next days and recheck the Pages report once it refreshes.
+- [x] Rechecked the Pages report on 2026-12-14: 36 pages indexed (up from 4); 23 crawled-but-not-indexed, 8 discovered, 3 redirects, 1 alternate canonical.
+- [x] Diagnosed the rejection: 441/452 products have no real description or specs; only 11 products have content.
+- [x] Requested indexing for the 6 content-rich products not yet indexed (IDs 7, 11, 12, 13, 116, 119); the next request hit an "Oops" error, likely the daily quota.
+- [ ] Decide how to enrich product content: owner-approved AI drafts, supplier copy, or another source.
+- [ ] Optionally noindex products with no description/specs until they are filled, to protect crawl budget.
 - [ ] Optional: allow `static.cloudflareinsights.com` in the CSP so the Cloudflare Web Analytics beacon is not blocked.
-- Exact next step: resume the mobile/tablet product-order page redesign.
+- Exact next step: get the owner's decision on enriching product descriptions, then resume the mobile/tablet product-order page redesign.
 
 ## Maintenance page - 2026-12-13
 
