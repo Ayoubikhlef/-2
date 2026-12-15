@@ -801,8 +801,8 @@ pm run build in deploy; confirm no licbplus.com.dz/car images in public/sitemap.
 - [x] Rebuilt `dist/templates/` and regenerated all 92 thumbnails (`node scripts/generate-thumbs.mjs --force`, 0 failed).
 - [x] Reviewed all 92 cards on contact sheets and fixed the leftovers (pizzeria, restaurant-mediterranean, construction, electrician, agency, video-production, pest-control, dental-center, private-clinic, moving-service, insurance-company, digital-marketing, content-writer, seo-services, handcrafts, landscaping).
 - [x] `npx tsc --noEmit` (server) and `npm run build` pass.
-- [ ] Owner decision: commit `server/src/site-factory/{demo,images}.ts` + `public/thumbs/*.webp` and redeploy (unrelated working-tree changes must stay out of the commit).
+- [x] Owner approved: committed `d7a5714` (`server/src/site-factory/{demo,images}.ts`, `public/thumbs/*.webp`, memory/tasks) and pushed to `origin/main`; live thumbnails verified (SHA-256 match on `thumbs/car-showroom-dz.webp`).
 - [ ] Optional: bundle hand-picked CC0 photos for the three still-generic cards (plumbing-service, travel-tourism, dental-center).
 
 ### Exact next step
-- Ask the owner to confirm the commit/deploy of the thumbnail fix, then stage only those files.
+- None required. Optional: source and bundle 3 CC0 photos for plumbing-service, travel-tourism and dental-center, then regenerate those three thumbs.
