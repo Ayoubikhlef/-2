@@ -792,3 +792,17 @@ pm run build in deploy; confirm no licbplus.com.dz/car images in public/sitemap.
 
 ### Exact next step
 - None for this fix. Optional follow-up: review the auto-guessed categories in the admin panel, then save once from a freshly refreshed tab.
+
+## 2026-12-15 - Template card thumbnails matched to their businesses
+
+- [x] Diagnosed the mismatch: `public/thumbs/*.webp` were stale screenshots (2026-11-28) taken before the 2026-12-03 demo-photo fix.
+- [x] Rewrote photo selection in `server/src/site-factory/demo.ts` (tight category groups, per-slug trade overrides, hand-picked covers, least-used rather than first-free, distinct galleries, real showroom photography preserved).
+- [x] Cleaned `server/src/site-factory/images.ts` (`office` no longer contains a construction site; `estate`/`construction` reordered).
+- [x] Rebuilt `dist/templates/` and regenerated all 92 thumbnails (`node scripts/generate-thumbs.mjs --force`, 0 failed).
+- [x] Reviewed all 92 cards on contact sheets and fixed the leftovers (pizzeria, restaurant-mediterranean, construction, electrician, agency, video-production, pest-control, dental-center, private-clinic, moving-service, insurance-company, digital-marketing, content-writer, seo-services, handcrafts, landscaping).
+- [x] `npx tsc --noEmit` (server) and `npm run build` pass.
+- [ ] Owner decision: commit `server/src/site-factory/{demo,images}.ts` + `public/thumbs/*.webp` and redeploy (unrelated working-tree changes must stay out of the commit).
+- [ ] Optional: bundle hand-picked CC0 photos for the three still-generic cards (plumbing-service, travel-tourism, dental-center).
+
+### Exact next step
+- Ask the owner to confirm the commit/deploy of the thumbnail fix, then stage only those files.

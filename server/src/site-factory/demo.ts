@@ -49,46 +49,77 @@ type ProductSeed = [string, number, string, string, string?];
  * already-verified Unsplash ids in ./images (no new network dependencies).
  * ------------------------------------------------------------------ */
 const CATEGORY_GROUPS: Record<string, PhotoGroup[]> = {
-  store: ['tech', 'office'],
-  boutique: ['fashion', 'beauty', 'photo'],
-  fashion: ['fashion', 'beauty'],
-  electronics: ['tech', 'photo'],
-  digital: ['tech', 'design', 'landing'],
-  agriculture: ['agriculture', 'travel', 'hotel'],
-  restaurant: ['food', 'bakery'],
-  food: ['food', 'bakery'],
+  store: ['tech'],
+  boutique: ['fashion', 'beauty'],
+  fashion: ['fashion'],
+  electronics: ['tech'],
+  digital: ['design', 'tech'],
+  agriculture: ['agriculture'],
+  restaurant: ['food'],
+  food: ['food'],
   bakery: ['bakery', 'food'],
-  bistro: ['food', 'bakery'],
-  medical: ['medical', 'clinic', 'doctor'],
-  pharmacy: ['pharmacy', 'medical'],
-  clinic: ['clinic', 'medical', 'doctor'],
-  company: ['office', 'construction', 'tech'],
-  card: ['person', 'office', 'design'],
-  lawyer: ['law', 'office', 'person'],
-  construction: ['construction', 'office', 'travel'],
-  saas: ['tech', 'design', 'landing'],
-  nonprofit: ['charity', 'person', 'travel'],
-  showroom: ['car', 'cars'],
-  automotive: ['car', 'cars'],
-  carrental: ['car', 'cars', 'travel'],
-  realestate: ['estate', 'travel', 'hotel'],
-  travel: ['travel', 'hotel', 'agriculture'],
-  hotel: ['hotel', 'travel', 'estate'],
-  education: ['education', 'landing', 'photo'],
-  fitness: ['fitness', 'events'],
-  gym: ['fitness', 'events'],
-  portfolio: ['photo', 'design', 'tech'],
-  landing: ['photo', 'design', 'tech'],
-  visual: ['photo', 'design', 'tech'],
-  agency: ['photo', 'design', 'tech'],
-  photography: ['photo', 'design', 'events'],
-  beauty: ['beauty', 'fashion', 'wedding'],
-  wedding: ['wedding', 'beauty', 'events'],
-  cleaning: ['office', 'construction', 'tech'],
-  service: ['office', 'construction', 'tech'],
-  events: ['events', 'wedding', 'photo'],
-  person: ['person', 'office'],
-  default: ['photo', 'tech', 'landing'],
+  bistro: ['food'],
+  medical: ['medical', 'clinic'],
+  pharmacy: ['pharmacy'],
+  clinic: ['clinic', 'medical'],
+  company: ['office', 'construction'],
+  card: ['person', 'office'],
+  lawyer: ['law', 'office'],
+  construction: ['construction', 'office'],
+  saas: ['tech', 'design'],
+  nonprofit: ['charity'],
+  showroom: ['car'],
+  automotive: ['car'],
+  carrental: ['car'],
+  realestate: ['estate'],
+  travel: ['travel'],
+  hotel: ['hotel'],
+  education: ['education'],
+  fitness: ['fitness'],
+  gym: ['fitness'],
+  portfolio: ['photo', 'design'],
+  landing: ['design', 'photo'],
+  visual: ['photo', 'design'],
+  agency: ['design', 'photo'],
+  photography: ['photo', 'design'],
+  beauty: ['beauty'],
+  wedding: ['wedding'],
+  cleaning: ['estate', 'office'],
+  service: ['construction', 'office'],
+  events: ['events'],
+  person: ['person'],
+  default: ['photo', 'design'],
+};
+
+/**
+ * Per-slug correction for templates whose catalog category is a layout family
+ * (e.g. plumbing and pest control both live under "service") but whose photos
+ * must show their actual trade. Photos stay inside the verified library.
+ */
+const SLUG_GROUPS: Record<string, PhotoGroup[]> = {
+  cleaning: ['estate', 'office'],
+  'cleaning-service': ['estate', 'office'],
+  'plumbing-service': ['construction', 'office'],
+  'electrician-service': ['construction', 'office'],
+  'pest-control': ['estate'],
+  'moving-service': ['office', 'estate'],
+  landscaping: ['estate', 'agriculture'],
+  'translation-company': ['law', 'office'],
+  'accounting-office': ['law', 'office'],
+  'financial-advisor': ['law', 'office'],
+  'insurance-company': ['office', 'person'],
+  'ecommerce-dz': ['tech', 'office'],
+  'web-development': ['tech', 'design'],
+  'content-writer': ['design', 'office'],
+  'digital-products': ['design', 'tech'],
+  'video-production': ['photo', 'events'],
+  'photography-studio': ['photo', 'design'],
+  'digital-marketing': ['design', 'office'],
+  'seo-services': ['design', 'office'],
+  'graphic-design': ['design', 'photo'],
+  handcrafts: ['design'],
+  'jewelry-showroom': ['fashion'],
+  company: ['construction', 'office'],
 };
 
 function slugHash(slug: string): number {
@@ -111,12 +142,42 @@ function groupOfPhotoUrl(url: string | null | undefined): PhotoGroup | null {
   return null;
 }
 
+/** True for photography bundled with the project (e.g. /showroom/*.jpg). */
+function isProjectPhoto(url: string | null | undefined): boolean {
+  return !!url && !url.includes('photo-') && !groupOfPhotoUrl(url);
+}
+
+/**
+ * Demo pages are also rendered by the API server, which does not host the
+ * storefront's public folder, so project assets become absolute URLs.
+ */
+const DEMO_ASSET_BASE = (process.env.PUBLIC_SITE_URL || 'https://aos-tech.store').replace(/\/+$/, '');
+function demoAssetUrl(url: string | null | undefined): string {
+  if (!url) return '';
+  return url.startsWith('/') ? `${DEMO_ASSET_BASE}${url}` : url;
+}
+
 /**
  * Pick the photo groups for a template. The catalog category is authoritative;
  * when a demo-only slug has no catalog entry (e.g. `salon`) the group is
  * inferred from the seed cover so the template still gets matching photos.
  */
 function groupsFor(slug: string, category: string | undefined, seed: DemoSeed): PhotoGroup[] {
+  // Trade-specific correction first: layout families such as "service" group
+  // several unrelated businesses under one category.
+  const override = SLUG_GROUPS[slug];
+  if (override) return [...override];
+  // The "visual" catalog family is a design tag, not a business: those
+  // templates reuse a real business layout (company, SaaS, store, boutique…)
+  // and inherit its demo copy, so their photos must match that business.
+  if (category === 'visual') {
+    const layout = resolveLayout(slug);
+    if (layout !== slug) {
+      const layoutTemplate = TEMPLATES.find((item) => item.slug === layout);
+      const layoutGroups = layoutTemplate ? CATEGORY_GROUPS[layoutTemplate.category] : undefined;
+      if (layoutGroups) return [...layoutGroups];
+    }
+  }
   const mapped = category ? CATEGORY_GROUPS[category] : undefined;
   if (mapped) return [...mapped];
   const inferred = groupOfPhotoUrl(seed.cover);
@@ -127,40 +188,81 @@ function groupsFor(slug: string, category: string | undefined, seed: DemoSeed): 
 
 const PEOPLE_GROUPS = new Set<PhotoGroup>(['person', 'doctor', 'pharmacist']);
 const USED_GALLERY_SIGS = new Set<string>();
-const ALL_COVER_IDS = Array.from(new Set(Object.values(PHOTOS).flat()));
-const USED_COVER_IDS = new Set<string>();
+const COVER_USES: Record<string, number> = {};
 const COVER_FOR: Record<string, string> = {};
 
 function buildCoverMap() {
-  // Assign one distinct, already-verified Unsplash id to every demo slug, but
-  // only from photo groups that match the template category. The old
-  // index-over-everything approach could give a pharmacy a car cover.
+  // Assign a cover to every demo slug using only photo groups that match the
+  // template's business. The old index-over-everything approach could give a
+  // pharmacy a car cover; the later "never repeat" pass could still drop an art
+  // gallery onto a laptop photo just to keep every cover unique, so relevance
+  // wins: a repeated matching photo beats a wrong one. Within the relevant
+  // groups the least-used photo is picked, so one picture does not end up on
+  // eight cards.
+  //
+  // Hand-picked covers are reserved up front so an automatic pick earlier in
+  // the catalog cannot take the picture a hand-picked template needs.
+  for (const id of Object.values(PREFERRED_COVERS)) {
+    COVER_USES[id] = (COVER_USES[id] || 0) + 1;
+  }
+
   for (const slug of DEMO_SLUGS) {
     const template = TEMPLATES.find((item) => item.slug === slug);
     const seed = DEMO[slug] || DEMO[resolveLayout(slug)] || DEMO.landing;
     const groups = groupsFor(slug, template?.category, seed);
-    let chosen: string | undefined;
-    for (const group of groups) {
-      const list = groupIds(group);
-      const start = slugHash(slug) % list.length;
-      for (let i = 0; i < list.length && !chosen; i++) {
-        const candidate = list[(start + i) % list.length];
-        if (!USED_COVER_IDS.has(candidate)) chosen = candidate;
+
+    // Real photography shipped with the project (e.g. the Algerian showroom
+    // cars) must stay: it shows the actual products, not a stock stand-in.
+    if (isProjectPhoto(seed.cover)) {
+      COVER_FOR[slug] = seed.cover;
+      continue;
+    }
+    const preferred = PREFERRED_COVERS[slug];
+    if (preferred) {
+      COVER_FOR[slug] = preferred;
+      continue;
+    }
+
+    const candidates = groups.flatMap((group) => [...groupIds(group)]);
+    let chosen = candidates[0];
+    let chosenUses = Number.POSITIVE_INFINITY;
+    for (const candidate of candidates) {
+      const uses = COVER_USES[candidate] || 0;
+      if (uses < chosenUses) {
+        chosen = candidate;
+        chosenUses = uses;
       }
-      if (chosen) break;
+      if (uses === 0) break;
     }
-    // Only if every preferred photo is already used elsewhere repeat a
-    // category-appropriate photo — never leak a wrong-category (e.g. car)
-    // image just to keep covers unique.
-    if (!chosen) {
-      const preferredIds = groups.flatMap((group) => [...groupIds(group)]);
-      if (preferredIds.length > 0) chosen = preferredIds[slugHash(slug) % preferredIds.length];
-    }
-    if (!chosen) chosen = ALL_COVER_IDS[slugHash(slug) % ALL_COVER_IDS.length];
-    USED_COVER_IDS.add(chosen);
+    COVER_USES[chosen] = chosenUses + 1;
     COVER_FOR[slug] = chosen;
   }
 }
+
+/** Hand-picked covers where the automatic pick is technically right but weak. */
+const PREFERRED_COVERS: Record<string, string> = {
+  'jewelry-showroom': '1548036328-c9fa89d128fa', // luxury accessory
+  'cleaning-service': '1600585154340-be6161a56a0c', // bright modern home
+  'cleaning': '1600596542815-ffad4c1539a9', // pristine modern home with pool
+  'yoga-studio': '1571019613454-1cb2f99b2d8b', // yoga stretch
+  'coffee-cafe': '1414235077428-338989a2e8c0', // café interior
+  construction: '1504307651254-35680f356dfd', // workers on a building site
+  'electrician-service': '1503387762-592deb58ef4e', // worker with building plans
+  landscaping: '1568605114967-8130f3a36994', // house surrounded by greenery
+  'pest-control': '1570129477492-45c003edd2be', // clean home with a lawn
+  handcrafts: '1561070791-2526d30994b5', // colour swatches and craft materials
+  'dental-center': '1579684385127-1ef15d508118', // masked dental / surgical team
+  'private-clinic': '1538108149393-fbbd81895907', // patient rooms
+  'moving-service': '1560518883-ce09059eeffa', // house keys, relocation
+  'insurance-company': '1542282088-fe8426682b8f', // car — the template insures cars
+  'digital-marketing': '1522071820081-009f0129c71c', // marketing team at work
+  'content-writer': '1434030216411-0b793f4b4173', // hand writing in a notebook
+  'seo-services': '1486406146926-c627a92ad1ab', // corporate towers
+  agency: '1547658719-da2b51169166', // design desks / digital studio
+  'video-production': '1502920917128-1aa500764cbd', // camera body
+  pizzeria: '1565299624946-b28f40a0ae38', // pizza
+  'restaurant-mediterranean': '1559847844-5315695dadae', // seafood bowl
+};
 
 let coverMapBuilt = false;
 function ensureCoverMap() {
@@ -172,13 +274,10 @@ function ensureCoverMap() {
 
 function uniqueCoverUrl(slug: string): string {
   ensureCoverMap();
-  return photoId(COVER_FOR[slug], 1600, 1000);
-}
-
-function distinctGallery(group: PhotoGroup, count: number, slug: string, startOffset = 0): string[] {
-  const list = PHOTOS[group];
-  const start = (slugHash(slug) + startOffset) % list.length;
-  return Array.from({ length: count }, (_, i) => photo(group, start + i, 900, 700));
+  const id = COVER_FOR[slug];
+  // Project photography is stored as a path, not a library id.
+  if (id.startsWith('/') || id.startsWith('http')) return id;
+  return photoId(id, 1600, 1000);
 }
 
 function overrideInterior(seed: DemoSeed, slug: string): { cover: string; gallery: string[]; products?: RenderProduct[]; team?: RenderTeamMember[] } {
@@ -187,6 +286,12 @@ function overrideInterior(seed: DemoSeed, slug: string): { cover: string; galler
   const primary = groups[0] || 'photo';
   const cover = uniqueCoverUrl(slug);
 
+  // Template galleries that already ship the project's own photography (the
+  // Algerian showroom cars) must keep it: showing the real models is the whole
+  // point, and stock cars would be a content mismatch.
+  const seedGallery = seed.gallery.filter(Boolean);
+  const keepSeedGallery = seedGallery.some((url) => isProjectPhoto(url));
+
   // Only the templates that render a before/after slider need the first two
   // gallery images to stay paired; every other template gets a fully distinct set.
   const BEFORE_AFTER_SLUGS = new Set([
@@ -194,33 +299,72 @@ function overrideInterior(seed: DemoSeed, slug: string): { cover: string; galler
     'hospital', 'private-clinic', 'realestate', 'salon',
   ]);
   const gallery = [...seed.gallery];
+  if (keepSeedGallery) {
+    return {
+      cover,
+      gallery,
+      products: seed.products,
+      team: seed.team,
+    };
+  }
   const keep = BEFORE_AFTER_SLUGS.has(slug) && gallery.length >= 2 && gallery[0] && gallery[1] ? 2 : 0;
+
+  // Distinct pool of the relevant groups, in priority order. Walking the groups
+  // in turn (instead of multiplying the index) stops a three-photo group from
+  // repeating the same picture across the whole gallery.
+  const pool: string[] = [];
+  const seenIds = new Set<string>();
+  for (const group of groups) {
+    for (const id of groupIds(group)) {
+      if (!seenIds.has(id)) {
+        seenIds.add(id);
+        pool.push(id);
+      }
+    }
+  }
+  const target = Math.max(gallery.length, 3);
+
+  const fillGallery = (offset: number): string[] => {
+    const used = new Set<string>();
+    const result: string[] = [];
+    for (let i = 0; i < keep; i++) {
+      const id = /photo-([^?]+)/.exec(gallery[i])?.[1];
+      if (id) used.add(id);
+      result.push(gallery[i]);
+    }
+    for (let i = 0; i < target - keep && pool.length > 0; i++) {
+      let picked = '';
+      for (let step = 0; step < pool.length; step++) {
+        const id = pool[(offset + i + step) % pool.length];
+        if (!used.has(id)) {
+          picked = id;
+          break;
+        }
+      }
+      // The matching pool is used up: a short gallery beats a repeated photo.
+      if (!picked) break;
+      used.add(picked);
+      result.push(photoId(picked, 900, 700));
+    }
+    return result;
+  };
+
   let attempt = 0;
+  let filled: string[] = [];
   let gallerySig = '';
-  while (true) {
-    const group = groups[attempt % groups.length];
-    for (let i = keep; i < gallery.length; i++) {
-      gallery[i] = photo(group, (slugHash(slug) + attempt * 17 + i * 3) % PHOTOS[group].length, 900, 700);
-    }
-    if (gallery.length === 0) {
-      gallery.push(...photos(group, 6, 900, 700, (slugHash(slug) + attempt) % PHOTOS[group].length));
-    }
-    gallerySig = gallery.join('|');
-    if (attempt >= groups.length * 4 || !USED_GALLERY_SIGS.has(gallerySig)) break;
+  do {
+    filled = fillGallery(slugHash(slug) + attempt * 5);
+    gallerySig = filled.join('|');
     attempt++;
-  }
-  // Last-resort guarantee: if every rotation still collides, borrow the unique
-  // cover (resized) into the gallery so the full photo set cannot be identical.
-  if (USED_GALLERY_SIGS.has(gallerySig) && gallery.length > 0) {
-    gallery[gallery.length - 1] = photoId(COVER_FOR[slug], 900, 700);
-    gallerySig = gallery.join('|');
-  }
+  } while (USED_GALLERY_SIGS.has(gallerySig) && attempt < 8);
   USED_GALLERY_SIGS.add(gallerySig);
+  gallery.length = 0;
+  gallery.push(...filled);
 
   const products = seed.products?.map((product, index) => {
-    if (!product.imageUrl) return product;
-    // Keep products inside the template's primary group: rotating through the
-    // secondary groups put doctor/clinic photos on pharmacy products.
+    // Keep the curated photo each product seed already carries: it shows the
+    // real item (a printer, a Jetour X70…). Only fill in a missing image.
+    if (product.imageUrl) return product;
     const group = primary;
     return { ...product, imageUrl: photo(group, (slugHash(slug) + index * 5) % PHOTOS[group].length, 800, 800) };
   });
@@ -1821,12 +1965,15 @@ export function buildDemoConfig(slug: string, lang: Lang): RenderConfig {
     primaryColor: primary,
     secondaryColor: secondary,
     logoUrl: null,
-    coverUrl: photoOverrides.cover,
-    gallery: photoOverrides.gallery,
+    coverUrl: demoAssetUrl(photoOverrides.cover),
+    gallery: photoOverrides.gallery.map(demoAssetUrl),
     socials: { facebook: '', instagram: '', tiktok: '' },
     hours: seed.hours,
     services: seed.services,
-    products: photoOverrides.products || seed.products || [],
+    products: (photoOverrides.products || seed.products || []).map((product) => ({
+      ...product,
+      imageUrl: product.imageUrl ? demoAssetUrl(product.imageUrl) : product.imageUrl,
+    })),
     team: photoOverrides.team || seed.team,
     subdomain: `demo-${slug}`,
     customDomain: null,
