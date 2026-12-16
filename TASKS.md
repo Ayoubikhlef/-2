@@ -816,3 +816,15 @@ pm run build in deploy; confirm no licbplus.com.dz/car images in public/sitemap.
 
 ### Exact next step
 - None required for this fix; the template gallery is complete and deployed.
+
+## 2026-12-16 - Template gallery quality audit (follow-up work)
+
+- [x] Reverted the uncommitted build-breaking `styles.ts` experiment and deleted `samples/`.
+- [x] Audited all 92 built pages at mobile width: no overflow, no broken images, no console errors.
+- [ ] Add female portraits to the `person` group (or a `woman` group) in `server/src/site-factory/images.ts` and re-point every female team member in `demo.ts`.
+- [ ] Replace non-portrait team photos (`خالد تميمي` in construction uses a site photo, `يوسف مولاي` in lawyer uses a pen photo) with real portraits.
+- [ ] Fix the untranslated role `مهندس site` at `server/src/site-factory/demo.ts:959` -> `مهندس موقع`.
+- [ ] Optional: differentiate the ~8 content-clone pairs (same brand + copy + photos, only the hero swapped) so the gallery does not look repetitive.
+
+### Exact next step
+- Source 3-4 verified female portrait photos, add them to `images.ts`, and update the team arrays in `demo.ts`, then rebuild `dist/templates/` and review the team sections.
