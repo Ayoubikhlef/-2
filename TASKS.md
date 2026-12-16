@@ -806,3 +806,13 @@ pm run build in deploy; confirm no licbplus.com.dz/car images in public/sitemap.
 
 ### Exact next step
 - None required. Optional: source and bundle 3 CC0 photos for plumbing-service, travel-tourism and dental-center, then regenerate those three thumbs.
+
+## 2026-12-16 - CC0 photos for plumbing, dental and travel cards
+
+- [x] Sourced CC0 photos (Wikimedia/StockSnap), converted to WebP under `public/photos/` and committed.
+- [x] Wired them into `PREFERRED_COVERS` and regenerated the three thumbnails; reviewed full-size cards.
+- [x] Verified the live files on aos-tech.store (HTTP 200, matching SHA-256).
+- [ ] Watch the next template-gallery edits: any new local photo must be added to `public/photos/` and referenced as `/photos/<name>.webp` so `demoAssetUrl` can absolutize it.
+
+### Exact next step
+- None required for this fix; the template gallery is complete and deployed.

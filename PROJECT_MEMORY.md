@@ -916,3 +916,15 @@ Measured with Playwright/Chrome, 4x CPU throttle, 300-step full-page scroll, bef
 - Verification: `npx tsc --noEmit` in `server/` passes; `npm run build` passes. Root `npm run typecheck` still shows only the pre-existing `src/lib/capture-error.ts` errors.
 - Files touched: `server/src/site-factory/demo.ts`, `server/src/site-factory/images.ts`, `public/thumbs/*.webp` (92 files). The working tree still has unrelated user changes (`Header.tsx`, `Hero.tsx`, `src/styles/tailwind.css`, `public/404.html`, `offline.html`, `privacy.html`, `sitemap.xml`, `package.json`, `package-lock.json`, untracked `opencode.jsonc`, `server/uploads/`, `server/scripts/wa-*.mjs`) - leave them alone.
 - Next step: committed `d7a5714` (`fix(site-factory): match template demo photos and regenerate thumbnails`) with only the three fix groups, pushed to `origin/main`; Vercel serves the new thumbnails (live `thumbs/car-showroom-dz.webp` SHA-256 matches local). Optional follow-up: add a few hand-picked CC0 photos under `public/` for the three still-generic cards above.
+
+## 2026-12-16 - Local CC0 photos for the last three generic template cards
+
+- Three cards still had only generic (not wrong) imagery because the verified Unsplash library has no matching photo: plumbing-service (office corridor), dental-center (masked surgical team), travel-tourism (sky through a plane window).
+- Sourced three license-clean photos, stored them in `public/photos/` as WebP (max width 1280, quality 84) and wired them as hand-picked covers in `server/src/site-factory/demo.ts` (`PREFERRED_COVERS` now accepts project paths as well as Unsplash ids; `uniqueCoverUrl`/`demoAssetUrl` already pass `/...` through and make it absolute for API-served demos):
+  - `plumbing-service.webp` - "Plumber uses two wrenches to tighten a fitting" by Tomwsulcer, Wikimedia Commons, CC0 1.0, 1096x894 (master plumber Robert Beveridge tightening a fitting).
+  - `dental-center.webp` - "Chair Dentist" by Daniel Frank, StockSnap.io, CC0 1.0, 3888x2592 (bright dental surgery chair), downloaded at 960x640.
+  - `travel-tourism.webp` - "Travel Concept" by Chatree Petjan, StockSnap.io, CC0 1.0, 3240x2160 (plane, map, camera flat lay), downloaded at 960x640.
+- All three are CC0/public-domain: no attribution is legally required, the credits above are recorded only for provenance. Downloads were converted with the server's `sharp` (no new dependency) and committed under `public/photos/`.
+- Rebuilt `dist/templates/` and regenerated only those three thumbnails (`node scripts/generate-thumbs.mjs --slug <slug> --force`); reviewed each card full-size: a real plumber at work under the sink, a dental chair in a clean clinic, and a travel flat lay. No template card now shows an unrelated business.
+- Production check: `https://aos-tech.store/photos/{plumbing-service,dental-center,travel-tourism}.webp` returned 200 with SHA-256 matching the local files, so the demo pages and their thumbnails load the bundled photos.
+- Verification: `npx tsc --noEmit` in `server/` and `npm run build` pass.

@@ -251,9 +251,11 @@ const PREFERRED_COVERS: Record<string, string> = {
   landscaping: '1568605114967-8130f3a36994', // house surrounded by greenery
   'pest-control': '1570129477492-45c003edd2be', // clean home with a lawn
   handcrafts: '1561070791-2526d30994b5', // colour swatches and craft materials
-  'dental-center': '1579684385127-1ef15d508118', // masked dental / surgical team
+  'dental-center': '/photos/dental-center.webp', // dental chair in a bright clinic (CC0)
   'private-clinic': '1538108149393-fbbd81895907', // patient rooms
   'moving-service': '1560518883-ce09059eeffa', // house keys, relocation
+  'plumbing-service': '/photos/plumbing-service.webp', // plumber tightening a fitting (CC0)
+  'travel-tourism': '/photos/travel-tourism.webp', // travel flatlay: plane, map, camera (CC0)
   'insurance-company': '1542282088-fe8426682b8f', // car — the template insures cars
   'digital-marketing': '1522071820081-009f0129c71c', // marketing team at work
   'content-writer': '1434030216411-0b793f4b4173', // hand writing in a notebook
