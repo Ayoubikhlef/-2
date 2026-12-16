@@ -186,7 +186,7 @@ function groupsFor(slug: string, category: string | undefined, seed: DemoSeed): 
     : [...CATEGORY_GROUPS.default];
 }
 
-const PEOPLE_GROUPS = new Set<PhotoGroup>(['person', 'doctor', 'pharmacist']);
+const PEOPLE_GROUPS = new Set<PhotoGroup>(['person', 'woman', 'doctor', 'pharmacist']);
 const USED_GALLERY_SIGS = new Set<string>();
 const COVER_USES: Record<string, number> = {};
 const COVER_FOR: Record<string, string> = {};
@@ -675,8 +675,8 @@ export const DEMO: Record<string, DemoSeed> = {
       ['جلسة مكياج', 2800, 'خدمات', 'جلسة مكياح متكاملة لمناسبة خاصة.', photo('beauty', 2, 800, 800)],
     ], 0),
     team: [
-      { name: 'ندى الحارثي', role: 'مديرة الصالون', specialty: 'التجميل والتصفيف', experience: '12 سنة', photoUrl: photo('person', 0, 700, 800) },
-      { name: 'ريما سالم', role: 'خبيرة الألوان', specialty: 'صبغات وهيلز', experience: '9 سنوات', photoUrl: photo('person', 1, 700, 800) },
+      { name: 'ندى الحارثي', role: 'مديرة الصالون', specialty: 'التجميل والتصفيف', experience: '12 سنة', photoUrl: photo('woman', 0, 700, 800) },
+      { name: 'ريما سالم', role: 'خبيرة الألوان', specialty: 'صبغات وهيلز', experience: '9 سنوات', photoUrl: photo('woman', 1, 700, 800) },
     ],
   },
   lawyer: {
@@ -709,8 +709,8 @@ export const DEMO: Record<string, DemoSeed> = {
     ], 1),
     team: [
       { name: 'سمير قاسم', role: 'المدير والمؤسس', specialty: 'القضايا المدنية والتجارية', experience: '14 سنة', photoUrl: photo('person', 0, 700, 800) },
-      { name: 'فاطمة الزهراء', role: 'محامية شريكة', specialty: 'الأحوال الشخصية والمواريث', experience: '9 سنوات', photoUrl: photo('person', 1, 700, 800) },
-      { name: 'يوسف مولاي', role: 'محامي', specialty: 'القانون التجاري والعقود', experience: '7 سنوات', photoUrl: photo('law', 1, 700, 800) },
+      { name: 'فاطمة الزهراء', role: 'محامية شريكة', specialty: 'الأحوال الشخصية والمواريث', experience: '9 سنوات', photoUrl: photo('woman', 2, 700, 800) },
+      { name: 'يوسف مولاي', role: 'محامي', specialty: 'القانون التجاري والعقود', experience: '7 سنوات', photoUrl: photo('person', 2, 700, 800) },
     ],
   },
   realestate: {
@@ -742,9 +742,9 @@ export const DEMO: Record<string, DemoSeed> = {
       ['شقة مفروشة للإيجار', 45000, 'إيجار', 'مساحة 70م² قريبة من المركز، إيجار شهري.'],
     ], 1),
     team: [
-      { name: 'ليلى بن علي', role: 'وكيلة عقارية رئيسية', specialty: 'شقق وفيلات', experience: '8 سنوات', photoUrl: photo('person', 0, 700, 800) },
+      { name: 'ليلى بن علي', role: 'وكيلة عقارية رئيسية', specialty: 'شقق وفيلات', experience: '8 سنوات', photoUrl: photo('woman', 0, 700, 800) },
       { name: 'رامي بن ثابت', role: 'وكيل عقاري', specialty: 'محلات وتجاري', experience: '5 سنوات', photoUrl: photo('person', 1, 700, 800) },
-      { name: 'نادية خليف', role: 'وكيلة عقارية', specialty: 'أراضٍ وبناء', experience: '4 سنوات', photoUrl: photo('person', 2, 700, 800) },
+      { name: 'نادية خليف', role: 'وكيلة عقارية', specialty: 'أراضٍ وبناء', experience: '4 سنوات', photoUrl: photo('woman', 3, 700, 800) },
     ],
   },
   education: {
@@ -776,9 +776,9 @@ export const DEMO: Record<string, DemoSeed> = {
       ['التسويق الرقمي', 20000, 'تسويق', 'إدارة صفحات وحملات إعلانية عملية.'],
     ], 1),
     team: [
-      { name: 'سارة بن علي', role: 'مدربة برامجية', specialty: 'الإعلام الآلي والمكتبي', experience: '6 سنوات', photoUrl: photo('person', 0, 700, 800) },
+      { name: 'سارة بن علي', role: 'مدربة برامجية', specialty: 'الإعلام الآلي والمكتبي', experience: '6 سنوات', photoUrl: photo('woman', 2, 700, 800) },
       { name: 'محمد تيركي', role: 'مدرب لغات', specialty: 'الفرنسية والإنجليزية', experience: '5 سنوات', photoUrl: photo('person', 1, 700, 800) },
-      { name: 'نادية خليف', role: 'مدربة محاسبة', specialty: 'التسيير والمحاسبة', experience: '4 سنوات', photoUrl: photo('person', 2, 700, 800) },
+      { name: 'نادية خليف', role: 'مدربة محاسبة', specialty: 'التسيير والمحاسبة', experience: '4 سنوات', photoUrl: photo('woman', 1, 700, 800) },
     ],
   },
   fitness: {
@@ -956,8 +956,8 @@ export const DEMO: Record<string, DemoSeed> = {
     ]),
     team: [
       { name: 'أحمد بن علي', role: 'المهندس المسؤول', specialty: 'الإشراف الهندسي', experience: '12 سنة', photoUrl: photo('person', 0, 700, 800) },
-      { name: 'خالد تميمي', role: 'مهندس site', specialty: 'التنفيذ والمتابعة', experience: '8 سنوات', photoUrl: photo('construction', 0, 700, 800) },
-      { name: 'فاطمة زكري', role: 'مهندسة الديكور', specialty: 'التشطيب والديكور', experience: '6 سنوات', photoUrl: photo('person', 1, 700, 800) },
+      { name: 'خالد تميمي', role: 'مهندس موقع', specialty: 'التنفيذ والمتابعة', experience: '8 سنوات', photoUrl: photo('person', 2, 700, 800) },
+      { name: 'فاطمة زكري', role: 'مهندسة الديكور', specialty: 'التشطيب والديكور', experience: '6 سنوات', photoUrl: photo('woman', 3, 700, 800) },
     ],
   },
   agriculture: {
@@ -1020,9 +1020,9 @@ export const DEMO: Record<string, DemoSeed> = {
       ['باقة نهاية الأسبوع', 18000, 'باقات', 'إقامة ليلتين مع عشاء رومانسي.'],
     ], 1),
     team: [
-      { name: 'ليلى بن علي', role: 'مديرة الفندق', specialty: 'إدارة الضيافة', experience: '10 سنوات', photoUrl: photo('person', 0, 700, 800) },
+      { name: 'ليلى بن علي', role: 'مديرة الفندق', specialty: 'إدارة الضيافة', experience: '10 سنوات', photoUrl: photo('woman', 1, 700, 800) },
       { name: 'أحمد تميمي', role: 'مدير الاستقبال', specialty: 'خدمات النزلاء', experience: '8 سنوات', photoUrl: photo('person', 1, 700, 800) },
-      { name: 'فاطمة زكري', role: 'مسؤولة الحجوزات', specialty: 'الحجوزات والضيافة', experience: '6 سنوات', photoUrl: photo('person', 2, 700, 800) },
+      { name: 'فاطمة زكري', role: 'مسؤولة الحجوزات', specialty: 'الحجوزات والضيافة', experience: '6 سنوات', photoUrl: photo('woman', 0, 700, 800) },
     ],
   },
   showroom: {
@@ -1057,7 +1057,7 @@ export const DEMO: Record<string, DemoSeed> = {
     team: [
       { name: 'سعيد بن علي', role: 'مدير الصالة', specialty: 'مبيعات السيارات', experience: '12 سنة', photoUrl: photo('person', 0, 700, 800) },
       { name: 'كريم تميمي', role: 'استشاري مبيعات', specialty: 'السيارات الفاخرة', experience: '8 سنوات', photoUrl: photo('person', 1, 700, 800) },
-      { name: 'نسرين زكري', role: 'مسؤولة العملاء', specialty: 'التقسيط والتمويل', experience: '5 سنوات', photoUrl: photo('person', 2, 700, 800) },
+      { name: 'نسرين زكري', role: 'مسؤولة العملاء', specialty: 'التقسيط والتمويل', experience: '5 سنوات', photoUrl: photo('woman', 2, 700, 800) },
     ],
   },
   clinic: {
@@ -1089,9 +1089,9 @@ export const DEMO: Record<string, DemoSeed> = {
       ['حزمة فحص دوري', 12000, 'باقات', 'فحص شامل شامل جميع الفحوصات الأساسية.'],
     ], 1),
     team: [
-      { name: 'د. سامية بلقاسم', role: 'طبيب أسنان رئيس', specialty: 'جراحة الأسنان والتجميل', experience: '12 سنة', photoUrl: photo('person', 0, 700, 800) },
+      { name: 'د. سامية بلقاسم', role: 'طبيبة أسنان رئيسة', specialty: 'جراحة الأسنان والتجميل', experience: '12 سنة', photoUrl: photo('woman', 0, 700, 800) },
       { name: 'د. عمر حداد', role: 'طبيب عام', specialty: 'طب عام', experience: '9 سنوات', photoUrl: photo('person', 1, 700, 800) },
-      { name: 'د. نادية مرابط', role: 'أخصائية مختبر', specialty: 'التحليلات الطبية', experience: '7 سنوات', photoUrl: photo('person', 2, 700, 800) },
+      { name: 'د. نادية مرابط', role: 'أخصائية مختبر', specialty: 'التحليلات الطبية', experience: '7 سنوات', photoUrl: photo('woman', 1, 700, 800) },
     ],
   },
   electronics: {
@@ -1313,7 +1313,7 @@ export const DEMO: Record<string, DemoSeed> = {
     ], 2),
     team: [
       { name: 'ياسين بلقاسم', role: 'مدرب قوة', specialty: 'التضخيم والرفع', experience: '10 سنوات', photoUrl: photo('person', 0, 700, 800) },
-      { name: 'ليلى حداد', role: 'مدربة يوغا', specialty: 'المرونة والاستشفاء', experience: '7 سنوات', photoUrl: photo('person', 1, 700, 800) },
+      { name: 'ليلى حداد', role: 'مدربة يوغا', specialty: 'المرونة والاستشفاء', experience: '7 سنوات', photoUrl: photo('woman', 2, 700, 800) },
       { name: 'مراد تميمي', role: 'مدرب لياقة', specialty: 'الكارديو وHIIT', experience: '8 سنوات', photoUrl: photo('person', 3, 700, 800) },
     ],
   },
@@ -1408,7 +1408,7 @@ export const DEMO: Record<string, DemoSeed> = {
     ], 0),
     team: [
       { name: 'كريم بن علي', role: 'الشيف التنفيذي', specialty: 'المطبخ المتوسطي', experience: '15 سنة', photoUrl: photo('person', 0, 700, 800) },
-      { name: 'سلمى بوزيد', role: 'شيف الحلويات', specialty: 'الحلويات الفرنسية', experience: '9 سنوات', photoUrl: photo('person', 1, 700, 800) },
+      { name: 'سلمى بوزيد', role: 'شيف الحلويات', specialty: 'الحلويات الفرنسية', experience: '9 سنوات', photoUrl: photo('woman', 3, 700, 800) },
     ],
   },
   agency: {
@@ -1435,9 +1435,9 @@ export const DEMO: Record<string, DemoSeed> = {
       ['تحليلات وتقارير', 'تقارير شهرية واضحة بمؤشرات حقيقية.'],
     ]),
     team: [
-      { name: 'ياسمين بلقاسم', role: 'مديرة الاستراتيجية', specialty: 'التخطيط التسويقي', experience: '10 سنوات', photoUrl: photo('person', 0, 700, 800) },
+      { name: 'ياسمين بلقاسم', role: 'مديرة الاستراتيجية', specialty: 'التخطيط التسويقي', experience: '10 سنوات', photoUrl: photo('woman', 0, 700, 800) },
       { name: 'وليد سعدي', role: 'مدير الإعلانات', specialty: 'Meta & Google Ads', experience: '8 سنوات', photoUrl: photo('person', 3, 700, 800) },
-      { name: 'هدى رحماني', role: 'مديرة الإبداع', specialty: 'المحتوى والهوية البصرية', experience: '7 سنوات', photoUrl: photo('person', 1, 700, 800) },
+      { name: 'هدى رحماني', role: 'مديرة الإبداع', specialty: 'المحتوى والهوية البصرية', experience: '7 سنوات', photoUrl: photo('woman', 1, 700, 800) },
     ],
   },
   cleaning: {
@@ -1504,7 +1504,7 @@ export const DEMO: Record<string, DemoSeed> = {
     ], 1),
     team: [
       { name: 'سفيان بوعزة', role: 'مدير المعرض', specialty: 'مبيعات السيارات الصينية', experience: '11 سنة', photoUrl: photo('person', 0, 700, 800) },
-      { name: 'أمينة قاسمي', role: 'مستشارة مبيعات', specialty: 'التقسيط والتمويل', experience: '6 سنوات', photoUrl: photo('person', 1, 700, 800) },
+      { name: 'أمينة قاسمي', role: 'مستشارة مبيعات', specialty: 'التقسيط والتمويل', experience: '6 سنوات', photoUrl: photo('woman', 2, 700, 800) },
       { name: 'ياسين حمداني', role: 'مسؤول ما بعد البيع', specialty: 'الضمان والصيانة', experience: '8 سنوات', photoUrl: photo('person', 2, 700, 800) },
     ],
   },

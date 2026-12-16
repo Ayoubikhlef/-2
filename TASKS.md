@@ -828,3 +828,15 @@ pm run build in deploy; confirm no licbplus.com.dz/car images in public/sitemap.
 
 ### Exact next step
 - Source 3-4 verified female portrait photos, add them to `images.ts`, and update the team arrays in `demo.ts`, then rebuild `dist/templates/` and review the team sections.
+
+## 2026-12-16 - Team photo and wording fixes (done)
+
+- [x] Added the `woman` photo group (4 verified female portraits) and registered it in `PEOPLE_GROUPS`.
+- [x] Re-pointed all 18 female team members from `person` (all male) to `woman`.
+- [x] Replaced non-portrait team photos for lawyer `يوسف مولاي` and construction `خالد تميمي`.
+- [x] Fixed `مهندس site` -> `مهندس موقع` and `طبيب أسنان رئيس` -> `طبيبة أسنان رئيسة`.
+- [x] Rebuilt and visually verified the team sections; hero photos untouched, thumbnails unchanged.
+- [ ] Optional remaining quality item: the ~8 content-clone pairs (same brand, copy and photos, only the hero swapped) could be differentiated.
+
+### Exact next step
+- Optional: give the content-clone pairs distinct copy/photos so the 92-card gallery reads as 92 different businesses.
