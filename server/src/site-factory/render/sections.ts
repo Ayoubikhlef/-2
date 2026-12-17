@@ -63,6 +63,11 @@ function sectionHead(eyebrow: string, title: string, lead?: string, center = fal
   </div>`;
 }
 
+/** Prefer the business-specific Arabic category over a layout's generic badge. */
+function badgeLabel(config: RenderConfig, lang: Lang, fallback: string): string {
+  return lang === 'ar' && config.category ? config.category : fallback;
+}
+
 function quoteCards(lang: Lang, s: UiStrings): string {
   return `<div class="grid g3">${QUOTES[lang].map((q) => `<div class="quote" data-reveal>
     <div class="stars" aria-label="5/5">★★★★★</div>
@@ -600,7 +605,7 @@ export function carRentalPage(config: RenderConfig, s: UiStrings, lang: Lang): s
   return `<section class="hero rental-hero" id="top">
     <div class="container hero-grid">
       <div class="hero-copy" data-reveal>
-        <span class="badge">${icon('shield')}${esc(copy.heroBadge)}</span>
+        <span class="badge">${icon('shield')}${esc(badgeLabel(config, lang, copy.heroBadge))}</span>
         <h1 class="h1 mt-3">${esc(config.siteName)}</h1>
         <p class="lead">${esc(config.description)}</p>
         <div class="hero-actions">
@@ -1069,6 +1074,13 @@ function doctorCard(member: RenderTeamMember, copy: MedicalCopy): string {
 export function medicalPage(config: RenderConfig, s: UiStrings, lang: Lang): string {
   const copy = MEDICAL[lang];
   const services = config.products.filter((p) => p.name);
+  const specialties = config.services.length
+    ? config.services.map((item, i) => ({
+        icon: copy.specialties[i % copy.specialties.length]?.icon || 'stethoscope',
+        title: item.title,
+        description: item.description,
+      }))
+    : copy.specialties;
   const team = config.team || [];
   const specialists = team.length ? team : [];
   const heroImage = config.coverUrl
@@ -1087,7 +1099,7 @@ export function medicalPage(config: RenderConfig, s: UiStrings, lang: Lang): str
   return `<section class="hero medical-hero" id="top">
     <div class="container hero-grid">
       <div class="hero-copy" data-reveal>
-        <span class="badge">${icon('stethoscope')}${esc(copy.heroBadge)}</span>
+        <span class="badge">${icon('stethoscope')}${esc(badgeLabel(config, lang, copy.heroBadge))}</span>
         <h1 class="h1 mt-3">${esc(config.siteName)}</h1>
         <p class="lead">${esc(config.description)}</p>
         <div class="hero-actions">
@@ -1122,7 +1134,7 @@ export function medicalPage(config: RenderConfig, s: UiStrings, lang: Lang): str
     <div class="container">
       ${sectionHead(copy.specialtiesCta, copy.specialtiesTitle, copy.specialtiesLead, true)}
       <div class="specialty-grid">
-        ${copy.specialties.map((item, i) => `<article class="specialty-card" data-reveal>
+        ${specialties.map((item, i) => `<article class="specialty-card" data-reveal>
           <span class="specialty-icon">${icon(item.icon as any)}</span>
           <span class="specialty-num">0${i + 1}</span>
           <h3>${esc(item.title)}</h3>
@@ -1593,7 +1605,7 @@ export function pharmacyPage(config: RenderConfig, s: UiStrings, lang: Lang): st
   return `<section class="hero pharmacy-hero" id="top">
     <div class="container hero-grid">
       <div class="hero-copy" data-reveal>
-        <span class="badge">${icon('cross')}${esc(copy.heroBadge)}</span>
+        <span class="badge">${icon('cross')}${esc(badgeLabel(config, lang, copy.heroBadge))}</span>
         <h1 class="h1 mt-3">${esc(config.siteName)}</h1>
         <p class="lead">${esc(config.description)}</p>
         <div class="hero-actions">
@@ -1833,7 +1845,7 @@ const LAWYER: Record<Lang, LawyerCopy> = {
     heroMessage: 'أريد استشارة قانونية أو رفع دعوى',
     areasEyebrow: 'تخصصات قانونية',
     areasTitle: 'نقدّمك أمام القضاء بأمانة وكفاءة',
-    areasLead: 'من القضايا المدنية والتجارية إلى العقارية والأسرية، نُدير ملفّك من الاستشارة حتى الحكم.',
+    areasLead: 'نغطي تخصصات قانونية متعددة وندير ملفّك من الاستشارة حتى التنفيذ.',
     areas: [
       { icon: 'shield', title: 'القضايا المدنية', description: 'المرافعة في الدعاوى المدنية والتعويضات والعلاقات القانونية الخاصة.' },
       { icon: 'briefcase', title: 'القانون التجاري', description: 'تأسيس الشركات، صياغة العقود، والنزاعات التجارية بين التجار والشركات.' },
@@ -2039,8 +2051,15 @@ function lawyerCard(member: RenderTeamMember, copy: LawyerCopy): string {
 export function lawyerPage(config: RenderConfig, s: UiStrings, lang: Lang): string {
   const copy = LAWYER[lang];
   const services = config.services.length ? config.services : copy.fallbackServices.map(({ title, description, price }) => ({ title, description }));
-  const team = config.team || [];
   const areaIcons = ['shield', 'briefcase', 'target', 'users'];
+  const areas = config.services.length
+    ? config.services.slice(0, 4).map((item, i) => ({
+        icon: areaIcons[i % areaIcons.length],
+        title: item.title,
+        description: item.description,
+      }))
+    : copy.areas;
+  const team = config.team || [];
   const heroImage = config.coverUrl
     ? `<img src="${attr(config.coverUrl)}" alt="${attr(config.siteName)}" width="900" height="1100" fetchpriority="high" decoding="async">`
     : '';
@@ -2051,7 +2070,7 @@ export function lawyerPage(config: RenderConfig, s: UiStrings, lang: Lang): stri
   return `<section class="hero lawyer-hero" id="top">
     <div class="container hero-grid">
       <div class="hero-copy" data-reveal>
-        <span class="badge">${icon('shield')}${esc(copy.heroBadge)}</span>
+        <span class="badge">${icon('shield')}${esc(badgeLabel(config, lang, copy.heroBadge))}</span>
         <h1 class="h1 mt-3">${esc(config.siteName)}</h1>
         <p class="lead">${esc(config.description)}</p>
         <div class="hero-actions">
@@ -2083,7 +2102,7 @@ export function lawyerPage(config: RenderConfig, s: UiStrings, lang: Lang): stri
     <div class="container">
       ${sectionHead(copy.areasEyebrow, copy.areasTitle, copy.areasLead, true)}
       <div class="areas-grid">
-        ${copy.areas.map((item, i) => `<article class="area-card" data-reveal>
+        ${areas.map((item, i) => `<article class="area-card" data-reveal>
           <span class="area-icon">${icon(item.icon as any)}</span>
           <h3 class="h3">${esc(item.title)}</h3>
           <p>${esc(item.description)}</p>
@@ -2518,7 +2537,7 @@ export function realEstatePage(config: RenderConfig, s: UiStrings, lang: Lang): 
   return `<section class="hero realestate-hero" id="top">
     <div class="container hero-grid">
       <div class="hero-copy" data-reveal>
-        <span class="badge">${icon('home')}${esc(copy.heroBadge)}</span>
+        <span class="badge">${icon('home')}${esc(badgeLabel(config, lang, copy.heroBadge))}</span>
         <h1 class="h1 mt-3">${esc(config.siteName)}</h1>
         <p class="lead">${esc(config.description)}</p>
         <div class="hero-actions">
@@ -2750,7 +2769,7 @@ const EDUCATION: Record<Lang, EducationCopy> = {
     heroMessage: 'أريد التسجيل في دورة تدريبية',
     programsEyebrow: 'برامج التكوين',
     programsTitle: 'نُكوّن مهاراتك لمستقبل أفضل',
-    programsLead: 'من الإعلام الآلي واللغات إلى التسيير والتصميم، نقدّم دورات عملية بشهادات معترف بها.',
+    programsLead: 'دورات عملية وبرامج تدريبية مع مدربين ذوي خبرة، لبناء مهاراتك خطوة بخطوة.',
     programs: [
       { icon: 'home', title: 'إعلام آلي', description: 'دورات عملية في الحاسوب والبرمجيات المكتبية لمستويات مختلفة.' },
       { icon: 'clipboard', title: 'لغات', description: 'فرنسية وإنجليزية بمجموعات صغيرة ومستويات متدرجة.' },
@@ -2776,7 +2795,7 @@ const EDUCATION: Record<Lang, EducationCopy> = {
     teamTitle: 'مدربون معتمدون في خدمتك',
     teamLead: 'فريق من المدربين المؤهلين ذوي الخبرة العملية في المجالات التقنية والإدارية.',
     aboutTitle: 'مركز النجاح للتكوين',
-    aboutLead: 'مركز تكوين معتمد يقدّم دورات عملية في الإعلام الآلي واللغات والتسيير، بشهادات معترف بها، مع مرافقة المتدرب من التسجيل حتى الحصول على الشهادة.',
+    aboutLead: 'مركز تكوين يقدّم برامج ودورات عملية في مجالات متعددة، مع مرافقة المتدرب من التسجيل حتى تحقيق هدفه.',
     feat1: 'شهادات معتمدة', feat1d: 'شهادة بعد كل دورة معترف بها في سوق العمل.',
     feat2: 'مدربون مؤهلون', feat2d: 'مدربون يمتلكون خبرة عملية وشهادات معترف بها.',
     feat3: 'تكوين عملي', feat3d: 'تدريب عملي على مشاريع حقيقية وحالات دراسية.',
@@ -2971,6 +2990,11 @@ export function educationPage(config: RenderConfig, s: UiStrings, lang: Lang): s
   const courses = config.products.filter((p) => p.name);
   const team = config.team || [];
   const services = config.services.length ? config.services : copy.fallbackCourses;
+  const programs = services.map((item, i) => ({
+    icon: copy.programs[i % copy.programs.length]?.icon || 'clipboard',
+    title: item.title,
+    description: item.description,
+  }));
   const heroImage = config.coverUrl
     ? `<img src="${attr(config.coverUrl)}" alt="${attr(config.siteName)}" width="900" height="1100" fetchpriority="high" decoding="async">`
     : '';
@@ -2981,7 +3005,7 @@ export function educationPage(config: RenderConfig, s: UiStrings, lang: Lang): s
   return `<section class="hero edu-hero" id="top">
     <div class="container hero-grid">
       <div class="hero-copy" data-reveal>
-        <span class="badge">${icon('clipboard')}${esc(copy.heroBadge)}</span>
+        <span class="badge">${icon('clipboard')}${esc(badgeLabel(config, lang, copy.heroBadge))}</span>
         <h1 class="h1 mt-3">${esc(config.siteName)}</h1>
         <p class="lead">${esc(config.description)}</p>
         <div class="hero-actions">
@@ -3013,7 +3037,7 @@ export function educationPage(config: RenderConfig, s: UiStrings, lang: Lang): s
     <div class="container">
       ${sectionHead(copy.programsEyebrow, copy.programsTitle, copy.programsLead, true)}
       <div class="programs-grid">
-        ${copy.programs.map((item, i) => `<article class="program-card" data-reveal>
+        ${programs.map((item, i) => `<article class="program-card" data-reveal>
           <span class="program-icon">${icon(item.icon as any)}</span>
           <h3 class="h3">${esc(item.title)}</h3>
           <p>${esc(item.description)}</p>
@@ -3411,7 +3435,7 @@ export function constructionPage(config: RenderConfig, s: UiStrings, lang: Lang)
   return `<section class="hero build-hero" id="top">
     <div class="container hero-grid">
       <div class="hero-copy" data-reveal>
-        <span class="badge">${icon('shield')}${esc(copy.heroBadge)}</span>
+        <span class="badge">${icon('shield')}${esc(badgeLabel(config, lang, copy.heroBadge))}</span>
         <h1 class="h1 mt-3">${esc(config.siteName)}</h1>
         <p class="lead">${esc(config.description)}</p>
         <div class="hero-actions">
@@ -3672,17 +3696,17 @@ const HOTEL: Record<Lang, HotelCopy> = {
   ar: {
     heroBadge: 'فندق خمس نجوم · إقامة فاخرة',
     bookCta: 'احجز إقامتك',
-    roomsCta: 'غرفنا وأجنحتنا',
+    roomsCta: 'خيارات الإقامة',
     openDaily: 'مفتوح على مدار الساعة',
     luxury: 'رفاهية لا تضاهى',
     experience: 'سنوات الخبرة',
-    heroMessage: 'أريد حجز غرفة أو جناح',
-    roomsEyebrow: 'الإقامة الفاخرة',
+    heroMessage: 'أريد حجز إقامة',
+    roomsEyebrow: 'أماكن الإقامة',
     roomsTitle: 'غرف وأجنحة مصممة لراحتك',
     roomsLead: 'من الغرف الكلاسيكية إلى الأجنحة الملكية، كل تفاصيل إقامتك مصممة بعناية.',
     ratesEyebrow: 'الأسعار والإقامة',
-    ratesTitle: 'اختر غرفتك وأسعارك',
-    ratesLead: 'أسعار واضحة لكل غرفة وجناح، مع إمكانية الحجز المباشر عبر واتساب.',
+    ratesTitle: 'اختر إقامتك وسعرك',
+    ratesLead: 'أسعار واضحة لكل خيار إقامة، مع إمكانية الحجز المباشر عبر واتساب.',
     rooms: [
       { icon: 'home', title: 'غرفة كلاسيكية', description: 'غرفة مريحة مع سرير مزدوج وإطلالة على المدينة.' },
       { icon: 'home', title: 'غرفة ديلوكس', description: 'غرفة فسيحة مع كرسي استرخاء وإطلالة على البحر.' },
@@ -3698,9 +3722,9 @@ const HOTEL: Record<Lang, HotelCopy> = {
       { title: 'منتجع صحي', description: 'سبا وساونا وعلاجات استرخاء وتجميل.' },
       { title: 'خدمة الغرف', description: 'خدمة على مدار الساعة لتلبية جميع احتياجاتك.' },
     ],
-    amenitiesEyebrow: 'مرافق الفندق',
+    amenitiesEyebrow: 'مرافق الإقامة',
     amenitiesTitle: 'كل ما تحتاجه لإقامة مريحة',
-    amenitiesLead: 'كل ما تحتاجه لإقامة مريحة',
+    amenitiesLead: 'خدمات ومرافق مختارة تجعل إقامتك أكثر راحة.',
     amenities: [
       'مسبح خارجي مُدفأ',
       'صالة لياقة بدنية مجهزة',
@@ -3940,8 +3964,19 @@ function roomCard(p: RenderProduct, config: RenderConfig, s: UiStrings, lang: La
 export function hotelPage(config: RenderConfig, s: UiStrings, lang: Lang): string {
   const copy = HOTEL[lang];
   const rooms = config.products.filter((p) => p.name);
+  const roomTypesFromCatalog = Array.from(new Set(rooms.map((p) => p.category).filter(Boolean))) as string[];
+  const roomTypes = roomTypesFromCatalog.length >= 2
+    ? roomTypesFromCatalog.slice(0, 4).map((cat, i) => ({
+        icon: copy.rooms[i % copy.rooms.length]?.icon || 'home',
+        title: cat,
+        description: rooms.filter((p) => p.category === cat).slice(0, 3).map((p) => p.name).join(' · '),
+      }))
+    : copy.rooms;
+  const roomTypesTitle = lang === 'ar' && config.category ? config.category : copy.roomsTitle;
+  const roomTypesLead = lang === 'ar' && config.tagline ? config.tagline : copy.roomsLead;
   const team = config.team || [];
   const services = config.services.length ? config.services : copy.fallbackServices;
+  const amenities = lang === 'ar' && config.services.length ? config.services.map((item) => item.title) : copy.amenities;
   const heroImage = config.coverUrl
     ? `<img src="${attr(config.coverUrl)}" alt="${attr(config.siteName)}" width="900" height="1100" fetchpriority="high" decoding="async">`
     : '';
@@ -3952,7 +3987,7 @@ export function hotelPage(config: RenderConfig, s: UiStrings, lang: Lang): strin
   return `<section class="hero hotel-hero" id="top">
     <div class="container hero-grid">
       <div class="hero-copy" data-reveal>
-        <span class="badge">${icon('home')}${esc(copy.heroBadge)}</span>
+        <span class="badge">${icon('home')}${esc(badgeLabel(config, lang, copy.heroBadge))}</span>
         <h1 class="h1 mt-3">${esc(config.siteName)}</h1>
         <p class="lead">${esc(config.description)}</p>
         <div class="hero-actions">
@@ -3982,9 +4017,9 @@ export function hotelPage(config: RenderConfig, s: UiStrings, lang: Lang): strin
 
   <section class="section bg-soft" id="rooms">
     <div class="container">
-      ${sectionHead(copy.roomsEyebrow, copy.roomsTitle, copy.roomsLead, true)}
+      ${sectionHead(copy.roomsEyebrow, roomTypesTitle, roomTypesLead, true)}
       <div class="hotel-rooms-grid">
-        ${copy.rooms.map((item, i) => `<article class="room-type-card" data-reveal>
+        ${roomTypes.map((item, i) => `<article class="room-type-card" data-reveal>
           <span class="room-type-icon">${icon(item.icon as any)}</span>
           <h3 class="h3">${esc(item.title)}</h3>
           <p>${esc(item.description)}</p>
@@ -4016,7 +4051,7 @@ export function hotelPage(config: RenderConfig, s: UiStrings, lang: Lang): strin
     <div class="container">
       ${sectionHead(copy.amenitiesEyebrow, copy.amenitiesTitle, copy.amenitiesLead)}
       <div class="amenities-grid">
-        ${copy.amenities.map((amenity, i) => `<article class="amenity-card" data-reveal>
+        ${amenities.map((amenity, i) => `<article class="amenity-card" data-reveal>
           <span class="amenity-icon">${icon('check')}</span>
           <h3 class="h3">${esc(amenity)}</h3>
         </article>`).join('')}
@@ -4200,32 +4235,32 @@ const SHOWROOM: Record<Lang, ShowroomCopy> = {
     warranty: 'ضمان شامل',
     experience: 'سنوات الخبرة',
     heroMessage: 'أريد شراء أو استئجار سيارة',
-    categoriesEyebrow: 'فئات السيارات',
-    categoriesTitle: 'سيارات لكل طريق وكل ميزانية',
-    categoriesLead: 'من السيارات الاقتصادية إلى الفاخرة، نقدم لك أفضل الخيارات.',
+    categoriesEyebrow: 'الفئات والخدمات',
+    categoriesTitle: 'خيارات لكل احتياج وميزانية',
+    categoriesLead: 'تشكيلة متنوعة من الخدمات والمنتجات تناسب مختلف الاحتياجات.',
     categories: [
       { icon: 'home', title: 'سيارات عائلية', description: 'سيارات مريحة وموفرة للعائلات.' },
       { icon: 'users', title: 'سيارات فاخرة', description: 'سيارات رباعية الدفع وسيارات سيدان فاخرة.' },
       { icon: 'target', title: 'سيارات رياضية', description: 'سيارات كوبيه ورياضية بأداء عالٍ.' },
       { icon: 'truck', title: 'شاحنات ومركبات', description: 'شاحنات ومركبات تجارية للعمل الشاق.' },
     ],
-    carsEyebrow: 'سيارات متاحة',
+    carsEyebrow: 'المنتجات والخدمات',
     carsTitle: 'تشكيلة صالتنا',
-    carsLead: 'سيارات جديدة ومستعملة مع ضمان شامل وخيارات تقسيط مرنة.',
-    financingEyebrow: 'خيارات التمويل',
-    financingTitle: 'تمويل يناسب ميزانيتك',
-    financingLead: 'أقساط مرنة وبدل أول منخفض لاقتناء سيارتك الأحلام.',
+    carsLead: 'منتجات وخدمات مختارة بعناية مع ضمان وخيارات دفع مرنة.',
+    financingEyebrow: 'خدماتنا',
+    financingTitle: 'خدمات وحزم تناسب احتياجك',
+    financingLead: 'خدمات وحزم واضحة بأسعار تنافسية، مع شرح كامل قبل التنفيذ.',
     financing: [
       { title: 'تمويل بنكي', description: 'قروض سيارة بفوائد منخفضة وبديل أول مرن.' },
       { title: 'تأجير تمويلي', description: 'استئجار مع خيار الشراء في نهاية المدة.' },
       { title: 'تقسيط مباشر', description: 'تقسيط مباشر من الصالة دون تدخل بنوك.' },
     ],
-    processTitle: 'كيف تحصل على سيارتك',
-    processLead: 'من الاختيار إلى التسليم، نرافقك في كل خطوة.',
-    step1: 'اختيار السيارة', step1d: 'نساعدك في اختيار السيارة المناسبة لاحتياجاتك وميزانيتك.',
-    step2: 'التجربة', step2d: 'ننظم قيادة تجريبية للسيارة المختارة.',
-    step3: 'التمويل والعقد', step3d: 'نعيد صياغة عقد البيع وننهي إجراءات التمويل.',
-    step4: 'التسليم', step4d: 'نسلمك السيارة مع ضمان شامل وفحص شامل.',
+    processTitle: 'كيف نعمل معك',
+    processLead: 'من أول تواصل إلى التسليم، نرافقك في كل خطوة.',
+    step1: 'اختيار الخدمة', step1d: 'نساعدك في اختيار الخدمة المناسبة لاحتياجك وميزانيتك.',
+    step2: 'التقييم', step2d: 'نقيّم احتياجك ونقترح الحل الأنسب.',
+    step3: 'العمل والعقد', step3d: 'نوضح التفاصيل والسعر ونبدأ العمل بعد موافقتك.',
+    step4: 'التسليم', step4d: 'نسلمك العمل مع ضمان وفحص شامل.',
     teamEyebrow: 'فريق المبيعات',
     teamTitle: 'فريق خبراء السيارات في خدمتك',
     teamLead: 'فريق من استشاريي المبيعات ذوي الخبرة في قطاع السيارات.',
@@ -4249,13 +4284,13 @@ const SHOWROOM: Record<Lang, ShowroomCopy> = {
       ['ما هي أوقات العمل؟', 'نعمل من السبت إلى الخميس من 09:00 إلى 19:00.'],
       ['هل توجد خدمة ما بعد البيع؟', 'نعم، نقدم صيانة دورية وقطع غيار أصلية.'],
     ],
-    quoteTitle: 'اطلب عرض سعر لسيارتك',
-    quoteLead: 'املأ النموذج وسنتصل بك لتقييم السيارة وتقديم عرض سعر تفصيلي.',
-    formTitle: 'طلب عرض سعر سيارة',
-    formSub: 'أخبرنا عن نوع السيارة والميزانية وسنرد عليك في أقرب وقت.',
+    quoteTitle: 'اطلب عرض سعر',
+    quoteLead: 'املأ النموذج وسنتصل بك لتقديم عرض سعر تفصيلي.',
+    formTitle: 'طلب عرض سعر',
+    formSub: 'أخبرنا عن احتياجك وسنرد عليك في أقرب وقت.',
     confirm: 'إرسال طلب العرض',
-    summaryModel: 'موديل السيارة',
-    summaryFinance: 'نوع التمويل',
+    summaryModel: 'الخدمة أو المنتج',
+    summaryFinance: 'نوع الخدمة',
     summaryWhen: 'الموعد المفضل',
     note: 'جميع بياناتك محمية وسرية وفقاً لسياسة الصالة.',
   },
@@ -4427,6 +4462,16 @@ function carCard(p: RenderProduct, config: RenderConfig, s: UiStrings, lang: Lan
 export function showroomPage(config: RenderConfig, s: UiStrings, lang: Lang): string {
   const copy = SHOWROOM[lang];
   const cars = config.products.filter((p) => p.name);
+  const carCategories = Array.from(new Set(cars.map((p) => p.category).filter(Boolean))) as string[];
+  const categories = carCategories.length >= 2
+    ? carCategories.slice(0, 4).map((cat, i) => ({
+        icon: copy.categories[i % copy.categories.length]?.icon || 'truck',
+        title: cat,
+        description: cars.filter((p) => p.category === cat).slice(0, 3).map((p) => p.name).join(' · '),
+      }))
+    : copy.categories;
+  const categoriesTitle = lang === 'ar' && config.category ? config.category : copy.categoriesTitle;
+  const categoriesLead = lang === 'ar' && config.tagline ? config.tagline : copy.categoriesLead;
   const team = config.team || [];
   const services = config.services.length ? config.services : copy.financing;
   const heroImage = config.coverUrl
@@ -4439,7 +4484,7 @@ export function showroomPage(config: RenderConfig, s: UiStrings, lang: Lang): st
   return `<section class="hero showroom-hero" id="top">
     <div class="container hero-grid">
       <div class="hero-copy" data-reveal>
-        <span class="badge">${icon('truck')}${esc(copy.heroBadge)}</span>
+        <span class="badge">${icon('truck')}${esc(badgeLabel(config, lang, copy.heroBadge))}</span>
         <h1 class="h1 mt-3">${esc(config.siteName)}</h1>
         <p class="lead">${esc(config.description)}</p>
         <div class="hero-actions">
@@ -4469,9 +4514,9 @@ export function showroomPage(config: RenderConfig, s: UiStrings, lang: Lang): st
 
   <section class="section" id="categories">
     <div class="container">
-      ${sectionHead(copy.categoriesEyebrow, copy.categoriesTitle, copy.categoriesLead, true)}
+      ${sectionHead(copy.categoriesEyebrow, categoriesTitle, categoriesLead, true)}
       <div class="showroom-cats-grid">
-        ${copy.categories.map((item, i) => `<article class="cat-card" data-reveal>
+        ${categories.map((item, i) => `<article class="cat-card" data-reveal>
           <span class="cat-icon">${icon(item.icon as any)}</span>
           <h3 class="h3">${esc(item.title)}</h3>
           <p>${esc(item.description)}</p>
@@ -4482,7 +4527,7 @@ export function showroomPage(config: RenderConfig, s: UiStrings, lang: Lang): st
 
   <section class="section bg-soft" id="cars">
     <div class="container">
-      ${sectionHead(copy.carsEyebrow, copy.carsTitle, copy.carsLead)}
+      ${sectionHead(copy.carsEyebrow, lang === 'ar' ? s.products : copy.carsTitle, lang === 'ar' && config.tagline ? config.tagline : copy.carsLead)}
       <div class="car-grid">${cars.length ? cars.map((p) => carCard(p, config, s, lang)).join('') : `<div class="car-empty">${esc(s.emptyCart)}</div>`}</div>
     </div>
   </section>
@@ -4670,7 +4715,7 @@ const CLINIC: Record<Lang, ClinicCopy> = {
     heroMessage: 'أريد حجز موعد طبي',
     departmentsEyebrow: 'التخصصات الطبية',
     departmentsTitle: 'رعاية صحية شاملة لك ولعائلتك',
-    departmentsLead: 'من عيادات الأسنان إلى الطب العام والتحليلات، نقدم رعاية طبية متكاملة.',
+    departmentsLead: 'من الاستشارات والفحوصات إلى العلاجات المتخصصة، نقدم رعاية طبية متكاملة.',
     departments: [
       { icon: 'stethoscope', title: 'طب أسنان', description: 'حشوات، تركيبات، تبييض، وعلاج الأعصاب.' },
       { icon: 'stethoscope', title: 'طب عام', description: 'كشف تشخيصي ومتابعة للحالات المزمنة والعامة.' },
@@ -4696,15 +4741,15 @@ const CLINIC: Record<Lang, ClinicCopy> = {
     teamTitle: 'أطباء متخصصون في خدمتك',
     teamLead: 'فريق من الأطباء والأطباء المتخصصين ذوي الخبرة في التخصصات الطبية المختلفة.',
     aboutTitle: 'مركز الشفاء الطبي',
-    aboutLead: 'مركز طبي متخصص يقدّم خدمات طبية شاملة تشمل عيادات الأسنان، التحليلات الطبية، والكشف الدوري، بفريق طبي مؤهل وتقنيات حديثة.',
+    aboutLead: 'مركز طبي متخصص يقدّم خدمات طبية شاملة تشمل التخصصات المختلفة، بفريق طبي مؤهل وتقنيات حديثة.',
     feat1: 'شهادات معتمدة', feat1d: 'جميع الأطباء يحملون شهادات معتمدة وخبرة عملية.',
     feat2: 'تقنيات حديثة', feat2d: 'نستخدم أحدث الأجهزة والمعدات الطبية في التشخيص والعلاج.',
     feat3: 'أسعار تنافسية', feat3d: 'أسعار شفافة ومناسبة مع باقات تأمين صحي.',
     feat4: 'رعاية مستمرة', feat4d: 'متابعة دورية للحالات المزمنة والرعاية بعد العلاج.',
     stats: [['+8', 'سنة خبرة'], ['+500', 'مريض'], ['98%', 'رضا المرضى'], ['24/7', 'دعم طبي']],
     quotes: [
-      { text: 'مركز طبي ممتاز، الأطباء محترفون والعيادة نظيفة ومجهزة.', name: 'سارة خ.', role: 'مريضة' },
-      { text: 'عيادة أسنان رائعة، العلاج كان بدون ألم والنتيجة رائعة.', name: 'محمد ب.', role: 'مريض' },
+      { text: 'مركز طبي ممتاز، الفريق محترف والعيادة نظيفة ومجهزة.', name: 'سارة خ.', role: 'مريضة' },
+      { text: 'الطاقم الطبي رائع، العلاج كان بدون ألم والنتيجة ممتازة.', name: 'محمد ب.', role: 'مريض' },
       { text: 'فريق متعاطف ومهني، أنصح بالمركز لكل من يبحث عن رعاية طبية جيدة.', name: 'نورى ع.', role: 'مريض' },
     ],
     faqTitle: 'أسئلة شائعة',
@@ -4712,7 +4757,7 @@ const CLINIC: Record<Lang, ClinicCopy> = {
       ['كيف أحجز موعد؟', 'يمكنك الحجز عبر النموذج أو التواصل معنا عبر واتساب.'],
       ['هل تقبلون التأمين الصحي؟', 'نعم، نقبل معظم بطاقات التأمين الصحي مع تسهيل الدفع.'],
       ['ما هي أوقات العمل؟', 'نعمل من السبت إلى الخميس من 08:30 إلى 19:00.'],
-      ['هل هناك عيادات أسنان؟', 'نعم، لدينا عيادات أسنان مجهزة بأحدث الأجهزة.'],
+      ['هل توفرون تخصصات متعددة؟', 'نعم، لدينا عيادات وتخصصات طبية متعددة مجهزة بأحدث الأجهزة.'],
       ['هل يمكنني إلغاء الموعد؟', 'نعم، يمكن إلغاء الموعد مجاناً قبل 24 ساعة من الموعد.'],
     ],
     bookTitle: 'احجز موعدك الطبي',
@@ -4889,6 +4934,13 @@ function treatmentCard(p: RenderProduct, config: RenderConfig, s: UiStrings, lan
 export function clinicPage(config: RenderConfig, s: UiStrings, lang: Lang): string {
   const copy = CLINIC[lang];
   const f = featureStrings(lang);
+  const departments = config.services.length
+    ? config.services.map((item, i) => ({
+        icon: copy.departments[i % copy.departments.length]?.icon || 'stethoscope',
+        title: item.title,
+        description: item.description,
+      }))
+    : copy.departments;
   const treatments = config.products.filter((p) => p.name);
   const team = config.team || [];
   const heroImage = config.coverUrl
@@ -4901,7 +4953,7 @@ export function clinicPage(config: RenderConfig, s: UiStrings, lang: Lang): stri
   return `<section class="hero clinic-hero" id="top">
     <div class="container hero-grid">
       <div class="hero-copy" data-reveal>
-        <span class="badge">${icon('stethoscope')}${esc(copy.heroBadge)}</span>
+        <span class="badge">${icon('stethoscope')}${esc(badgeLabel(config, lang, copy.heroBadge))}</span>
         <h1 class="h1 mt-3">${esc(config.siteName)}</h1>
         <p class="lead">${esc(config.description)}</p>
         <div class="hero-actions">
@@ -4933,7 +4985,7 @@ export function clinicPage(config: RenderConfig, s: UiStrings, lang: Lang): stri
     <div class="container">
       ${sectionHead(copy.departmentsEyebrow, copy.departmentsTitle, copy.departmentsLead, true)}
       <div class="clinic-depts-grid">
-        ${copy.departments.map((item, i) => `<article class="dept-card" data-reveal>
+        ${departments.map((item, i) => `<article class="dept-card" data-reveal>
           <span class="dept-icon">${icon(item.icon as any)}</span>
           <h3 class="h3">${esc(item.title)}</h3>
           <p>${esc(item.description)}</p>
@@ -5080,7 +5132,7 @@ export function companyPage(config: RenderConfig, s: UiStrings, lang: Lang): str
   return `<section class="hero company-hero" id="top">
     <div class="container hero-grid">
       <div class="hero-copy" data-reveal>
-        <span class="badge">${icon('shield')}${esc(s.quality)}</span>
+        <span class="badge">${icon('shield')}${esc(badgeLabel(config, lang, s.quality))}</span>
         <h1 class="h1 mt-3">${esc(config.tagline || config.siteName)}</h1>
         <p class="lead">${esc(config.description)}</p>
         <div class="hero-actions">
@@ -5178,7 +5230,7 @@ export function portfolioPage(config: RenderConfig, s: UiStrings, lang: Lang): s
   return `<section class="portfolio-hero" id="top">
     <div class="container hero-grid">
       <div data-reveal>
-        <span class="badge"><span class="dot"></span>${esc(s.available)}</span>
+        <span class="badge"><span class="dot"></span>${esc(badgeLabel(config, lang, s.available))}</span>
         <h1 class="h1 mt-3">${esc(config.siteName)}</h1>
         <p class="role">${esc(config.tagline || config.description)}</p>
         <div class="portfolio-meta">
@@ -5721,6 +5773,15 @@ export function digitalPage(config: RenderConfig, s: UiStrings, lang: Lang): str
   const copy = DIGITAL[lang];
   const products = config.products.filter((p) => p.name);
   const categories = Array.from(new Set(products.map((p) => p.category).filter(Boolean))) as string[];
+  const digitalCategories = config.services.length
+    ? config.services.map((item, i) => ({
+        icon: copy.categories[i % copy.categories.length]?.icon || 'download',
+        title: item.title,
+        description: item.description,
+      }))
+    : copy.categories;
+  const categoriesTitle = lang === 'ar' && config.category ? config.category : copy.categoriesTitle;
+  const categoriesLead = lang === 'ar' && config.tagline ? config.tagline : copy.categoriesLead;
   const heroImage = config.coverUrl
     ? `<img src="${attr(config.coverUrl)}" alt="${attr(config.siteName)}" width="900" height="1100" fetchpriority="high" decoding="async">`
     : '';
@@ -5731,7 +5792,7 @@ export function digitalPage(config: RenderConfig, s: UiStrings, lang: Lang): str
   return `<section class="hero digital-hero" id="top">
     <div class="container hero-grid">
       <div class="hero-copy" data-reveal>
-        <span class="badge">${icon('spark')}${esc(copy.heroBadge)}</span>
+        <span class="badge">${icon('spark')}${esc(badgeLabel(config, lang, copy.heroBadge))}</span>
         <h1 class="h1 mt-3">${esc(config.siteName)}</h1>
         <p class="lead">${esc(config.description)}</p>
         <div class="hero-actions">
@@ -5761,9 +5822,9 @@ export function digitalPage(config: RenderConfig, s: UiStrings, lang: Lang): str
 
   <section class="section bg-soft" id="categories">
     <div class="container">
-      ${sectionHead(copy.categoriesEyebrow, copy.categoriesTitle, copy.categoriesLead, true)}
+      ${sectionHead(copy.categoriesEyebrow, categoriesTitle, categoriesLead, true)}
       <div class="digital-cats-grid">
-        ${copy.categories.map((item) => `<article class="digital-cat" data-reveal>
+        ${digitalCategories.map((item) => `<article class="digital-cat" data-reveal>
           <span class="digital-cat-icon">${icon(item.icon as any)}</span>
           <h3 class="h3">${esc(item.title)}</h3>
           <p>${esc(item.description)}</p>
@@ -6188,7 +6249,7 @@ export function gymPage(config: RenderConfig, s: UiStrings, lang: Lang): string 
   return `<section class="hero gym-hero" id="top">
     <div class="container hero-grid">
       <div class="hero-copy" data-reveal>
-        <span class="badge">${icon('zap')}${esc(copy.heroBadge)}</span>
+        <span class="badge">${icon('zap')}${esc(badgeLabel(config, lang, copy.heroBadge))}</span>
         <h1 class="h1 mt-3">${esc(config.siteName)}</h1>
         <p class="lead">${esc(config.description)}</p>
         <div class="hero-actions">
@@ -6598,6 +6659,13 @@ function boutiqueCard(p: RenderProduct, copy: BoutiqueCopy, config: RenderConfig
 
 export function boutiquePage(config: RenderConfig, s: UiStrings, lang: Lang): string {
   const copy = BOUTIQUE[lang];
+  const collections = config.services.length
+    ? config.services.map((item, i) => ({
+        icon: copy.collections[i % copy.collections.length]?.icon || 'spark',
+        title: item.title,
+        description: item.description,
+      }))
+    : copy.collections;
   const products = config.products.filter((p) => p.name);
   const categories = Array.from(new Set(products.map((p) => p.category).filter(Boolean))) as string[];
   const lookbook = (config.gallery || []).slice(0, 6);
@@ -6611,7 +6679,7 @@ export function boutiquePage(config: RenderConfig, s: UiStrings, lang: Lang): st
   return `<section class="hero boutique-hero" id="top">
     <div class="container hero-grid">
       <div class="hero-copy" data-reveal>
-        <span class="badge">${icon('award')}${esc(copy.heroBadge)}</span>
+        <span class="badge">${icon('award')}${esc(badgeLabel(config, lang, copy.heroBadge))}</span>
         <h1 class="h1 mt-3">${esc(config.siteName)}</h1>
         <p class="lead">${esc(config.description)}</p>
         <div class="hero-actions">
@@ -6642,9 +6710,9 @@ export function boutiquePage(config: RenderConfig, s: UiStrings, lang: Lang): st
 
   <section class="section bg-soft" id="collections">
     <div class="container">
-      ${sectionHead(copy.collectionsEyebrow, copy.collectionsTitle, copy.collectionsLead, true)}
+      ${sectionHead(copy.collectionsEyebrow, lang === 'ar' && config.category ? config.category : copy.collectionsTitle, lang === 'ar' && config.tagline ? config.tagline : copy.collectionsLead, true)}
       <div class="boutique-collections">
-        ${copy.collections.map((item) => `<article class="boutique-collection" data-reveal>
+        ${collections.map((item) => `<article class="boutique-collection" data-reveal>
           <span class="boutique-collection-icon">${icon(item.icon as any)}</span>
           <h3 class="h3">${esc(item.title)}</h3>
           <p>${esc(item.description)}</p>
@@ -7032,6 +7100,13 @@ const SAAS: Record<Lang, SaasCopy> = {
 
 export function saasPage(config: RenderConfig, s: UiStrings, lang: Lang): string {
   const copy = SAAS[lang];
+  const features = config.services.length
+    ? config.services.map((item, i) => ({
+        icon: copy.features[i % copy.features.length]?.icon || 'zap',
+        title: item.title,
+        description: item.description,
+      }))
+    : copy.features;
   const plans = config.products.filter((p) => p.name);
   const heroImage = config.coverUrl
     ? `<img src="${attr(config.coverUrl)}" alt="${attr(config.siteName)}" width="900" height="1100" fetchpriority="high" decoding="async">`
@@ -7043,7 +7118,7 @@ export function saasPage(config: RenderConfig, s: UiStrings, lang: Lang): string
   return `<section class="hero saas-hero" id="top">
     <div class="container hero-grid">
       <div class="hero-copy" data-reveal>
-        <span class="badge">${icon('zap')}${esc(copy.heroBadge)}</span>
+        <span class="badge">${icon('zap')}${esc(badgeLabel(config, lang, copy.heroBadge))}</span>
         <h1 class="h1 mt-3">${esc(config.siteName)}</h1>
         <p class="lead">${esc(config.description)}</p>
         <div class="hero-actions">
@@ -7076,7 +7151,7 @@ export function saasPage(config: RenderConfig, s: UiStrings, lang: Lang): string
     <div class="container">
       ${sectionHead(copy.featuresEyebrow, copy.featuresTitle, copy.featuresLead, true)}
       <div class="saas-features">
-        ${copy.features.map((item) => `<article class="saas-feature" data-reveal>
+        ${features.map((item) => `<article class="saas-feature" data-reveal>
           <span class="saas-feature-icon">${icon(item.icon as any)}</span>
           <h3 class="h3">${esc(item.title)}</h3>
           <p>${esc(item.description)}</p>
@@ -7447,7 +7522,7 @@ export function bistroPage(config: RenderConfig, s: UiStrings, lang: Lang): stri
   return `<section class="hero bistro-hero" id="top">
     <div class="container hero-grid">
       <div class="hero-copy" data-reveal>
-        <span class="badge">${icon('award')}${esc(copy.heroBadge)}</span>
+        <span class="badge">${icon('award')}${esc(badgeLabel(config, lang, copy.heroBadge))}</span>
         <h1 class="h1 mt-3">${esc(config.siteName)}</h1>
         <p class="lead">${esc(config.description)}</p>
         <div class="hero-actions">
@@ -7873,6 +7948,13 @@ const AGENCY: Record<Lang, AgencyCopy> = {
 export function agencyPage(config: RenderConfig, s: UiStrings, lang: Lang): string {
   const copy = AGENCY[lang];
   const f = featureStrings(lang);
+  const services = config.services.length
+    ? config.services.map((item, i) => ({
+        icon: copy.services[i % copy.services.length]?.icon || 'target',
+        title: item.title,
+        description: item.description,
+      }))
+    : copy.services;
   const servicePrices = [35000, 45000, 40000, 50000, 60000, 25000];
   const timelineFactors = [1.25, 1.1, 1, 1];
   const extras: Array<[string, number]> = lang === 'ar'
@@ -7892,7 +7974,7 @@ export function agencyPage(config: RenderConfig, s: UiStrings, lang: Lang): stri
   return `<section class="hero agency-hero" id="top">
     <div class="container hero-grid">
       <div class="hero-copy" data-reveal>
-        <span class="badge">${icon('target')}${esc(copy.heroBadge)}</span>
+        <span class="badge">${icon('target')}${esc(badgeLabel(config, lang, copy.heroBadge))}</span>
         <h1 class="h1 mt-3">${esc(config.siteName)}</h1>
         <p class="lead">${esc(config.description)}</p>
         <div class="hero-actions">
@@ -7925,7 +8007,7 @@ export function agencyPage(config: RenderConfig, s: UiStrings, lang: Lang): stri
     <div class="container">
       ${sectionHead(copy.servicesEyebrow, copy.servicesTitle, copy.servicesLead, true)}
       <div class="agency-services">
-        ${copy.services.map((item) => `<article class="agency-service" data-reveal>
+        ${services.map((item) => `<article class="agency-service" data-reveal>
           <span class="agency-service-icon">${icon(item.icon as any)}</span>
           <h3 class="h3">${esc(item.title)}</h3>
           <p>${esc(item.description)}</p>
@@ -8046,7 +8128,7 @@ export function agencyPage(config: RenderConfig, s: UiStrings, lang: Lang): stri
         <div class="q-step is-active" data-q-step="1">
           ${qStepHead(f, 1, copy.serviceLabel)}
           <div class="q-options">
-            ${copy.services.map((item, i) => `<label class="q-option">
+            ${services.map((item, i) => `<label class="q-option">
               <input type="radio" name="serviceType" value="${attr(item.title)}" data-q-base="${servicePrices[i] || 35000}" ${i === 0 ? 'checked' : ''} required>
               <span class="q-option-body"><strong>${esc(item.title)}</strong><small>${esc(item.description)}</small><b>${money(servicePrices[i] || 35000, lang)}</b></span>
             </label>`).join('')}
@@ -8145,13 +8227,13 @@ const CLEANING: Record<Lang, CleaningCopy> = {
     heroBadge: 'خدمات منزلية · فريق موثوق ومؤمّن',
     bookCta: 'احجز الآن',
     servicesCta: 'خدماتنا',
-    heroMessage: 'أريد حجز خدمة تنظيف منزلي',
+    heroMessage: 'أريد حجز خدمة تنظيف',
     trusted: 'فريق موثوق',
     eco: 'مواد صديقة للبيئة',
     guaranteed: 'ضمان الرضا',
     servicesEyebrow: 'خدماتنا',
-    servicesTitle: 'منزل نظيف من الأرض إلى السقف',
-    servicesLead: 'خدمات تنظيف وصيانة شاملة بفريق مدرب ومواد آمنة على العائلة.',
+    servicesTitle: 'مساحات نظيفة من الأرض إلى السقف',
+    servicesLead: 'خدمات تنظيف وصيانة شاملة بفريق مدرب ومواد آمنة.',
     services: [
       { icon: 'home', title: 'تنظيف المنازل', description: 'تنظيف دوري كامل للغرف والمطبخ والحمامات.' },
       { icon: 'spark', title: 'تنظيف عميق', description: 'تنظيف تفصيلي للزوايا والأجهزة والأسطح.' },
@@ -8167,7 +8249,7 @@ const CLEANING: Record<Lang, CleaningCopy> = {
     planIncludes: ['فريق مدرب ومؤمّن', 'مواد وتجهيزات كاملة', 'ضمان الرضا', 'إعادة مجانية عند الحاجة'],
     bookPlan: 'احجز الباقة',
     processTitle: 'كيف نحجز',
-    processLead: 'أربع خطوات بسيطة ويصبح منزلك جاهزاً.',
+    processLead: 'أربع خطوات بسيطة ويصبح مكانك جاهزاً.',
     step1: 'اختر الخدمة', step1d: 'حدد نوع التنظيف والمساحة المناسبة.',
     step2: 'حدد الموعد', step2d: 'اختر اليوم والوقت الذي يناسبك.',
     step3: 'نصل إليك', step3d: 'فريقنا يصل في الموعد مع كل التجهيزات.',
@@ -8180,7 +8262,7 @@ const CLEANING: Record<Lang, CleaningCopy> = {
       { icon: 'award', title: 'ضمان الرضا', description: 'إعادة تنظيف مجانية إن لم تكن راضياً.' },
       { icon: 'clock', title: 'التزام بالمواعيد', description: 'نصل في الوقت المحدد أو نعتذر.' },
     ],
-    stats: [['+1,500', 'منزل نُظّف'], ['+8', 'سنوات خبرة'], ['+30', 'عامل مدرب'], ['98%', 'رضا العملاء']],
+    stats: [['+1,500', 'مساحة نُظّفت'], ['+8', 'سنوات خبرة'], ['+30', 'عامل مدرب'], ['98%', 'رضا العملاء']],
     quotes: [
       { text: 'وصلوا في الموعد بالضبط، والنتيجة كانت أفضل مما توقعت. أنصح بهم بشدة.', name: 'فاطمة ب.', role: 'عميلة' },
       { text: 'فريق مهذب ومنظم، واهتموا بتفاصيل لم ألاحظها أنا نفسي.', name: 'سمية م.', role: 'عميلة' },
@@ -8189,7 +8271,7 @@ const CLEANING: Record<Lang, CleaningCopy> = {
     faqTitle: 'أسئلة شائعة',
     faq: [
       ['هل تجلبون المواد والتجهيزات؟', 'نعم، فريقنا يأتي بكل المواد والأجهزة اللازمة.'],
-      ['كم يستغرق تنظيف شقة؟', 'من 2 إلى 4 ساعات حسب المساحة ونوع الخدمة.'],
+      ['كم يستغرق تنظيف مساحة؟', 'من 2 إلى 4 ساعات حسب المساحة ونوع الخدمة.'],
       ['هل يمكن الحجز في نفس اليوم؟', 'حسب التوفر، ويفضل الحجز قبل 24 ساعة على الأقل.'],
       ['هل المواد آمنة للأطفال والحيوانات؟', 'نعم، نستخدم مواد صديقة للبيئة وآمنة على العائلة.'],
       ['هل توجد خدمة صيانة؟', 'نعم، إصلاحات كهربائية وسباكة بسيطة ضمن الخدمات.'],
@@ -8338,12 +8420,23 @@ const CLEANING: Record<Lang, CleaningCopy> = {
 export function cleaningPage(config: RenderConfig, s: UiStrings, lang: Lang): string {
   const copy = CLEANING[lang];
   const f = featureStrings(lang);
+  const services = config.services.length
+    ? config.services.map((item, i) => ({
+        icon: copy.services[i % copy.services.length]?.icon || 'spark',
+        title: item.title,
+        description: item.description,
+      }))
+    : copy.services;
   const plans = config.products.filter((p) => p.name);
-  const extras: Array<[string, number]> = lang === 'ar'
-    ? [['تنظيف عميق للزوايا', 2500], ['تنظيف النوافذ', 1800], ['تنظيف الثلاجة', 1200]]
-    : lang === 'fr'
-      ? [['Nettoyage profond des recoins', 2500], ['Nettoyage des fenêtres', 1800], ['Nettoyage du réfrigérateur', 1200]]
-      : [['Deep corner cleaning', 2500], ['Window cleaning', 1800], ['Fridge cleaning', 1200]];
+  const isOfficeCleaning = lang === 'ar' && /مكتب|شرك/.test(config.category || '');
+  const sizes = isOfficeCleaning ? ['مكتب صغير', 'مكتب متوسط', 'شركة', 'فضاء كبير'] : copy.sizes;
+  const extras: Array<[string, number]> = isOfficeCleaning
+    ? [['تنظيف الأرضيات', 2500], ['تنظيف الزجاج والواجهات', 1800], ['تعقيم الأسطح', 1200]]
+    : lang === 'ar'
+      ? [['تنظيف عميق للزوايا', 2500], ['تنظيف النوافذ', 1800], ['تنظيف الثلاجة', 1200]]
+      : lang === 'fr'
+        ? [['Nettoyage profond des recoins', 2500], ['Nettoyage des fenêtres', 1800], ['Nettoyage du réfrigérateur', 1200]]
+        : [['Deep corner cleaning', 2500], ['Window cleaning', 1800], ['Fridge cleaning', 1200]];
   const heroImage = config.coverUrl
     ? `<img src="${attr(config.coverUrl)}" alt="${attr(config.siteName)}" width="900" height="1100" fetchpriority="high" decoding="async">`
     : '';
@@ -8354,7 +8447,7 @@ export function cleaningPage(config: RenderConfig, s: UiStrings, lang: Lang): st
   return `<section class="hero cleaning-hero" id="top">
     <div class="container hero-grid">
       <div class="hero-copy" data-reveal>
-        <span class="badge">${icon('spark')}${esc(copy.heroBadge)}</span>
+        <span class="badge">${icon('spark')}${esc(badgeLabel(config, lang, copy.heroBadge))}</span>
         <h1 class="h1 mt-3">${esc(config.siteName)}</h1>
         <p class="lead">${esc(config.description)}</p>
         <div class="hero-actions">
@@ -8387,7 +8480,7 @@ export function cleaningPage(config: RenderConfig, s: UiStrings, lang: Lang): st
     <div class="container">
       ${sectionHead(copy.servicesEyebrow, copy.servicesTitle, copy.servicesLead, true)}
       <div class="cleaning-services">
-        ${copy.services.map((item) => `<article class="cleaning-service" data-reveal>
+        ${services.map((item) => `<article class="cleaning-service" data-reveal>
           <span class="cleaning-service-icon">${icon(item.icon as any)}</span>
           <h3 class="h3">${esc(item.title)}</h3>
           <p>${esc(item.description)}</p>
@@ -8398,7 +8491,7 @@ export function cleaningPage(config: RenderConfig, s: UiStrings, lang: Lang): st
 
   <section class="section" id="plans">
     <div class="container">
-      ${sectionHead(copy.plansEyebrow, copy.plansTitle, copy.plansLead, true)}
+      ${sectionHead(copy.plansEyebrow, lang === 'ar' ? s.packages : copy.plansTitle, lang === 'ar' ? config.tagline : copy.plansLead, true)}
       <div class="cleaning-plans">
         ${plans.map((p, i) => `<article class="cleaning-plan${i === 1 ? ' is-popular' : ''}" data-reveal>
           ${i === 1 ? `<span class="cleaning-plan-badge">${esc(copy.popular)}</span>` : ''}
@@ -8435,8 +8528,8 @@ export function cleaningPage(config: RenderConfig, s: UiStrings, lang: Lang): st
       </div>
       <div data-reveal>
         <span class="eyebrow">${esc(s.about)}</span>
-        <h2 class="h2 mt-2">${esc(copy.aboutTitle)}</h2>
-        <p class="lead mt-2">${esc(copy.aboutLead)}</p>
+        <h2 class="h2 mt-2">${esc(lang === 'ar' && config.tagline ? config.tagline : copy.aboutTitle)}</h2>
+        <p class="lead mt-2">${esc(lang === 'ar' ? config.description : copy.aboutLead)}</p>
         <div class="cleaning-guarantees">
           ${copy.guarantees.map((g) => `<div class="cleaning-guarantee"><span class="cleaning-guarantee-icon">${icon(g.icon as any)}</span><div><strong>${esc(g.title)}</strong><span>${esc(g.description)}</span></div></div>`).join('')}
         </div>
@@ -8516,7 +8609,7 @@ export function cleaningPage(config: RenderConfig, s: UiStrings, lang: Lang): st
               ${['08:00','09:00','10:00','11:00','13:00','14:00','15:00','16:00'].map((t) => `<option value="${t}">${t}</option>`).join('')}
             </select></div>
             <div class="field full"><label for="cln-size">${esc(copy.sizeLabel)}</label><select id="cln-size" name="homeSize" data-q-detail>
-              ${copy.sizes.map((size, i) => `<option value="${attr(size)}" data-q-factor="${[1, 1.3, 1.6, 2][i] || 1}">${esc(size)}</option>`).join('')}
+              ${sizes.map((size, i) => `<option value="${attr(size)}" data-q-factor="${[1, 1.3, 1.6, 2][i] || 1}">${esc(size)}</option>`).join('')}
             </select></div>
             <div data-smart-booking-slot class="full"></div>
             <div class="field full"><span class="q-field-label">${esc(f.extras)}</span>
@@ -8812,7 +8905,7 @@ export function salonPage(config: RenderConfig, s: UiStrings, lang: Lang): strin
   return `<section class="hero salon-hero" id="top">
     <div class="container hero-grid">
       <div class="hero-copy" data-reveal>
-        <span class="badge">${icon('spark')}${esc(copy.heroBadge)}</span>
+        <span class="badge">${icon('spark')}${esc(badgeLabel(config, lang, copy.heroBadge))}</span>
         <h1 class="h1 mt-3">${esc(config.siteName)}</h1>
         <p class="lead">${esc(config.description)}</p>
         <div class="hero-actions">
