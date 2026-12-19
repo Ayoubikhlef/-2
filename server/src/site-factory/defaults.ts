@@ -51,18 +51,6 @@ export interface FactorySettings {
 
 export const TEMPLATES: TemplateSeed[] = [
   {
-    slug: 'ascend',
-    category: 'business',
-    accent: '#2563eb',
-    sortOrder: 0,
-    name: { ar: 'AOS Tech - متجر التقنية', fr: 'AOS Tech - Boutique Tech', en: 'AOS Tech - Tech Store' },
-    description: {
-      ar: 'صفحة هبوط عصرية لمتجر AOS Tech: عرض المنتجات والخدمات مع تصميم داكن وحركة ثلاثية الأبعاد.',
-      fr: 'Landing page moderne pour AOS Tech Store : produits et services avec design sombre et animation 3D.',
-      en: 'Modern landing page for AOS Tech Store: products and services with a dark design and 3D motion.',
-    },
-  },
-  {
     slug: 'nova',
     category: 'saas',
     accent: '#8b5cff',
@@ -123,6 +111,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
 
+  {
+    slug: 'ascend',
+    category: 'business',
+    accent: '#2563eb',
+    sortOrder: 0,
+    name: { ar: 'AOS Tech - متجر التقنية', fr: 'AOS Tech - Boutique Tech', en: 'AOS Tech - Tech Store' },
+    description: {
+      ar: 'صفحة هبوط عصرية لمتجر AOS Tech: عرض المنتجات والخدمات مع تصميم داكن وحركة ثلاثية الأبعاد.',
+      fr: 'Landing page moderne pour AOS Tech Store : produits et services avec design sombre et animation 3D.',
+      en: 'Modern landing page for AOS Tech Store: products and services with a dark design and 3D motion.',
+    },
+  },
   {
     slug: 'store',
     category: 'store',
