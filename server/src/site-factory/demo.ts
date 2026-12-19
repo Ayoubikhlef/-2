@@ -14,6 +14,7 @@
 import { TEMPLATES, type Lang } from './defaults';
 import { photo, photoId, photos, PHOTOS, type PhotoGroup } from './images';
 import { renderSite, resolveLayout } from './render';
+import { renderAscendDemo } from './render/ascend';
 import type { RenderConfig, RenderedSite, RenderProduct, RenderService, RenderTeamMember, RentalSpecs } from './render/types';
 
 interface DemoSeed {
@@ -2799,6 +2800,30 @@ addDemoIdentities(DEMO.travel, {
   },
 });
 
+addDemoIdentities(DEMO.saas, {
+  'ascend': {
+    name: 'Ascend — منصة إيرأوب (RevenueOps)',
+    tagline: 'تحويل الإيرادات إلى واقع',
+    category: 'منصة إيرأوب',
+    description:
+      'منصة SaaS متكاملة لإدارة وتحسين إيرادات أي عمل تجاري: تحليل أداء المبيعات، توقعات الدخل، تكامل مع أدوات العمل اليومية، ونظام تقارير فوري.',
+    hours: 'السبت – الخميس: 09:00 – 18:00',
+    services: services([
+      ['تحليل الإيرادات', 'تتبع مصادر الدخل وأداء كل عملية بيع.'],
+      ['التنبؤ بالدخل', 'نماذج تنبؤية تعتمد على التاريخ لتحسين التخطيط المالي.'],
+      ['تكاملات سلسة', 'يربط منصة الإيرادات مع البريد، المهام، الاجتماعات والمزيد.'],
+      ['تقارير فورية', 'لوحة تحكم توضح الوضع المالي والحركة اليومية.'],
+      ['إدارة العملاء', 'ملفات شاملة لكل عميل وتاريخ التفاعلات.'],
+      ['سلاسل التواصل', 'خطط اتصالات آلية مع كل عميل ومرحلة السعي.'],
+    ]),
+    products: mixProducts(['design', 'office'], [
+      ['قاعدة اشتراك الأساسي — شهرياً', 2500, 'أساسي', 'تحليل الإيرادات والتبسيط والإدارة الأساسية.'],
+      ['قاعدة اشتراك النمو — شهرياً', 6800, 'نمو', 'التنبؤ والتحليل المتقدمين والمزيد من التكاملات.'],
+      ['قاعدة اشتراك المؤسسة — شهرياً', 14000, 'مؤسسة', 'تحليل متقدم، إشراف فرعي، دعم خاص وتقارير مخصصة.'],
+    ], 2),
+  },
+});
+
 const ACCENTS: Record<string, [string, string]> = {
   store: ['#0b5ed7', '#1e3a8a'],
   company: ['#0f766e', '#134e4a'],
@@ -2829,6 +2854,7 @@ const ACCENTS: Record<string, [string, string]> = {
   gym: ['#a16207', '#111827'],
   boutique: ['#a87b3f', '#111010'],
   saas: ['#2563eb', '#0f172a'],
+  ascend: ['#2563eb', '#0f172a'],
   bistro: ['#9f1239', '#1c1917'],
   agency: ['#f43f5e', '#111827'],
   cleaning: ['#0ea5e9', '#0f172a'],
@@ -2836,6 +2862,8 @@ const ACCENTS: Record<string, [string, string]> = {
 };
 
 const cache = new Map<string, RenderedSite>();
+
+const CUSTOM_DEMO_SLUGS = new Set(['ascend']);
 
 export const DEMO_SLUGS = Array.from(
   new Set([
@@ -2845,11 +2873,13 @@ export const DEMO_SLUGS = Array.from(
         !Object.prototype.hasOwnProperty.call(DEMO, template.slug) &&
         Object.prototype.hasOwnProperty.call(DEMO, resolveLayout(template.slug)),
     ).map((template) => template.slug),
+    ...CUSTOM_DEMO_SLUGS,
   ]),
 );
 
 export function isDemoTemplate(slug: string): boolean {
   return (
+    CUSTOM_DEMO_SLUGS.has(slug) ||
     Object.prototype.hasOwnProperty.call(DEMO, slug) ||
     Object.prototype.hasOwnProperty.call(DEMO, resolveLayout(slug))
   );
@@ -2905,7 +2935,7 @@ export function renderTemplateDemo(slug: string, lang: Lang): RenderedSite {
   const key = `${slug}:${lang}`;
   const cached = cache.get(key);
   if (cached) return cached;
-  const rendered = renderSite(buildDemoConfig(slug, lang));
+  const rendered = slug === 'ascend' ? renderAscendDemo(lang) : renderSite(buildDemoConfig(slug, lang));
   if (cache.size > 72) cache.clear();
   cache.set(key, rendered);
   return rendered;

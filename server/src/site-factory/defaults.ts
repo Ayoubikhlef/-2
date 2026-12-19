@@ -1144,6 +1144,18 @@ export const TEMPLATES: TemplateSeed[] = [
       en: 'Tire store with sales and mounting of all tire types and air pressure services.',
     },
   },
+  {
+    slug: 'ascend',
+    category: 'business',
+    accent: '#2563eb',
+    sortOrder: 96,
+    name: { ar: 'Ascend — منصة إيرأوب (RevenueOps)', fr: 'Ascend — Plateforme RevenueOps', en: 'Ascend — RevenueOps Platform' },
+    description: {
+      ar: 'قالب صفحة هبوط لمنتج SaaS من الإيرادات: عرض، مزايا، تكاملات، خطط الأسعار، آراء العملاء وتقييمات.',
+      fr: 'Template de page de vente pour produit SaaS revenue : offre, fonctionnalités, intégrations, prix, témoignages et notes.',
+      en: 'Landing page template for a revenue product SaaS: offer, features, integrations, pricing, testimonials and ratings.',
+    },
+  },
 ];
 
 export const PACKAGES: PackageSeed[] = [
