@@ -55,6 +55,7 @@ Online IT/office-equipment store for Algeria plus a website-factory builder that
 
 - 2026-12-19: 6 قوالب AOS 3D جديدة مضافة للمعرض (aos-devices-orbit, aos-circuit-city, aos-delivery-globe, aos-neural, aos-paper-to-pixels, aos-workshop-diorama) مع شارة 3D وربط static-demo/demo/defaults؛ إصلاحات حركة/إضاءة لقوالب Voltrix/Prism/Nova؛ تحسين دقة 09-11 (fly-through/layers + تبديل AR/FR مبسط في neural، paper-to-pixels بمراحل ورق/مسح/سحابة، workshop diorama بتلميح/نقر ينتقل للخدمة). build + فحص console بدون أخطاء. commits: 952c3b6, f33ab4b (+ رفع دقة لاحق).
 - 2026-12-19: تم توليد ملفات الأمواج المصغّرة (thumbs) للقوالب AOS الجديدة (aos-devices-orbit, aos-circuit-city, aos-delivery-globe, aos-neural, aos-paper-to-pixels, aos-workshop-diorama) عبر scripts/generate-thumbs.mjs؛ 6 ملفات جديدة في public/thumbs بسعة 800px، وقالب aos-workshop-diorama استُبدلت صورته بمقارنة الصورة المطلوبة 'Modern Blue-Lit Office Showroom.png' (800x362 webp).
+- ملاحظة: لم يُعاد البناء المحلي لأن prebuild يعيد كتابة public/sitemap.xml (ملف ممنوع).
 
 ## Current uncommitted work (leave untouched unless asked)
 - `package.json`, `package-lock.json`.
