@@ -35,6 +35,7 @@
 - [x] Differentiate the 18 duplicated slug groups (same brand/copy/photos): 36 new identities in `demo.ts` + data-driven Arabic sections/badges in `sections.ts`; all 92 titles unique, teams/images/services/products match each business.
 - [ ] Remaining limitation: `handcrafts` still uses verified `design` + `estate` image pools (no reliable local-crafts Unsplash IDs verified yet); add a `crafts` photo group only after checking IDs return HTTP 200.
 - [ ] Any new local template photo must live in `public/photos/` and be referenced as `/photos/<name>.webp`.
+- [x] Generated thumbs for the 6 new AOS 3D templates (aos-devices-orbit, aos-circuit-city, aos-delivery-globe, aos-neural, aos-paper-to-pixels, aos-workshop-diorama) via scripts/generate-thumbs.mjs (800px wide, quality 0.8); aos-workshop-diorama thumb replaced with the provided Modern Blue-Lit Office Showroom.png (800x362 webp).
 - Exact next step: optional deeper visual copy polish of portfolio/store layouts; otherwise no open gallery issues.
 
 ## Verification backlog
@@ -52,6 +53,7 @@
 - 2026-12-17: free Claude Code set up on this PC (CLI + VS Code extension) backed by local Ollama models `qwen3.5-cc` / `mimo-v2.6-cc`, 64K context, 100% GPU; desktop launchers added.
 - 2026-12-19: admin dashboard auto-refreshes in real time (Socket.io events + 15s visible-tab poll + focus/visibility/online refresh, shared realtime client, server emits for orders/catalog/settings/maintenance/payment/WhatsApp decisions); `npx vite build` and server `npx tsc --noEmit` pass.
 - 2026-12-19: Ascend SaaS template from getlayers.ai added to website-factory gallery (defaults.ts TEMPLATES array, demo.ts DEMO.saas.ascend with services/products, ACCENTS mapping); ready for verification at `/templates/ascend`.
+- 2026-12-19: thumbs for the 6 new AOS 3D templates generated via scripts/generate-thumbs.mjs; aos-workshop-diorama thumb replaced with the provided Modern Blue-Lit Office Showroom.png (800x362 webp).
 
 ## P1 - Catalog enrichment + /login sitelink (2026-12-19, code ready)
 - [x] Add one-time safe product copy enrichment (`server/src/services/productEnrichment.ts`) + seed hook marker `aos_product_enrichment_v1`; skips hidden 528/529/532, preserves rich 8 products, preserves stock/price/images/names/IDs/categories.
