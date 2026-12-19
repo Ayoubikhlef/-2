@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aeris — Find the quiet</title>
+<meta name="description" content="Aeris mountain retreats. Quiet stays, wild views, and space to breathe.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 26 13 10l4 6 2-3 9 13z' fill='%23ffd9a0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f8f5ef;--muted:#c9c3b8;--accent:#ffd9a0;--glass:rgba(16,18,28,.42);--line:rgba(255,255,255,.18);--font:'Manrope',system-ui,sans-serif;--display:'Fraunces',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font);color:var(--ink);background:#1a2238;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+canvas#scene{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;pointer-events:none}
+.page{position:relative;z-index:1}.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:24px 0;gap:20px}
+.brand{font-family:var(--display);font-size:28px;font-weight:400;letter-spacing:.02em}
+.nav-links{display:flex;gap:28px;color:var(--muted);font-size:15px}.nav-links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s,background .2s}
+.btn-sand{background:var(--accent);color:#1a1a16}.btn-sand:hover{transform:translateY(-2px)}
+.btn-line{border:1px solid var(--line);backdrop-filter:blur(8px);background:rgba(255,255,255,.05)}
+.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);border-radius:22px}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:40px 0 90px}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+h1{font-family:var(--display);font-size:clamp(44px,7vw,96px);line-height:1.05;font-weight:400;max-width:760px}
+.lead{margin-top:20px;font-size:18px;line-height:1.8;color:var(--muted);max-width:520px}
+.actions{margin-top:30px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.section{padding:100px 0}h2{font-family:var(--display);font-size:clamp(32px,4.8vw,64px);line-height:1.05;font-weight:400}
+.section-head{margin-bottom:40px}.section-head p{margin-top:14px;color:var(--muted);font-size:17px;line-height:1.8;max-width:560px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{overflow:hidden}.card-media{height:260px;border-radius:18px;margin:10px;background-size:cover;background-position:center}
+.card-body{padding:8px 22px 24px}.card h3{font-family:var(--display);font-size:28px;font-weight:400;margin-bottom:8px}.card p{color:var(--muted);line-height:1.7;font-size:15px}
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:start}
+.sticky{position:sticky;top:100px}
+.steps{display:grid;gap:16px}.step{padding:26px}.step-num{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}.step h3{font-family:var(--display);font-size:30px;font-weight:400;margin-bottom:8px}.step p{color:var(--muted);line-height:1.75}
+.quotes{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,1fr);gap:18px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.quote{padding:28px;scroll-snap-align:start}.quote p{font-size:17px;line-height:1.8;color:#ece7dd}.quote .who{margin-top:16px;color:var(--muted);font-size:14px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:span 2}
+.field label{font-size:13px;color:var(--muted)}.field input,.field textarea,.field select{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:inherit}
+.field input:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:2px}
+.msg{min-height:22px;margin-top:10px;color:var(--accent);font-size:14px}
+.footer{padding:50px 0 60px;border-top:1px solid var(--line);display:grid;grid-template-columns:2fr repeat(3,1fr);gap:30px}
+.footer p{color:var(--muted);margin-top:10px;line-height:1.7;max-width:280px}.footer h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.footer a{display:block;color:#ddd6ca;margin-bottom:10px;font-size:14px}
+@media(max-width:980px){.cards{grid-template-columns:1fr}.split{grid-template-columns:1fr}.sticky{position:static}}
+@media(max-width:720px){.nav-links{display:none}.form{grid-template-columns:1fr}.field.full{grid-column:span 1}.footer{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.footer{grid-template-columns:1fr}}
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s;transition-delay:var(--rd,0ms)}[data-reveal].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="page">
+  <div class="wrap">
+    <nav class="nav"><a class="brand" href="#top">Aeris</a><div class="nav-links"><a href="#stays">Stays</a><a href="#experience">Experience</a><a href="#stories">Journal</a><a href="#book">Book</a></div><a class="btn btn-sand" href="#book">Plan your stay</a></nav>
+  </div>
+  <header class="hero wrap" id="top">
+    <div class="eyebrow" data-reveal>Mountain retreats</div>
+    <h1 data-reveal style="--rd:80ms">Find the quiet.</h1>
+    <p class="lead" data-reveal style="--rd:160ms">Aeris retreats are places to slow down, breathe deep, and come back to yourself — surrounded by mountains, water, and sky.</p>
+    <div class="actions" data-reveal style="--rd:240ms"><a class="btn btn-sand" href="#book">Plan your stay</a><a class="btn btn-line" href="#stays">See the valley</a></div>
+  </header>
+
+  <section class="section wrap" id="stays">
+    <div class="section-head"><div class="eyebrow" data-reveal>Destinations</div><h2 data-reveal style="--rd:70ms">Three ways to disappear.</h2><p data-reveal style="--rd:140ms">Each stay is designed around light, silence, and the landscape around it.</p></div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="section wrap" id="experience">
+    <div class="split">
+      <div class="sticky"><div class="eyebrow" data-reveal>The experience</div><h2 data-reveal style="--rd:70ms">A slower kind of luxury.</h2><p class="lead" data-reveal style="--rd:140ms" style="margin-top:16px">No schedules to chase. Just the rhythm of the land, and time that feels like yours again.</p></div>
+      <div class="steps" id="steps"></div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="stories">
+    <div class="section-head"><div class="eyebrow" data-reveal>Guest stories</div><h2 data-reveal style="--rd:70ms">People arrive tired. They leave different.</h2></div>
+    <div class="quotes" id="quotes"></div>
+  </section>
+
+  <section class="section wrap" id="book">
+    <div class="glass" style="padding:34px;max-width:860px">
+      <div class="eyebrow" data-reveal>Book your stay</div>
+      <h2 data-reveal style="--rd:70ms">Your quiet place is waiting.</h2>
+      <form class="form" id="bookForm" data-reveal style="--rd:140ms">
+        <div class="field"><label for="name">Full name</label><input id="name" required placeholder="Your name"></div>
+        <div class="field"><label for="email">Email</label><input id="email" type="email" required placeholder="you@example.com"></div>
+        <div class="field"><label for="in">Check-in</label><input id="in" type="date" required></div>
+        <div class="field"><label for="out">Check-out</label><input id="out" type="date" required></div>
+        <div class="field"><label for="guests">Guests</label><select id="guests"><option>1 guest</option><option>2 guests</option><option>3 guests</option><option>4 guests</option></select></div>
+        <div class="field"><label for="stay">Stay</label><select id="stay"><option>Alpine Lodge</option><option>Lake Cabin</option><option>Forest Treehouse</option></select></div>
+        <div class="field full"><label for="msg">Message (optional)</label><textarea id="msg" rows="4" placeholder="Anything we should know?"></textarea></div>
+        <div class="field full"><button class="btn btn-sand" type="submit" style="justify-content:center;width:fit-content">Request booking</button><div class="msg" id="bookMsg" aria-live="polite"></div></div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="wrap footer">
+    <div><div class="brand">Aeris</div><p>Mountain retreats designed for rest, quiet, and a little wonder.</p></div>
+    <div><h4>Explore</h4><a href="#stays">Stays</a><a href="#experience">Experience</a><a href="#stories">Journal</a></div>
+    <div><h4>Company</h4><a href="#top">About</a><a href="#top">Careers</a><a href="#top">Contact</a></div>
+    <div><h4>Legal</h4><a href="#top">Privacy</a><a href="#top">Terms</a></div>
+  </footer>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+/* ===== 1. CONFIG ===== */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches; const MOBILE=innerWidth<768;
+const DESTS=[
+  {name:'Alpine Lodge',desc:'High above the valley, wrapped in stone and glass. Wake up inside the sky.',grad:'linear-gradient(180deg,#9db7d5,#6f8fa8 40%,#6a7a5f 70%,#3f4a3a)'},
+  {name:'Lake Cabin',desc:'Still water, warm wood, and mornings that arrive slowly.',grad:'linear-gradient(180deg,#c9d7e6,#9bb4c9 35%,#6ea3a0 60%,#3e6a63)'},
+  {name:'Forest Treehouse',desc:'Among the pines, above the noise. A hideout for the soul.',grad:'linear-gradient(180deg,#b9c9a8,#7ea06e 35%,#4f6e45 65%,#2f4a2f)'},
+];
+const STEPS=[
+  {n:'01 / Arrive',t:'Arrive',d:'The road climbs, the signal fades, and the air changes. You are already slowing down.'},
+  {n:'02 / Unwind',t:'Unwind',d:'Warm light, natural textures, and nothing asking for your attention.'},
+  {n:'03 / Explore',t:'Explore',d:'Trails, water, and wide-open sky. Move at the pace the day gives you.'},
+  {n:'04 / Return',t:'Return',d:'Leave lighter than you came. The quiet comes with you.'},
+];
+const QUOTES=[
+  {q:'“I didn\'t realize how loud my life was until it went quiet. Aeris gave me that.”',w:'— Lina M., designer'},
+  {q:'“The cabin by the lake felt like a deep breath I\'d been holding for years.”',w:'— Omar K., photographer'},
+  {q:'“We came for a weekend and left planning the next one. Pure calm.”',w:'— Sam & Jules'},
+];
+const cards=document.getElementById('cards'); DESTS.forEach((d,i)=>{cards.innerHTML+=`<article class="card glass" data-reveal style="--rd:${i*90}ms"><div class="card-media" style="background-image:${d.grad}"></div><div class="card-body"><h3>${d.name}</h3><p>${d.desc}</p></div></article>`;});
+const steps=document.getElementById('steps'); STEPS.forEach((s,i)=>{steps.innerHTML+=`<div class="step glass" data-reveal style="--rd:${i*90}ms"><div class="step-num">${s.n}</div><h3>${s.t}</h3><p>${s.d}</p></div>`;});
+const quotes=document.getElementById('quotes'); QUOTES.forEach((q,i)=>{quotes.innerHTML+=`<div class="quote glass" data-reveal style="--rd:${i*80}ms"><p>${q.q}</p><div class="who">${q.w}</div></div>`;});
+document.getElementById('bookForm').addEventListener('submit',e=>{e.preventDefault(); document.getElementById('bookMsg').textContent='Request received — we\'ll confirm availability by email.'; e.target.reset();});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in'); io.unobserve(en.target);}}),{threshold:.18});
+document.querySelectorAll('[data-reveal]').forEach(el=>{if(RM)el.classList.add('in'); else io.observe(el);});
+
+/* ===== 2. SCENE ===== */
+const canvas=document.getElementById('scene');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1.5:2)); renderer.setSize(innerWidth,innerHeight,false); renderer.setClearColor(0x9db7d5);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,300); camera.position.set(0,7,60);
+const fog=new THREE.Fog(0xd8c3a5,40,150); scene.fog=fog;
+const sun=new THREE.DirectionalLight(0xffe6c0,1.2); sun.position.set(30,40,20); scene.add(sun); scene.add(new THREE.AmbientLight(0xcad6ff,.45));
+// sky
+const skyGeo=new THREE.SphereGeometry(180,32,16);
+const skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,uniforms:{uTop:{value:new THREE.Color('#6fb6ff')},uHor:{value:new THREE.Color('#e9f6ff')},uNight:{value:0}},vertexShader:`varying vec3 vP; void main(){vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform vec3 uTop,uHor; uniform float uNight; varying vec3 vP; void main(){float h=normalize(vP).y*0.5+0.5; vec3 col=mix(uHor,uTop,smoothstep(0.0,0.7,h)); vec3 night=mix(vec3(0.05,0.08,0.18),vec3(0.01,0.02,0.07),h); col=mix(col,night,uNight); gl_FragColor=vec4(col,1.0);}`});
+const sky=new THREE.Mesh(skyGeo,skyMat); scene.add(sky);
+// terrain
+function noise2(x,y){const s=Math.sin(x*127.1+y*311.7)*43758.5453; return s-Math.floor(s);}
+function smoothNoise(x,y){const xi=Math.floor(x),yi=Math.floor(y); const xf=x-xi,yf=y-yi; const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf); const a=noise2(xi,yi),b=noise2(xi+1,yi),c=noise2(xi,yi+1),d=noise2(xi+1,yi+1); return (a*(1-u)+b*u)*(1-v)+(c*(1-u)+d*u)*v;}
+function fbm(x,y){let v=0,a=0.55,f=0.035; for(let i=0;i<4;i++){v+=a*smoothNoise(x*f*100,y*f*100); f*=2; a*=0.5;} return v;}
+const tGeo=new THREE.PlaneGeometry(140,140,140,140); tGeo.rotateX(-Math.PI/2);
+const pos=tGeo.attributes.position; const colors=new Float32Array(pos.count*3); const col=new THREE.Color();
+for(let i=0;i<pos.count;i++){const x=pos.getX(i), z=pos.getZ(i); let h=fbm(x+100,z+100)*9; const valley=Math.exp(-(x*x)/220)*2.5; h-=valley; const lake=Math.exp(-((x*x)+((z+20)*(z+20)))/180)*2.2; h-=lake; h=Math.max(-1.2,h); pos.setY(i,h);
+  let c; if(h<0.7){c=new THREE.Color('#cdb894');} else if(h<3.5){c=new THREE.Color('#6f8f5f');} else if(h<6.5){c=new THREE.Color('#6f6a5a');} else {c=new THREE.Color('#eef0f2');}
+  // slope tint
+  colors[i*3]=c.r; colors[i*3+1]=c.g; colors[i*3+2]=c.b;
+}
+pos.needsUpdate=true; tGeo.computeVertexNormals(); tGeo.setAttribute('color',new THREE.BufferAttribute(colors,3));
+const tMat=new THREE.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:1,metalness:0});
+const terrain=new THREE.Mesh(tGeo,tMat); scene.add(terrain);
+// water
+const wGeo=new THREE.PlaneGeometry(30,24,1,1); wGeo.rotateX(-Math.PI/2);
+const wMat=new THREE.MeshStandardMaterial({color:0x5aa7b0,transparent:true,opacity:.78,roughness:.2,metalness:.1});
+const water=new THREE.Mesh(wGeo,wMat); water.position.set(0,0.6,-20); scene.add(water);
+// trees
+const trunk=new THREE.ConeGeometry(0.18,1.2,5); trunk.translate(0,0.6,0); const leaves=new THREE.ConeGeometry(0.7,1.8,5); leaves.translate(0,1.7,0);
+const treeGeo=leaves; // simple
+const treeMat=new THREE.MeshStandardMaterial({color:0x365c3a,flatShading:true,roughness:1});
+const treeCount=MOBILE?700:1800; const trees=new THREE.InstancedMesh(treeGeo,treeMat,treeCount);
+const dummy=new THREE.Object3D(); let ti=0;
+for(let i=0;i<pos.count && ti<treeCount;i+=2){const x=pos.getX(i), y=pos.getY(i), z=pos.getZ(i); if(y>0.8 && y<5.5 && Math.abs(x)>3 && Math.random()>0.72){dummy.position.set(x,y,z); const s=0.6+Math.random()*1.8; dummy.scale.set(s,s* (0.8+Math.random()*0.6),s); dummy.rotation.y=Math.random()*Math.PI; dummy.updateMatrix(); trees.setMatrixAt(ti++,dummy.matrix);} }
+trees.count=ti; trees.instanceMatrix.needsUpdate=true; scene.add(trees);
+// clouds
+const cloudGroup=new THREE.Group();
+for(let i=0;i<16;i++){const g=new THREE.Group(); const n=3+Math.floor(Math.random()*3); for(let j=0;j<n;j++){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(1,0), new THREE.MeshStandardMaterial({color:0xffffff,flatShading:true,roughness:1,transparent:true,opacity:.85})); m.position.set(j*1.2+(Math.random()-.5), (Math.random()-.5)*.5, (Math.random()-.5)*.8); m.scale.set(1.4+Math.random(),0.7+Math.random()*0.3,1+Math.random()*0.4); g.add(m);} g.position.set((Math.random()-.5)*120, 18+Math.random()*10, -Math.random()*120+20); cloudGroup.add(g);} scene.add(cloudGroup);
+
+/* ===== 3. SCROLL ===== */
+function lerp(a,b,t){return a+(b-a)*t}
+function smoothstep(t){return t*t*(3-2*t)}
+const palettes=[{t:0,top:'#3b3a6b',hor:'#ffb48a',fog:'#ffcfad',sun:'#ffcc99',amb:'#8a7a9a',night:0},{t:.5,top:'#6fb6ff',hor:'#e9f6ff',fog:'#d7e8f6',sun:'#fff2d8',amb:'#c9d8ee',night:0},{t:.78,top:'#2a1f4d',hor:'#ff7a5c',fog:'#c97a6a',sun:'#ff9966',amb:'#a07a8a',night:.25},{t:1,top:'#070b24',hor:'#1c2a5c',fog:'#0f1730',sun:'#8899cc',amb:'#445577',night:.95}];
+function samplePal(p){if(p<=palettes[0].t) return palettes[0]; for(let i=1;i<palettes.length;i++){const a=palettes[i-1],b=palettes[i]; if(p<=b.t){const t=smoothstep((p-a.t)/(b.t-a.t)); return {top:new THREE.Color(a.top).lerp(new THREE.Color(b.top),t),hor:new THREE.Color(a.hor).lerp(new THREE.Color(b.hor),t),fog:new THREE.Color(a.fog).lerp(new THREE.Color(b.fog),t),sun:new THREE.Color(a.sun).lerp(new THREE.Color(b.sun),t),amb:new THREE.Color(a.amb).lerp(new THREE.Color(b.amb),t),night:lerp(a.night,b.night,t)}; }} return palettes[palettes.length-1];}
+let targetP=0,curP=0,pmx=0,pmy=0,smx=0,smy=0;
+addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight; targetP=h>0?scrollY/h:0;},{passive:true});
+addEventListener('pointermove',e=>{pmx=(e.clientX/innerWidth)*2-1; pmy=-(e.clientY/innerHeight)*2+1;});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight,false);});
+
+let last=performance.now();
+function frame(now){requestAnimationFrame(frame); if(document.hidden) return; const dt=Math.min(0.05,(now-last)/1000); last=now; curP+=(targetP-curP)*Math.min(1,dt*4); smx+=(pmx-smx)*0.06; smy+=(pmy-smy)*0.06;
+  const pal=samplePal(curP); skyMat.uniforms.uTop.value.copy(pal.top); skyMat.uniforms.uHor.value.copy(pal.hor); skyMat.uniforms.uNight.value=pal.night;
+  fog.color.copy(pal.fog); renderer.setClearColor(pal.fog); sun.color.copy(pal.sun); scene.children.find(o=>o.isAmbientLight).color.copy(pal.amb);
+  // camera flyover
+  const z=lerp(60,-60,curP); const yStops=[{p:0,v:7},{p:.33,v:4},{p:.66,v:12},{p:1,v:5}];
+  function samp(stops,p){for(let i=1;i<stops.length;i++){const a=stops[i-1],b=stops[i]; if(p<=b.p){const t=smoothstep((p-a.p)/(b.p-a.p)); return lerp(a.v,b.v,t);} } return stops.at(-1).v;}
+  const y=samp(yStops,curP); const sway=Math.sin(curP*Math.PI*2)*1.5 + smx*1.2;
+  camera.position.set(sway, y + smy*0.6, z); camera.lookAt(smx*1.5, y-1.5, z-18);
+  // sun arc
+  const sunA=lerp(0.2,Math.PI-0.2,curP); sun.position.set(Math.cos(sunA)*50, Math.sin(sunA)*50, 20);
+  water.material.color.lerpColors(new THREE.Color('#7bc8d0'), new THREE.Color('#1a3a55'), pal.night);
+  cloudGroup.children.forEach((c,i)=>{c.position.x += dt*0.6; if(c.position.x>80) c.position.x=-80; c.position.y += Math.sin(now*0.0002+i)*0.002;});
+  renderer.render(scene,camera);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

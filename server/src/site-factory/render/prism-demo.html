@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prism — Treasury that moves at the speed of your business</title>
+<meta name="description" content="Prism is the modern treasury platform for payments, cash, cards, and reporting.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,3 28,26 4,26' fill='%235b6bff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--bg-2:#ffffff;--ink:#0b1020;--muted:#5b6479;--line:rgba(11,16,32,.1);--accent:#5b6bff;--teal:#20d3c2;--rose:#ff7aa8;--font:'Sora',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font);color:var(--ink);background:linear-gradient(180deg,#eef1fb 0%,#f7f8fc 40%,#f4f6fb 100%);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+canvas#scene{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;pointer-events:none}
+.page{position:relative;z-index:1}.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:20px}
+.brand{font-weight:700;font-size:24px;letter-spacing:-.03em;display:flex;align-items:center;gap:10px}.mark{width:14px;height:14px;background:linear-gradient(135deg,var(--accent),var(--teal));transform:rotate(45deg);border-radius:3px}
+.nav-links{display:flex;gap:26px;color:var(--muted);font-size:15px}.nav-links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:15px;transition:all .2s}
+.btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:var(--accent);transform:translateY(-2px)}
+.btn-line{border:1px solid var(--line);background:rgba(255,255,255,.7);backdrop-filter:blur(8px)}
+.panel{background:rgba(255,255,255,.78);border:1px solid var(--line);backdrop-filter:blur(14px);border-radius:24px;box-shadow:0 30px 60px -30px rgba(40,50,120,.25)}
+.hero{min-height:100vh;display:flex;align-items:center}.hero-inner{max-width:720px;padding:60px 0}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+h1{font-size:clamp(38px,5.5vw,74px);line-height:1.04;letter-spacing:-.035em;font-weight:700}
+.lead{margin-top:20px;font-size:18px;line-height:1.75;color:var(--muted);max-width:560px}
+.actions{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
+.badges{margin-top:28px;display:flex;gap:16px;flex-wrap:wrap}.badge{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.section{padding:96px 0}h2{font-size:clamp(30px,4.2vw,52px);line-height:1.08;letter-spacing:-.03em;font-weight:700}
+.section-head{max-width:640px;margin-bottom:40px}.section-head p{margin-top:14px;color:var(--muted);font-size:17px;line-height:1.75}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.stat{padding:28px;text-align:center}.stat .n{font-size:42px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.stat .l{margin-top:8px;color:var(--muted);font-size:14px}
+.tabs{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start}
+.tab-list{display:grid;gap:10px}.tab-btn{padding:16px 18px;border-radius:16px;text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.55);font-weight:600;color:var(--muted)}.tab-btn.active{color:var(--ink);border-color:rgba(91,107,255,.35);background:#fff;box-shadow:0 10px 30px -20px rgba(91,107,255,.5)}
+.tab-btn small{display:block;font-weight:400;color:var(--muted);margin-top:4px;font-size:13px}
+.tab-panel{padding:28px;min-height:320px}
+.mini-ui{margin-top:20px;border:1px solid var(--line);border-radius:18px;background:#fbfcff;padding:20px;min-height:220px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:170px}.bar{flex:1;border-radius:8px 8px 2px 2px;background:linear-gradient(180deg,var(--accent),#b9c2ff)}
+.tx{display:grid;gap:10px}.tx-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.tx-row:last-child{border-bottom:0}.pos{color:#168a62;font-weight:600}
+.card-ui{width:min(340px,100%);aspect-ratio:1.6;border-radius:20px;padding:24px;background:linear-gradient(135deg,#1a2250,#5b6bff);color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.line-chart{width:100%;height:180px}
+.steps-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{padding:26px}.step-n{width:38px;height:38px;border-radius:50%;background:rgba(91,107,255,.1);color:var(--accent);display:grid;place-items:center;font-weight:700;margin-bottom:14px}.step h3{font-size:20px;margin-bottom:8px}.step p{color:var(--muted);line-height:1.7;font-size:15px}
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.price{padding:30px}.price.pop{border-color:rgba(91,107,255,.35);transform:translateY(-6px)}
+.plan{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}.amount{font-size:46px;font-weight:700;margin:14px 0;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.amount span{font-size:16px;color:var(--muted);font-weight:400}
+.price ul{list-style:none;display:grid;gap:10px;margin:18px 0 24px}.price li{color:var(--muted);padding-left:18px;position:relative;font-size:15px}.price li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:700}
+.toggle{display:inline-flex;gap:6px;padding:6px;border-radius:999px;border:1px solid var(--line);background:#fff;margin-bottom:24px}.toggle button{padding:10px 16px;border-radius:999px;color:var(--muted);font-weight:600;font-size:14px}.toggle button.active{background:var(--ink);color:#fff}
+.faq{display:grid;gap:10px;max-width:860px}.faq details{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.7);padding:0}.faq summary{padding:18px 20px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";color:var(--accent);font-size:20px;line-height:1}.faq details[open] summary::after{content:"–"}.faq p{padding:0 20px 20px;color:var(--muted);line-height:1.75}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:760px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:span 2}.field label{font-size:13px;color:var(--muted)}.field input,.field select{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;font:inherit}.field input:focus{outline:2px solid var(--accent);outline-offset:2px}
+.msg{min-height:22px;margin-top:10px;color:#168a62;font-size:14px}
+.footer{padding:50px 0 60px;border-top:1px solid var(--line);display:grid;grid-template-columns:2fr repeat(4,1fr);gap:30px}
+.footer p{color:var(--muted);margin-top:10px;line-height:1.7;max-width:280px}.footer h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}.footer a{display:block;color:#3f4658;margin-bottom:10px;font-size:14px}
+@media(max-width:980px){.stats,.pricing,.steps-row{grid-template-columns:1fr}.tabs{grid-template-columns:1fr}.footer{grid-template-columns:1fr 1fr}.price.pop{transform:none}}
+@media(max-width:720px){.nav-links{display:none}.form{grid-template-columns:1fr}.field.full{grid-column:span 1}}
+@media(max-width:560px){.stats{grid-template-columns:1fr 1fr}.footer{grid-template-columns:1fr}}
+[data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s;transition-delay:var(--rd,0ms)}[data-reveal].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="page">
+  <div class="wrap">
+    <nav class="nav"><a class="brand" href="#top"><span class="mark"></span>Prism</a><div class="nav-links"><a href="#platform">Platform</a><a href="#solutions">Solutions</a><a href="#pricing">Pricing</a><a href="#company">Company</a></div><a class="btn btn-dark" href="#demo">Book a demo</a></nav>
+  </div>
+  <header class="hero wrap" id="top"><div class="hero-inner">
+    <div class="eyebrow" data-reveal>The modern treasury platform</div>
+    <h1 data-reveal style="--rd:70ms">Treasury that moves at the speed of your business.</h1>
+    <p class="lead" data-reveal style="--rd:140ms">Prism brings payments, cash, cards, and reporting into one clear system — so finance teams can move faster with total confidence.</p>
+    <div class="actions" data-reveal style="--rd:220ms"><a class="btn btn-dark" href="#demo">Book a demo</a><a class="btn btn-line" href="#platform">See how it works</a></div>
+    <div class="badges" data-reveal style="--rd:300ms"><span class="badge">SOC 2 Type II</span><span class="badge">99.99% uptime</span><span class="badge">40+ currencies</span></div>
+  </div></header>
+
+  <section class="section wrap"><div class="stats" id="stats"></div></section>
+
+  <section class="section wrap" id="platform">
+    <div class="section-head"><div class="eyebrow" data-reveal>Platform</div><h2 data-reveal style="--rd:70ms">One platform. Every money move.</h2><p data-reveal style="--rd:140ms">From payments to reporting, Prism gives you clarity and control without the clutter.</p></div>
+    <div class="tabs">
+      <div class="tab-list" id="tabList"></div>
+      <div class="tab-panel panel" id="tabPanel"></div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="solutions">
+    <div class="section-head"><div class="eyebrow" data-reveal>How it works</div><h2 data-reveal style="--rd:70ms">Up and running in days, not months.</h2></div>
+    <div class="steps-row" id="steps"></div>
+  </section>
+
+  <section class="section wrap" id="pricing">
+    <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto"><div class="eyebrow" data-reveal>Pricing</div><h2 data-reveal style="--rd:70ms">Plans that scale with you.</h2></div>
+    <div style="text-align:center" data-reveal><div class="toggle"><button class="active" data-bill="mo">Monthly</button><button data-bill="yr">Yearly</button></div></div>
+    <div class="pricing" id="pricing"></div>
+  </section>
+
+  <section class="section wrap" id="company">
+    <div class="section-head"><div class="eyebrow" data-reveal>FAQ</div><h2 data-reveal style="--rd:70ms">Questions, answered.</h2></div>
+    <div class="faq" id="faq"></div>
+  </section>
+
+  <section class="section wrap" id="demo">
+    <div class="panel" style="padding:34px;max-width:860px">
+      <div class="eyebrow" data-reveal>Get started</div>
+      <h2 data-reveal style="--rd:70ms">See Prism in action.</h2>
+      <p style="color:var(--muted);margin-top:14px;line-height:1.75" data-reveal>Book a demo and we’ll show you how Prism fits your finance stack.</p>
+      <form class="form" id="demoForm" data-reveal style="--rd:140ms">
+        <div class="field"><label>Full name</label><input required placeholder="Your name"></div>
+        <div class="field"><label>Work email</label><input type="email" required placeholder="you@company.com"></div>
+        <div class="field"><label>Company</label><input required placeholder="Company name"></div>
+        <div class="field"><label>Company size</label><select><option>1–50</option><option>51–200</option><option>201–1000</option><option>1000+</option></select></div>
+        <div class="field full"><button class="btn btn-dark" type="submit">Book a demo</button><div class="msg" id="demoMsg" aria-live="polite"></div></div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="wrap footer">
+    <div><div class="brand"><span class="mark"></span>Prism</div><p>The modern treasury platform for ambitious businesses.</p></div>
+    <div><h4>Product</h4><a href="#platform">Platform</a><a href="#solutions">Solutions</a><a href="#pricing">Pricing</a></div>
+    <div><h4>Company</h4><a href="#company">About</a><a href="#company">Careers</a><a href="#demo">Contact</a></div>
+    <div><h4>Resources</h4><a href="#company">Docs</a><a href="#company">Blog</a><a href="#company">Support</a></div>
+    <div><h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a></div>
+  </footer>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+/* ===== 1. CONFIG ===== */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches; const MOBILE=innerWidth<768;
+const STATS=[{n:99.99,s:'%',l:'Uptime SLA'},{n:40,s:'+',l:'Currencies supported'},{n:10,s:'M+',l:'Transactions processed'},{n:2,s:'k+',l:'Companies trust Prism'}];
+const TABS=[
+  {id:'pay',name:'Payments',sub:'Send and receive globally',title:'Payments, without the friction',body:'Move money across borders in real time with transparent fees and instant status.',ui:'tx'},
+  {id:'tre',name:'Treasury',sub:'See every dollar clearly',title:'Your cash, in one view',body:'Track balances across accounts and currencies with a live treasury dashboard.',ui:'bars'},
+  {id:'card',name:'Cards',sub:'Control spend in real time',title:'Smart cards for modern teams',body:'Issue physical and virtual cards with limits, rules, and instant visibility.',ui:'card'},
+  {id:'rep',name:'Reporting',sub:'Close faster every month',title:'Reports that write themselves',body:'Automated reconciliation and real-time reports that make month-end calm.',ui:'line'},
+];
+const STEPS=[{n:'1',t:'Connect',d:'Link your banks, ERP, and tools in minutes with secure connectors.'},{n:'2',t:'Automate',d:'Set rules for payments, approvals, and reconciliation — then let Prism run.'},{n:'3',t:'Grow',d:'Scale into new markets with multi-currency support and real-time insight.'}];
+const PLANS=[
+  {name:'Starter',mo:0,yr:0,items:['Up to 3 users','Basic payments','Core reporting','Email support'],pop:false},
+  {name:'Growth',mo:79,yr:63,items:['Unlimited users','Multi-currency treasury','Smart cards','Automations & approvals','Priority support'],pop:true},
+  {name:'Enterprise',mo:199,yr:159,items:['Everything in Growth','Custom workflows','SSO & audit logs','Dedicated manager','Uptime SLA'],pop:false},
+];
+const FAQS=[
+  ['How long does setup take?','Most teams connect their accounts and go live in a few days, not months.'],
+  ['Is Prism secure?','Yes. Prism is SOC 2 Type II certified with encryption at rest and in transit.'],
+  ['Which currencies do you support?','40+ currencies with real-time FX and local payment rails.'],
+  ['Can I issue cards for my team?','Yes. Create virtual and physical cards with custom limits and controls.'],
+  ['Do you support approvals?','Multi-step approval workflows are built in, with full audit trails.'],
+  ['Is there a free plan?','Yes — Starter is free forever for small teams getting started.'],
+];
+/* UI */
+const statsEl=document.getElementById('stats'); STATS.forEach((s,i)=>{statsEl.innerHTML+=`<div class="stat panel" data-reveal style="--rd:${i*70}ms"><div class="n" data-count="${s.n}" data-suffix="${s.s}">0</div><div class="l">${s.l}</div></div>`;});
+const tabList=document.getElementById('tabList'), tabPanel=document.getElementById('tabPanel');
+function renderTab(id){tabList.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.id===id)); const t=TABS.find(x=>x.id===id); let ui='';
+  if(t.ui==='bars') ui=`<div class="mini-ui"><div class="bars">${[40,65,45,80,55,95,70].map(h=>`<div class="bar" style="height:${h}%"></div>`).join('')}</div></div>`;
+  if(t.ui==='tx') ui=`<div class="mini-ui"><div class="tx"><div class="tx-row"><span>Stripe payout</span><span class="pos">+$12,400</span></div><div class="tx-row"><span>AWS Services</span><span>-$2,180</span></div><div class="tx-row"><span>Supplier payment</span><span>-$8,500</span></div><div class="tx-row"><span>Client invoice #1042</span><span class="pos">+$31,200</span></div></div></div>`;
+  if(t.ui==='card') ui=`<div class="mini-ui" style="display:flex;align-items:center;justify-content:center"><div class="card-ui"><div style="display:flex;justify-content:space-between"><span style="font-weight:700">Prism</span><span>•••• 4821</span></div><div><div style="font-size:12px;opacity:.7">Card holder</div><div style="font-weight:600">ALEX MORGAN</div></div></div></div>`;
+  if(t.ui==='line') ui=`<div class="mini-ui"><svg class="line-chart" viewBox="0 0 400 160" fill="none"><polyline points="0,130 60,110 120,120 180,70 240,80 300,35 360,45 400,20" stroke="#5b6bff" stroke-width="3"/><polyline points="0,140 60,135 120,125 180,110 240,100 300,85 360,75 400,60" stroke="#20d3c2" stroke-width="3"/><line x1="0" y1="150" x2="400" y2="150" stroke="rgba(11,16,32,.1)"/></svg></div>`;
+  tabPanel.innerHTML=`<div class="eyebrow">${t.name}</div><h3 style="font-size:30px;letter-spacing:-.02em;margin-bottom:10px">${t.title}</h3><p style="color:var(--muted);line-height:1.75">${t.body}</p>${ui}`;
+}
+TABS.forEach((t,i)=>{const b=document.createElement('button'); b.className='tab-btn'+(i===0?' active':''); b.dataset.id=t.id; b.innerHTML=`${t.name}<small>${t.sub}</small>`; b.onclick=()=>renderTab(t.id); tabList.appendChild(b);}); renderTab('pay');
+const stepsEl=document.getElementById('steps'); STEPS.forEach((s,i)=>{stepsEl.innerHTML+=`<div class="step panel" data-reveal style="--rd:${i*80}ms"><div class="step-n">${s.n}</div><h3>${s.t}</h3><p>${s.d}</p></div>`;});
+let yearly=false; function renderPricing(){const p=document.getElementById('pricing'); p.innerHTML=''; PLANS.forEach((pl,i)=>{const price=pl.mo===0?'Free':'$'+(yearly?pl.yr:pl.mo); const per=pl.mo===0?'':'<span>/mo</span>'; p.innerHTML+=`<div class="price panel ${pl.pop?'pop':''}" data-reveal style="--rd:${i*80}ms">${pl.pop?'<div class="eyebrow" style="margin-bottom:10px">Most popular</div>':''}<div class="plan">${pl.name}</div><div class="amount">${price}${per}</div><ul>${pl.items.map(it=>`<li>${it}</li>`).join('')}</ul><a class="btn ${pl.pop?'btn-dark':'btn-line'}" href="#demo" style="justify-content:center;width:100%">${pl.mo===0?'Start free':'Choose '+pl.name}</a></div>`;}); bindReveal(p.querySelectorAll('[data-reveal]'));}
+renderPricing();
+document.querySelectorAll('[data-bill]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-bill]').forEach(x=>x.classList.remove('active')); b.classList.add('active'); yearly=b.dataset.bill==='yr'; renderPricing();}));
+const faqEl=document.getElementById('faq'); FAQS.forEach(([q,a],i)=>{faqEl.innerHTML+=`<details data-reveal style="--rd:${i*50}ms"><summary>${q}</summary><p>${a}</p></details>`;});
+document.getElementById('demoForm').addEventListener('submit',e=>{e.preventDefault(); document.getElementById('demoMsg').textContent='Thanks — we\'ll reach out to schedule your demo.'; e.target.reset();});
+// reveal
+function bindReveal(nodes){if(RM){nodes.forEach(n=>n.classList.add('in'));return;} const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in'); io.unobserve(en.target); en.target.querySelectorAll?.('[data-count]').forEach(countUp); if(en.target.matches?.('[data-count]')) countUp(en.target);}}),{threshold:.18}); nodes.forEach(n=>io.observe(n));}
+function countUp(el){if(el.dataset.done) return; el.dataset.done='1'; const end=parseFloat(el.dataset.count), suf=el.dataset.suffix||''; const t0=performance.now(); (function tick(now){const p=Math.min(1,(now-t0)/1400); const e=1-Math.pow(1-p,3); const v=end*e; el.textContent=(end%1===0?Math.round(v):v.toFixed(end<10?2:0))+suf; if(p<1)requestAnimationFrame(tick);})(t0);}
+bindReveal(document.querySelectorAll('[data-reveal]'));
+
+/* ===== 2. SCENE ===== */
+const canvas=document.getElementById('scene');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1.5:1.5)); renderer.setSize(innerWidth,innerHeight,false); renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,100); camera.position.set(0,0,14);
+const pmrem=new THREE.PMREMGenerator(renderer); scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+scene.add(new THREE.AmbientLight(0xffffff,.7)); const dir=new THREE.DirectionalLight(0xffffff,1.2); dir.position.set(5,5,5); scene.add(dir);
+
+// backdrop soft color blobs
+const bgGroup=new THREE.Group(); scene.add(bgGroup);
+function makeGlow(color,x,y,s){const c=document.createElement('canvas'); c.width=128; c.height=128; const ctx=c.getContext('2d'); const g=ctx.createRadialGradient(64,64,0,64,64,64); g.addColorStop(0,color); g.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,128,128); const tex=new THREE.CanvasTexture(c); const m=new THREE.SpriteMaterial({map:tex,transparent:true,opacity:.55,depthWrite:false}); const sp=new THREE.Sprite(m); sp.position.set(x,y,-4); sp.scale.set(s,s,1); bgGroup.add(sp); return sp;}
+makeGlow('rgba(91,107,255,0.9)',-4,2,9); makeGlow('rgba(32,211,194,0.8)',4,-1,8); makeGlow('rgba(255,122,168,0.7)',1,3,7); makeGlow('rgba(255,196,107,0.7)',-2,-3,7);
+
+const mat=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.04,transmission:1,thickness:1.3,ior:1.45,iridescence:1,iridescenceIOR:1.3,clearcoat:1,clearcoatRoughness:.1,attenuationColor:new THREE.Color('#dfe6ff'),attenuationDistance:1.6,envMapIntensity:1.2});
+const geos=[new THREE.IcosahedronGeometry(1,0), new THREE.OctahedronGeometry(1,0), new THREE.DodecahedronGeometry(0.95,0), new THREE.TorusKnotGeometry(0.6,0.22,100,16), new THREE.OctahedronGeometry(0.9,0), new THREE.IcosahedronGeometry(0.85,0), new THREE.OctahedronGeometry(0.8,0)];
+const group=new THREE.Group(); scene.add(group);
+const crystals=[];
+const N=MOBILE?4:7;
+for(let i=0;i<N;i++){const m=new THREE.Mesh(geos[i%geos.length],mat.clone()); m.material.attenuationColor=new THREE.Color(['#dfe6ff','#dffff8','#ffe6ef','#fff2d8','#e8e6ff','#e6fff8','#ffeef5'][i%7]); const s=0.8+Math.random()*0.7; m.scale.set(s,s*(i%3===0?1.8:1),s); group.add(m); crystals.push({m,phase:Math.random()*Math.PI*2,speed:0.1+Math.random()*0.2,bob:0.15+Math.random()*0.15,rx:(Math.random()-.5)*0.5,ry:(Math.random()-.5)*0.5});}
+
+// keyframe targets per crystal
+function targets(p){
+  const arr=[]; for(let i=0;i<N;i++){const a=i/N*Math.PI*2; let x=0,y=0,z=0,sc=1;
+    if(p<0.3){const t=p/0.3; const spread=6.5; const a0=a+t*0.2; x=Math.cos(a0)*spread*(0.7+0.3*(i%3)); y=Math.sin(a0*1.3)*3.2; z=(i%2?1:-1)*1.2; sc=1;}
+    else if(p<0.55){const t=(p-0.3)/0.25; const e=t*t*(3-2*t); const spread=lerp(6.5,1.6,e); const a1=a+t*0.8; x=Math.cos(a1)*spread + 3.2; y=Math.sin(a1*1.2)*spread*0.6; z=(i%2?1:-1)*0.6; sc=lerp(1,0.85,e);} 
+    else if(p<0.8){const t=(p-0.55)/0.25; const e=t*t*(3-2*t); const burst=lerp(1.6,8,e); const a2=a+t*1.6; x=Math.cos(a2)*burst*0.7; y=Math.sin(a2*1.4)*burst*0.4; z=(i%2?1:-1)*1.5; sc=lerp(0.85,1.05,e);} 
+    else if(p<0.95){const t=(p-0.8)/0.15; const e=t*t*(3-2*t); const r=lerp(8,3.4,e); const a3=a+t*0.8; x=Math.cos(a3)*r; y=Math.sin(a3)*r*0.55; z=Math.cos(a3*2)*0.8; sc=lerp(1.05,0.95,e);} 
+    else {const t=(p-0.95)/0.05; const e=t*t*(3-2*t); const r=lerp(3.4,4.8,e); const a4=a-Math.PI/2; x=Math.cos(a4)*r*0.8; y=Math.sin(a4)*r*0.35-0.5; z=0; sc=lerp(0.95,1,e);} 
+    arr.push({x,y,z,sc});
+  } return arr;
+}
+function lerp(a,b,t){return a+(b-a)*t}
+let targetP=0,curP=0,pmx=0,pmy=0,smx=0,smy=0;
+addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight; targetP=h>0?scrollY/h:0;},{passive:true});
+addEventListener('pointermove',e=>{pmx=(e.clientX/innerWidth)*2-1; pmy=-(e.clientY/innerHeight)*2+1;});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight,false);});
+let last=performance.now();
+function frame(now){requestAnimationFrame(frame); if(document.hidden) return; const dt=Math.min(0.05,(now-last)/1000); last=now; curP+=(targetP-curP)*Math.min(1,dt*4); smx+=(pmx-smx)*0.05; smy+=(pmy-smy)*0.05;
+  const tt=targets(curP);
+  crystals.forEach((c,i)=>{const t=tt[i]; c.m.position.x += (t.x - c.m.position.x)*0.06; c.m.position.y += (t.y + Math.sin(now*0.001+c.phase)*c.bob - c.m.position.y)*0.06; c.m.position.z += (t.z - c.m.position.z)*0.06; const sc=t.sc; c.m.scale.x += (sc-c.m.scale.x)*0.06; c.m.scale.y += (sc*(i%3===0?1.8:1)-c.m.scale.y)*0.06; c.m.scale.z += (sc-c.m.scale.z)*0.06; c.m.rotation.x += dt*c.speed; c.m.rotation.y += dt*c.speed*0.8; });
+  group.rotation.y = smx*0.15; group.rotation.x = -smy*0.15;
+  bgGroup.children.forEach((s,i)=>{s.position.x += ( (i===0?-4: i===1?4: i===2?1:-2) + smx*(i+1)*0.2 - s.position.x)*0.03; s.position.y += ((i===0?2:i===1?-1:i===2?3:-3) + smy*(i+1)*0.15 - s.position.y)*0.03;});
+  renderer.render(scene,camera);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

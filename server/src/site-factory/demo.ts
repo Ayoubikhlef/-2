@@ -14,7 +14,7 @@
 import { TEMPLATES, type Lang } from './defaults';
 import { photo, photoId, photos, PHOTOS, type PhotoGroup } from './images';
 import { renderSite, resolveLayout } from './render';
-import { renderAscendDemo } from './render/ascend';
+import { renderStaticDemo, hasStaticDemo } from './render/static-demo';
 import type { RenderConfig, RenderedSite, RenderProduct, RenderService, RenderTeamMember, RentalSpecs } from './render/types';
 
 interface DemoSeed {
@@ -2863,7 +2863,7 @@ const ACCENTS: Record<string, [string, string]> = {
 
 const cache = new Map<string, RenderedSite>();
 
-const CUSTOM_DEMO_SLUGS = new Set(['ascend']);
+const CUSTOM_DEMO_SLUGS = new Set(['ascend','nova','mercury','voltrix','aeris','prism']);
 
 export const DEMO_SLUGS = Array.from(
   new Set([
@@ -2935,7 +2935,7 @@ export function renderTemplateDemo(slug: string, lang: Lang): RenderedSite {
   const key = `${slug}:${lang}`;
   const cached = cache.get(key);
   if (cached) return cached;
-  const rendered = slug === 'ascend' ? renderAscendDemo(lang) : renderSite(buildDemoConfig(slug, lang));
+  const rendered = hasStaticDemo(slug) ? renderStaticDemo(slug, lang) : renderSite(buildDemoConfig(slug, lang));
   if (cache.size > 72) cache.clear();
   cache.set(key, rendered);
   return rendered;

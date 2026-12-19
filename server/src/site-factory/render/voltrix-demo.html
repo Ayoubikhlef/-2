@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOLTRIX 2027 — Three days. One signal.</title>
+<meta name="description" content="VOLTRIX 2027 — a three-day electronic music and gaming festival. Get your pass.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2303020a'/%3E%3Cpath d='M18 4 8 18h7l-1 10 10-14h-7z' fill='%2300f0ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#03020a;--ink:#f5f7ff;--muted:#8e93b8;--cyan:#00f0ff;--magenta:#ff2bd6;--amber:#ffb800;--line:rgba(0,240,255,.25);--font:'Sora',system-ui,sans-serif;--display:'Unbounded',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font);background:var(--bg);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+canvas#scene{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;pointer-events:none}
+.page{position:relative;z-index:1}.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0}
+.brand{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:.04em;color:var(--cyan)}
+.nav-links{display:flex;gap:24px;color:var(--muted);font-size:14px}.nav-links a:hover{color:var(--cyan)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 26px;font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.06em;transform:skewX(-8deg);transition:transform .2s,box-shadow .2s}
+.btn span{display:inline-block;transform:skewX(8deg)}
+.btn-cyan{background:var(--cyan);color:#021013;box-shadow:0 0 24px rgba(0,240,255,.25)}.btn-cyan:hover{transform:skewX(-8deg) translateY(-2px);box-shadow:4px 4px 0 var(--magenta),0 0 30px rgba(0,240,255,.35)}
+.btn-ghost{border:1px solid var(--line);color:var(--ink);background:rgba(3,2,10,.35);backdrop-filter:blur(8px)}
+.panel{background:rgba(8,10,24,.55);border:1px solid var(--line);backdrop-filter:blur(14px);padding:28px;position:relative}
+.panel::before,.panel::after{content:"";position:absolute;width:14px;height:14px;border-color:var(--cyan);border-style:solid}
+.panel::before{top:-1px;left:-1px;border-width:2px 0 0 2px}.panel::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+.hero{min-height:100vh;display:flex;align-items:center}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:end;width:100%;padding:60px 0}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:16px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(42px,7vw,96px);line-height:.95;letter-spacing:.01em;text-transform:uppercase}
+h1 .stroke{-webkit-text-stroke:1px var(--cyan);color:transparent}
+.lead{margin-top:20px;font-size:18px;color:var(--muted);max-width:520px;line-height:1.7}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.chip{padding:8px 14px;border:1px solid var(--line);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#cfd3ff;background:rgba(0,240,255,.05)}
+.actions{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cd-box{padding:18px 10px;text-align:center;border:1px solid var(--line);background:rgba(0,0,0,.35)}
+.cd-num{font-family:var(--display);font-size:clamp(28px,4vw,48px);font-weight:800;color:var(--cyan);line-height:1}.cd-lbl{margin-top:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.section{padding:110px 0}.section-head{max-width:700px;margin-bottom:36px}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(28px,4.5vw,56px);line-height:1;letter-spacing:.01em;text-transform:uppercase}
+.section-head p{margin-top:16px;color:var(--muted);line-height:1.7;max-width:560px}
+.lineup{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.act{padding:22px;transition:transform .2s,border-color .2s;transform-style:preserve-3d}.act:hover{border-color:rgba(255,43,214,.5)}
+.avatar{width:54px;height:54px;border-radius:12px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:16px;margin-bottom:16px;color:#05030a}
+.act h3{font-size:18px;font-weight:600;margin-bottom:4px}.act p{color:var(--muted);font-size:13px}.act .day{margin-top:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.tab{padding:10px 18px;border:1px solid var(--line);font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.tab.active{background:rgba(0,240,255,.12);color:var(--cyan);border-color:rgba(0,240,255,.5)}
+.schedule{display:grid;gap:10px}.slot{display:grid;grid-template-columns:110px 1fr 120px;gap:16px;align-items:center;padding:16px 18px;border:1px solid rgba(255,255,255,.08);background:rgba(8,10,24,.45)}
+.slot .time{color:var(--amber);font-weight:600;font-size:14px}.slot .who{font-weight:600}.slot .stage{color:var(--muted);font-size:13px;text-align:right}
+.passes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pass{padding:30px}.pass.hot{border-color:rgba(255,43,214,.55);box-shadow:0 0 40px -20px rgba(255,43,214,.5)}
+.pass .tier{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:10px}
+.pass .price{font-family:var(--display);font-size:42px;font-weight:800;margin-bottom:16px}.pass ul{list-style:none;display:grid;gap:10px;margin:0 0 22px}.pass li{color:var(--muted);padding-left:16px;position:relative}.pass li::before{content:"/";position:absolute;left:0;color:var(--magenta)}
+.faq{display:grid;gap:10px;max-width:860px}.faq details{border:1px solid var(--line);background:rgba(8,10,24,.45);padding:0}.faq summary{padding:18px 20px;cursor:pointer;font-weight:600;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq details p{padding:0 20px 18px;color:var(--muted);line-height:1.7}
+.cta-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;max-width:520px}.cta-form input{flex:1;min-width:220px;padding:14px 16px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--ink);font:inherit}
+.msg{margin-top:10px;color:var(--cyan);min-height:20px;font-size:14px}
+.footer{padding:40px 0 60px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr}.lineup{grid-template-columns:repeat(2,1fr)}.passes{grid-template-columns:1fr}}
+@media(max-width:720px){.nav-links{display:none}.section{padding:80px 0}.slot{grid-template-columns:1fr;gap:4px}.slot .stage{text-align:left}}
+@media(max-width:520px){.lineup{grid-template-columns:1fr}.countdown{grid-template-columns:repeat(2,1fr)}}
+[data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s;transition-delay:var(--rd,0ms)}[data-reveal].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="page">
+  <div class="wrap">
+    <nav class="nav"><a class="brand" href="#top">VOLTRIX</a><div class="nav-links"><a href="#lineup">Lineup</a><a href="#schedule">Schedule</a><a href="#passes">Passes</a><a href="#faq">FAQ</a></div><a class="btn btn-ghost" href="#passes"><span>Get passes</span></a></nav>
+  </div>
+  <header class="hero wrap" id="top">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow" data-reveal>Electronic music & gaming festival</div>
+        <h1 data-reveal style="--rd:70ms">VOLTRIX<br><span class="stroke">2027</span></h1>
+        <p class="lead" data-reveal style="--rd:140ms">Three days. One signal. A collision of sound, light, and play — built for the people who feel the future first.</p>
+        <div class="chips" data-reveal style="--rd:200ms"><span class="chip">Aug 14–16, 2027</span><span class="chip">Berlin, Germany</span><span class="chip">Tempelhof Feld</span></div>
+        <div class="actions" data-reveal style="--rd:260ms"><a class="btn btn-cyan" href="#passes"><span>Get passes</span></a><a class="btn btn-ghost" href="#lineup"><span>See lineup</span></a></div>
+      </div>
+      <div class="panel" data-reveal style="--rd:180ms">
+        <div class="eyebrow">Signal goes live in</div>
+        <div class="countdown" id="countdown">
+          <div class="cd-box"><div class="cd-num" id="cdD">00</div><div class="cd-lbl">Days</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdH">00</div><div class="cd-lbl">Hours</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdM">00</div><div class="cd-lbl">Min</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdS">00</div><div class="cd-lbl">Sec</div></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section wrap" id="lineup">
+    <div class="section-head"><div class="eyebrow" data-reveal>Lineup</div><h2 data-reveal style="--rd:70ms">The signal carriers.</h2><p data-reveal style="--rd:140ms">Eight acts. Three days. One frequency.</p></div>
+    <div class="lineup" id="lineupGrid"></div>
+  </section>
+
+  <section class="section wrap" id="schedule">
+    <div class="section-head"><div class="eyebrow" data-reveal>Schedule</div><h2 data-reveal style="--rd:70ms">Every hour, mapped.</h2></div>
+    <div class="tabs" id="dayTabs"></div>
+    <div class="schedule" id="scheduleList"></div>
+  </section>
+
+  <section class="section wrap" id="passes">
+    <div class="section-head"><div class="eyebrow" data-reveal>Passes</div><h2 data-reveal style="--rd:70ms">Choose your access.</h2><p data-reveal style="--rd:140ms">All passes include full festival access. Upgrade for the full signal.</p></div>
+    <div class="passes" id="passesGrid"></div>
+  </section>
+
+  <section class="section wrap" id="faq">
+    <div class="section-head"><div class="eyebrow" data-reveal>FAQ</div><h2 data-reveal style="--rd:70ms">Good to know.</h2></div>
+    <div class="faq" id="faqList"></div>
+  </section>
+
+  <section class="section wrap" id="contact">
+    <div class="panel" style="max-width:760px">
+      <div class="eyebrow" data-reveal>Don't miss the signal</div>
+      <h2 data-reveal style="--rd:70ms">Get drops & updates.</h2>
+      <p style="color:var(--muted);margin-top:14px;line-height:1.7" data-reveal style="--rd:120ms">Lineup drops, set times, and secret stages — straight to your inbox.</p>
+      <form class="cta-form" id="newsForm" data-reveal style="--rd:180ms"><input type="email" required placeholder="you@email.com" aria-label="Email"><button class="btn btn-cyan" type="submit"><span>Notify me</span></button></form>
+      <div class="msg" id="newsMsg" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <div class="wrap footer"><span>© <span id="yr"></span> VOLTRIX. All rights reserved.</span><span style="display:flex;gap:16px"><a href="#">Instagram</a><a href="#">X</a><a href="#">Discord</a></span></div>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+
+/* ===== 1. CONFIG ===== */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches; const MOBILE=innerWidth<768;
+const EVENT_DATE=new Date('2027-08-14T18:00:00+02:00');
+const ACTS=[
+  {n:'Neon Raid',g:'Drum & Bass',d:'Day 1',c1:'#00f0ff',c2:'#003a40'},
+  {n:'Kira Nova',g:'Hyperpop',d:'Day 1',c1:'#ff2bd6',c2:'#3a002a'},
+  {n:'Void Runner',g:'Techno',d:'Day 1',c1:'#ffb800',c2:'#3a2800'},
+  {n:'Pixel Ghost',g:'Chiptune / EDM',d:'Day 2',c1:'#7cff6b',c2:'#0f3a0a'},
+  {n:'Sable',g:'Darkwave',d:'Day 2',c1:'#b388ff',c2:'#1f0f3a'},
+  {n:'Rift Kid',g:'Bass',d:'Day 2',c1:'#00f0ff',c2:'#002a3a'},
+  {n:'Astra',g:'Trance',d:'Day 3',c1:'#ff7ad9',c2:'#3a0f2a'},
+  {n:'Mainframe',g:'Industrial',d:'Day 3',c1:'#ffb800',c2:'#3a1a00'},
+];
+const SCHEDULE={
+  'Day 1':[['18:00','Neon Raid','Main Stage'],['19:30','Kira Nova','Nova Stage'],['21:00','Void Runner','Main Stage'],['22:30','Guest DJ','Nova Stage'],['00:00','Neon Raid B2B','Main Stage'],['01:30','Late Signal','Void Deck']],
+  'Day 2':[['18:00','Pixel Ghost','Main Stage'],['19:30','Sable','Nova Stage'],['21:00','Rift Kid','Main Stage'],['22:30','Arcade Set','Game Hall'],['00:00','Sable Live','Main Stage'],['01:30','Afterglow','Void Deck']],
+  'Day 3':[['18:00','Astra','Main Stage'],['19:30','Mainframe','Nova Stage'],['21:00','Astra (Live)','Main Stage'],['22:30','All-Stars','Nova Stage'],['00:00','Closing Set','Main Stage'],['01:30','Sunrise Signal','Void Deck']],
+};
+const PASSES=[
+  {tier:'General',price:'€129',perks:['All 3 days access','Main + Nova stages','Food court & bars','Free water stations'],hot:false},
+  {tier:'VIP',price:'€249',perks:['Everything in General','Fast lane entry','VIP lounge & deck','Backstage viewing area','Exclusive merch pack'],hot:true},
+  {tier:'Backstage',price:'€490',perks:['Everything in VIP','Backstage access','Artist meet & greet','Premium parking','Afterparty access'],hot:false},
+];
+const FAQS=[
+  ['Where is VOLTRIX 2027?','At Tempelhof Feld, Berlin, Germany — easy to reach by public transport.'],
+  ['What is the age limit?','18+ for the full festival. Day sessions are 16+ with a guardian.'],
+  ['Can I refund my pass?','Passes are refundable up to 30 days before the event.'],
+  ['Is there camping?','No on-site camping, but we partner with nearby hotels — details emailed after purchase.'],
+  ['What should I bring?','A valid ID, your digital pass, and comfortable shoes. Leave large bags at home.'],
+];
+
+/* UI */
+document.getElementById('yr').textContent=new Date().getFullYear();
+const grid=document.getElementById('lineupGrid');
+ACTS.forEach((a,i)=>{const el=document.createElement('div'); el.className='act panel'; el.dataset.reveal=''; el.style.setProperty('--rd',(i*60)+'ms'); const ini=a.n.split(' ').map(w=>w[0]).slice(0,2).join(''); el.innerHTML=`<div class="avatar" style="background:conic-gradient(from 140deg,${a.c1},${a.c2},${a.c1})">${ini}</div><h3>${a.n}</h3><p>${a.g}</p><div class="day">${a.d}</div>`; el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5; const y=(e.clientY-r.top)/r.height-.5; el.style.transform=`perspective(700px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`;}); el.addEventListener('mouseleave',()=>el.style.transform=''); grid.appendChild(el);});
+const tabs=document.getElementById('dayTabs'), list=document.getElementById('scheduleList');
+function renderDay(day){tabs.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.day===day)); list.innerHTML=SCHEDULE[day].map((s,i)=>`<div class="slot" style="animation:fadeUp .4s ${(i*50)}ms both"><span class="time">${s[0]}</span><span class="who">${s[1]}</span><span class="stage">${s[2]}</span></div>`).join('');}
+Object.keys(SCHEDULE).forEach((d,i)=>{const b=document.createElement('button'); b.className='tab'+(i===0?' active':''); b.dataset.day=d; b.textContent=d; b.onclick=()=>renderDay(d); tabs.appendChild(b);}); renderDay('Day 1');
+const style=document.createElement('style'); style.textContent='@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}'; document.head.appendChild(style);
+const pg=document.getElementById('passesGrid'); PASSES.forEach((p,i)=>{pg.innerHTML+=`<div class="pass panel ${p.hot?'hot':''}" data-reveal style="--rd:${i*80}ms"><div class="tier">${p.tier}${p.hot?' · Most popular':''}</div><div class="price">${p.price}</div><ul>${p.perks.map(k=>`<li>${k}</li>`).join('')}</ul><a class="btn ${p.hot?'btn-cyan':'btn-ghost'}" href="#contact"><span>Get ${p.tier}</span></a></div>`;});
+const fq=document.getElementById('faqList'); FAQS.forEach(([q,a],i)=>{fq.innerHTML+=`<details data-reveal style="--rd:${i*60}ms"><summary>${q}</summary><p>${a}</p></details>`;});
+document.getElementById('newsForm').addEventListener('submit',e=>{e.preventDefault(); document.getElementById('newsMsg').textContent='You are on the list. See you at VOLTRIX.'; e.target.reset();});
+// countdown
+function tickCd(){const d=Math.max(0,EVENT_DATE-new Date()); const s=Math.floor(d/1000); document.getElementById('cdD').textContent=String(Math.floor(s/86400)).padStart(2,'0'); document.getElementById('cdH').textContent=String(Math.floor(s%86400/3600)).padStart(2,'0'); document.getElementById('cdM').textContent=String(Math.floor(s%3600/60)).padStart(2,'0'); document.getElementById('cdS').textContent=String(s%60).padStart(2,'0');}
+tickCd(); setInterval(tickCd,1000);
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in'); io.unobserve(en.target);}}),{threshold:.18});
+document.querySelectorAll('[data-reveal]').forEach(el=>{if(RM)el.classList.add('in'); else io.observe(el);});
+
+/* ===== 2. SCENE ===== */
+const canvas=document.getElementById('scene');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1.5:2)); renderer.setSize(innerWidth,innerHeight,false); renderer.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene(); scene.fog=new THREE.FogExp2(0x03020a,0.035);
+const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,260); camera.position.set(0,0,5);
+scene.add(new THREE.AmbientLight(0xffffff,.3));
+
+function makeCurve(){const pts=[]; for(let i=0;i<14;i++){const a=i/13*Math.PI*3; pts.push(new THREE.Vector3(Math.sin(a)*8, Math.cos(a*0.7)*3, -i*16));} return new THREE.CatmullRomCurve3(pts);} 
+const curve=makeCurve(); const curveLen=curve.getLength();
+function frameAt(t){t=Math.min(.999,Math.max(0,t)); const p=curve.getPointAt(t); const t2=Math.min(.999,t+0.012); const p2=curve.getPointAt(t2); const tangent=p2.clone().sub(p).normalize(); const up=new THREE.Vector3(0,1,0); const right=new THREE.Vector3().crossVectors(tangent,up).normalize(); const up2=new THREE.Vector3().crossVectors(right,tangent).normalize(); const m=new THREE.Matrix4().makeBasis(right,up2,tangent.clone().negate()); return {p,tangent,right,up:up2,m};}
+
+// tunnel rings
+const ringGeo=new THREE.TorusGeometry(2.4,0.035,8,72);
+const ringMat=new THREE.MeshBasicMaterial({vertexColors:true,toneMapped:false});
+const RING_COUNT=MOBILE?90:140; const rings=new THREE.InstancedMesh(ringGeo,ringMat,RING_COUNT);
+const dummy=new THREE.Object3D(); const c1=new THREE.Color('#00f0ff'); const c2=new THREE.Color('#ff2bd6');
+for(let i=0;i<RING_COUNT;i++){const t=i/(RING_COUNT-1); const f=frameAt(t); dummy.position.copy(f.p); dummy.quaternion.setFromRotationMatrix(f.m); dummy.scale.setScalar(1); dummy.updateMatrix(); rings.setMatrixAt(i,dummy.matrix); rings.setColorAt(i, i%2===0?c1:c2);} 
+rings.instanceMatrix.needsUpdate=true; if(rings.instanceColor) rings.instanceColor.needsUpdate=true; scene.add(rings);
+
+// gates
+const gateGeos=[new THREE.IcosahedronGeometry(1.1,0), new THREE.OctahedronGeometry(1.0,0), new THREE.TorusKnotGeometry(0.7,0.22,90,10), new THREE.DodecahedronGeometry(1.0,0)];
+const gateTs=[0,.33,.66,1]; const gateGroups=[];
+gateTs.forEach((t,i)=>{const f=frameAt(t); const g=new THREE.Group(); g.position.copy(f.p); g.quaternion.setFromRotationMatrix(f.m);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(3.6,0.05,8,90), new THREE.MeshBasicMaterial({color:i%2?0xff2bd6:0x00f0ff,transparent:true,opacity:.7})); g.add(ring);
+  const wire=new THREE.LineSegments(new THREE.EdgesGeometry(gateGeos[i]), new THREE.LineBasicMaterial({color:i%2?0x00f0ff:0xff2bd6,transparent:true,opacity:.9})); wire.userData.spin=0.2+i*0.05; g.add(wire); scene.add(g); gateGroups.push(g);
+});
+
+// speed lines
+const LINE_N=MOBILE?700:1600; const linePos=new Float32Array(LINE_N*6);
+for(let i=0;i<LINE_N;i++){const t=Math.random(); const f=frameAt(t); const ang=Math.random()*Math.PI*2; const rad=2.2+Math.random()*6.5; const p=f.p.clone().add(f.right.clone().multiplyScalar(Math.cos(ang)*rad)).add(f.up.clone().multiplyScalar(Math.sin(ang)*rad)); const p2=p.clone().add(f.tangent.clone().multiplyScalar(0.6)); linePos.set([p.x,p.y,p.z,p2.x,p2.y,p2.z],i*6);} 
+const lineGeo=new THREE.BufferGeometry(); lineGeo.setAttribute('position',new THREE.BufferAttribute(linePos,3));
+const lineMat=new THREE.LineBasicMaterial({color:0x7fdfff,transparent:true,opacity:0.35}); const lines=new THREE.LineSegments(lineGeo,lineMat); scene.add(lines);
+
+const composer=new EffectComposer(renderer); composer.addPass(new RenderPass(scene,camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),1.25,.5,0));
+const rgbShift={uniforms:{tDiffuse:{value:null},uAmount:{value:0.0006}},vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,fragmentShader:`uniform sampler2D tDiffuse;uniform float uAmount;varying vec2 vUv;void main(){vec2 c=vUv-0.5; float d=length(c); vec2 off=c*d*uAmount; gl_FragColor=vec4(texture2D(tDiffuse,vUv+off).r, texture2D(tDiffuse,vUv).g, texture2D(tDiffuse,vUv-off).b,1.0);}`};
+const rgbPass=new ShaderPass(rgbShift); composer.addPass(rgbPass); composer.addPass(new OutputPass());
+
+/* ===== 3. SCROLL ===== */
+let targetP=0,curP=0,prevP=0,vel=0,sVel=0;
+addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight; targetP=h>0?scrollY/h:0;},{passive:true});
+addEventListener('resize',()=>{const w=innerWidth,h=innerHeight; camera.aspect=w/h; camera.updateProjectionMatrix(); renderer.setSize(w,h,false); composer.setSize(w,h);});
+
+let last=performance.now();
+function frame(now){requestAnimationFrame(frame); if(document.hidden) return; const dt=Math.min(0.05,(now-last)/1000); last=now; curP+=(targetP-curP)*Math.min(1,dt*4); vel=(curP-prevP)/Math.max(dt,0.001); prevP=curP; sVel+=(vel-sVel)*0.1;
+  const t=Math.min(0.999,Math.max(0,curP)); const f=frameAt(t); const sway=Math.sin(now*0.0004)*0.15; const pos=f.p.clone().add(f.right.clone().multiplyScalar(sway));
+  camera.position.copy(pos); const look=curve.getPointAt(Math.min(0.999,t+0.012)).clone().add(f.right.clone().multiplyScalar(sway*0.5)); camera.up.copy(f.up); camera.lookAt(look);
+  camera.fov += ((60+Math.min(18,Math.abs(sVel)*0.8)) - camera.fov)*0.08; camera.updateProjectionMatrix();
+  // pulse rings
+  const baseMat=new THREE.Matrix4(); const scl=new THREE.Vector3();
+  for(let i=0;i<RING_COUNT;i++){rings.getMatrixAt(i,baseMat); const pulse=1+Math.sin(now*0.0015*2+i*0.4)*0.06; dummy.position.setFromMatrixPosition(baseMat); dummy.quaternion.setFromRotationMatrix(baseMat); dummy.scale.setScalar(pulse); dummy.updateMatrix(); rings.setMatrixAt(i,dummy.matrix);} rings.instanceMatrix.needsUpdate=true;
+  gateGroups.forEach(g=>{const w=g.children[1]; w.rotation.z+=dt*w.userData.spin; w.rotation.x+=dt*w.userData.spin*0.6;});
+  // stretch speed lines a bit by rebuilding lengths visually via opacity
+  lineMat.opacity=0.2+Math.min(0.45,Math.abs(sVel)*0.01);
+  rgbPass.uniforms.uAmount.value=0.0006+Math.abs(sVel)*0.00008;
+  composer.render();
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

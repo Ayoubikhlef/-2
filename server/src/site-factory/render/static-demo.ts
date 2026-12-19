@@ -1,0 +1,46 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import type { RenderedSite } from './types';
+import type { Lang } from '../defaults';
+
+const SLUG_TO_FILE: Record<string, string> = {
+  ascend: 'ascend-demo.html',
+  nova: 'nova-demo.html',
+  mercury: 'mercury-demo.html',
+  voltrix: 'voltrix-demo.html',
+  aeris: 'aeris-demo.html',
+  prism: 'prism-demo.html',
+};
+
+function readHtml(slug: string): string {
+  const fileName = SLUG_TO_FILE[slug];
+  if (!fileName) throw new Error(`No static demo for ${slug}`);
+  const candidates = [
+    path.resolve(process.cwd(), 'src/site-factory/render/' + fileName),
+    path.resolve(process.cwd(), 'server/src/site-factory/render/' + fileName),
+  ];
+  for (const file of candidates) {
+    if (fs.existsSync(file)) return fs.readFileSync(file, 'utf8');
+  }
+  throw new Error(fileName + ' not found');
+}
+
+export function renderStaticDemo(slug: string, _lang: Lang): RenderedSite {
+  const html = readHtml(slug);
+  const files = {
+    'index.html': { content: html, encoding: 'utf8' as const, type: 'text/html; charset=utf-8' },
+  };
+  const size = Buffer.byteLength(html, 'utf8');
+  return {
+    files,
+    defaultPage: 'index.html',
+    pages: { ar: 'index.html', fr: 'index.html', en: 'index.html' },
+    siteUrl: `/templates/${slug}`,
+    previewUrl: `/templates/${slug}`,
+    size,
+  };
+}
+
+export function hasStaticDemo(slug: string): boolean {
+  return Object.prototype.hasOwnProperty.call(SLUG_TO_FILE, slug);
+}
