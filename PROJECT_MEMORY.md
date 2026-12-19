@@ -1,8 +1,7 @@
 ﻿# PROJECT MEMORY
 
-> Compact state file (updated 2026-12-17). Full history is archived at
+> Compact state file (updated 2026-12-19). Full history is archived at
 > `docs/archive/PROJECT_MEMORY_full_2026-12-17.md` (sessions 2026-10-28 to 2026-12-16).
-> Read this file first; open the archive only when a specific old decision is needed.
 
 ## Project
 AyoubWorkTechStore (AOS) — Algérie Office Services Tech Store.
@@ -50,6 +49,8 @@ Online IT/office-equipment store for Algeria plus a website-factory builder that
 - 2026-12-17: template-gallery content dedup finished: 36 distinct demo identities added in `demo.ts` for the 18 duplicated slug groups (names, taglines, Arabic copy, hours, services, products, teams), `addDemoIdentities` overlays them on the 18 base seeds, product photos mixed via `mixProducts` (`handcrafts` gets design+estate pool, `cleaning-service` office-only with office cover). `sections.ts` now renders `config.services`/`config.products` in agency, cleaning, clinic, boutique, medical, saas, education, digital, lawyer, hotel room types and showroom categories; Arabic hero badges come from `config.category` via `badgeLabel` (incl. company + portfolio layouts); removed conflicting fixed Arabic copy (home-only cleaning, dental-only clinic, IT-only education, luxury-car wording, civil-law list, hotel/amenity titles). All 92 titles unique, tsc + build pass, automated + Playwright checks clean (0 console errors, 0 overflow, 0 broken images).
 - 2026-12-19: admin dashboard realtime auto-refresh added: shared Socket.io connection in `src/app/utils/adminRealtime.ts` (token refresh on auth errors, shared by `Admin.tsx` and `LiveFeed.tsx`), `Admin.tsx` waits for auth token restore, refreshes orders on `new-order`/`order-updated`/`data-changed`/`stats-update`, shows new-order toast, polls 15s while visible, refreshes on focus/visibility/online; server emits `data-changed`/`order-updated` from orders, data, maintenance, payment and WhatsApp webhook routes. `loadOrdersFromServer` now restores expired in-memory token via refresh cookie before local fallback. Frontend and server builds pass.
 - 2026-12-19: security remediation: JSON-LD `<`/`>`/`&`/U+2028/U+2029 escaping in product page and landing template; WhatsApp decision tokens fail closed without configured secret (no fallback HMAC); CSP allows Cloudflare Insights; root and server `npm audit` report 0 vulnerabilities (Prisma 6.12.0, `@huggingface/transformers` 4.3.2, overrides for `engine.io`/`ws`/`socket.io-adapter`/`ip-address`/`tar`); Prisma production start now uses reviewed PostgreSQL baseline migration + `scripts/db-deploy.mjs` (legacy SQLite migrations archived); builds/tests pass. Root `package.json`/`package-lock.json` changes remain uncommitted per owner instruction.
+- 2026-12-19: Ascend SaaS template from getlayers.ai added to website-factory gallery. Entries added to `server/src/site-factory/defaults.ts` (TEMPLATES array, lines 1147-1158) and `server/src/site-factory/demo.ts` (DEMO.saas.ascend via addDemoIdentities, services + products). ACCENTS mapping updated. Template will appear at `/templates/ascend` when dev server runs.
+- 2026-12-19: one-time safe catalog copy enrichment added (`server/src/services/productEnrichment.ts`, hooked in `server/src/seed.ts` with marker `aos_product_enrichment_v1`). It fills only placeholder/empty desc/shortDesc/specs/seoKeywords/brand from product names (no invented specs), skips hidden products (528/529/532 untouched) and preserves rich 8 (3,7,8,9,11,12,13,14), stock/prices/images/names/IDs/categories. Preview on live snapshot: 455 total, 444 changed, 3 hidden unchanged. Added `/login` prerendered SEO route (`vite.config.ts`), Vercel rewrite to `/login/index.html`, footer login link, sitemap `/login` entry; FAQPage JSON-LD stripped from login shell. Server tsc has no errors in changed files; root `vite build` passes. Not deployed/pushed yet in this session.
 
 ## Current uncommitted work (leave untouched unless asked)
 - `package.json`, `package-lock.json`.
@@ -64,13 +65,6 @@ Online IT/office-equipment store for Algeria plus a website-factory builder that
 - Avoid dumping whole files or database tables into context; read targeted sections only.
 - Keep this file compact. Append only short session notes; move detail to `docs/archive/` when it grows.
 
-## Free Claude Code on this PC (2026-12-17)
-- Claude Code CLI v2.1.351 + VS Code extension `anthropic.claude-code@2.1.351`, pointed at local Ollama via `~/.claude/settings.json` `env` (`ANTHROPIC_BASE_URL=http://127.0.0.1:11434`, `ANTHROPIC_AUTH_TOKEN=ollama`). No Anthropic subscription or API key.
-- Models: `qwen3.5-cc:latest` (default, 64K ctx) and `mimo-v2.6-cc:latest` (alternative, MIT, 64K ctx). Both run 100% GPU on the RTX 3060 (~7.7GB).
-- Launchers on Desktop: `Claude-Code-Free.bat` (Qwen) and `Claude-Code-Mimo.bat` (MiMo). `claude --model <id>` switches per session.
-- Restore official Anthropic: copy `~/.claude/settings.json.backup-anthropic` over `~/.claude/settings.json`.
-- Quality caveat: a 9B local model is far weaker than real Claude; use it for small, well-scoped edits, not large refactors.
-
 ## Pending decisions
 1. Product content enrichment: owner to choose source and first 20-30 products; needs margin/cost data.
 2. Mobile/tablet product-order page redesign: blocked on four reference screenshots.
@@ -81,3 +75,6 @@ Online IT/office-equipment store for Algeria plus a website-factory builder that
 - `npx vite build` passes.
 - `npx tsc --noEmit` fails only on pre-existing `src/lib/capture-error.ts` errors.
 - Server `npx tsc --noEmit` and `npm run build` pass.
+
+---
+Co-Authored-By: Claude Code <noreply@anthropic.com>

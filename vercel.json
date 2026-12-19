@@ -16,7 +16,7 @@
     },
     {
       "source": "/login",
-      "destination": "/index.html"
+      "destination": "/login/index.html"
     },
     {
       "source": "/premium-services",

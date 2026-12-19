@@ -1,7 +1,9 @@
 import { prisma } from './utils/prisma';
 import { ensureSeedAdmin } from './services/adminBootstrap';
+import { enrichCatalogProduct } from './services/productEnrichment';
 
 const DIGITAL_MIGRATION_KEY = 'aos_services_migrated_v2';
+const PRODUCT_ENRICHMENT_KEY = 'aos_product_enrichment_v1';
 
 const DIGITAL_SERVICES_CATEGORY = {
   key: 'digital',
@@ -60,6 +62,81 @@ async function ensureDigitalServicesCategory() {
   });
 }
 
+async function ensureProductCatalogEnrichment() {
+  const already = await prisma.setting.findUnique({ where: { key: PRODUCT_ENRICHMENT_KEY } });
+  if (already) return;
+
+  const row = await prisma.setting.findUnique({ where: { key: 'aos_products' } });
+  if (!row) {
+    console.log('[Seed] Product enrichment skipped: aos_products not found');
+    return;
+  }
+
+  let products: any[];
+  try {
+    const parsed = JSON.parse(row.value);
+    if (!Array.isArray(parsed)) {
+      console.log('[Seed] Product enrichment skipped: aos_products is not an array');
+      return;
+    }
+    products = parsed;
+  } catch (err) {
+    console.error('[Seed] Product enrichment skipped: invalid aos_products JSON', err);
+    return;
+  }
+
+  let changedCount = 0;
+  const kindCounts: Record<string, number> = {};
+  const enriched = products.map((product) => {
+    if (!product || typeof product !== 'object' || product.hidden) return product;
+    const result = enrichCatalogProduct(product);
+    kindCounts[result.kind] = (kindCounts[result.kind] || 0) + 1;
+    if (result.changed) changedCount += 1;
+    return result.product;
+  });
+
+  if (changedCount === 0) {
+    await prisma.setting.upsert({
+      where: { key: PRODUCT_ENRICHMENT_KEY },
+      update: { value: JSON.stringify({ at: new Date().toISOString(), changedCount: 0, total: products.length }) },
+      create: { key: PRODUCT_ENRICHMENT_KEY, value: JSON.stringify({ at: new Date().toISOString(), changedCount: 0, total: products.length }) },
+    });
+    console.log(`[Seed] Product enrichment: no changes needed (${products.length} products scanned)`);
+    return;
+  }
+
+  try {
+    await prisma.$transaction(async (tx) => {
+      const rows = await tx.$queryRaw<Array<{ value: string }>>`
+        SELECT "value" FROM "Setting" WHERE "key" = ${'aos_products'} FOR UPDATE
+      `;
+      const current = rows.length > 0 ? rows[0].value : null;
+      if (current !== row.value) {
+        throw new Error('CATALOG_CHANGED_DURING_ENRICHMENT');
+      }
+
+      await tx.setting.update({
+        where: { key: 'aos_products' },
+        data: { value: JSON.stringify(enriched) },
+      });
+      await tx.setting.upsert({
+        where: { key: PRODUCT_ENRICHMENT_KEY },
+        update: { value: JSON.stringify({ at: new Date().toISOString(), changedCount, total: products.length, kindCounts }) },
+        create: { key: PRODUCT_ENRICHMENT_KEY, value: JSON.stringify({ at: new Date().toISOString(), changedCount, total: products.length, kindCounts }) },
+      });
+    });
+
+    console.log(`[Seed] Product enrichment applied: ${changedCount}/${products.length} products updated`);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    if (message === 'CATALOG_CHANGED_DURING_ENRICHMENT') {
+      console.warn('[Seed] Product enrichment skipped: catalog changed during enrichment; will retry on next boot');
+      return;
+    }
+    throw err;
+  }
+}
+
 async function seed() {
   console.log('[Seed] Starting...');
 
@@ -72,6 +149,7 @@ async function seed() {
   });
 
   await ensureDigitalServicesCategory();
+  await ensureProductCatalogEnrichment();
 
   console.log('[Seed] Default settings created');
   console.log('[Seed] Done!');

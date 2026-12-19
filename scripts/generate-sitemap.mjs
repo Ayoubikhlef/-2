@@ -174,6 +174,7 @@ async function main() {
     urlEntry(`${SITE}/ai-tools/calculator`, '0.8', 'monthly'),
     urlEntry(`${SITE}/subscription`, '0.7', 'monthly'),
     urlEntry(`${SITE}/security-checklist`, '0.6', 'monthly'),
+    urlEntry(`${SITE}/login`, '0.3', 'monthly'),
   ];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

@@ -107,6 +107,12 @@ export function Footer() {
                   {t({ ar: 'اشتراك أدوات الذكاء الاصطناعي', fr: 'Abonnement outils IA', en: 'AI tools subscription' })}
                 </a>
               </li>
+              <li>
+                <a href="/login" className="text-muted-foreground hover:text-foreground text-sm transition-colors flex items-center gap-2">
+                  <span className="w-1 h-1 rounded-full bg-primary shrink-0" />
+                  {t({ ar: 'تسجيل الدخول', fr: 'Connexion', en: 'Sign in' })}
+                </a>
+              </li>
             </ul>
           </div>
 

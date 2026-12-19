@@ -51,9 +51,17 @@
 - 2026-12-17: 18 duplicated template groups differentiated with 36 identities, data-driven services/products/rooms/categories/teams, unique Arabic badges, office cover for `cleaning-service`, corrected fixed copy; build + Playwright checks pass.
 - 2026-12-17: free Claude Code set up on this PC (CLI + VS Code extension) backed by local Ollama models `qwen3.5-cc` / `mimo-v2.6-cc`, 64K context, 100% GPU; desktop launchers added.
 - 2026-12-19: admin dashboard auto-refreshes in real time (Socket.io events + 15s visible-tab poll + focus/visibility/online refresh, shared realtime client, server emits for orders/catalog/settings/maintenance/payment/WhatsApp decisions); `npx vite build` and server `npx tsc --noEmit` pass.
-- Next step (owner): deploy/push these changes, then verify live that a new order appears in admin without pressing refresh. Pending blocked items remain redesign screenshots and product-enrichment selection/margin data.
+- 2026-12-19: Ascend SaaS template from getlayers.ai added to website-factory gallery (defaults.ts TEMPLATES array, demo.ts DEMO.saas.ascend with services/products, ACCENTS mapping); ready for verification at `/templates/ascend`.
 
-## P3 — Local Claude Code verification (owner action)
+## P1 - Catalog enrichment + /login sitelink (2026-12-19, code ready)
+- [x] Add one-time safe product copy enrichment (`server/src/services/productEnrichment.ts`) + seed hook marker `aos_product_enrichment_v1`; skips hidden 528/529/532, preserves rich 8 products, preserves stock/price/images/names/IDs/categories.
+- [x] Add `/login` prerender route (`vite.config.ts`), Vercel rewrite to `/login/index.html`, footer crawlable login link, sitemap `/login` entry.
+- [ ] Commit intended files only, push `origin/main`, verify Render deploy + seed log shows enrichment applied.
+- [ ] Verify live `/api/products` shows enriched desc/specs (spot check) and hidden 528/529/532 unchanged.
+- [ ] In Search Console (`sc-domain:aos-tech.store`), request indexing for `https://aos-tech.store/login` and resubmit/inspect `https://aos-tech.store/sitemap.xml`.
+- [ ] Owner still decides deeper manual enrichment source + first 20-30 high-margin products (separate from automatic name-based fill).
+
+## P3 - Local Claude Code verification (owner action)
 - [ ] Open a folder in VS Code and start the Claude Code panel; confirm it connects without a login prompt (the extension reuses `~/.claude/settings.json`).
 - [ ] If it still asks to log in, run `claude` once in the VS Code terminal, then reopen the panel.
 - Exact next step: owner opens VS Code and starts one session.

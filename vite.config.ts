@@ -182,6 +182,16 @@ const SEO_ROUTES = [
         <p><a href="/">العودة إلى المتجر</a> · <a href="/premium-services">الخدمات المميزة</a> · <a href="/create-website">إنشاء موقع</a></p>
       `,
   },
+  {
+    path: '/login',
+    title: 'تسجيل الدخول - AOS Tech Store',
+    description: 'تسجيل الدخول إلى حسابك في AOS Tech Store لإدارة الطلبات والخدمات ومتابعة حسابك بسهولة.',
+    fallback: `
+        <h1>تسجيل الدخول إلى AOS Tech Store</h1>
+        <p>سجل الدخول إلى حسابك لمتابعة طلباتك والوصول إلى خدمات AOS Tech Store.</p>
+        <p><a href="/">الرئيسية</a> · <a href="/create-website">إنشاء موقع</a> · <a href="/premium-services">الخدمات المميزة</a></p>
+      `,
+  },
 ];
 
 function routeSeoPages() {
@@ -216,6 +226,12 @@ function routeSeoPages() {
           /(<div id="seo-fallback"[^>]*>)[\s\S]*?<\/div>\s*(<!-- aos-seo-fallback-end -->)/,
           `$1${route.fallback}\n      </div>\n      $2`,
         );
+
+        if (route.path === '/login') {
+          page = page.replace(/<script[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>\s*/g, (block) =>
+            /"@type"\s*:\s*"FAQPage"/.test(block) ? '' : block,
+          );
+        }
 
         const target = path.join(dist, route.path.replace(/^\//, ''), 'index.html');
         await fs.mkdir(path.dirname(target), { recursive: true });
