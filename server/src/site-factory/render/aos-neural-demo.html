@@ -6,9 +6,9 @@
 <meta name="description" content="AOS Tech Store — خدمات رقمية وذكاء اصطناعي مع حلول معلوماتية متكاملة في الجزائر.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='16' width='64' height='64' fill='%230b5ed7'/%3E%3Ctext x='32' y='38' font-size='24' text-anchor='middle' fill='white' font-family='Arial Black,Arial'%3EAOS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#050816;--ink:#eef4ff;--muted:#9fb0d4;--line:rgba(120,160,255,.16);--brand:#0b5ed7;--cyan:#22d3ee;--violet:#8b5cff;--glass:rgba(10,16,34,.58);--font:'Cairo',system-ui,sans-serif}
+:root{--bg:#050816;--ink:#eef4ff;--muted:#9fb0d4;--line:rgba(120,160,255,.16);--brand:#0b5ed7;--cyan:#22d3ee;--violet:#8b5cff;--glass:rgba(10,16,34,.58);--font:'IBM Plex Sans Arabic',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font);background:radial-gradient(ellipse at 50% 0%,#101a3a 0%,#050816 60%);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.75}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 canvas#scene{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;pointer-events:none}
@@ -44,7 +44,7 @@ h1,h2{line-height:1.3;font-weight:800}h1{font-size:clamp(36px,5.5vw,72px)}h2{fon
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="page">
-  <div class="wrap"><nav class="nav"><a class="brand" href="#top"><span class="logo-mark">AOS</span><span class="latin">AOS Tech Store</span></a><button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><div class="nav-links"><a href="#services">الخدمات</a><a href="#ai">الذكاء الاصطناعي</a><a href="#demo">تجربة</a><a href="#faq">الأسئلة</a><a href="#contact">اتصل بنا</a></div><div class="nav-actions"><a class="btn btn-primary" href="https://aos-tech.store/create-website" target="_blank" rel="noopener">اطلب موقعك</a></div></nav></div>
+  <div class="wrap"><nav class="nav"><a class="brand" href="#top"><span class="logo-mark">AOS</span><span class="latin">AOS Tech Store</span></a><button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><div class="nav-links"><a href="#services">الخدمات</a><a href="#ai">الذكاء الاصطناعي</a><a href="#demo">تجربة</a><a href="#faq">الأسئلة</a><a href="#contact">اتصل بنا</a></div><div class="nav-actions" style="display:flex;gap:10px;align-items:center"><button class="btn btn-glass" id="langBtn" type="button" style="padding:10px 14px;font-size:13px">FR</button><a class="btn btn-primary" href="https://aos-tech.store/create-website" target="_blank" rel="noopener">اطلب موقعك</a></div></nav></div>
   <header class="hero wrap" id="top"><div class="hero-inner">
     <div class="eyebrow" data-reveal>ذكاء اصطناعي • معلوماتية • خدمات رقمية</div>
     <h1 data-reveal style="--rd:70ms">ذكاء تقني<br>يخدم عملك.</h1>
@@ -110,22 +110,38 @@ document.getElementById('waForm').addEventListener('submit',e=>{e.preventDefault
 const mb=document.querySelector('.menu-btn'), nl=document.querySelector('.nav-links'); if(mb&&nl){mb.addEventListener('click',()=>{const o=nl.classList.toggle('open'); mb.setAttribute('aria-expanded',o);}); nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nl.classList.remove('open'); mb.setAttribute('aria-expanded','false');}));}
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in'); io.unobserve(en.target);}}),{threshold:.18}); document.querySelectorAll('[data-reveal]').forEach(el=>{if(RM)el.classList.add('in'); else io.observe(el);});
 
-/* 3D neural network */
+/* 3D neural network (layered, scroll fly-through) */
 const canvas=document.getElementById('scene'); const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1.5:2)); renderer.setSize(innerWidth,innerHeight,false); renderer.setClearColor(0x050816,1);
-const scene=new THREE.Scene(); scene.fog=new THREE.FogExp2(0x050816,0.03);
-const camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,100); camera.position.set(0,0,12);
-scene.add(new THREE.AmbientLight(0x8899ff,.8)); const pl=new THREE.PointLight(0x22d3ee,2,30); pl.position.set(0,2,6); scene.add(pl);
+const scene=new THREE.Scene(); scene.fog=new THREE.FogExp2(0x050816,0.022);
+const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,120); camera.position.set(0,0,14);
+scene.add(new THREE.AmbientLight(0x99aaff,.85)); const pl=new THREE.PointLight(0x22d3ee,2.2,40); pl.position.set(0,2,8); scene.add(pl);
 const group=new THREE.Group(); scene.add(group);
-const nodeCount=MOBILE?55:90; const nodes=[]; const nodeGeo=new THREE.SphereGeometry(.12,16,16);
-for(let i=0;i<nodeCount;i++){const m=new THREE.Mesh(nodeGeo,new THREE.MeshStandardMaterial({color:i%5===0?0x22d3ee:0x3d8bff,emissive:i%5===0?0x22d3ee:0x0b5ed7,emissiveIntensity:.9,metalness:.4,roughness:.2})); const r=3+Math.random()*4; const a=Math.random()*Math.PI*2; const b=(Math.random()-.5)*Math.PI; m.position.set(Math.cos(a)*Math.cos(b)*r, Math.sin(b)*r*0.7, Math.sin(a)*Math.cos(b)*r); m.userData.base=m.position.clone(); m.userData.phase=Math.random()*Math.PI*2; group.add(m); nodes.push(m);}
-const lineMat=new THREE.LineBasicMaterial({color:0x4f8fff,transparent:true,opacity:.18});
-const lineGeo=new THREE.BufferGeometry(); const linePos=[]; const pairs=[];
-for(let i=0;i<nodes.length;i++){for(let j=i+1;j<nodes.length;j++){const d=nodes[i].position.distanceTo(nodes[j].position); if(d<2.6){linePos.push(nodes[i].position.x,nodes[i].position.y,nodes[i].position.z,nodes[j].position.x,nodes[j].position.y,nodes[j].position.z); pairs.push([i,j]);}}}
-lineGeo.setAttribute('position',new THREE.Float32BufferAttribute(linePos,3)); const lines=new THREE.LineSegments(lineGeo,lineMat); group.add(lines);
-const pulses=[]; for(let i=0;i<Math.min(pairs.length,120);i++){const p=pairs[Math.floor(Math.random()*pairs.length)]; pulses.push({a:p[0],b:p[1],t:Math.random(),s:.2+Math.random()*.5});}
+const layerCounts=[8,14,18,18,14,6];
+const layerZ=[-10,-6,-2,2,6,10];
+const nodes=[]; const nodeGeo=new THREE.SphereGeometry(.13,16,16);
+const cols=[0x0b5ed7,0x3d6fff,0x6f63ff,0x7c5cff,0x45d0e8,0x3ef0c8];
+layerCounts.forEach((count,li)=>{
+  for(let i=0;i<count;i++){
+    const a=(i/count)*Math.PI*2; const r=1.4 + li*0.35 + (i%3)*0.25; const curve=Math.sin(a*2)*0.25;
+    const x=Math.cos(a)*r; const y=Math.sin(a)*r*0.75 + curve; const z=layerZ[li] + (Math.random()-.5)*0.5;
+    const color=cols[li]; const m=new THREE.Mesh(nodeGeo,new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.85,metalness:.35,roughness:.25}));
+    m.position.set(x,y,z); m.userData.base=m.position.clone(); m.userData.phase=Math.random()*Math.PI*2; m.userData.layer=li; group.add(m); nodes.push(m);
+  }
+});
+const byLayer=layerCounts.map(()=>[]); nodes.forEach(n=>byLayer[n.userData.layer].push(n));
+const pairs=[];
+for(let li=0;li<byLayer.length-1;li++){
+  byLayer[li].forEach(a=>{
+    const sorted=byLayer[li+1].slice().sort((p,q)=>a.position.distanceTo(p.position)-a.position.distanceTo(q.position)).slice(0,4);
+    sorted.forEach(b=>pairs.push([nodes.indexOf(a),nodes.indexOf(b)]));
+  });
+}
+const linePos=new Float32Array(pairs.length*6); const lineGeo=new THREE.BufferGeometry(); lineGeo.setAttribute('position',new THREE.BufferAttribute(linePos,3));
+const lineMat=new THREE.LineBasicMaterial({color:0x6f86ff,transparent:true,opacity:.2}); const lines=new THREE.LineSegments(lineGeo,lineMat); group.add(lines);
+const pulses=[]; for(let i=0;i<Math.min(pairs.length, MOBILE?90:180);i++){const p=pairs[Math.floor(Math.random()*pairs.length)]; pulses.push({a:p[0],b:p[1],t:Math.random(),s:.15+Math.random()*.45});}
 const pulseGeo=new THREE.BufferGeometry(); const pulsePos=new Float32Array(pulses.length*3); pulseGeo.setAttribute('position',new THREE.BufferAttribute(pulsePos,3));
-const pulsePts=new THREE.Points(pulseGeo,new THREE.PointsMaterial({color:0x7fe8ff,size:.09,transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthWrite:false})); group.add(pulsePts);
+const pulsePts=new THREE.Points(pulseGeo,new THREE.PointsMaterial({color:0x7fe8ff,size:.1,transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthWrite:false})); group.add(pulsePts);
 
 let targetP=0,curP=0; addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight; targetP=h>0?scrollY/h:0;},{passive:true});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight,false);});
@@ -133,15 +149,40 @@ let mouseX=0,mouseY=0; addEventListener('pointermove',e=>{mouseX=(e.clientX/inne
 function lerp(a,b,t){return a+(b-a)*t}
 let last=performance.now();
 function frame(now){requestAnimationFrame(frame); if(document.hidden) return; const dt=Math.min(.05,(now-last)/1000); last=now; curP+=(targetP-curP)*Math.min(1,dt*3.5);
-  group.rotation.y += dt*0.12; group.rotation.x = lerp(group.rotation.x, mouseY*0.15 + curP*0.3, .04);
-  group.position.x = lerp(group.position.x, (innerWidth<900?0:-2.5) + mouseX*0.3, .04);
-  camera.position.z = lerp(camera.position.z, 12 - curP*2.5, .04);
-  nodes.forEach((n,i)=>{n.position.y=n.userData.base.y + Math.sin(now*.001+n.userData.phase)*0.18; const s=1+Math.sin(now*.002+n.userData.phase)*0.15; n.scale.setScalar(s);});
+  group.rotation.y += dt*0.10; group.rotation.x = lerp(group.rotation.x, mouseY*0.12, .04);
+  group.position.x = lerp(group.position.x, (innerWidth<900?0:-2.2) + mouseX*0.25, .04);
+  camera.position.z = lerp(14, -8, curP);
+  camera.position.y = lerp(0.2, -0.4, curP);
+  camera.lookAt(0,0, lerp(0,-10,curP));
+  const wave = (curP*6.5 + (now*.00035)) % 7;
+  nodes.forEach((n)=>{const pulse=Math.max(0,1-Math.abs(n.userData.layer-wave)*0.9); const s=1+pulse*0.45+Math.sin(now*.002+n.userData.phase)*0.08; n.scale.setScalar(s); n.material.emissiveIntensity=.55+pulse*1.6; n.position.y=n.userData.base.y + Math.sin(now*.001+n.userData.phase)*0.12;});
   const arr=lineGeo.attributes.position.array; let k=0; for(const [i,j] of pairs){arr[k++]=nodes[i].position.x;arr[k++]=nodes[i].position.y;arr[k++]=nodes[i].position.z;arr[k++]=nodes[j].position.x;arr[k++]=nodes[j].position.y;arr[k++]=nodes[j].position.z;} lineGeo.attributes.position.needsUpdate=true;
   pulses.forEach((p,i)=>{p.t=(p.t+dt*p.s)%1; const a=nodes[p.a].position,b=nodes[p.b].position; pulsePos[i*3]=lerp(a.x,b.x,p.t); pulsePos[i*3+1]=lerp(a.y,b.y,p.t); pulsePos[i*3+2]=lerp(a.z,b.z,p.t);}); pulseGeo.attributes.position.needsUpdate=true;
   renderer.render(scene,camera);
 }
-requestAnimationFrame(frame);
+if(RM){ /* static frame */ camera.position.z=8; camera.lookAt(0,0,0); renderer.render(scene,camera); }
+else { requestAnimationFrame(frame); }
+
+// simple AR/FR toggle (UI labels only)
+const I18N={
+  ar:{hero:'ذكاء تقني<br>يخدم عملك.', lead:'في <span class="latin">AOS Tech Store</span> نجمع بين المعدات والخدمات الرقمية والذكاء الاصطناعي لنقدّم لك حلولاً عملية وسريعة.', call:'اتصل الآن', wa:'واتساب', order:'اطلب موقعك', nav:['الخدمات','الذكاء الاصطناعي','تجربة','الأسئلة','اتصل بنا'], demoTitle:'مثال بسيط لمساعد ذكي.', demoSub:'عرض تجريبي فقط (بدون API) لإظهار كيف يمكن للردود الآلية أن تساعد زبائنك.', stepsTitle:'3 خطوات بسيطة.', how:'كيف نعمل', demoEy:'تجربة محادثة', msg:'تم فتح واتساب لإرسال طلبك.'},
+  fr:{hero:'Une intelligence technique<br>au service de votre activité.', lead:'Chez <span class="latin">AOS Tech Store</span>, nous réunissons informatique, services numériques et intelligence artificielle pour des solutions pratiques et rapides.', call:'Appeler', wa:'WhatsApp', order:'Demander un site', nav:['Services','Intelligence artificielle','Démo','FAQ','Contact'], demoTitle:'Exemple simple d’assistant intelligent.', demoSub:'Démo locale uniquement (sans API) pour montrer comment des réponses automatiques peuvent aider vos clients.', stepsTitle:'3 étapes simples.', how:'Comment ça marche', demoEy:'Démo conversation', msg:'WhatsApp a été ouvert pour envoyer votre demande.'}
+};
+let lang='ar';
+const langBtn=document.getElementById('langBtn');
+function setLang(l){ lang=l; const t=I18N[l]; document.documentElement.lang=l; document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  document.querySelector('h1').innerHTML=t.hero; document.querySelector('.lead').innerHTML=t.lead;
+  const actions=document.querySelectorAll('.hero .actions a'); if(actions[0]) actions[0].textContent=t.call; if(actions[1]) actions[1].textContent=t.wa;
+  const nav=document.querySelectorAll('.nav-links a'); t.nav.forEach((txt,i)=>{ if(nav[i]) nav[i].textContent=txt; });
+  const order=document.querySelector('.nav-actions .btn-primary'); if(order) order.textContent=t.order;
+  const demoH=document.querySelector('#demo h2'); if(demoH) demoH.textContent=t.demoTitle;
+  const demoP=document.querySelector('#demo .section-head p'); if(demoP) demoP.textContent=t.demoSub;
+  const demoEy=document.querySelector('#demo .eyebrow'); if(demoEy) demoEy.textContent=t.demoEy;
+  const howH=document.querySelector('#how h2'); if(howH) howH.textContent=t.stepsTitle;
+  const howEy=document.querySelector('#how .eyebrow'); if(howEy) howEy.textContent=t.how;
+  langBtn.textContent=l==='ar'?'FR':'AR';
+}
+if(langBtn) langBtn.addEventListener('click',()=>setLang(lang==='ar'?'fr':'ar'));
 </script>
 </body>
 </html>

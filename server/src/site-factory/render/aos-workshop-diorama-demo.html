@@ -2,41 +2,48 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AOS Tech Store — ورشة تقنية متكاملة</title>
-<meta name="description" content="AOS Tech Store — صيانة، طباعة، معدات وخدمات تقنية في الجزائر.">
+<title>AOS Tech Store — ورشتك التقنية في مكان واحد</title>
+<meta name="description" content="AOS Tech Store — طباعة، صيانة، لوازم معلوماتية، مواقع، وخدمات ذكاء اصطناعي في الميلية جيجل.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='16' width='64' height='64' fill='%230b5ed7'/%3E%3Ctext x='32' y='38' font-size='24' text-anchor='middle' fill='white' font-family='Arial Black,Arial'%3EAOS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b1020;--ink:#f3f6ff;--muted:#a7b3cc;--line:rgba(140,160,210,.16);--brand:#0b5ed7;--amber:#ffb020;--glass:rgba(16,22,42,.58);--font:'Tajawal',system-ui,sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font);background:radial-gradient(ellipse at 50% 0%,#1a2342 0%,#0b1020 60%);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.75}
+:root{--bg:#e6efff;--bg2:#f8fbff;--ink:#0c1b3a;--muted:#4c5d80;--line:rgba(12,27,58,.12);--brand:#0b5ed7;--brand2:#5aa0ff;--accent:#ff8a3d;--white:#ffffff;--font:'Readex Pro',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font);background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.75}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 canvas#scene{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;pointer-events:none}
 .page{position:relative;z-index:1}.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px}.logo-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--brand),#3d8bff);display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:22px}.logo-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
 .nav-links{display:flex;gap:24px;color:var(--muted);font-size:15px}.nav-links a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .2s}
-.btn-primary{background:linear-gradient(135deg,var(--brand),#3d8bff);color:#fff;box-shadow:0 12px 30px -12px rgba(11,94,215,.8)}.btn-primary:hover{transform:translateY(-2px)}
-.btn-glass{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px)}
-.hero{min-height:100vh;display:flex;align-items:center}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;width:100%;padding:30px 0 60px}
-.eyebrow{font-size:13px;font-weight:700;color:var(--amber);margin-bottom:16px}
-h1,h2{line-height:1.3;font-weight:800}h1{font-size:clamp(34px,5vw,68px)}h2{font-size:clamp(28px,4vw,48px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .15s;box-shadow:0 2px 0 rgba(12,27,58,.18)}
+.btn-primary{background:var(--brand);color:#fff;border:2px solid #094ea8}.btn-primary:hover{transform:translateY(-2px)}
+.btn-glass{border:2px solid var(--line);background:rgba(255,255,255,.72);backdrop-filter:blur(10px)}
+.hero{min-height:100vh;display:flex;align-items:center}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;width:100%;padding:30px 0 60px}
+.eyebrow{font-size:13px;font-weight:700;color:var(--brand);margin-bottom:16px}
+h1,h2{line-height:1.35;font-weight:700}h1{font-size:clamp(34px,5vw,66px)}h2{font-size:clamp(28px,4vw,46px)}
 .lead{margin-top:20px;font-size:18px;line-height:1.9;color:var(--muted);max-width:620px}
 .actions{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
-.panel{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);border-radius:20px}
-.hero-side{min-height:420px}
+.hint{margin-top:18px;font-size:14px;color:var(--muted)}
+.panel{background:rgba(255,255,255,.78);border:1px solid var(--line);backdrop-filter:blur(12px);border-radius:24px;box-shadow:0 20px 50px -30px rgba(11,60,160,.25)}
+.hero-side{min-height:440px}
 .section{padding:96px 0}.section-head{max-width:700px;margin-bottom:40px}.section-head p{margin-top:14px;color:var(--muted);font-size:17px;line-height:1.9}
-.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.card{padding:22px}.card .n{width:36px;height:36px;border-radius:12px;background:rgba(255,176,32,.12);color:var(--amber);display:grid;place-items:center;font-weight:800;margin-bottom:12px}.card h3{font-size:18px;margin-bottom:8px;line-height:1.5}.card p{color:var(--muted);font-size:14px;line-height:1.8}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.card{padding:22px;cursor:pointer;transition:transform .2s}.card:hover{transform:translateY(-3px)}
+.card .n{width:36px;height:36px;border-radius:12px;background:rgba(11,94,215,.1);color:var(--brand);display:grid;place-items:center;font-weight:700;margin-bottom:12px}
+.card h3{font-size:18px;margin-bottom:8px;line-height:1.5}.card p{color:var(--muted);font-size:14px;line-height:1.8}
+.card .wa{margin-top:10px;display:inline-block;color:var(--brand);font-size:13px;font-weight:700}
 .grid7{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.mini{padding:18px}.mini .ic{font-size:22px;margin-bottom:8px}.mini h3{font-size:16px;margin-bottom:4px}.mini p{color:var(--muted);font-size:13px;line-height:1.75}
-.faq{display:grid;gap:10px;max-width:860px}.faq details{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03)}.faq summary{padding:18px 20px;font-weight:700;cursor:pointer;list-style:none}.faq p{padding:0 20px 20px;color:var(--muted);line-height:1.9}
+.visit{padding:28px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start}
+.faq{display:grid;gap:10px;max-width:860px}.faq details{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.72)}.faq summary{padding:18px 20px;font-weight:700;cursor:pointer;list-style:none}.faq p{padding:0 20px 20px;color:var(--muted);line-height:1.9}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.contact-card{padding:28px}.contact-list{display:grid;gap:14px;margin-top:16px;color:var(--muted)}.contact-list strong{color:var(--ink);display:block;margin-bottom:4px}
-.form{display:grid;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:13px;color:var(--muted)}.field input,.field textarea{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:inherit}
-.footer{padding:38px 0 80px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:14px}.footer a{color:#d7e6ff}
-.mobile-bar{display:none;position:fixed;bottom:12px;left:12px;right:12px;z-index:50;gap:10px;padding:10px;border-radius:20px;background:rgba(11,16,32,.9);border:1px solid var(--line);backdrop-filter:blur(14px)}.mobile-bar a{flex:1}
+.form{display:grid;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:13px;color:var(--muted)}.field input,.field textarea{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit}
+.footer{padding:38px 0 80px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:14px}.footer a{color:var(--brand)}
+.mobile-bar{display:none;position:fixed;bottom:12px;left:12px;right:12px;z-index:50;gap:10px;padding:10px;border-radius:20px;background:rgba(255,255,255,.92);border:1px solid var(--line);backdrop-filter:blur(14px)}.mobile-bar a{flex:1}
 .menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:transparent;align-items:center;justify-content:center;flex-direction:column;gap:4px;color:var(--ink)}.menu-btn span{display:block;width:18px;height:2px;background:currentColor;border-radius:2px}
-@media(max-width:1100px){.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:980px){.hero-grid,.grid7,.contact-grid{grid-template-columns:1fr}.hero-side{min-height:260px}}
-@media(max-width:720px){.menu-btn{display:inline-flex}.nav-links{display:none !important;position:absolute;top:72px;left:16px;right:16px;flex-direction:column;padding:16px;border-radius:16px;background:rgba(16,22,42,.96);backdrop-filter:blur(14px);border:1px solid var(--line);z-index:30}.nav-links.open{display:flex !important}.nav{position:relative}.section{padding:72px 0}.mobile-bar{display:flex}.footer{padding-bottom:110px}.cards{grid-template-columns:1fr}}
+.tooltip3d{position:fixed;z-index:40;pointer-events:none;padding:8px 12px;border-radius:999px;background:#0c1b3a;color:#fff;font-size:12px;font-weight:700;transform:translate(-50%,-140%);opacity:0;transition:opacity .15s}
+.tooltip3d.show{opacity:1}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:980px){.hero-grid,.grid7,.contact-grid,.visit{grid-template-columns:1fr}.hero-side{min-height:320px}}
+@media(max-width:720px){.menu-btn{display:inline-flex}.nav-links{display:none !important;position:absolute;top:72px;left:16px;right:16px;flex-direction:column;padding:16px;border-radius:16px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border:1px solid var(--line);z-index:30;color:var(--ink)}.nav-links.open{display:flex !important}.nav{position:relative}.section{padding:72px 0}.mobile-bar{display:flex}.footer{padding-bottom:110px}.cards{grid-template-columns:1fr}}
 @media(max-width:520px){.grid7{grid-template-columns:1fr}}
 [data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s;transition-delay:var(--rd,0ms)}[data-reveal].in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;transition:none}}
@@ -44,21 +51,24 @@ h1,h2{line-height:1.3;font-weight:800}h1{font-size:clamp(34px,5vw,68px)}h2{font-
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
+<div class="tooltip3d" id="tip3d"></div>
 <div class="page">
-  <div class="wrap"><nav class="nav"><a class="brand" href="#top"><span class="logo-mark">AOS</span><span class="latin">AOS Tech Store</span></a><button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><div class="nav-links"><a href="#services">الخدمات</a><a href="#ai">الذكاء الاصطناعي</a><a href="#faq">الأسئلة</a><a href="#contact">اتصل بنا</a></div><div class="nav-actions"><a class="btn btn-primary" href="https://aos-tech.store/create-website" target="_blank" rel="noopener">اطلب موقعك</a></div></nav></div>
+  <div class="wrap"><nav class="nav"><a class="brand" href="#top"><span class="logo-mark">AOS</span><span class="latin">AOS Tech Store</span></a><button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><div class="nav-links"><a href="#services">الخدمات</a><a href="#ai">الذكاء الاصطناعي</a><a href="#visit">زورونا</a><a href="#contact">اتصل بنا</a></div><div class="nav-actions"><a class="btn btn-primary" href="https://aos-tech.store/create-website" target="_blank" rel="noopener">اطلب موقعك</a></div></nav></div>
   <header class="hero wrap" id="top"><div class="hero-grid"><div>
-    <div class="eyebrow" data-reveal>صيانة • معدات • حلول رقمية</div>
+    <div class="eyebrow" data-reveal>الميلية، جيجل • معلوماتية وخدمات رقمية</div>
     <h1 data-reveal style="--rd:70ms">ورشتك التقنية<br>في مكان واحد.</h1>
-    <p class="lead" data-reveal style="--rd:140ms">من الإصلاح والطباعة إلى المعدات والحلول الرقمية — <span class="latin">AOS Tech Store</span> يقدم لك خدمة عملية وقريبة.</p>
+    <p class="lead" data-reveal style="--rd:140ms">في <span class="latin">AOS Tech Store</span> نجد لك الحل: طباعة، صيانة، معدات، مواقع، وخدمات ذكاء اصطناعي.</p>
     <div class="actions" data-reveal style="--rd:220ms"><a class="btn btn-primary" href="tel:+213674113290">اتصل الآن</a><a class="btn btn-glass" href="https://wa.me/213674113290" target="_blank" rel="noopener">واتساب</a></div>
+    <div class="hint" data-reveal style="--rd:300ms">حرّك المؤشر فوق العناصر في المشهد.</div>
   </div><div class="hero-side" aria-hidden="true"></div></div></header>
-  <section class="section wrap" id="services"><div class="section-head"><div class="eyebrow" data-reveal>الخدمات</div><h2 data-reveal style="--rd:70ms">كل ما يحتاجه مكتبك.</h2></div><div class="cards" id="cards"></div></section>
+  <section class="section wrap" id="services"><div class="section-head"><div class="eyebrow" data-reveal>الخدمات</div><h2 data-reveal style="--rd:70ms">5 خدمات أساسية.</h2></div><div class="cards" id="cards"></div></section>
   <section class="section wrap" id="ai"><div class="section-head"><div class="eyebrow" data-reveal>خدمات رقمية وذكاء اصطناعي</div><h2 data-reveal style="--rd:70ms">حلول ذكية لعملك.</h2></div><div class="grid7" id="aiGrid"></div></section>
+  <section class="section wrap" id="visit"><div class="panel visit" data-reveal><div><div class="eyebrow">زورونا</div><h2 style="font-size:34px">نحن قريبون منك.</h2><p style="color:var(--muted);margin-top:10px">الطريق الوطني، الميلية 18300، جيجل.</p><p style="color:var(--muted);margin-top:6px">الهاتف: <bdi dir="ltr">0674 11 32 90</bdi></p></div><a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=AOS+Tech+Store+El+Milia+Jijel" target="_blank" rel="noopener">فتح في الخريطة</a></div></section>
   <section class="section wrap" id="faq"><div class="section-head"><div class="eyebrow" data-reveal>الأسئلة الشائعة</div><h2 data-reveal style="--rd:70ms">إجابات واضحة.</h2></div><div class="faq" id="faq"></div></section>
-  <section class="section wrap" id="contact"><div class="section-head"><div class="eyebrow" data-reveal>اتصل بنا</div><h2 data-reveal style="--rd:70ms">جاهزون لخدمتك.</h2></div>
+  <section class="section wrap" id="contact"><div class="section-head"><div class="eyebrow" data-reveal>اتصل بنا</div><h2 data-reveal style="--rd:70ms">ابدأ الآن.</h2></div>
     <div class="contact-grid">
       <div class="panel contact-card" data-reveal><h3 style="font-size:24px;margin-bottom:6px">AOS Tech Store</h3><p style="color:var(--muted)">Ayoub Office Services (أيوب أوفيس سرفيسز)</p><div class="contact-list"><div><strong>العنوان</strong>الطريق الوطني، الميلية 18300، جيجل.</div><a href="tel:+213674113290"><strong>الهاتف</strong><bdi dir="ltr">0674 11 32 90</bdi></a><a href="https://wa.me/213674113290" target="_blank" rel="noopener"><strong>واتساب</strong>راسلنا مباشرة</a></div></div>
-      <div class="panel contact-card" data-reveal style="--rd:100ms"><h3 style="font-size:24px;margin-bottom:14px">أرسل طلبك</h3><form class="form" id="waForm"><div class="field"><label>الاسم</label><input id="name" required></div><div class="field"><label>ماذا تحتاج؟</label><textarea id="need" rows="4" required></textarea></div><button class="btn btn-primary" type="submit">إرسال عبر واتساب</button><div id="msg" style="color:var(--amber);min-height:20px;font-size:14px"></div></form></div>
+      <div class="panel contact-card" data-reveal style="--rd:100ms"><h3 style="font-size:24px;margin-bottom:14px">أرسل طلبك</h3><form class="form" id="waForm"><div class="field"><label>الاسم</label><input id="name" required></div><div class="field"><label>ماذا تحتاج؟</label><textarea id="need" rows="4" required></textarea></div><button class="btn btn-primary" type="submit">إرسال عبر واتساب</button><div id="msg" style="color:var(--brand);min-height:20px;font-size:14px"></div></form></div>
     </div>
   </section>
   <footer class="wrap footer"><div>© <span id="yr"></span> <span class="latin">AOS Tech Store</span></div><div><a href="https://aos-tech.store/create-website" target="_blank" rel="noopener">صُمم بواسطة AOS Tech Store</a></div></footer>
@@ -70,11 +80,11 @@ import * as THREE from 'three';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches; const MOBILE=innerWidth<768;
 const WA='https://wa.me/213674113290';
 const SERVICES=[
-  {t:'طباعة الوثائق ورقمنة المستندات',d:'طباعة واضحة وتحويل ملفاتك إلى نسخ رقمية.'},
-  {t:'إصلاح الحواسيب والطابعات',d:'تشخيص وصيانة لإعادة أجهزتك للعمل.'},
-  {t:'بيع اللوازم المعلوماتية وملحقات الهواتف',d:'معدات ومستلزمات عملية للمكتب والهاتف.'},
-  {t:'إنشاء المواقع الإلكترونية والمتاجر',d:'مواقع ومتاجر تعرض خدماتك وتقرّبك من الزبائن.'},
-  {t:'خدمات رقمية مدعومة بالذكاء الاصطناعي',d:'سيرة ذاتية، شعار، صور، فيديو، ترجمة، شات بوت وأتمتة.'},
+  {t:'طباعة الوثائق ورقمنة المستندات',d:'طباعة واضحة وتحويل ملفاتك إلى نسخ رقمية مرتبة.',k:'printer'},
+  {t:'إصلاح الحواسيب والطابعات',d:'تشخيص وصيانة لإعادة أجهزتك للعمل بسرعة.',k:'repair'},
+  {t:'بيع اللوازم المعلوماتية وملحقات الهواتف',d:'معدات ومستلزمات عملية للمكتب والهاتف.',k:'shelf'},
+  {t:'إنشاء المواقع الإلكترونية والمتاجر',d:'مواقع ومتاجر تعرض خدماتك وتقرّبك من الزبائن.',k:'web'},
+  {t:'خدمات رقمية مدعومة بالذكاء الاصطناعي',d:'سيرة ذاتية، شعار، صور، فيديو، ترجمة، شات بوت وأتمتة.',k:'ai'},
 ];
 const AI=['سيرة ذاتية','شعار','صور','فيديو','ترجمة','شات بوت','أتمتة'];
 const FAQS=[
@@ -84,7 +94,8 @@ const FAQS=[
   ['كيف يمكنني الدفع؟','الدفع عند الاستلام متاح للطلبات مع التوصيل.'],
   ['كيف أطلب موقعاً إلكترونياً؟','تواصل معنا عبر الهاتف أو واتساب وسنناقش احتياجك ونقترح الحل المناسب.'],
 ];
-document.getElementById('cards').innerHTML=SERVICES.map((s,i)=>`<div class="card panel" data-reveal style="--rd:${i*60}ms"><div class="n">${i+1}</div><h3>${s.t}</h3><p>${s.d}</p></div>`).join('');
+const cards=document.getElementById('cards');
+SERVICES.forEach((s,i)=>{cards.innerHTML+=`<div class="card panel" data-reveal style="--rd:${i*60}ms" data-service="${s.k}" id="svc-${s.k}"><div class="n">${i+1}</div><h3>${s.t}</h3><p>${s.d}</p><a class="wa" href="${WA}?text=${encodeURIComponent('مرحبا، أحتاج خدمة: '+s.t)}" target="_blank" rel="noopener">اطلب الآن ←</a></div>`;});
 const icons=['📄','✦','🖼','🎬','🌐','💬','⚙']; document.getElementById('aiGrid').innerHTML=AI.map((x,i)=>`<div class="mini panel" data-reveal style="--rd:${i*50}ms"><div class="ic">${icons[i]}</div><h3>${x}</h3><p>حسب احتياجك.</p></div>`).join('');
 document.getElementById('faq').innerHTML=FAQS.map(([q,a],i)=>`<details data-reveal style="--rd:${i*50}ms"><summary>${q}</summary><p>${a}</p></details>`).join('');
 document.getElementById('yr').textContent=new Date().getFullYear();
@@ -92,49 +103,76 @@ document.getElementById('waForm').addEventListener('submit',e=>{e.preventDefault
 const mb=document.querySelector('.menu-btn'), nl=document.querySelector('.nav-links'); if(mb&&nl){mb.addEventListener('click',()=>{const o=nl.classList.toggle('open'); mb.setAttribute('aria-expanded',o);}); nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nl.classList.remove('open'); mb.setAttribute('aria-expanded','false');}));}
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in'); io.unobserve(en.target);}}),{threshold:.18}); document.querySelectorAll('[data-reveal]').forEach(el=>{if(RM)el.classList.add('in'); else io.observe(el);});
 
-/* 3D workshop diorama */
+/* 3D scene */
 const canvas=document.getElementById('scene'); const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1.5:2)); renderer.setSize(innerWidth,innerHeight,false); renderer.setClearColor(0x0b1020,1);
-const scene=new THREE.Scene(); scene.fog=new THREE.Fog(0x0b1020,10,28);
-const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,100); camera.position.set(6,5,8); camera.lookAt(0,1,0);
-scene.add(new THREE.AmbientLight(0xffeedd,.7)); const key=new THREE.DirectionalLight(0xffffff,1.2); key.position.set(5,8,5); scene.add(key); const fill=new THREE.PointLight(0x4d8dff,1.5,20); fill.position.set(-4,3,4); scene.add(fill);
-const group=new THREE.Group(); scene.add(group);
-function box(w,h,d,c,x,y,z,rx=0,ry=0,rz=0){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d), new THREE.MeshStandardMaterial({color:c,roughness:.6,metalness:.15})); m.position.set(x,y,z); m.rotation.set(rx,ry,rz); group.add(m); return m;}
-function rbox(w,h,d,c,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d), new THREE.MeshStandardMaterial({color:c,roughness:.4,metalness:.3})); m.position.set(x,y,z); group.add(m); return m;}
+renderer.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1.5:2)); renderer.setSize(innerWidth,innerHeight,false); renderer.setClearColor(0x000000,0); renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,100); camera.position.set(6,5,8);
+scene.add(new THREE.HemisphereLight(0xffffff,0xbfd3ff,.9)); const sun=new THREE.DirectionalLight(0xffffff,1.1); sun.position.set(6,10,6); sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.camera.left=-8; sun.shadow.camera.right=8; sun.shadow.camera.top=8; sun.shadow.camera.bottom=-8; scene.add(sun);
+const root=new THREE.Group(); scene.add(root);
+function mat(color,opts={}){return new THREE.MeshStandardMaterial({color,roughness:.65,metalness:.1,...opts});}
+function box(w,h,d,color,x,y,z,rx=0,ry=0,rz=0){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color)); m.position.set(x,y,z); m.rotation.set(rx,ry,rz); m.castShadow=true; m.receiveShadow=true; root.add(m); return m;}
+function cyl(rt,rb,h,color,x,y,z){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,20),mat(color)); m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true; root.add(m); return m;}
+function sph(r,color,x,y,z){const m=new THREE.Mesh(new THREE.SphereGeometry(r,20,20),mat(color)); m.position.set(x,y,z); m.castShadow=true; root.add(m); return m;}
+// platform
+const platform=new THREE.Mesh(new THREE.CylinderGeometry(4.2,4.4,.35,40),mat(0xf8fbff)); platform.position.y=-.2; platform.receiveShadow=true; root.add(platform);
+const edge=new THREE.Mesh(new THREE.TorusGeometry(4.2,.06,12,80), new THREE.MeshBasicMaterial({color:0x0b5ed7})); edge.rotation.x=Math.PI/2; edge.position.y=-.02; root.add(edge);
 // desk
-box(8,.3,4,0x6b4f35,0,1.5,0); box(.25,1.5,.25,0x4a3524,-3.6,.75,-1.7); box(.25,1.5,.25,0x4a3524,3.6,.75,-1.7); box(.25,1.5,.25,0x4a3524,-3.6,.75,1.7); box(.25,1.5,.25,0x4a3524,3.6,.75,1.7);
-// monitor
-rbox(2.4,1.5,.12,0x1e293b,0,3, -1.2); const scr=new THREE.Mesh(new THREE.PlaneGeometry(2.1,1.2), new THREE.MeshBasicMaterial({color:0x0b5ed7})); scr.position.set(0,3,-1.13); group.add(scr); rbox(.2,.6,.2,0x334155,0,2.0,-1.2); rbox(.8,.08,.5,0x334155,0,1.7,-1.2);
+box(3.8,.16,2.2,0xb07a52,0,.85,0); box(.16,.85,.16,0x8a5d3d,-1.7,.42,-.9); box(.16,.85,.16,0x8a5d3d,1.7,.42,-.9); box(.16,.85,.16,0x8a5d3d,-1.7,.42,.9); box(.16,.85,.16,0x8a5d3d,1.7,.42,.9);
+// monitor/web
+const web=new THREE.Group(); web.userData.key='web'; web.userData.label='إنشاء المواقع الإلكترونية والمتاجر';
+box(1.6,.9,.08,0x1f2937,0,1.85,-.55); const screen=new THREE.Mesh(new THREE.PlaneGeometry(1.4,.72), new THREE.MeshBasicMaterial({color:0x0b5ed7})); screen.position.set(0,1.85,-.5); web.add(screen); box(.12,.35,.12,0x475569,0,1.22,-.55); box(.55,.05,.35,0x475569,0,1.02,-.55); root.add(web);
 // keyboard
-rbox(1.8,.06,.7,0x334155,0,1.7,-.2);
+box(1.1,.04,.45,0xdbe3ef,0,1.0,-.05);
 // printer
-rbox(1.4,.8,1.1,0xf1f5f9,-2.4,2.05,-.8); rbox(1.0,.05,.6,0xcbd5e1,-2.4,2.45,-.5);
-// laptop
-rbox(1.6,.06,1.1,0x94a3b8,2.2,1.7,-.5); const lid=new THREE.Mesh(new THREE.BoxGeometry(1.6,1.1,.06), new THREE.MeshStandardMaterial({color:0x94a3b8,roughness:.4,metalness:.3})); lid.position.set(2.2,2.25,-1.0); lid.rotation.x=-0.25; group.add(lid);
-const ls=new THREE.Mesh(new THREE.PlaneGeometry(1.4,.9), new THREE.MeshBasicMaterial({color:0x22d3ee})); ls.position.set(2.2,2.25,-.96); ls.rotation.x=-0.25; group.add(ls);
-// phone
-rbox(.35,.03,.7,0x111827,1.1,1.68,.5);
-// tools
-rbox(.12,.12,1.2,0xffb020,-1.2,1.72,.7); rbox(.5,.05,.2,0x64748b,-.8,1.68,.9);
-const mug=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.45,20), new THREE.MeshStandardMaterial({color:0x0b5ed7,roughness:.4})); mug.position.set(-3.2,1.9,.8); group.add(mug);
-// lamp
-rbox(.3,.05,.3,0x334155,3.2,1.68,.8); const lampArm=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,1.2,10), new THREE.MeshStandardMaterial({color:0x94a3b8})); lampArm.position.set(3.2,2.3,.8); lampArm.rotation.z=-0.3; group.add(lampArm);
-const lampHead=new THREE.Mesh(new THREE.ConeGeometry(.25,.35,16,1,true), new THREE.MeshStandardMaterial({color:0xfbbf24,side:THREE.DoubleSide,emissive:0xffb020,emissiveIntensity:.3})); lampHead.position.set(3.5,2.9,.8); lampHead.rotation.z=Math.PI; group.add(lampHead);
-const lampLight=new THREE.PointLight(0xffd37a,1.5,8); lampLight.position.set(3.5,2.7,.8); scene.add(lampLight);
-// floor shadow plane
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(20,20), new THREE.MeshBasicMaterial({color:0x0b1020,transparent:true,opacity:.6})); floor.rotation.x=-Math.PI/2; floor.position.y=0; scene.add(floor);
+const printer=new THREE.Group(); printer.userData.key='printer'; printer.userData.label='طباعة الوثائق ورقمنة المستندات';
+const pBody=box(1.1,.6,.8,0xf3f6fb,-1.1,1.25,.5); pBody.parent.remove(pBody); printer.add(pBody); const pTop=box(1.0,.06,.5,0xd7deea,-1.1,1.56,.45); pTop.parent.remove(pTop); printer.add(pTop); const paper=new THREE.Mesh(new THREE.PlaneGeometry(.6,.8), new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide})); paper.position.set(-1.1,1.25,.95); paper.rotation.x=-.2; printer.add(paper); root.add(printer);
+// repair bench
+const repair=new THREE.Group(); repair.userData.key='repair'; repair.userData.label='إصلاح الحواسيب والطابعات';
+const lapBase=box(1.0,.05,.7,0x94a3b8,1.2,1.0,.45); lapBase.parent.remove(lapBase); repair.add(lapBase); const lapLid=box(1.0,.7,.05,0x94a3b8,1.2,1.38,.12); lapLid.parent.remove(lapLid); lapLid.rotation.x=-.35; repair.add(lapLid); const tool=box(.08,.08,.7,0xff8a3d,.7,1.0,.75); tool.parent.remove(tool); repair.add(tool); const screw=sph(.06,0x64748b,1.55,1.0,.75); screw.parent.remove(screw); repair.add(screw); root.add(repair);
+// shelf / supplies
+const shelf=new THREE.Group(); shelf.userData.key='shelf'; shelf.userData.label='بيع اللوازم المعلوماتية وملحقات الهواتف';
+const shelfBack=box(1.8,1.8,.12,0xdbe7ff,2.5,1.7,-1.2); shelfBack.parent.remove(shelfBack); shelf.add(shelfBack); const s1=box(1.7,.08,.7,0xc7d7f5,2.5,1.2,-.9); s1.parent.remove(s1); shelf.add(s1); const s2=box(1.7,.08,.7,0xc7d7f5,2.5,1.9,-.9); s2.parent.remove(s2); shelf.add(s2); const phone=box(.25,.04,.5,0x111827,2.1,1.28,-.8); phone.parent.remove(phone); shelf.add(phone); const box1=box(.45,.35,.35,0x0b5ed7,2.8,1.42,-.85); box1.parent.remove(box1); shelf.add(box1); const router=box(.55,.18,.35,0x334155,2.5,2.02,-.85); router.parent.remove(router); shelf.add(router); root.add(shelf);
+// AI robot
+const ai=new THREE.Group(); ai.userData.key='ai'; ai.userData.label='خدمات رقمية مدعومة بالذكاء الاصطناعي';
+const body=box(.8,.9,.6,0x5aa0ff,-2.3,1.35,-.8); body.parent.remove(body); ai.add(body); const head=sph(.38,0xf3f6fb,-2.3,2.1,-.8); head.parent.remove(head); ai.add(head); const eye1=sph(.05,0x0b5ed7,-2.42,2.14,-.45); eye1.parent.remove(eye1); ai.add(eye1); const eye2=sph(.05,0x0b5ed7,-2.18,2.14,-.45); eye2.parent.remove(eye2); ai.add(eye2); const ant=cyl(.02,.02,.35,0x94a3b8,-2.3,2.55,-.8); ant.parent.remove(ant); ai.add(ant); const antTip=sph(.06,0xff8a3d,-2.3,2.78,-.8); antTip.parent.remove(antTip); ai.add(antTip); root.add(ai);
+
+const hotspots=[printer,repair,shelf,web,ai];
+const tip=document.getElementById('tip3d');
+const raycaster=new THREE.Raycaster(); const mouse=new THREE.Vector2(999,999);
+let hovered=null;
+function setHover(obj){ if(hovered===obj) return; if(hovered){hovered.scale.setScalar(1); hovered.traverse(m=>{if(m.material&&m.material.emissive) m.material.emissiveIntensity=0;});}
+  hovered=obj; if(hovered){hovered.scale.setScalar(1.06); hovered.traverse(m=>{if(m.material&&m.material.emissive!==undefined){m.material.emissive=new THREE.Color(0x2f6fff); m.material.emissiveIntensity=.25;}});} }
+window.addEventListener('pointermove',e=>{mouse.x=(e.clientX/innerWidth)*2-1; mouse.y=-(e.clientY/innerHeight)*2+1; tip.style.left=e.clientX+'px'; tip.style.top=e.clientY+'px'; if(hovered){tip.textContent=hovered.userData.label||''; tip.classList.add('show');} else tip.classList.remove('show');});
+window.addEventListener('click',()=>{if(hovered&&hovered.userData.key){const el=document.getElementById('svc-'+hovered.userData.key); if(el) el.scrollIntoView({behavior:'smooth',block:'center'});}});
 
 let targetP=0,curP=0; addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight; targetP=h>0?scrollY/h:0;},{passive:true});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight,false);});
-let mx=0,my=0; addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5)*2; my=(e.clientY/innerHeight-.5)*2;});
 function lerp(a,b,t){return a+(b-a)*t}
+function camFor(p){ // azimuth deg, elevation deg, dist, lookX
+  const k=[
+    {p:0,az:40,el:35,d:15,lx:1.8},
+    {p:.25,az:100,el:28,d:9,lx:-1.1},
+    {p:.40,az:150,el:26,d:8.8,lx:1.2},
+    {p:.55,az:200,el:26,d:8.8,lx:2.3},
+    {p:.70,az:250,el:28,d:9,lx:0},
+    {p:.85,az:300,el:30,d:9,lx:-2.2},
+    {p:1,az:400,el:35,d:15,lx:0},
+  ];
+  for(let i=1;i<k.length;i++){const a=k[i-1],b=k[i]; if(p<=b.p){const t=(p-a.p)/(b.p-a.p); const e=t*t*(3-2*t); return {az:lerp(a.az,b.az,e), el:lerp(a.el,b.el,e), d:lerp(a.d,b.d,e), lx:lerp(a.lx,b.lx,e)};}}
+  return k[k.length-1];
+}
 let last=performance.now();
 function frame(now){requestAnimationFrame(frame); if(document.hidden) return; const dt=Math.min(.05,(now-last)/1000); last=now; curP+=(targetP-curP)*Math.min(1,dt*3.5);
-  group.rotation.y = lerp(group.rotation.y, -0.45 + mx*0.25 + curP*0.3, .04);
-  group.rotation.x = lerp(group.rotation.x, 0.15 - my*0.08, .04);
-  group.position.y = lerp(group.position.y, -0.5 + Math.sin(now*.0008)*0.05, .05);
-  camera.position.z = lerp(camera.position.z, 8 - curP*1.2, .04);
-  lampLight.intensity = 1.2 + Math.sin(now*.002)*0.2;
+  const c=camFor(curP); const az=c.az*Math.PI/180; const el=c.el*Math.PI/180; const tx=c.lx;
+  const desired=new THREE.Vector3(Math.cos(az)*Math.cos(el)*c.d + tx, Math.sin(el)*c.d, Math.sin(az)*Math.cos(el)*c.d);
+  camera.position.lerp(desired,.06); camera.lookAt(tx,1,0);
+  root.position.y = Math.sin(now*.0008)*0.05;
+  raycaster.setFromCamera(mouse,camera);
+  const intersects=raycaster.intersectObjects(hotspots,true);
+  let hit=null; if(intersects.length){ let o=intersects[0].object; while(o && !o.userData.key) o=o.parent; hit=o; }
+  setHover(hit);
+  canvas.style.cursor = hit? 'pointer':'default';
   renderer.render(scene,camera);
 }
 requestAnimationFrame(frame);

@@ -6,38 +6,38 @@
 <meta name="description" content="AOS Tech Store — طباعة، رقمنة، وخدمات تقنية ورقمية في الجزائر.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='16' width='64' height='64' fill='%230b5ed7'/%3E%3Ctext x='32' y='38' font-size='24' text-anchor='middle' fill='white' font-family='Arial Black,Arial'%3EAOS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f6fb;--ink:#0f172a;--muted:#5b6578;--line:rgba(15,23,42,.1);--brand:#0b5ed7;--cyan:#14b8d8;--glass:rgba(255,255,255,.72);--font:'Cairo',system-ui,sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font);background:linear-gradient(180deg,#eef3fb 0%,#f8fafc 100%);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.75}
+:root{--bg:#eef3fb;--bg2:#ffffff;--ink:#0a1630;--muted:#51617f;--line:rgba(10,22,48,.12);--brand:#0b5ed7;--brand2:#3d8bff;--accent:#ff7a1a;--font:'Tajawal',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font);background:linear-gradient(180deg,var(--bg),#f8fbff);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.75}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 canvas#scene{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;pointer-events:none}
 .page{position:relative;z-index:1}.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px}.logo-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--brand),#3d8bff);display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px}.logo-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
 .nav-links{display:flex;gap:24px;color:var(--muted);font-size:15px}.nav-links a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .2s}
-.btn-primary{background:linear-gradient(135deg,var(--brand),#3d8bff);color:#fff;box-shadow:0 12px 30px -12px rgba(11,94,215,.5)}.btn-primary:hover{transform:translateY(-2px)}
-.btn-glass{border:1px solid var(--line);background:rgba(255,255,255,.7);backdrop-filter:blur(10px)}
-.hero{min-height:100vh;display:flex;align-items:center}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;width:100%;padding:30px 0 60px}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 12px 30px -12px rgba(11,60,160,.35)}.btn-primary:hover{transform:translateY(-2px)}
+.btn-glass{border:1px solid var(--line);background:rgba(255,255,255,.72);backdrop-filter:blur(10px)}
+.hero{min-height:100vh;display:flex;align-items:center}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;width:100%;padding:30px 0 60px}
 .eyebrow{font-size:13px;font-weight:700;color:var(--brand);margin-bottom:16px}
-h1,h2{line-height:1.3;font-weight:800}h1{font-size:clamp(34px,5vw,68px)}h2{font-size:clamp(28px,4vw,48px)}
+h1,h2{line-height:1.25;font-weight:800}h1{font-size:clamp(34px,5vw,68px)}h2{font-size:clamp(28px,4vw,48px)}
 .lead{margin-top:20px;font-size:18px;line-height:1.9;color:var(--muted);max-width:620px}
 .actions{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
-.panel{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);border-radius:20px;box-shadow:0 20px 50px -30px rgba(15,23,42,.2)}
-.hero-side{min-height:420px}
+.panel{background:rgba(255,255,255,.78);border:1px solid var(--line);backdrop-filter:blur(14px);border-radius:24px;box-shadow:0 30px 60px -30px rgba(11,60,160,.25)}
+.hero-side{min-height:440px}
 .section{padding:96px 0}.section-head{max-width:700px;margin-bottom:40px}.section-head p{margin-top:14px;color:var(--muted);font-size:17px;line-height:1.9}
-.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.card{padding:22px}.card .n{width:36px;height:36px;border-radius:12px;background:rgba(11,94,215,.1);color:var(--brand);display:grid;place-items:center;font-weight:800;margin-bottom:12px}.card h3{font-size:18px;margin-bottom:8px;line-height:1.5}.card p{color:var(--muted);font-size:14px;line-height:1.8}
-.grid7{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.mini{padding:18px}.mini .ic{font-size:22px;margin-bottom:8px}.mini h3{font-size:16px;margin-bottom:4px}.mini p{color:var(--muted);font-size:13px;line-height:1.75}
-.faq{display:grid;gap:10px;max-width:860px}.faq details{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.7)}.faq summary{padding:18px 20px;font-weight:700;cursor:pointer;list-style:none}.faq p{padding:0 20px 20px;color:var(--muted);line-height:1.9}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.big{padding:28px}.big h3{font-size:26px;margin-bottom:10px}.big ul{padding-inline-start:18px;color:var(--muted);line-height:1.9}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.step{padding:26px}.step-n{font-size:13px;color:var(--brand);font-weight:800;margin-bottom:8px}.step h3{font-size:22px;margin-bottom:8px}.step p{color:var(--muted);line-height:1.85}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{padding:22px}.card h3{font-size:18px;margin-bottom:8px;line-height:1.5}.card p{color:var(--muted);font-size:14px;line-height:1.8}
+.faq{display:grid;gap:10px;max-width:860px}.faq details{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.72)}.faq summary{padding:18px 20px;font-weight:700;cursor:pointer;list-style:none}.faq p{padding:0 20px 20px;color:var(--muted);line-height:1.9}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.contact-card{padding:28px}.contact-list{display:grid;gap:14px;margin-top:16px;color:var(--muted)}.contact-list strong{color:var(--ink);display:block;margin-bottom:4px}
 .form{display:grid;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:13px;color:var(--muted)}.field input,.field textarea{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit}
 .footer{padding:38px 0 80px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:14px}.footer a{color:var(--brand)}
 .mobile-bar{display:none;position:fixed;bottom:12px;left:12px;right:12px;z-index:50;gap:10px;padding:10px;border-radius:20px;background:rgba(255,255,255,.92);border:1px solid var(--line);backdrop-filter:blur(14px)}.mobile-bar a{flex:1}
 .menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:transparent;align-items:center;justify-content:center;flex-direction:column;gap:4px;color:var(--ink)}.menu-btn span{display:block;width:18px;height:2px;background:currentColor;border-radius:2px}
-@media(max-width:1100px){.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:980px){.hero-grid,.grid7,.contact-grid{grid-template-columns:1fr}.hero-side{min-height:260px}}
+@media(max-width:980px){.hero-grid,.two,.steps,.contact-grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.hero-side{min-height:320px}}
 @media(max-width:720px){.menu-btn{display:inline-flex}.nav-links{display:none !important;position:absolute;top:72px;left:16px;right:16px;flex-direction:column;padding:16px;border-radius:16px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border:1px solid var(--line);z-index:30;color:var(--ink)}.nav-links.open{display:flex !important}.nav{position:relative}.section{padding:72px 0}.mobile-bar{display:flex}.footer{padding-bottom:110px}.cards{grid-template-columns:1fr}}
-@media(max-width:520px){.grid7{grid-template-columns:1fr}}
 [data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s;transition-delay:var(--rd,0ms)}[data-reveal].in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;transition:none}}
 </style>
@@ -45,15 +45,23 @@ h1,h2{line-height:1.3;font-weight:800}h1{font-size:clamp(34px,5vw,68px)}h2{font-
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="page">
-  <div class="wrap"><nav class="nav"><a class="brand" href="#top"><span class="logo-mark">AOS</span><span class="latin">AOS Tech Store</span></a><button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><div class="nav-links"><a href="#services">الخدمات</a><a href="#ai">الذكاء الاصطناعي</a><a href="#faq">الأسئلة</a><a href="#contact">اتصل بنا</a></div><div class="nav-actions"><a class="btn btn-primary" href="https://aos-tech.store/create-website" target="_blank" rel="noopener">اطلب موقعك</a></div></nav></div>
+  <div class="wrap"><nav class="nav"><a class="brand" href="#top"><span class="logo-mark">AOS</span><span class="latin">AOS Tech Store</span></a><button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><div class="nav-links"><a href="#print">الطباعة والرقمنة</a><a href="#process">كيف نعمل</a><a href="#services">خدمات أخرى</a><a href="#contact">اتصل بنا</a></div><div class="nav-actions"><a class="btn btn-primary" href="https://aos-tech.store/create-website" target="_blank" rel="noopener">اطلب موقعك</a></div></nav></div>
   <header class="hero wrap" id="top"><div class="hero-grid"><div>
     <div class="eyebrow" data-reveal>طباعة • رقمنة • حلول رقمية</div>
-    <h1 data-reveal style="--rd:70ms">من الورق<br>إلى العالم الرقمي.</h1>
-    <p class="lead" data-reveal style="--rd:140ms"><span class="latin">AOS Tech Store</span> يحوّل ملفاتك وأفكارك إلى حلول رقمية واضحة: طباعة، رقمنة، مواقع، وخدمات ذكاء اصطناعي.</p>
+    <h1 data-reveal style="--rd:70ms">من الورق<br>إلى النسخة الرقمية.</h1>
+    <p class="lead" data-reveal style="--rd:140ms">نساعدك على طباعة وثائقك ورقمنة ملفاتك وتنظيمها، مع خدمات تقنية ورقمية تكمل عملك.</p>
     <div class="actions" data-reveal style="--rd:220ms"><a class="btn btn-primary" href="tel:+213674113290">اتصل الآن</a><a class="btn btn-glass" href="https://wa.me/213674113290" target="_blank" rel="noopener">واتساب</a></div>
   </div><div class="hero-side" aria-hidden="true"></div></div></header>
-  <section class="section wrap" id="services"><div class="section-head"><div class="eyebrow" data-reveal>الخدمات</div><h2 data-reveal style="--rd:70ms">خدمات عملية لعملك.</h2></div><div class="cards" id="cards"></div></section>
-  <section class="section wrap" id="ai"><div class="section-head"><div class="eyebrow" data-reveal>خدمات رقمية وذكاء اصطناعي</div><h2 data-reveal style="--rd:70ms">حوّل فكرتك إلى إنجاز.</h2></div><div class="grid7" id="aiGrid"></div></section>
+  <section class="section wrap" id="print"><div class="section-head"><div class="eyebrow" data-reveal>الطباعة والرقمنة</div><h2 data-reveal style="--rd:70ms">خدمة واضحة وسريعة.</h2></div>
+    <div class="two">
+      <div class="big panel" data-reveal><h3>طباعة الوثائق</h3><ul><li>طباعة ملفات ووثائق بجودة واضحة.</li><li>تنظيم الأوراق حسب الحاجة.</li><li>مساعدة في تجهيز الملف قبل الطباعة.</li></ul></div>
+      <div class="big panel" data-reveal style="--rd:100ms"><h3>رقمنة المستندات</h3><ul><li>تحويل الأوراق إلى ملفات رقمية.</li><li>حفظ منظم يسهل الوصول إليه.</li><li>مشاركة أسهل للملفات عبر الهاتف أو الحاسوب.</li></ul></div>
+    </div>
+  </section>
+  <section class="section wrap" id="process"><div class="section-head"><div class="eyebrow" data-reveal>كيف نعمل</div><h2 data-reveal style="--rd:70ms">3 خطوات بسيطة.</h2></div>
+    <div class="steps"><div class="step panel" data-reveal><div class="step-n">01</div><h3>أحضر ملفاتك</h3><p>ورق أو ملفات رقمية، حسب ما تحتاج.</p></div><div class="step panel" data-reveal style="--rd:80ms"><div class="step-n">02</div><h3>نطبع أو نرقمن</h3><p>ننجز الخدمة بوضوح وبترتيب مناسب.</p></div><div class="step panel" data-reveal style="--rd:160ms"><div class="step-n">03</div><h3>استلمها جاهزة</h3><p>استلم النسخ الورقية أو الملفات الرقمية بسهولة.</p></div></div>
+  </section>
+  <section class="section wrap" id="services"><div class="section-head"><div class="eyebrow" data-reveal>خدمات أخرى</div><h2 data-reveal style="--rd:70ms">أكثر من الطباعة.</h2></div><div class="cards" id="cards"></div></section>
   <section class="section wrap" id="faq"><div class="section-head"><div class="eyebrow" data-reveal>الأسئلة الشائعة</div><h2 data-reveal style="--rd:70ms">إجابات واضحة.</h2></div><div class="faq" id="faq"></div></section>
   <section class="section wrap" id="contact"><div class="section-head"><div class="eyebrow" data-reveal>اتصل بنا</div><h2 data-reveal style="--rd:70ms">ابدأ الآن.</h2></div>
     <div class="contact-grid">
@@ -70,13 +78,11 @@ import * as THREE from 'three';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches; const MOBILE=innerWidth<768;
 const WA='https://wa.me/213674113290';
 const SERVICES=[
-  {t:'طباعة الوثائق ورقمنة المستندات',d:'طباعة واضحة وتحويل ملفاتك إلى نسخ رقمية.'},
   {t:'إصلاح الحواسيب والطابعات',d:'تشخيص وصيانة لإعادة أجهزتك للعمل.'},
   {t:'بيع اللوازم المعلوماتية وملحقات الهواتف',d:'معدات ومستلزمات عملية للمكتب والهاتف.'},
   {t:'إنشاء المواقع الإلكترونية والمتاجر',d:'مواقع ومتاجر تعرض خدماتك وتقرّبك من الزبائن.'},
   {t:'خدمات رقمية مدعومة بالذكاء الاصطناعي',d:'سيرة ذاتية، شعار، صور، فيديو، ترجمة، شات بوت وأتمتة.'},
 ];
-const AI=['سيرة ذاتية','شعار','صور','فيديو','ترجمة','شات بوت','أتمتة'];
 const FAQS=[
   ['ما هو AOS Tech Store؟','متجر وخدمات تقنية مقرّه في الميلية، يقدم حلول المعلوماتية والخدمات الرقمية وخدمات الذكاء الاصطناعي للأفراد والمحترفين.'],
   ['أين يوجد AOS Tech Store؟','الطريق الوطني، الميلية 18300، جيجل. الهاتف: <bdi dir="ltr">0674 11 32 90</bdi>.'],
@@ -84,54 +90,73 @@ const FAQS=[
   ['كيف يمكنني الدفع؟','الدفع عند الاستلام متاح للطلبات مع التوصيل.'],
   ['كيف أطلب موقعاً إلكترونياً؟','تواصل معنا عبر الهاتف أو واتساب وسنناقش احتياجك ونقترح الحل المناسب.'],
 ];
-document.getElementById('cards').innerHTML=SERVICES.map((s,i)=>`<div class="card panel" data-reveal style="--rd:${i*60}ms"><div class="n">${i+1}</div><h3>${s.t}</h3><p>${s.d}</p></div>`).join('');
-const icons=['📄','✦','🖼','🎬','🌐','💬','⚙']; document.getElementById('aiGrid').innerHTML=AI.map((x,i)=>`<div class="mini panel" data-reveal style="--rd:${i*50}ms"><div class="ic">${icons[i]}</div><h3>${x}</h3><p>حسب احتياجك.</p></div>`).join('');
+document.getElementById('cards').innerHTML=SERVICES.map((s,i)=>`<div class="card panel" data-reveal style="--rd:${i*60}ms"><h3>${s.t}</h3><p>${s.d}</p></div>`).join('');
 document.getElementById('faq').innerHTML=FAQS.map(([q,a],i)=>`<details data-reveal style="--rd:${i*50}ms"><summary>${q}</summary><p>${a}</p></details>`).join('');
 document.getElementById('yr').textContent=new Date().getFullYear();
 document.getElementById('waForm').addEventListener('submit',e=>{e.preventDefault(); const name=document.getElementById('name').value.trim(); const need=document.getElementById('need').value.trim(); window.open(WA+'?text='+encodeURIComponent(`مرحبا، أنا ${name}. ${need}`),'_blank'); document.getElementById('msg').textContent='تم فتح واتساب لإرسال طلبك.'; e.target.reset();});
 const mb=document.querySelector('.menu-btn'), nl=document.querySelector('.nav-links'); if(mb&&nl){mb.addEventListener('click',()=>{const o=nl.classList.toggle('open'); mb.setAttribute('aria-expanded',o);}); nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nl.classList.remove('open'); mb.setAttribute('aria-expanded','false');}));}
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in'); io.unobserve(en.target);}}),{threshold:.18}); document.querySelectorAll('[data-reveal]').forEach(el=>{if(RM)el.classList.add('in'); else io.observe(el);});
 
-/* 3D paper to pixels */
+/* 3D: sheets -> scan -> pixels/cloud */
 const canvas=document.getElementById('scene'); const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1.5:2)); renderer.setSize(innerWidth,innerHeight,false); renderer.setClearColor(0x000000,0);
-const scene=new THREE.Scene(); const camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,100); camera.position.set(0,0,10);
-scene.add(new THREE.AmbientLight(0xffffff,.9)); const dir=new THREE.DirectionalLight(0xffffff,.8); dir.position.set(4,6,5); scene.add(dir);
+const scene=new THREE.Scene(); const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,100); camera.position.set(0,0,11);
+scene.add(new THREE.AmbientLight(0xffffff,.95)); const dir=new THREE.DirectionalLight(0xffffff,.8); dir.position.set(4,6,6); scene.add(dir);
 const group=new THREE.Group(); scene.add(group);
-// paper stack
-for(let i=0;i<5;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(2.8,3.8,.03), new THREE.MeshStandardMaterial({color:0xffffff,roughness:.8,metalness:.05})); m.position.set(-2.2,-.2+i*.05,-i*.05); m.rotation.z = -0.08 + i*.01; m.rotation.x = 0.08; group.add(m);}
-const topPaper=new THREE.Mesh(new THREE.PlaneGeometry(2.5,3.4), new THREE.MeshBasicMaterial({color:0xf7f9fc,side:THREE.DoubleSide})); topPaper.position.set(-2.2,.1,.3); topPaper.rotation.z=-0.06; topPaper.rotation.x=0.08; group.add(topPaper);
-// scanner beam
-const beam=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.08), new THREE.MeshBasicMaterial({color:0x0b5ed7,transparent:true,opacity:.35,side:THREE.DoubleSide})); beam.position.set(-2.2,1.2,.35); beam.rotation.x=0.08; group.add(beam);
-// pixel cloud
-const COUNT=MOBILE?1200:2400; const geo=new THREE.BufferGeometry(); const pos=new Float32Array(COUNT*3); const target=new Float32Array(COUNT*3); const colors=new Float32Array(COUNT*3);
-const cA=new THREE.Color('#0b5ed7'); const cB=new THREE.Color('#14b8d8'); const cC=new THREE.Color('#7aa7ff');
-for(let i=0;i<COUNT;i++){const ix=i*3; const x=(Math.random()-.5)*2.4; const y=(Math.random()-.5)*3.2; pos[ix]=-2.2+x; pos[ix+1]=.1+y; pos[ix+2]=.4+(Math.random()-.5)*.1; // form a screen/grid on the right
-  const gx=(i%40)/39; const gy=Math.floor(i/40)/(COUNT/40); target[ix]=1.2 + gx*3.0; target[ix+1]=-1.4 + gy*3.0; target[ix+2]=(Math.random()-.5)*.2;
-  const c=Math.random()>.66?cA:(Math.random()>.5?cB:cC); colors[ix]=c.r; colors[ix+1]=c.g; colors[ix+2]=c.b; }
-geo.setAttribute('position',new THREE.BufferAttribute(pos,3)); geo.setAttribute('aTarget',new THREE.BufferAttribute(target,3)); geo.setAttribute('color',new THREE.BufferAttribute(colors,3));
-const mat=new THREE.PointsMaterial({size:MOBILE?0.05:0.045,vertexColors:true,transparent:true,opacity:.95});
-const pts=new THREE.Points(geo,mat); group.add(pts);
-// floating screen frame
-const frameGeo=new THREE.EdgesGeometry(new THREE.BoxGeometry(3.2,3.2,.1)); const frameMat=new THREE.LineBasicMaterial({color:0x0b5ed7,transparent:true,opacity:.35}); const frame=new THREE.LineSegments(frameGeo,frameMat); frame.position.set(2.7,.1,0); group.add(frame);
+const COUNT=MOBILE?120:220;
+const geo=new THREE.PlaneGeometry(1,1.414,8,10);
+const mat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.85,metalness:.02,side:THREE.DoubleSide});
+const inst=new THREE.InstancedMesh(geo,mat,COUNT); inst.instanceMatrix.setUsage(THREE.DynamicDrawUsage); group.add(inst);
+// blue scan beam
+const beam=new THREE.Mesh(new THREE.PlaneGeometry(4.5,.18), new THREE.MeshBasicMaterial({color:0x3d8bff,transparent:true,opacity:0,side:THREE.DoubleSide})); group.add(beam);
+// pixel cloud points
+const pCount=MOBILE?900:1800; const pGeo=new THREE.BufferGeometry(); const pPos=new Float32Array(pCount*3); const pTarget=new Float32Array(pCount*3); const pCol=new Float32Array(pCount*3);
+const cA=new THREE.Color('#0b5ed7'), cB=new THREE.Color('#5aa0ff'), cC=new THREE.Color('#ff7a1a');
+for(let i=0;i<pCount;i++){const ix=i*3; pPos[ix]=(Math.random()-.5)*2.5; pPos[ix+1]=(Math.random()-.5)*3.5; pPos[ix+2]=(Math.random()-.5)*.4; // cloud target (sphere)
+  const y=1-(i/(pCount-1))*2; const rr=Math.sqrt(Math.max(0,1-y*y)); const phi=i*2.3999632297; pTarget[ix]=Math.cos(phi)*rr*2.6; pTarget[ix+1]=y*2.6; pTarget[ix+2]=Math.sin(phi)*rr*2.6;
+  const c=Math.random()>.85?cC:(Math.random()>.5?cA:cB); pCol[ix]=c.r; pCol[ix+1]=c.g; pCol[ix+2]=c.b;
+}
+pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3)); pGeo.setAttribute('color',new THREE.BufferAttribute(pCol,3));
+const pMat=new THREE.PointsMaterial({size:MOBILE?0.05:0.04,vertexColors:true,transparent:true,opacity:0});
+const cloud=new THREE.Points(pGeo,pMat); group.add(cloud);
 
+const dummy=new THREE.Object3D();
+function layout(phase,t){
+  // phase 0 swirl, 1 stack, 2 scan, 3 cloud
+  for(let i=0;i<COUNT;i++){
+    const a=i/COUNT*Math.PI*6; const r=2.2 + (i/COUNT)*2.2;
+    let x=Math.cos(a + t*0.2)*r*0.35, y=(i/COUNT-0.5)*5.2, z=Math.sin(a + t*0.2)*r*0.35;
+    let rx=0.2*Math.sin(t+i*0.1), ry=t*0.15 + i*0.02, rz=-0.1;
+    let s=1;
+    if(phase>=1){ const st=i*0.003; const p1=Math.min(1,Math.max(0,(phase-1)*1.2 - st)); const sx=-2.2; const sy=-1.8 + (i/COUNT)*0.9; const sz=(i/COUNT)*0.3; x=lerp(x,sx,p1); y=lerp(y,sy,p1); z=lerp(z,sz,p1); rx=lerp(rx,0.1,p1); ry=lerp(ry,-0.08,p1); rz=lerp(rz,0,p1); }
+    if(phase>=2){ const p2=Math.min(1,Math.max(0,(phase-2)*1.1)); const gx=-2.2; const gy=-1.8 + (i/COUNT)*3.2; x=lerp(x,gx,p2*0.2); y=lerp(y,gy,p2*0.2); s=lerp(1,0.95,p2); }
+    if(phase>=3){ const p3=Math.min(1,Math.max(0,(phase-3)*1.1)); const a2=i/COUNT*Math.PI*2*3; const rr=2.5; const tx=2.3+Math.cos(a2)*rr*0.8; const ty=Math.sin(a2*1.3)*1.8; const tz=Math.sin(a2)*rr*0.5; x=lerp(x,tx,p3); y=lerp(y,ty,p3); z=lerp(z,tz,p3); s=lerp(s,0.25,p3); rx=lerp(rx,0,p3); ry=lerp(ry,t*0.2+i*0.01,p3); }
+    dummy.position.set(x,y,z); dummy.rotation.set(rx,ry,rz); dummy.scale.setScalar(s); dummy.updateMatrix(); inst.setMatrixAt(i,dummy.matrix);
+  }
+  inst.instanceMatrix.needsUpdate=true;
+}
+function lerp(a,b,t){return a+(b-a)*t}
 let targetP=0,curP=0; addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight; targetP=h>0?scrollY/h:0;},{passive:true});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight,false);});
-let mouseX=0,mouseY=0; addEventListener('pointermove',e=>{mouseX=(e.clientX/innerWidth-.5)*2; mouseY=(e.clientY/innerHeight-.5)*2;});
-function lerp(a,b,t){return a+(b-a)*t}
+let mx=0,my=0; addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5)*2; my=(e.clientY/innerHeight-.5)*2;});
 let last=performance.now();
-function frameAnim(now){requestAnimationFrame(frameAnim); if(document.hidden) return; const dt=Math.min(.05,(now-last)/1000); last=now; curP+=(targetP-curP)*Math.min(1,dt*3.5);
-  group.rotation.y = lerp(group.rotation.y, mouseX*0.2, .04); group.rotation.x = lerp(group.rotation.x, -mouseY*0.1, .04);
-  const t= (Math.sin(now*.0007)*.5+.5); // animate morph
-  const m = Math.min(1, Math.max(0, curP*1.3 + t*0.15));
-  const arr=geo.attributes.position.array; const trg=geo.attributes.aTarget.array;
-  for(let i=0;i<COUNT;i++){const ix=i*3; const ox=-2.2+((i%40)/39-.5)*2.4; const oy=.1+(Math.floor(i/40)/(COUNT/40)-.5)*3.2; const oz=.4; arr[ix]=lerp(ox,trg[ix],m); arr[ix+1]=lerp(oy,trg[ix+1],m)+Math.sin(now*.001+i*.01)*(1-m)*0.03; arr[ix+2]=lerp(oz,trg[ix+2],m); }
-  geo.attributes.position.needsUpdate=true;
-  beam.position.y = 1.2 - ((now*.0005)%1)*2.6; beam.material.opacity=0.15+0.25*(1-m);
-  frame.material.opacity = 0.15 + m*0.35;
+function frame(now){requestAnimationFrame(frame); if(document.hidden) return; const dt=Math.min(.05,(now-last)/1000); last=now; curP+=(targetP-curP)*Math.min(1,dt*3.5);
+  const phase = curP*3; // 0..3
+  layout(phase, now*.001);
+  // beam during scan phase
+  const scan = Math.min(1,Math.max(0,(phase-2))); beam.material.opacity = scan>0 && scan<1 ? 0.35 : 0; beam.position.set(-2.2, lerp(-1.8,1.8,scan), .8);
+  // cloud points appear in phase 3
+  const cloudP=Math.min(1,Math.max(0,(phase-2.3)));
+  pMat.opacity = cloudP*0.85;
+  const arr=pGeo.attributes.position.array;
+  for(let i=0;i<pCount;i++){const ix=i*3; arr[ix]=lerp((Math.random()-.5)*.1, pTarget[ix]+2.2, cloudP); arr[ix+1]=lerp((Math.random()-.5)*.1, pTarget[ix+1], cloudP) + Math.sin(now*.001+i*.01)*.03; arr[ix+2]=lerp(0,pTarget[ix+2], cloudP);}
+  pGeo.attributes.position.needsUpdate=true;
+  cloud.rotation.y = now*.00025;
+  group.rotation.y = lerp(group.rotation.y, mx*0.15, .04); group.rotation.x = lerp(group.rotation.x, -my*0.08, .04);
+  group.position.x = lerp(group.position.x, innerWidth<900?0:-1.6, .04);
   renderer.render(scene,camera);
 }
-requestAnimationFrame(frameAnim);
+requestAnimationFrame(frame);
 </script>
 </body>
 </html>
