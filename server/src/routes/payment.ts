@@ -2,6 +2,8 @@ import { Router, Request, Response } from 'express';
 import { z } from 'zod';
 import { prisma } from '../utils/prisma';
 import { requireAuth, requireRole, type AuthRequest } from '../middleware/auth';
+import { clearCache } from '../utils/cache';
+import { emitOrderUpdated } from '../services/live';
 
 export const paymentRouter = Router();
 
@@ -25,6 +27,8 @@ paymentRouter.post('/init', requireAuth, requireRole('SUPER_ADMIN', 'ADMIN'), as
       data: { status: 'processing', paymentMethod: method, paymentStatus: paymentId },
     });
 
+    clearCache('orders:list');
+    emitOrderUpdated(orderId, 'payment-init');
     console.log(`[Payment] Initiated ${method.toUpperCase()} for order ${orderId}: ${order.total} DZD`);
 
     res.json({
@@ -51,6 +55,8 @@ paymentRouter.post('/confirm', requireAuth, requireRole('SUPER_ADMIN', 'ADMIN'),
       where: { id: order.id },
       data: { status: 'completed', paymentStatus: 'paid' },
     });
+    clearCache('orders:list');
+    emitOrderUpdated(order.id, 'payment-confirm');
     console.log(`[Payment] Confirmed ${paymentId}`);
     res.json({ success: true, status: 'paid' });
   } catch {

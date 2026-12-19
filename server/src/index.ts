@@ -81,11 +81,11 @@ app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
-      scriptSrc: ["'self'", "https://va.vercel-scripts.com"],
+      scriptSrc: ["'self'", "https://va.vercel-scripts.com", "https://static.cloudflareinsights.com"],
       styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
       imgSrc: ["'self'", "data:", "https:"],
       fontSrc: ["'self'", "data:", "https://fonts.gstatic.com"],
-      connectSrc: ["'self'", "https://iueefgma6y.onrender.com", "https://docs.google.com"],
+      connectSrc: ["'self'", "https://iueefgma6y.onrender.com", "https://docs.google.com", "https://challenges.cloudflare.com", "https://cloudflareinsights.com", "https://static.cloudflareinsights.com"],
       workerSrc: ["'self'", "blob:"],
       frameSrc: ["https://www.google.com", "https://www.google.dz", "https://www.google.co.dz"],
       frameAncestors: ["'none'"],

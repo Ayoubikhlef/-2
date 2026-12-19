@@ -68,6 +68,34 @@ export function emitStatsUpdate(stats: any) {
   }
 }
 
+/**
+ * Tell connected admin panels that a stored dataset (products, services,
+ * settings, content, ...) changed so they can pull the fresh copy at once.
+ */
+export function emitDataChanged(key: string, action = 'update') {
+  if (io) {
+    io.to('admin-room').emit('data-changed', {
+      key,
+      action,
+      at: new Date().toISOString(),
+    });
+  }
+}
+
+/**
+ * Tell connected admin panels that an order was created, updated, deleted or
+ * auto-cancelled. `id` is null for bulk operations such as clear-all.
+ */
+export function emitOrderUpdated(id: string | null, action = 'update') {
+  if (io) {
+    io.to('admin-room').emit('order-updated', {
+      id,
+      action,
+      at: new Date().toISOString(),
+    });
+  }
+}
+
 export function emitActivity(activity: string) {
   if (io) {
     io.to('admin-room').emit('activity', {

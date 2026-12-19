@@ -12,13 +12,15 @@
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:migrate": "prisma migrate dev",
+    "db:deploy": "node scripts/db-deploy.mjs",
     "db:seed": "tsx src/seed.ts",
     "backup:key": "tsx scripts/generate-backup-key.ts",
     "db:studio": "prisma studio",
-    "deploy": "npm run build && npx prisma db push && npx tsx src/seed.ts && npm start"
+    "deploy": "npm run build && node scripts/db-deploy.mjs && npx tsx src/seed.ts && npm start"
   },
   "dependencies": {
-    "@prisma/client": "^6.0.0",
+    "@huggingface/transformers": "4.3.2",
+    "@prisma/client": "6.12.0",
     "@types/bcryptjs": "^2.4.6",
     "@types/compression": "^1.8.1",
     "@types/cookie-parser": "^1.4.7",
@@ -28,7 +30,6 @@
     "@types/node": "^20.14.0",
     "@types/pg": "^8.11.0",
     "@types/socket.io": "^3.0.1",
-    "@xenova/transformers": "^2.17.2",
     "bcryptjs": "^2.4.3",
     "blake3-wasm": "^2.1.5",
     "compression": "^1.8.2",
@@ -43,7 +44,7 @@
     "msedge-tts": "^2.1.1",
     "nodemailer": "^10.5.0",
     "pg": "^8.22.0",
-    "prisma": "^6.0.0",
+    "prisma": "6.12.0",
     "socket.io": "^4.8.4",
     "tsx": "^4.19.0",
     "typescript": "^5.5.0",
@@ -51,7 +52,9 @@
   },
   "overrides": {
     "body-parser": "^1.20.9",
-    "engine.io": "^6.6.11",
-    "proxy-addr": "^2.0.8"
+    "engine.io": "^6.6.13",
+    "proxy-addr": "^2.0.8",
+    "socket.io-adapter": "^2.5.9",
+    "ws": "^8.23.4"
   }
 }

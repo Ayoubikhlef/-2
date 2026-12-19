@@ -1,4 +1,4 @@
-import { decisionToken, forgetConfirmation, recordConfirmation, setConfirmationMessageId, whatsappNumber } from './whatsappConfirmations';
+import { decisionToken, forgetConfirmation, hasDecisionSigningSecret, recordConfirmation, setConfirmationMessageId, whatsappNumber } from './whatsappConfirmations';
 import { fetchWithResilience } from '../utils/resilience';
 
 const STATUS_TRANSLATIONS: Record<string, { ar: string; fr: string; en: string }> = {
@@ -183,15 +183,20 @@ export async function sendConfirmation(
     return null;
   });
   const site = (process.env.PUBLIC_SITE_URL || 'https://aos-tech.store').replace(/\/$/, '');
-  const links = pending
-    ? {
+  let links: { confirm: string; reject: string; preview: string } | undefined;
+  if (pending) {
+    if (hasDecisionSigningSecret()) {
+      links = {
         confirm: `${site}/api/whatsapp/c/${decisionToken(pending.code, 'confirm')}`,
         reject: `${site}/api/whatsapp/c/${decisionToken(pending.code, 'reject')}`,
         // Carry the image in the link too: even if the pending row is gone or
         // already answered, WhatsApp still shows the real product photo.
         preview: `${site}/api/whatsapp/preview/${encodeURIComponent(pending.code)}?img=${encodeURIComponent(input.imageUrl || '')}`,
-      }
-    : undefined;
+      };
+    } else {
+      console.error('[WhatsApp] Decision links skipped: WHATSAPP_APP_SECRET/WHATSAPP_DECISION_SECRET is not configured');
+    }
+  }
   const message = messageFor(input, links);
   const waUrl = `https://wa.me/${to}?text=${encodeURIComponent(message)}`;
   const base: ConfirmationResult = {

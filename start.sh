@@ -9,7 +9,7 @@ echo "=== Building server ==="
 cd server
 npm install
 npx prisma generate
-npx prisma db push
+node scripts/db-deploy.mjs
 npx tsx src/seed.ts
 npx tsc
 

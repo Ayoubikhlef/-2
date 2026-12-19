@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback, lazy, Suspense } from 'react';
+import { useEffect, useState, useCallback, useRef, lazy, Suspense } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { getOrders, clearOrders, updateOrderStatus, removeOrder, getOrderStats, loadOrdersFromServer, pushUnsyncedOrders, OrderRecord, OrderStatus } from '../utils/orderStorage';
 import { getStoredProducts, initializeProducts, pullProductsFromServer } from '../utils/productStorage';
@@ -14,6 +14,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { brand } from '../config/brand';
 import { getPaymentLabel } from '../utils/paymentProvider';
 import { api } from '../utils/api';
+import { subscribeAdminRealtime } from '../utils/adminRealtime';
 
 const ManageProductsTab = lazy(() => import('./ManageProductsTab').then(m => ({ default: m.ManageProductsTab })));
 const ManageServicesTab = lazy(() => import('./ManageServicesTab').then(m => ({ default: m.ManageServicesTab })));
@@ -73,7 +74,7 @@ function TabLoading() {
 
 export function Admin() {
   const { t, language } = useLanguage();
-  const { user, isAdmin, login, logout, startTwoFactorSetup, confirmTwoFactorSetup } = useAuth();
+  const { user, isAdmin, loading: authLoading, login, logout, startTwoFactorSetup, confirmTwoFactorSetup } = useAuth();
   const [showAdmin, setShowAdmin] = useState(() => window.location.hash === '#hqpanel');
   const [isAuthenticated, setIsAuthenticated] = useState(!!user);
   const [email, setEmail] = useState('');
@@ -97,6 +98,12 @@ export function Admin() {
   const [manageServices, setManageServices] = useState<ServiceCategory[]>([]);
   const [syncStatus, setSyncStatus] = useState<'idle' | 'syncing' | 'success' | 'error'>(getSyncStatus());
   const [lastSyncTime, setLastSyncTime] = useState<number>(getLastSyncTime());
+  const tRef = useRef(t);
+  tRef.current = t;
+
+  useEffect(() => {
+    if (user) setIsAuthenticated(true);
+  }, [user]);
 
   useEffect(() => {
     const handler = (e: Event) => {
@@ -254,22 +261,109 @@ export function Admin() {
   }, [t]);
 
   useEffect(() => {
-    if (!isAuthenticated) return;
-    loadOrders();
+    // Wait for AuthContext to restore the in-memory access token after a
+    // reload before pulling server data; otherwise the first request would
+    // fall back to a stale localStorage copy.
+    if (authLoading || !isAuthenticated) return;
+    let disposed = false;
+    let ordersInFlight = false;
+    let syncInFlight = false;
+    let pendingRealtimeSync = false;
+    let scheduled: ReturnType<typeof setTimeout> | null = null;
+
+    const refreshOrders = async (force = false) => {
+      if (disposed || ordersInFlight || syncInFlight) return;
+      if (!force && document.hidden) return;
+      ordersInFlight = true;
+      try {
+        await loadOrders();
+      } finally {
+        ordersInFlight = false;
+      }
+    };
+
+    const refreshAll = async () => {
+      if (disposed || syncInFlight) return;
+      syncInFlight = true;
+      try {
+        await syncAllFromServer();
+        if (disposed) return;
+        setOrders(getOrders());
+        setManageProducts(getStoredProducts(defaultProducts));
+        setManageServices(getStoredServices(defaultServices));
+      } catch {
+        await refreshOrders(true);
+      } finally {
+        syncInFlight = false;
+      }
+    };
+
+    const scheduleRealtimeSync = () => {
+      pendingRealtimeSync = true;
+      if (disposed || scheduled) return;
+      scheduled = setTimeout(() => {
+        scheduled = null;
+        if (disposed || document.hidden) return;
+        pendingRealtimeSync = false;
+        void refreshAll();
+      }, 150);
+    };
+
+    const onVisibleOrFocus = () => {
+      if (document.hidden) return;
+      if (pendingRealtimeSync) {
+        scheduleRealtimeSync();
+      } else {
+        void refreshOrders(true);
+      }
+    };
+
     setManageProducts(getStoredProducts(defaultProducts));
     setManageServices(getStoredServices(defaultServices));
-    const interval = setInterval(loadOrders, 60000);
+    void refreshOrders(true);
+    const interval = setInterval(() => { void refreshOrders(); }, 15000);
+
+    const unsubscribeRealtime = subscribeAdminRealtime({
+      onEvent: (event) => {
+        if (event.type === 'new-order') {
+          const order = event.order;
+          if (order) {
+            toast.success(
+              tRef.current({
+                ar: `طلب جديد من ${order.customer} — ${Number(order.total).toLocaleString()} د.ج`,
+                fr: `Nouvelle commande de ${order.customer} — ${Number(order.total).toLocaleString()} DA`,
+                en: `New order from ${order.customer} — ${Number(order.total).toLocaleString()} DZD`,
+              })
+            );
+          }
+          scheduleRealtimeSync();
+        } else if (event.type === 'order-updated' || event.type === 'data-changed' || event.type === 'stats-update') {
+          scheduleRealtimeSync();
+        }
+      },
+    });
+
     const onChanged = () => {
       setOrders(getOrders());
       setManageProducts(getStoredProducts(defaultProducts));
       setManageServices(getStoredServices(defaultServices));
     };
+    document.addEventListener('visibilitychange', onVisibleOrFocus);
+    window.addEventListener('focus', onVisibleOrFocus);
+    window.addEventListener('online', onVisibleOrFocus);
     window.addEventListener('aos:data-changed', onChanged);
+
     return () => {
+      disposed = true;
       clearInterval(interval);
+      if (scheduled) clearTimeout(scheduled);
+      unsubscribeRealtime();
+      document.removeEventListener('visibilitychange', onVisibleOrFocus);
+      window.removeEventListener('focus', onVisibleOrFocus);
+      window.removeEventListener('online', onVisibleOrFocus);
       window.removeEventListener('aos:data-changed', onChanged);
     };
-  }, [isAuthenticated, loadOrders]);
+  }, [authLoading, isAuthenticated, loadOrders]);
 
   /** Send the confirmation with the product/service picture. When no WhatsApp
    *  provider is configured the API returns a wa.me link and we open it, so the

@@ -1,67 +1,34 @@
 import { useEffect, useState } from 'react';
-import { io, Socket } from 'socket.io-client';
 import { useLanguage } from '../contexts/LanguageContext';
-import { getAccessToken } from '../utils/api';
 import { motion, AnimatePresence } from 'motion/react';
 import { ShoppingCart, Bell, Activity } from 'lucide-react';
-
-const WS_URL = (() => {
-  const apiUrl = import.meta.env.VITE_API_URL as string | undefined;
-  if (apiUrl && apiUrl.startsWith('http')) {
-    return apiUrl.replace(/\/api\/?$/, '').replace(/\/$/, '');
-  }
-  if (typeof window !== 'undefined') {
-    const { hostname, protocol } = window.location;
-    if (hostname === 'localhost' || hostname === '127.0.0.1') {
-      return `${protocol}//${hostname}:3001`;
-    }
-  }
-  // Production frontend (Vercel) proxies /api and /socket.io to the Render API,
-  // but a direct connection is more reliable for the live admin feed.
-  return 'https://iueefgma6y.onrender.com';
-})();
-
-interface LiveOrder {
-  id: string;
-  customer: string;
-  phone: string;
-  total: number;
-  status: string;
-  createdAt: string;
-}
+import { subscribeAdminRealtime, type LiveOrderEvent } from '../utils/adminRealtime';
 
 export function LiveFeed() {
-  const { t, language } = useLanguage();
-  const [socket, setSocket] = useState<Socket | null>(null);
-  const [notifications, setNotifications] = useState<LiveOrder[]>([]);
+  const { t } = useLanguage();
+  const [connected, setConnected] = useState(false);
+  const [notifications, setNotifications] = useState<LiveOrderEvent[]>([]);
   const [liveCount, setLiveCount] = useState(0);
 
   useEffect(() => {
-    const token = getAccessToken() || undefined;
-    const s = io(WS_URL, {
-      auth: { token },
-      path: '/socket.io',
-      transports: ['websocket', 'polling'],
-      reconnectionAttempts: 8,
-      timeout: 15000,
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const unsubscribe = subscribeAdminRealtime({
+      onConnectionChange: setConnected,
+      onEvent: (event) => {
+        if (event.type !== 'new-order') return;
+        const order = event.order;
+        setNotifications(prev => [order, ...prev].slice(0, 5));
+        setLiveCount(prev => prev + 1);
+        const timer = setTimeout(() => {
+          setLiveCount(prev => Math.max(0, prev - 1));
+        }, 5000);
+        timers.push(timer);
+      },
     });
-    setSocket(s);
-
-    s.on('connect', () => {
-      s.emit('join-admin');
-    });
-
-    s.on('connect_error', (err) => {
-      if (import.meta.env.DEV) console.warn('[LiveFeed] connect_error:', err.message);
-    });
-
-    s.on('new-order', (order: LiveOrder) => {
-      setNotifications(prev => [order, ...prev].slice(0, 5));
-      setLiveCount(prev => prev + 1);
-      setTimeout(() => setLiveCount(prev => Math.max(0, prev - 1)), 5000);
-    });
-
-    return () => { s.disconnect(); };
+    return () => {
+      timers.forEach(clearTimeout);
+      unsubscribe();
+    };
   }, []);
 
   return (
@@ -72,8 +39,8 @@ export function LiveFeed() {
           <h3 className="text-sm font-bold text-white">{t({ ar: 'النشاط المباشر', fr: 'Activité en direct', en: 'Live Activity' })}</h3>
         </div>
         <span className="flex items-center gap-1.5 text-xs text-white/50">
-          <span className={`w-2 h-2 rounded-full ${socket?.connected ? 'bg-emerald-400' : 'bg-red-400'}`} />
-          {socket?.connected
+          <span className={`w-2 h-2 rounded-full ${connected ? 'bg-emerald-400' : 'bg-red-400'}`} />
+          {connected
             ? t({ ar: 'متصل', fr: 'Connecté', en: 'Connected' })
             : t({ ar: 'غير متصل', fr: 'Déconnecté', en: 'Disconnected' })}
         </span>

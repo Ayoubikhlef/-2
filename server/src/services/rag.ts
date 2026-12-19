@@ -28,7 +28,7 @@ export function isReady() { return ready; }
 
 export async function initRAG() {
   try {
-    const { pipeline } = await import('@xenova/transformers');
+    const { pipeline } = await import('@huggingface/transformers');
     extractor = await pipeline('feature-extraction', 'Xenova/all-MiniLM-L6-v2');
     ready = true;
     console.log('[RAG] Model loaded');

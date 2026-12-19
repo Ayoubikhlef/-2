@@ -4,6 +4,7 @@ import { prisma } from '../utils/prisma';
 import { requireAuth, requireRole, type AuthRequest } from '../middleware/auth';
 import { getCached, setCache, clearCache } from '../utils/cache';
 import { fixMojibakeData } from '../utils/encoding';
+import { emitDataChanged } from '../services/live';
 
 export const maintenanceRouter = Router();
 
@@ -46,6 +47,7 @@ maintenanceRouter.post('/', requireAuth, requireRole('SUPER_ADMIN', 'ADMIN'), as
       create: { key: MAINTENANCE_KEY, value: JSON.stringify(value) },
     });
     clearCache('maintenance:flag');
+    emitDataChanged('maintenance', 'save');
     console.log(`[Maintenance] Set enabled=${body.enabled}`);
     res.json({ ok: true, enabled: body.enabled });
   } catch (err) {

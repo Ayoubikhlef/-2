@@ -1,6 +1,7 @@
 import { Router, type Request, type Response } from 'express';
 import { prisma } from '../utils/prisma';
 import { clearCache } from '../utils/cache';
+import { emitDataChanged, emitOrderUpdated } from '../services/live';
 import { restoreOrderStock } from './orders';
 import { sendPlainWhatsApp } from '../services/whatsapp';
 import {
@@ -61,7 +62,12 @@ export async function applyDecision(row: PendingConfirmation, choice: 'confirm' 
       });
       if (choice === 'reject') await restoreOrderStock(tx, row.orderId!);
     });
-    if (choice === 'reject') clearCache('products');
+    if (choice === 'reject') {
+      clearCache('products');
+      emitDataChanged('aos_products', 'stock');
+    }
+    clearCache('orders:list');
+    emitOrderUpdated(row.orderId, choice === 'confirm' ? 'whatsapp-confirm' : 'whatsapp-reject');
     await sendPlainWhatsApp(
       row.phone,
       choice === 'confirm'

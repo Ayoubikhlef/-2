@@ -5,6 +5,7 @@ import { prisma } from '../utils/prisma';
 import { requireAuth, requireRole, type AuthRequest } from '../middleware/auth';
 import { cached, setCache, clearCache } from '../utils/cache';
 import { fixMojibakeData } from '../utils/encoding';
+import { emitDataChanged } from '../services/live';
 import { isPrivateRequest, setNoStore, setPublicApiCache } from '../middleware/httpCache';
 
 export const dataRouter = Router();
@@ -130,6 +131,7 @@ dataRouter.post('/products/stock', requireAuth, requireRole('SUPER_ADMIN', 'ADMI
     setCache('products', { products: result.catalog }, 30_000);
     setCache(`data:${PRODUCTS_KEY}`, { value: result.catalog }, 30_000);
     console.log(`[Data] Product ${id} stock ${delta >= 0 ? '+' : ''}${delta} -> ${result.stock}`);
+    emitDataChanged(PRODUCTS_KEY, 'stock');
     res.json({ id, stock: result.stock });
   } catch (err) {
     if (err instanceof z.ZodError) {
@@ -180,6 +182,7 @@ dataRouter.post('/products/delete', requireAuth, requireRole('SUPER_ADMIN', 'ADM
       console.log(`[Data] Product ${id} was already absent`);
     }
 
+    emitDataChanged(PRODUCTS_KEY, 'delete');
     res.json({ deleted: result.deleted, id, remaining: result.remaining });
   } catch (err) {
     if (err instanceof z.ZodError) {
@@ -239,6 +242,7 @@ dataRouter.post('/save', requireAuth, requireRole('SUPER_ADMIN', 'ADMIN'), async
     if (key === PRODUCTS_KEY) clearCache('products');
     if (key === 'aos_site_settings') clearCache('delivery:');
     console.log(`[Data] Saved ${key} (${serialized.length} bytes)`);
+    emitDataChanged(key, 'save');
     res.json({ ok: true, key });
   } catch (err) {
     if (err instanceof z.ZodError) {
@@ -314,6 +318,7 @@ dataRouter.delete('/:key', requireAuth, requireRole('SUPER_ADMIN', 'ADMIN'), asy
     if (key === PRODUCTS_KEY) clearCache('products');
     if (key === 'aos_site_settings') clearCache('delivery:');
     console.log(`[Data] Deleted ${key}`);
+    emitDataChanged(key, 'delete');
     res.json({ deleted: true, key });
   } catch (err: any) {
     if (err?.code === 'P2025') {

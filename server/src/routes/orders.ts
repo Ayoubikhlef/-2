@@ -7,7 +7,7 @@ import { prisma } from '../utils/prisma';
 import { securityRateLimitHandler } from '../services/security';
 import { sendWhatsAppNotification, sendNewOrderAlert } from '../services/whatsapp';
 import { sendNewOrderTelegramAlert, sendNewOrderDiscordAlert } from '../services/telegram';
-import { emitNewOrder } from '../services/live';
+import { emitNewOrder, emitDataChanged, emitOrderUpdated } from '../services/live';
 import { requireAuth, requireRole, type AuthRequest } from '../middleware/auth';
 import { getCached, setCache, clearCache } from '../utils/cache';
 import { fixMojibakeData } from '../utils/encoding';
@@ -303,6 +303,8 @@ export async function cancelStaleOrders(): Promise<number> {
 
   if (cancelled > 0) {
     clearCache('orders:list');
+    emitOrderUpdated(null, 'auto-cancel');
+    emitDataChanged(PRODUCTS_SETTING_KEY, 'stock');
     console.log(`[Orders] Auto-cancelled ${cancelled} stale order(s)`);
   }
   return cancelled;
@@ -718,6 +720,7 @@ orderRouter.post('/', createOrderLimiter, async (req: Request, res: Response) =>
     console.log(`[Orders] Created order ${order.id} (${order.total} DZD)`);
     clearCache('orders:list');
     emitNewOrder(order);
+    if (result.products) emitDataChanged(PRODUCTS_SETTING_KEY, 'stock');
     queueOrderAlerts(order);
     res.status(201).json(order);
   } catch (err) {
@@ -876,6 +879,8 @@ orderRouter.patch('/:id/status', requireAuth, requireRole('SUPER_ADMIN', 'ADMIN'
       );
     }
     clearCache('orders:list');
+    emitOrderUpdated(id, status);
+    if (result.catalog) emitDataChanged(PRODUCTS_SETTING_KEY, 'stock');
     console.log(`[Orders] Updated order ${id} status to ${status}`);
     res.json(result.updated);
   } catch (err) {
@@ -908,6 +913,8 @@ orderRouter.post('/delete', requireAuth, requireRole('SUPER_ADMIN', 'ADMIN'), as
       setCache(PRODUCTS_CACHE_KEY, { products: result.catalog }, PRODUCTS_CACHE_TTL_MS);
     }
     clearCache('orders:list');
+    emitOrderUpdated(id, 'delete');
+    if (result.catalog) emitDataChanged(PRODUCTS_SETTING_KEY, 'stock');
     console.log(`[Orders] Deleted order ${id}`);
     res.json({ deleted: true, id });
   } catch (err: any) {
@@ -937,6 +944,8 @@ orderRouter.post('/clear-all', requireAuth, requireRole('SUPER_ADMIN'), async (_
       setCache(PRODUCTS_CACHE_KEY, { products: result.catalog }, PRODUCTS_CACHE_TTL_MS);
     }
     clearCache('orders:list');
+    emitOrderUpdated(null, 'clear');
+    if (result.catalog) emitDataChanged(PRODUCTS_SETTING_KEY, 'stock');
     console.log(`[Orders] Cleared all ${result.ids.length} orders`);
     res.json({ deleted: true, count: result.ids.length, ids: result.ids });
   } catch (err) {
@@ -966,6 +975,8 @@ orderRouter.delete('/:id', requireAuth, requireRole('SUPER_ADMIN', 'ADMIN'), asy
       setCache(PRODUCTS_CACHE_KEY, { products: result.catalog }, PRODUCTS_CACHE_TTL_MS);
     }
     clearCache('orders:list');
+    emitOrderUpdated(id, 'delete');
+    if (result.catalog) emitDataChanged(PRODUCTS_SETTING_KEY, 'stock');
     console.log(`[Orders] Deleted order ${id}`);
     res.json({ deleted: true, id });
   } catch (err: any) {

@@ -96,25 +96,47 @@ export async function findConfirmationByCodeAny(code: string): Promise<PendingCo
   return rows[0] || null;
 }
 
+function decisionSigningSecret(): string | null {
+  return process.env.WHATSAPP_APP_SECRET?.trim()
+    || process.env.WHATSAPP_DECISION_SECRET?.trim()
+    || null;
+}
+
+export function hasDecisionSigningSecret(): boolean {
+  return decisionSigningSecret() !== null;
+}
+
+function decisionSignature(code: string, flag: 'c' | 'r', secret: string): string {
+  return crypto.createHmac('sha256', secret).update(`${code}:${flag}`).digest('base64url').slice(0, 12);
+}
+
 /**
  * Short, signed capability link used when Meta's quick-reply buttons are not
  * available (no Cloud API / WABA yet). The code is random and the HMAC stops
- * anyone from turning a reject link into a confirm link.
+ * anyone from turning a reject link into a confirm link. Fail closed: without
+ * a configured secret no signed token can be created (never use a public
+ * fallback key that would let anyone forge decision links).
  */
 export function decisionToken(code: string, action: 'confirm' | 'reject'): string {
-  const secret = process.env.WHATSAPP_APP_SECRET?.trim()
-    || process.env.WHATSAPP_DECISION_SECRET?.trim()
-    || 'aos-decision-fallback';
+  const secret = decisionSigningSecret();
+  if (!secret) {
+    throw new Error('WhatsApp decision signing secret is not configured');
+  }
   const flag = action === 'confirm' ? 'c' : 'r';
-  const sig = crypto.createHmac('sha256', secret).update(`${code}:${flag}`).digest('base64url').slice(0, 12);
+  const sig = decisionSignature(code, flag, secret);
   return `${code}.${flag}.${sig}`;
 }
 
 export function readDecisionToken(token: string): { code: string; action: 'confirm' | 'reject' } | null {
-  const [code, flag, sig] = String(token || '').split('.');
-  if (!code || !sig || (flag !== 'c' && flag !== 'r')) return null;
+  const secret = decisionSigningSecret();
+  if (!secret) return null;
+  const parts = String(token || '').split('.');
+  if (parts.length !== 3) return null;
+  const [code, flag, sig] = parts;
+  if (!/^[A-Za-z0-9_-]{4,64}$/.test(code) || (flag !== 'c' && flag !== 'r')) return null;
+  if (!/^[A-Za-z0-9_-]{12,64}$/.test(sig)) return null;
   const action = flag === 'c' ? 'confirm' : 'reject';
-  const expected = decisionToken(code, action).split('.')[2];
+  const expected = decisionSignature(code, flag, secret);
   const a = Buffer.from(sig);
   const b = Buffer.from(expected);
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;

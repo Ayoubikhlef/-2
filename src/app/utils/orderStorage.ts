@@ -1,4 +1,4 @@
-import { api, getAccessToken, getStoredUser, refreshToken } from './api';
+import { api, getAccessToken, getStoredUser, refreshToken, hasSessionMarker } from './api';
 import { getStoredProducts, saveProducts } from './productStorage';
 import { products as defaultProducts } from '../data/products';
 
@@ -414,7 +414,12 @@ function isSameOrder(a: OrderRecord, b: OrderRecord): boolean {
 
 export async function loadOrdersFromServer(): Promise<OrderRecord[]> {
   if (!getAccessToken()) {
-    return getOrders();
+    // The access token lives only in memory. Restore it from the HttpOnly
+    // refresh cookie before falling back to local data, otherwise a freshly
+    // reloaded admin tab stays on a stale order list until the next sync.
+    if (!getStoredUser() && !hasSessionMarker()) return getOrders();
+    const refreshed = await refreshToken();
+    if (!refreshed) return getOrders();
   }
   const fetchServerOrders = async () => {
     const storedUser = getStoredUser();

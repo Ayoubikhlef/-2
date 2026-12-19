@@ -85,8 +85,9 @@ Added to `server/prisma/schema.prisma` and created idempotently at boot:
 - `AuditLog(createdAt)`, `AuditLog(userId, createdAt)`,
   `AuditLog(action, createdAt)`, newsletter `createdAt`.
 
-`render.yaml` still runs `prisma db push`; the runtime `CREATE INDEX IF NOT
-EXISTS` statements are a fallback for databases restored outside that flow.
+`render.yaml` runs reviewed Prisma migrations through `scripts/db-deploy.mjs`;
+the runtime `CREATE INDEX IF NOT EXISTS` statements are a fallback for
+databases restored outside that flow.
 
 ## 7. Replication
 
@@ -185,8 +186,8 @@ read-only/token calls may retry.
 ## Operational notes
 
 - Set `METRICS_TOKEN` in Render to enable the metrics endpoints.
-- Keep `prisma db push` in the start command until a reviewed migration
-  pipeline replaces it.
+- Production start runs `scripts/db-deploy.mjs` (reviewed Prisma migrations,
+  baselining legacy `db push` databases once) before seeding and booting.
 - After a direct database import, refresh the admin tab before saving; the
   panel still sends a whole-array catalog snapshot.
 - The complete catalog invariant is: 466 unique CSV images (row `APL-564` is

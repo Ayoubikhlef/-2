@@ -61,6 +61,20 @@ function escapeHtml(value: unknown): string {
     .replace(/'/g, '&#39;');
 }
 
+/**
+ * JSON inside a <script> element must never contain a literal closing tag or
+ * HTML comment opener, otherwise product text could break out of the JSON-LD
+ * block. Escaping these code points keeps the payload valid JSON for parsers.
+ */
+function serializeJsonLd(value: unknown): string {
+  return (JSON.stringify(value) ?? 'null')
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+}
+
 function slugify(value: string): string {
   return (value || '')
     .normalize('NFKD')
@@ -320,14 +334,14 @@ function renderProductPage(shell: string, product: Product, reviews: Review[] = 
           return Array.isArray(type) ? !type.includes('FAQPage') : type !== 'FAQPage';
         });
       }
-      return `${open}${JSON.stringify(data)}${close}`;
+      return `${open}${serializeJsonLd(data)}${close}`;
     } catch {
       return full;
     }
   });
 
-  const jsonLd = JSON.stringify(buildJsonLd(product, p.price, p.inStock, url, reviews));
-  const breadcrumbLd = JSON.stringify({
+  const jsonLd = serializeJsonLd(buildJsonLd(product, p.price, p.inStock, url, reviews));
+  const breadcrumbLd = serializeJsonLd({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [

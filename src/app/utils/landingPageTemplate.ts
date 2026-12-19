@@ -714,7 +714,7 @@ export function buildLandingPageHtml(
     name: productName,
     description: metaDescription,
     brand: { '@type': 'Brand', name: productName },
-  }).replace(/</g, '\\u003c');
+  }).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
 
   return `<!DOCTYPE html>
 <html lang="${language}" dir="${dir}">
