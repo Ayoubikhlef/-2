@@ -62,7 +62,6 @@ export const TEMPLATES: TemplateSeed[] = [
       en: 'Modern landing page for AOS Tech Store: products and services with a dark design and 3D motion.',
     },
   },
-  },
   {
     slug: 'store',
     category: 'store',
