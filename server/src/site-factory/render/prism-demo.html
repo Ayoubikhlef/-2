@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prism — Treasury that moves at the speed of your business</title>
-<meta name="description" content="Prism is the modern treasury platform for payments, cash, cards, and reporting.">
+<title>AOS Tech Store — حلول تقنية تدفع عملك للأمام</title>
+<meta name="description" content="AOS Tech Store — متجر وخدمات تقنية في الجزائر: معدات معلوماتية، مكتبية، وحلول ويب.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,3 28,26 4,26' fill='%235b6bff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -20,10 +20,10 @@ canvas#scene{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-ind
 .btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:var(--accent);transform:translateY(-2px)}
 .btn-line{border:1px solid var(--line);background:rgba(255,255,255,.7);backdrop-filter:blur(8px)}
 .panel{background:rgba(255,255,255,.78);border:1px solid var(--line);backdrop-filter:blur(14px);border-radius:24px;box-shadow:0 30px 60px -30px rgba(40,50,120,.25)}
-.hero{min-height:100vh;display:flex;align-items:center}.hero-inner{max-width:720px;padding:60px 0}
+.hero{min-height:100vh;display:flex;align-items:center}.hero-inner{max-width:720px;padding:60px 0;position:relative}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
-h1{font-size:clamp(38px,5.5vw,74px);line-height:1.04;letter-spacing:-.035em;font-weight:700}
-.lead{margin-top:20px;font-size:18px;line-height:1.75;color:var(--muted);max-width:560px}
+h1{font-size:clamp(38px,5.5vw,74px);line-height:1.04;letter-spacing:-.035em;font-weight:700;text-shadow:0 2px 24px rgba(244,246,251,.95)}
+.lead{margin-top:20px;font-size:18px;line-height:1.75;color:#3f4658;max-width:560px;text-shadow:0 1px 18px rgba(244,246,251,.95)}
 .actions{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
 .badges{margin-top:28px;display:flex;gap:16px;flex-wrap:wrap}.badge{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal)}
 .section{padding:96px 0}h2{font-size:clamp(30px,4.2vw,52px);line-height:1.08;letter-spacing:-.03em;font-weight:700}
@@ -54,26 +54,30 @@ h1{font-size:clamp(38px,5.5vw,74px);line-height:1.04;letter-spacing:-.035em;font
 @media(max-width:560px){.stats{grid-template-columns:1fr 1fr}.footer{grid-template-columns:1fr}}
 [data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s;transition-delay:var(--rd,0ms)}[data-reveal].in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;transition:none}}
+
+.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line,rgba(255,255,255,.2));border-radius:12px;background:transparent;align-items:center;justify-content:center;flex-direction:column;gap:4px}
+.menu-btn span{display:block;width:18px;height:2px;background:currentColor;border-radius:2px}
+@media(max-width:720px){.menu-btn{display:inline-flex}.nav-links{display:none !important;position:absolute;top:72px;left:16px;right:16px;flex-direction:column;padding:16px;border-radius:16px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border:1px solid var(--line,rgba(255,255,255,.14));z-index:30;color:var(--ink)}.nav-links.open{display:flex !important}.nav{position:relative}}
 </style>
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="page">
   <div class="wrap">
-    <nav class="nav"><a class="brand" href="#top"><span class="mark"></span>Prism</a><div class="nav-links"><a href="#platform">Platform</a><a href="#solutions">Solutions</a><a href="#pricing">Pricing</a><a href="#company">Company</a></div><a class="btn btn-dark" href="#demo">Book a demo</a></nav>
+    <nav class="nav"><a class="brand" href="#top"><span class="mark"></span>AOS Tech Store</a><button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><div class="nav-links"><a href="#platform">الخدمات</a><a href="#solutions">كيف نعمل</a><a href="#pricing">الباقات</a><a href="#company">FAQ</a></div><a class="btn btn-dark" href="#demo">تواصل معنا</a></nav>
   </div>
   <header class="hero wrap" id="top"><div class="hero-inner">
-    <div class="eyebrow" data-reveal>The modern treasury platform</div>
-    <h1 data-reveal style="--rd:70ms">Treasury that moves at the speed of your business.</h1>
-    <p class="lead" data-reveal style="--rd:140ms">Prism brings payments, cash, cards, and reporting into one clear system — so finance teams can move faster with total confidence.</p>
-    <div class="actions" data-reveal style="--rd:220ms"><a class="btn btn-dark" href="#demo">Book a demo</a><a class="btn btn-line" href="#platform">See how it works</a></div>
+    <div class="eyebrow" data-reveal>متجر وخدمات تقنية في الجزائر</div>
+    <h1 data-reveal style="--rd:70ms">حلول تقنية ومعدات موثوقة لعملك.</h1>
+    <p class="lead" data-reveal style="--rd:140ms">AOS Tech Store يوفر معدات معلوماتية ومكتبية وخدمات رقمية تساعدك على العمل بسرعة وثقة.</p>
+    <div class="actions" data-reveal style="--rd:220ms"><a class="btn btn-dark" href="#demo">تواصل معنا</a><a class="btn btn-line" href="#platform">اكتشف خدماتنا</a></div>
     <div class="badges" data-reveal style="--rd:300ms"><span class="badge">SOC 2 Type II</span><span class="badge">99.99% uptime</span><span class="badge">40+ currencies</span></div>
   </div></header>
 
   <section class="section wrap"><div class="stats" id="stats"></div></section>
 
   <section class="section wrap" id="platform">
-    <div class="section-head"><div class="eyebrow" data-reveal>Platform</div><h2 data-reveal style="--rd:70ms">One platform. Every money move.</h2><p data-reveal style="--rd:140ms">From payments to reporting, Prism gives you clarity and control without the clutter.</p></div>
+    <div class="section-head"><div class="eyebrow" data-reveal>Platform</div><h2 data-reveal style="--rd:70ms">كل ما تحتاجه في مكان واحد.</h2><p data-reveal style="--rd:140ms">من المعدات إلى الخدمات الرقمية، نوفر لك وضوحاً وجودة وخدمة سريعة.</p></div>
     <div class="tabs">
       <div class="tab-list" id="tabList"></div>
       <div class="tab-panel panel" id="tabPanel"></div>
@@ -81,41 +85,41 @@ h1{font-size:clamp(38px,5.5vw,74px);line-height:1.04;letter-spacing:-.035em;font
   </section>
 
   <section class="section wrap" id="solutions">
-    <div class="section-head"><div class="eyebrow" data-reveal>How it works</div><h2 data-reveal style="--rd:70ms">Up and running in days, not months.</h2></div>
+    <div class="section-head"><div class="eyebrow" data-reveal>How it works</div><h2 data-reveal style="--rd:70ms">جاهز بسرعة وبخطوات واضحة.</h2></div>
     <div class="steps-row" id="steps"></div>
   </section>
 
   <section class="section wrap" id="pricing">
-    <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto"><div class="eyebrow" data-reveal>Pricing</div><h2 data-reveal style="--rd:70ms">Plans that scale with you.</h2></div>
+    <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto"><div class="eyebrow" data-reveal>Pricing</div><h2 data-reveal style="--rd:70ms">باقات تناسب احتياجك.</h2></div>
     <div style="text-align:center" data-reveal><div class="toggle"><button class="active" data-bill="mo">Monthly</button><button data-bill="yr">Yearly</button></div></div>
     <div class="pricing" id="pricing"></div>
   </section>
 
   <section class="section wrap" id="company">
-    <div class="section-head"><div class="eyebrow" data-reveal>FAQ</div><h2 data-reveal style="--rd:70ms">Questions, answered.</h2></div>
+    <div class="section-head"><div class="eyebrow" data-reveal>FAQ</div><h2 data-reveal style="--rd:70ms">أسئلة شائعة.</h2></div>
     <div class="faq" id="faq"></div>
   </section>
 
   <section class="section wrap" id="demo">
     <div class="panel" style="padding:34px;max-width:860px">
       <div class="eyebrow" data-reveal>Get started</div>
-      <h2 data-reveal style="--rd:70ms">See Prism in action.</h2>
-      <p style="color:var(--muted);margin-top:14px;line-height:1.75" data-reveal>Book a demo and we’ll show you how Prism fits your finance stack.</p>
+      <h2 data-reveal style="--rd:70ms">ابدأ مع AOS Tech Store.</h2>
+      <p style="color:var(--muted);margin-top:14px;line-height:1.75" data-reveal>تواصل معنا and we’ll show you how Prism fits your finance stack.</p>
       <form class="form" id="demoForm" data-reveal style="--rd:140ms">
-        <div class="field"><label>Full name</label><input required placeholder="Your name"></div>
-        <div class="field"><label>Work email</label><input type="email" required placeholder="you@company.com"></div>
-        <div class="field"><label>Company</label><input required placeholder="Company name"></div>
-        <div class="field"><label>Company size</label><select><option>1–50</option><option>51–200</option><option>201–1000</option><option>1000+</option></select></div>
-        <div class="field full"><button class="btn btn-dark" type="submit">Book a demo</button><div class="msg" id="demoMsg" aria-live="polite"></div></div>
+        <div class="field"><label>Nom complet</label><input required placeholder="Votre nom"></div>
+        <div class="field"><label>Email</label><input type="email" required placeholder="vous@exemple.com"></div>
+        <div class="field"><label>Téléphone / Société</label><input required placeholder="Nom ou téléphone"></div>
+        <div class="field"><label>Besoin</label><select><option>Matériel informatique</option><option>Bureautique</option><option>Service IT</option><option>Création de site</option></select></div>
+        <div class="field full"><button class="btn btn-dark" type="submit">تواصل معنا</button><div class="msg" id="demoMsg" aria-live="polite"></div></div>
       </form>
     </div>
   </section>
 
   <footer class="wrap footer">
-    <div><div class="brand"><span class="mark"></span>Prism</div><p>The modern treasury platform for ambitious businesses.</p></div>
-    <div><h4>Product</h4><a href="#platform">Platform</a><a href="#solutions">Solutions</a><a href="#pricing">Pricing</a></div>
-    <div><h4>Company</h4><a href="#company">About</a><a href="#company">Careers</a><a href="#demo">Contact</a></div>
-    <div><h4>Resources</h4><a href="#company">Docs</a><a href="#company">Blog</a><a href="#company">Support</a></div>
+    <div><div class="brand"><span class="mark"></span>AOS Tech Store</div><p>متجر وخدمات تقنية في الجزائر for ambitious businesses.</p></div>
+    <div><h4>Services</h4><a href="#platform">Platform</a><a href="#solutions">Solutions</a><a href="#pricing">Pricing</a></div>
+    <div><h4>À propos</h4><a href="#company">About</a><a href="#company">Careers</a><a href="#demo">Contact</a></div>
+    <div><h4>Liens</h4><a href="#company">Docs</a><a href="#company">Blog</a><a href="#company">Support</a></div>
     <div><h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a></div>
   </footer>
 </div>
@@ -125,14 +129,14 @@ import * as THREE from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 /* ===== 1. CONFIG ===== */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches; const MOBILE=innerWidth<768;
-const STATS=[{n:99.99,s:'%',l:'Uptime SLA'},{n:40,s:'+',l:'Currencies supported'},{n:10,s:'M+',l:'Transactions processed'},{n:2,s:'k+',l:'Companies trust Prism'}];
+const STATS=[{n:450,s:'+',l:'Produits disponibles'},{n:24,s:'',l:'Wilayas livrées'},{n:100,s:'%',l:'Service client'},{n:5,s:'+',l:'Années d\'expérience'}];
 const TABS=[
-  {id:'pay',name:'Payments',sub:'Send and receive globally',title:'Payments, without the friction',body:'Move money across borders in real time with transparent fees and instant status.',ui:'tx'},
-  {id:'tre',name:'Treasury',sub:'See every dollar clearly',title:'Your cash, in one view',body:'Track balances across accounts and currencies with a live treasury dashboard.',ui:'bars'},
-  {id:'card',name:'Cards',sub:'Control spend in real time',title:'Smart cards for modern teams',body:'Issue physical and virtual cards with limits, rules, and instant visibility.',ui:'card'},
-  {id:'rep',name:'Reporting',sub:'Close faster every month',title:'Reports that write themselves',body:'Automated reconciliation and real-time reports that make month-end calm.',ui:'line'},
+  {id:'pay',name:'Matériel',sub:'PC, laptops & accessoires',title:'Matériel fiable pour votre travail',body:'Des équipements informatiques sélectionnés pour la performance, la durabilité et le meilleur rapport qualité/prix.',ui:'tx'},
+  {id:'tre',name:'Bureautique',sub:'Équipez votre bureau',title:'Tout pour votre bureau',body:'Impression, stockage, accessoires et fournitures pour un espace de travail complet et efficace.',ui:'bars'},
+  {id:'card',name:'Services IT',sub:'Support & installation',title:'Un accompagnement proche',body:'Conseil, installation et assistance pour vous aider à choisir et utiliser le bon matériel.',ui:'card'},
+  {id:'rep',name:'Sites web',sub:'Présence en ligne',title:'Des sites qui présentent votre activité',body:'Nous créons des sites modernes pour vos produits et services, avec un design clair et professionnel.',ui:'line'},
 ];
-const STEPS=[{n:'1',t:'Connect',d:'Link your banks, ERP, and tools in minutes with secure connectors.'},{n:'2',t:'Automate',d:'Set rules for payments, approvals, and reconciliation — then let Prism run.'},{n:'3',t:'Grow',d:'Scale into new markets with multi-currency support and real-time insight.'}];
+const STEPS=[{n:'1',t:'Choisissez',d:'Parcourez nos produits et services ou dites-nous ce dont vous avez besoin.'},{n:'2',t:'Confirmez',d:'On vous conseille la meilleure option selon votre usage et votre budget.'},{n:'3',t:'Recevez',d:'Livraison rapide et support après achat pour travailler sereinement.'}];
 const PLANS=[
   {name:'Starter',mo:0,yr:0,items:['Up to 3 users','Basic payments','Core reporting','Email support'],pop:false},
   {name:'Growth',mo:79,yr:63,items:['Unlimited users','Multi-currency treasury','Smart cards','Automations & approvals','Priority support'],pop:true},
@@ -152,7 +156,7 @@ const tabList=document.getElementById('tabList'), tabPanel=document.getElementBy
 function renderTab(id){tabList.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.id===id)); const t=TABS.find(x=>x.id===id); let ui='';
   if(t.ui==='bars') ui=`<div class="mini-ui"><div class="bars">${[40,65,45,80,55,95,70].map(h=>`<div class="bar" style="height:${h}%"></div>`).join('')}</div></div>`;
   if(t.ui==='tx') ui=`<div class="mini-ui"><div class="tx"><div class="tx-row"><span>Stripe payout</span><span class="pos">+$12,400</span></div><div class="tx-row"><span>AWS Services</span><span>-$2,180</span></div><div class="tx-row"><span>Supplier payment</span><span>-$8,500</span></div><div class="tx-row"><span>Client invoice #1042</span><span class="pos">+$31,200</span></div></div></div>`;
-  if(t.ui==='card') ui=`<div class="mini-ui" style="display:flex;align-items:center;justify-content:center"><div class="card-ui"><div style="display:flex;justify-content:space-between"><span style="font-weight:700">Prism</span><span>•••• 4821</span></div><div><div style="font-size:12px;opacity:.7">Card holder</div><div style="font-weight:600">ALEX MORGAN</div></div></div></div>`;
+  if(t.ui==='card') ui=`<div class="mini-ui" style="display:flex;align-items:center;justify-content:center"><div class="card-ui"><div style="display:flex;justify-content:space-between"><span style="font-weight:700">AOS Tech</span><span>•••• 4821</span></div><div><div style="font-size:12px;opacity:.7">Card holder</div><div style="font-weight:600">ALEX MORGAN</div></div></div></div>`;
   if(t.ui==='line') ui=`<div class="mini-ui"><svg class="line-chart" viewBox="0 0 400 160" fill="none"><polyline points="0,130 60,110 120,120 180,70 240,80 300,35 360,45 400,20" stroke="#5b6bff" stroke-width="3"/><polyline points="0,140 60,135 120,125 180,110 240,100 300,85 360,75 400,60" stroke="#20d3c2" stroke-width="3"/><line x1="0" y1="150" x2="400" y2="150" stroke="rgba(11,16,32,.1)"/></svg></div>`;
   tabPanel.innerHTML=`<div class="eyebrow">${t.name}</div><h3 style="font-size:30px;letter-spacing:-.02em;margin-bottom:10px">${t.title}</h3><p style="color:var(--muted);line-height:1.75">${t.body}</p>${ui}`;
 }
@@ -162,7 +166,7 @@ let yearly=false; function renderPricing(){const p=document.getElementById('pric
 renderPricing();
 document.querySelectorAll('[data-bill]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-bill]').forEach(x=>x.classList.remove('active')); b.classList.add('active'); yearly=b.dataset.bill==='yr'; renderPricing();}));
 const faqEl=document.getElementById('faq'); FAQS.forEach(([q,a],i)=>{faqEl.innerHTML+=`<details data-reveal style="--rd:${i*50}ms"><summary>${q}</summary><p>${a}</p></details>`;});
-document.getElementById('demoForm').addEventListener('submit',e=>{e.preventDefault(); document.getElementById('demoMsg').textContent='Thanks — we\'ll reach out to schedule your demo.'; e.target.reset();});
+document.getElementById('demoForm').addEventListener('submit',e=>{e.preventDefault(); document.getElementById('demoMsg').textContent='تم الإرسال — سنتواصل معك قريباً.'; e.target.reset();});
 // reveal
 function bindReveal(nodes){if(RM){nodes.forEach(n=>n.classList.add('in'));return;} const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in'); io.unobserve(en.target); en.target.querySelectorAll?.('[data-count]').forEach(countUp); if(en.target.matches?.('[data-count]')) countUp(en.target);}}),{threshold:.18}); nodes.forEach(n=>io.observe(n));}
 function countUp(el){if(el.dataset.done) return; el.dataset.done='1'; const end=parseFloat(el.dataset.count), suf=el.dataset.suffix||''; const t0=performance.now(); (function tick(now){const p=Math.min(1,(now-t0)/1400); const e=1-Math.pow(1-p,3); const v=end*e; el.textContent=(end%1===0?Math.round(v):v.toFixed(end<10?2:0))+suf; if(p<1)requestAnimationFrame(tick);})(t0);}
@@ -175,14 +179,14 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1.5:1.5)); renderer.setS
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,100); camera.position.set(0,0,14);
 const pmrem=new THREE.PMREMGenerator(renderer); scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
-scene.add(new THREE.AmbientLight(0xffffff,.7)); const dir=new THREE.DirectionalLight(0xffffff,1.2); dir.position.set(5,5,5); scene.add(dir);
+scene.add(new THREE.AmbientLight(0xffffff,.65)); const dir=new THREE.DirectionalLight(0xffffff,0.85); dir.position.set(5,5,5); scene.add(dir);
 
 // backdrop soft color blobs
 const bgGroup=new THREE.Group(); scene.add(bgGroup);
-function makeGlow(color,x,y,s){const c=document.createElement('canvas'); c.width=128; c.height=128; const ctx=c.getContext('2d'); const g=ctx.createRadialGradient(64,64,0,64,64,64); g.addColorStop(0,color); g.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,128,128); const tex=new THREE.CanvasTexture(c); const m=new THREE.SpriteMaterial({map:tex,transparent:true,opacity:.55,depthWrite:false}); const sp=new THREE.Sprite(m); sp.position.set(x,y,-4); sp.scale.set(s,s,1); bgGroup.add(sp); return sp;}
+function makeGlow(color,x,y,s){const c=document.createElement('canvas'); c.width=128; c.height=128; const ctx=c.getContext('2d'); const g=ctx.createRadialGradient(64,64,0,64,64,64); g.addColorStop(0,color); g.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,128,128); const tex=new THREE.CanvasTexture(c); const m=new THREE.SpriteMaterial({map:tex,transparent:true,opacity:.28,depthWrite:false}); const sp=new THREE.Sprite(m); sp.position.set(x,y,-4); sp.scale.set(s,s,1); bgGroup.add(sp); return sp;}
 makeGlow('rgba(91,107,255,0.9)',-4,2,9); makeGlow('rgba(32,211,194,0.8)',4,-1,8); makeGlow('rgba(255,122,168,0.7)',1,3,7); makeGlow('rgba(255,196,107,0.7)',-2,-3,7);
 
-const mat=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.04,transmission:1,thickness:1.3,ior:1.45,iridescence:1,iridescenceIOR:1.3,clearcoat:1,clearcoatRoughness:.1,attenuationColor:new THREE.Color('#dfe6ff'),attenuationDistance:1.6,envMapIntensity:1.2});
+const mat=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.06,transmission:1,thickness:1.2,ior:1.45,iridescence:.75,iridescenceIOR:1.3,clearcoat:1,clearcoatRoughness:.12,attenuationColor:new THREE.Color('#dfe6ff'),attenuationDistance:1.8,envMapIntensity:0.75});
 const geos=[new THREE.IcosahedronGeometry(1,0), new THREE.OctahedronGeometry(1,0), new THREE.DodecahedronGeometry(0.95,0), new THREE.TorusKnotGeometry(0.6,0.22,100,16), new THREE.OctahedronGeometry(0.9,0), new THREE.IcosahedronGeometry(0.85,0), new THREE.OctahedronGeometry(0.8,0)];
 const group=new THREE.Group(); scene.add(group);
 const crystals=[];
@@ -208,12 +212,15 @@ addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight; camera.upda
 let last=performance.now();
 function frame(now){requestAnimationFrame(frame); if(document.hidden) return; const dt=Math.min(0.05,(now-last)/1000); last=now; curP+=(targetP-curP)*Math.min(1,dt*4); smx+=(pmx-smx)*0.05; smy+=(pmy-smy)*0.05;
   const tt=targets(curP);
-  crystals.forEach((c,i)=>{const t=tt[i]; c.m.position.x += (t.x - c.m.position.x)*0.06; c.m.position.y += (t.y + Math.sin(now*0.001+c.phase)*c.bob - c.m.position.y)*0.06; c.m.position.z += (t.z - c.m.position.z)*0.06; const sc=t.sc; c.m.scale.x += (sc-c.m.scale.x)*0.06; c.m.scale.y += (sc*(i%3===0?1.8:1)-c.m.scale.y)*0.06; c.m.scale.z += (sc-c.m.scale.z)*0.06; c.m.rotation.x += dt*c.speed; c.m.rotation.y += dt*c.speed*0.8; });
+  const mScale=innerWidth<900?0.62:1; const xShift=innerWidth<900?0:1;
+  crystals.forEach((c,i)=>{const t=tt[i]; c.m.position.x += ((t.x*xShift*mScale) - c.m.position.x)*0.06; c.m.position.y += ((t.y*mScale) + Math.sin(now*0.001+c.phase)*c.bob - c.m.position.y)*0.06; c.m.position.z += ((t.z*mScale) - c.m.position.z)*0.06; const sc=t.sc*mScale; c.m.scale.x += (sc-c.m.scale.x)*0.06; c.m.scale.y += (sc*(i%3===0?1.8:1)-c.m.scale.y)*0.06; c.m.scale.z += (sc-c.m.scale.z)*0.06; c.m.rotation.x += dt*c.speed; c.m.rotation.y += dt*c.speed*0.8; });
   group.rotation.y = smx*0.15; group.rotation.x = -smy*0.15;
   bgGroup.children.forEach((s,i)=>{s.position.x += ( (i===0?-4: i===1?4: i===2?1:-2) + smx*(i+1)*0.2 - s.position.x)*0.03; s.position.y += ((i===0?2:i===1?-1:i===2?3:-3) + smy*(i+1)*0.15 - s.position.y)*0.03;});
   renderer.render(scene,camera);
 }
 requestAnimationFrame(frame);
+
+const _mb=document.querySelector('.menu-btn'),_nl=document.querySelector('.nav-links'); if(_mb&&_nl){_mb.addEventListener('click',()=>{const o=_nl.classList.toggle('open'); _mb.setAttribute('aria-expanded',o);}); _nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{_nl.classList.remove('open'); _mb.setAttribute('aria-expanded','false');}));}
 </script>
 </body>
 </html>

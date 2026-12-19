@@ -62,6 +62,10 @@ h1,h2{font-weight:700;letter-spacing:-.03em;line-height:1.02}h1{font-size:clamp(
 @media(max-width:720px){.nav-links{display:none}.section{padding:72px 0}}
 @media(max-width:560px){.bento,.metrics,.pricing-grid{grid-template-columns:1fr}.span-2{grid-column:span 1}.footer{grid-template-columns:1fr}.hero-inner{padding-top:20px}}
 @media(prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;transition:none}.btn,.card{transition:none}}
+
+.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line,rgba(255,255,255,.2));border-radius:12px;background:transparent;align-items:center;justify-content:center;flex-direction:column;gap:4px}
+.menu-btn span{display:block;width:18px;height:2px;background:currentColor;border-radius:2px}
+@media(max-width:720px){.menu-btn{display:inline-flex}.nav-links{display:none !important;position:absolute;top:72px;left:16px;right:16px;flex-direction:column;padding:16px;border-radius:16px;background:rgba(10,10,20,.92);backdrop-filter:blur(14px);border:1px solid var(--line,rgba(255,255,255,.14));z-index:30}.nav-links.open{display:flex !important}.nav{position:relative}}
 </style>
 </head>
 <body>
@@ -70,7 +74,7 @@ h1,h2{font-weight:700;letter-spacing:-.03em;line-height:1.02}h1{font-size:clamp(
   <div class="wrap hero">
     <nav class="nav">
       <a class="brand" href="#top">Nova<span>.</span></a>
-      <div class="nav-links"><a href="#features">Product</a><a href="#how">Use cases</a><a href="#pricing">Pricing</a><a href="#cta">Docs</a></div>
+      <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><div class="nav-links"><a href="#features">Product</a><a href="#how">Use cases</a><a href="#pricing">Pricing</a><a href="#cta">Docs</a></div>
       <a class="btn btn-glass" href="#cta">Get started</a>
     </nav>
     <div class="hero-inner" id="top">
@@ -310,10 +314,11 @@ function countUp(el){if(el.dataset.done) return; el.dataset.done='1'; const end=
 
 // lenis-lite smooth scroll (simple)
 let scrollTarget=window.scrollY, scrollCurrent=window.scrollY;
-if(!RM){
+const fine=matchMedia('(pointer:fine)').matches;
+if(!RM && fine){
   window.addEventListener('wheel',e=>{e.preventDefault(); scrollTarget=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight, scrollTarget+e.deltaY));},{passive:false});
-  window.addEventListener('touchmove',()=>{scrollTarget=scrollY; scrollCurrent=scrollY;},{passive:true});
 }
+window.addEventListener('touchmove',()=>{scrollTarget=scrollY; scrollCurrent=scrollY;},{passive:true});
 function raf(now){
   requestAnimationFrame(raf);
   if(document.hidden) return;
@@ -335,6 +340,8 @@ function raf(now){
   composer.render();
 }
 requestAnimationFrame(raf);
+
+const _mb=document.querySelector('.menu-btn'),_nl=document.querySelector('.nav-links'); if(_mb&&_nl){_mb.addEventListener('click',()=>{const o=_nl.classList.toggle('open'); _mb.setAttribute('aria-expanded',o);}); _nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{_nl.classList.remove('open'); _mb.setAttribute('aria-expanded','false');}));}
 </script>
 </body>
 </html>

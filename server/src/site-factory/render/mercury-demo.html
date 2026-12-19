@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mercury — We shape digital things people remember</title>
-<meta name="description" content="Mercury is a creative studio shaping brands, websites and digital products people remember.">
+<title>AOS Tech Store — Tech that works for you</title>
+<meta name="description" content="AOS Tech Store — équipements informatiques, bureautique et solutions tech en Algérie.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%232b3cff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
@@ -21,7 +21,7 @@ canvas#scene{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-ind
 .btn-line{border:1px solid var(--line);background:rgba(255,255,255,.35);backdrop-filter:blur(8px)}
 .hero{min-height:100vh;display:flex;flex-direction:column}.hero-inner{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:40px 0 70px}
 .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:20px;display:flex;gap:18px;flex-wrap:wrap}
-h1{font-family:var(--display);font-weight:800;font-size:clamp(44px,8.5vw,132px);line-height:.92;letter-spacing:-.04em;max-width:1100px;color:#fff;mix-blend-mode:difference}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(44px,8.5vw,132px);line-height:.92;letter-spacing:-.04em;max-width:1100px;color:var(--ink);text-shadow:0 1px 18px rgba(233,236,241,.55)}
 .hero-bottom{margin-top:34px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .hero-bottom p{max-width:420px;color:var(--muted);font-size:17px;line-height:1.7}
 .scroll-hint{font-size:13px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
@@ -62,6 +62,10 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(34px,5vw,72px);lin
 @media(max-width:560px){.stats{grid-template-columns:1fr}.work-row{grid-template-columns:1fr;gap:6px}.work-num{display:none}}
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}[data-reveal]{opacity:1;transform:none;transition:none}}
 [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,.7,.2,1),transform .7s cubic-bezier(.22,.7,.2,1);transition-delay:var(--rd,0ms)}[data-reveal].in{opacity:1;transform:none}
+
+.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line,rgba(255,255,255,.2));border-radius:12px;background:transparent;align-items:center;justify-content:center;flex-direction:column;gap:4px}
+.menu-btn span{display:block;width:18px;height:2px;background:currentColor;border-radius:2px}
+@media(max-width:720px){.menu-btn{display:inline-flex}.nav-links{display:none !important;position:absolute;top:72px;left:16px;right:16px;flex-direction:column;padding:16px;border-radius:16px;background:rgba(233,236,241,.96);backdrop-filter:blur(14px);border:1px solid var(--line,rgba(255,255,255,.14));z-index:30;color:var(--ink)}.nav-links.open{display:flex !important}.nav{position:relative}}
 </style>
 </head>
 <body>
@@ -70,12 +74,12 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(34px,5vw,72px);lin
 <div class="preview-float" id="previewFloat"></div>
 <div class="page">
   <div class="wrap hero">
-    <nav class="nav"><a class="brand" href="#top">Mercury</a><div class="nav-links"><a href="#work">Work</a><a href="#services">Services</a><a href="#studio">Studio</a><a href="#contact">Contact</a></div><a class="btn btn-fill" href="#contact"><span>Start a project</span></a></nav>
+    <nav class="nav"><a class="brand" href="#top">AOS Tech<span style='color:var(--accent)'>.</span></a><button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><div class="nav-links"><a href="#work">Produits</a><a href="#services">Services</a><a href="#studio">À propos</a><a href="#contact">Contact</a></div><a class="btn btn-fill" href="#contact"><span>Nous contacter</span></a></nav>
     <div class="hero-inner" id="top">
-      <div class="kicker" data-reveal><span>Creative studio</span><span id="localTime"></span><span>Algiers / Remote</span></div>
-      <h1 data-reveal style="--rd:80ms">We shape digital things people remember.</h1>
+      <div class="kicker" data-reveal><span>Tech & bureautique</span><span id="localTime"></span><span>Algérie</span></div>
+      <h1 data-reveal style="--rd:80ms">La tech qui fait avancer votre travail.</h1>
       <div class="hero-bottom">
-        <p data-reveal style="--rd:180ms">Mercury is a design studio crafting brands, websites, and products with clarity, craft, and a bit of nerve.</p>
+        <p data-reveal style="--rd:180ms">AOS Tech Store vous équipe en informatique et bureautique avec des produits fiables, des conseils clairs et un service réactif.</p>
         <div class="scroll-hint" data-reveal style="--rd:260ms">Scroll ↓</div>
       </div>
     </div>
@@ -84,23 +88,23 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(34px,5vw,72px);lin
   <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
 
   <section class="section wrap" id="work">
-    <div class="label" data-reveal>Selected work</div>
-    <h2 data-reveal style="--rd:60ms">Work that leaves a mark.</h2>
+    <div class="label" data-reveal>Nos solutions</div>
+    <h2 data-reveal style="--rd:60ms">Des solutions qui font la différence.</h2>
     <div class="work-list" id="workList"></div>
   </section>
 
   <section class="section wrap" id="services">
     <div class="label" data-reveal>Services</div>
-    <h2 data-reveal style="--rd:60ms">What we do best.</h2>
+    <h2 data-reveal style="--rd:60ms">Ce qu’on fait le mieux.</h2>
     <div class="services-grid" id="services"></div>
   </section>
 
   <section class="section wrap" id="studio">
-    <div class="label" data-reveal>The studio</div>
+    <div class="label" data-reveal>À propos</div>
     <div class="studio-grid">
       <div>
-        <h2 data-reveal style="--rd:60ms">Small team.<br>Big taste.</h2>
-        <p data-reveal style="--rd:140ms">We’re a tight studio of designers and builders who care about the details. We partner with ambitious teams to make digital work that feels inevitable.</p>
+        <h2 data-reveal style="--rd:60ms">Une équipe proche.<br>Un service fiable.</h2>
+        <p data-reveal style="--rd:140ms">AOS Tech Store accompagne particuliers et professionnels en Algérie avec du matériel informatique, bureautique et des solutions web. Notre priorité : la qualité, la disponibilité et un conseil honnête.</p>
         <div class="team" data-reveal style="--rd:220ms" id="team"></div>
       </div>
       <div class="stats" id="stats"></div>
@@ -108,12 +112,12 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(34px,5vw,72px);lin
   </section>
 
   <section class="contact wrap" id="contact">
-    <div class="label" data-reveal>Got a project?</div>
-    <h2 data-reveal style="--rd:60ms">Let's make something.</h2>
-    <a class="big-mail" id="mailLink" href="mailto:hello@mercury.studio" data-reveal style="--rd:140ms">hello@mercury.studio</a>
+    <div class="label" data-reveal>Besoin d’un équipement ?</div>
+    <h2 data-reveal style="--rd:60ms">Parlons de votre besoin.</h2>
+    <a class="big-mail" id="mailLink" href="mailto:contact@aos-tech.store" data-reveal style="--rd:140ms">contact@aos-tech.store</a>
     <div class="socials" data-reveal style="--rd:220ms"><a href="#">Instagram</a><a href="#">X / Twitter</a><a href="#">LinkedIn</a><a href="#">Behance</a></div>
   </section>
-  <div class="wrap foot"><span>© <span id="yr"></span> Mercury Studio</span><span>Built with care.</span></div>
+  <div class="wrap foot"><span>© <span id="yr"></span> AOS Tech Store</span><span>Algeria Office Services.</span></div>
 </div>
 <div class="toast" id="toast">Copied to clipboard</div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -124,24 +128,24 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MOBILE=innerWidth<768;
 const SITE={accent:'#2b3cff',bg:'#e9ecf1'};
 const PROJECTS=[
-  {name:'Kite Finance',cat:'Brand / Web',year:'2026',grad:'linear-gradient(135deg,#c7d2ff,#8ea2ff 40%,#2b3cff)'},
-  {name:'Aurum Hotel',cat:'Identity',year:'2025',grad:'linear-gradient(135deg,#f0dcc0,#d4a86a 50%,#8a5a2b)'},
-  {name:'Mono Labs',cat:'Product',year:'2025',grad:'linear-gradient(135deg,#d7f5ef,#7edac8 45%,#1a8f7a)'},
-  {name:'Vela Studio',cat:'Web / Motion',year:'2024',grad:'linear-gradient(135deg,#ffd7ea,#ff9ec4 45%,#d94f86)'},
-  {name:'North & Co',cat:'Brand',year:'2024',grad:'linear-gradient(135deg,#e2e2e2,#bdbdbd 45%,#4a4a4a)'},
+  {name:'PC & Laptops',cat:'Matériel / Vente',year:'2026',grad:'linear-gradient(135deg,#c7d2ff,#8ea2ff 40%,#2b3cff)'},
+  {name:'Bureautique',cat:'Équipement',year:'2026',grad:'linear-gradient(135deg,#d7f5ef,#7edac8 45%,#1a8f7a)'},
+  {name:'Impression',cat:'Fournitures',year:'2026',grad:'linear-gradient(135deg,#f0dcc0,#d4a86a 50%,#8a5a2b)'},
+  {name:'Réseaux & IT',cat:'Solutions',year:'2026',grad:'linear-gradient(135deg,#ffd7ea,#ff9ec4 45%,#d94f86)'},
+  {name:'Création de sites',cat:'Service digital',year:'2026',grad:'linear-gradient(135deg,#e2e2e2,#bdbdbd 45%,#4a4a4a)'},
 ];
 const SERVICES=[
-  {t:'Brand strategy',d:'Positioning, naming, and identity systems that give your business a clear voice and a face people remember.'},
-  {t:'Web design & build',d:'Fast, beautiful websites built with care — from marketing pages to full product experiences.'},
-  {t:'Motion & 3D',d:'Art direction, motion, and 3D visuals that add depth and feeling without getting in the way.'},
-  {t:'Product design',d:'Interfaces that are simple, useful, and genuinely pleasant to use, from first wireframe to final pixel.'},
+  {t:'Vente matériel informatique',d:"PC, laptops, composants et accessoires sélectionnés pour la performance et la fiabilité."},
+  {t:'Bureautique & fournitures',d:"Tout le nécessaire pour équiper votre bureau : impression, stockage, organisation et plus."},
+  {t:'Installation & support',d:"Mise en place, configuration et accompagnement pour que votre matériel soit prêt à l'emploi."},
+  {t:'Création de sites web',d:"Des sites modernes pour présenter votre activité, vos produits et recevoir vos clients en ligne."},
 ];
-const STATS=[{n:48,l:'Projects shipped'},{n:12,l:'Industry awards'},{n:9,l:'Years of craft'}];
+const STATS=[{n:450,l:'Produits disponibles'},{n:24,l:'Wilayas livrées'},{n:5,l:"Ans d'expérience"}];
 
 /* UI build */
 document.getElementById('yr').textContent=new Date().getFullYear();
 const timeEl=document.getElementById('localTime'); function tickTime(){const d=new Date(); timeEl.textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});} tickTime(); setInterval(tickTime,15000);
-const mt=document.getElementById('marqueeTrack'); const items=['Brand','Web','Motion','3D','Product','Strategy']; mt.innerHTML=[...items,...items,...items,...items].map(x=>`<span>${x}</span><span class="dot"></span>`).join('');
+const mt=document.getElementById('marqueeTrack'); const items=['Informatique','Bureautique','Impression','Réseaux','Accessoires','Sites web']; mt.innerHTML=[...items,...items,...items,...items].map(x=>`<span>${x}</span><span class="dot"></span>`).join('');
 const wl=document.getElementById('workList'); PROJECTS.forEach((p,i)=>{const r=document.createElement('a'); r.href='#contact'; r.className='work-row'; r.dataset.reveal=''; r.style.setProperty('--rd',(i*60)+'ms'); r.dataset.grad=p.grad; r.innerHTML=`<span class="work-num">0${i+1}</span><span class="work-name">${p.name}</span><span class="work-cat">${p.cat}</span><span class="work-year">${p.year}</span>`; wl.appendChild(r);});
 const sWrap=document.getElementById('services'); SERVICES.forEach((s,i)=>{const d=document.createElement('div'); d.className='service-item'; d.dataset.reveal=''; d.style.setProperty('--rd',(i*70)+'ms'); d.innerHTML=`<button class="service-head" aria-expanded="false"><span>${s.t}</span><span class="plus">+</span></button><div class="service-body"><div class="service-body-inner">${s.d}</div></div>`; const btn=d.querySelector('button'), body=d.querySelector('.service-body'); btn.addEventListener('click',()=>{const open=d.classList.toggle('open'); btn.setAttribute('aria-expanded',open); body.style.maxHeight=open?body.scrollHeight+'px':'0px';}); sWrap.appendChild(d);});
 const team=document.getElementById('team'); ['#b8c7ff','#ffd2c2','#c9efd8','#f3d7a6','#d8ccff'].forEach((c,i)=>{const a=document.createElement('div'); a.className='avatar'; a.style.background=`radial-gradient(circle at 35% 35%, #fff, ${c})`; a.style.zIndex=10-i; team.appendChild(a);});
@@ -157,7 +161,7 @@ if(matchMedia('(pointer:fine)').matches){
   document.querySelectorAll('.work-row').forEach(row=>{row.addEventListener('mouseenter',()=>{ring.classList.add('big'); label.textContent='View'; showPrev=true; preview.style.background=row.dataset.grad; preview.classList.add('show');}); row.addEventListener('mouseleave',()=>{ring.classList.remove('big'); label.textContent=''; showPrev=false; preview.classList.remove('show');});});
 }
 function cursorLoop(){rx+=(mx-rx)*0.18; ry+=(my-ry)*0.18; pxp+=(mx-pxp)*0.08; pyp+=(my-pyp)*0.08; preview.style.left=pxp+'px'; preview.style.top=(pyp-30)+'px'; requestAnimationFrame(cursorLoop);} requestAnimationFrame(cursorLoop);
-document.getElementById('mailLink').addEventListener('click',e=>{e.preventDefault(); navigator.clipboard?.writeText('hello@mercury.studio'); const t=document.getElementById('toast'); t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1600);});
+document.getElementById('mailLink').addEventListener('click',e=>{e.preventDefault(); navigator.clipboard?.writeText('contact@aos-tech.store'); const t=document.getElementById('toast'); t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1600);});
 
 /* ===== 2. SCENE (liquid chrome blob) ===== */
 const canvas=document.getElementById('scene');
@@ -212,8 +216,8 @@ const mat=new THREE.ShaderMaterial({
       vec3 iri=palette(fres+vDisp*0.6, vec3(0.5),vec3(0.5),vec3(1.0,1.0,1.0),vec3(0.0,0.33,0.67));
       vec3 col=mix(env*0.85, iri, fres*0.35);
       col=mix(col, uAccent, fres*0.18);
-      col += spec*1.5;
-      col=col*1.05-0.03; // crushed blacks / bright whites
+      col += spec*0.8;
+      col=col*0.92+0.02; // softer chrome for text readability
       gl_FragColor=vec4(col,1.0);
     }`
 });
@@ -249,6 +253,10 @@ function frame(now){
   renderer.render(scene,camera);
 }
 requestAnimationFrame(frame);
+
+const _mb=document.querySelector('.menu-btn'),_nl=document.querySelector('.nav-links'); if(_mb&&_nl){_mb.addEventListener('click',()=>{const o=_nl.classList.toggle('open'); _mb.setAttribute('aria-expanded',o);}); _nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{_nl.classList.remove('open'); _mb.setAttribute('aria-expanded','false');}));}
 </script>
 </body>
 </html>
+
+
