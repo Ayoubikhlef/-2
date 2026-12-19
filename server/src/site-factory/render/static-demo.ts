@@ -10,6 +10,12 @@ const SLUG_TO_FILE: Record<string, string> = {
   voltrix: 'voltrix-demo.html',
   aeris: 'aeris-demo.html',
   prism: 'prism-demo.html',
+  'aos-devices-orbit': 'aos-devices-orbit-demo.html',
+  'aos-circuit-city': 'aos-circuit-city-demo.html',
+  'aos-delivery-globe': 'aos-delivery-globe-demo.html',
+  'aos-neural': 'aos-neural-demo.html',
+  'aos-paper-to-pixels': 'aos-paper-to-pixels-demo.html',
+  'aos-workshop-diorama': 'aos-workshop-diorama-demo.html',
 };
 
 function readHtml(slug: string): string {

@@ -159,7 +159,7 @@ renderer.toneMapping=THREE.ACESFilmicToneMapping;
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,100);camera.position.set(0,0,11);
 const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));
-composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.9,.6,.1));composer.addPass(new OutputPass());
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),1.15,.7,.08));composer.addPass(new OutputPass());
 
 function randn(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
 const geo=new THREE.BufferGeometry();
@@ -234,7 +234,7 @@ void main(){
   if(md < 1.6){ p.xy += normalize(toP.xy+0.001) * (1.6-md) * 0.55; }
   vec4 mv=modelViewMatrix*vec4(p,1.0);
   gl_Position=projectionMatrix*mv;
-  gl_PointSize = uSize*(0.5+aRand*0.9)*uPixelRatio/ -mv.z;
+  gl_PointSize = uSize*(0.6+aRand*1.0)*uPixelRatio/ -mv.z;
   vMix = clamp(length(p)/7.0,0.0,1.0);
   vHot = step(0.96,aRand);
   vDist = -mv.z;
@@ -249,7 +249,7 @@ void main(){
   vec3 col=mix(uAccent2,uAccent,smoothstep(0.0,1.0,vMix));
   float tw=0.7+0.3*sin(uTime*3.0 + vMix*20.0);
   if(vHot>0.5) col=mix(col,uHot,0.8*tw);
-  float alpha=a*(0.55 + 0.45*(1.0-vMix*0.4));
+  float alpha=a*(0.72 + 0.28*(1.0-vMix*0.35));
   gl_FragColor=vec4(col,alpha);
 }
 `});

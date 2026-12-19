@@ -438,6 +438,8 @@ function LayoutFallback({ accent }: { accent: string }) {
   );
 }
 
+const THREE_D_SLUGS = new Set(['ascend','nova','mercury','voltrix','aeris','prism','aos-devices-orbit','aos-circuit-city','aos-delivery-globe','aos-neural','aos-paper-to-pixels','aos-workshop-diorama']);
+
 export function TemplateCard({
   template,
   active,
@@ -470,6 +472,12 @@ export function TemplateCard({
         className="flex w-full flex-col text-start focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
       >
         <div className={`relative aspect-[5/4] w-full overflow-hidden ${CATEGORY_TINT[bucket]}`}>
+          {THREE_D_SLUGS.has(template.slug) && (
+            <span className="absolute start-2 top-2 z-10 inline-flex items-center gap-1 rounded-full bg-slate-950/85 px-2.5 py-1 text-[10px] font-extrabold tracking-wide text-white shadow-lg backdrop-blur">
+              <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ backgroundColor: template.accent }} />
+              3D
+            </span>
+          )}
           {thumbFailed ? (
             <TemplatePreview slug={template.slug} accent={template.accent} large />
           ) : (

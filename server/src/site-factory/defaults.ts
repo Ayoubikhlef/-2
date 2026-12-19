@@ -51,10 +51,82 @@ export interface FactorySettings {
 
 export const TEMPLATES: TemplateSeed[] = [
   {
+    slug: 'aos-devices-orbit',
+    category: 'business',
+    accent: '#0b5ed7',
+    sortOrder: 0,
+    name: { ar: 'AOS - مدار الأجهزة', fr: 'AOS - Orbite Devices', en: 'AOS - Devices Orbit' },
+    description: {
+      ar: 'قالب AOS Tech Store مع مشهد 3D لأجهزة تقنية تدور وتتبدل حسب الخدمة.',
+      fr: 'Template AOS Tech Store avec scène 3D d’appareils qui changent selon le service.',
+      en: 'AOS Tech Store template with 3D devices orbiting and switching by service.',
+    },
+  },
+  {
+    slug: 'aos-circuit-city',
+    category: 'business',
+    accent: '#2f9bff',
+    sortOrder: 1,
+    name: { ar: 'AOS - مدينة الدوائر', fr: 'AOS - Circuit City', en: 'AOS - Circuit City' },
+    description: {
+      ar: 'قالب AOS Tech Store بخلفية مدينة دوائر إلكترونية 3D ونبضات ضوء.',
+      fr: 'Template AOS Tech Store avec une ville de circuits 3D et impulsions lumineuses.',
+      en: 'AOS Tech Store template with a glowing 3D circuit-board city background.',
+    },
+  },
+  {
+    slug: 'aos-delivery-globe',
+    category: 'business',
+    accent: '#0b5ed7',
+    sortOrder: 2,
+    name: { ar: 'AOS - كرة التوصيل', fr: 'AOS - Globe Livraison', en: 'AOS - Delivery Globe' },
+    description: {
+      ar: 'قالب AOS Tech Store مع كرة أرضية 3D تُظهر التوصيل عبر ولايات الجزائر.',
+      fr: 'Template AOS Tech Store avec globe 3D montrant la livraison à travers l’Algérie.',
+      en: 'AOS Tech Store template with a 3D globe showing delivery across Algeria.',
+    },
+  },
+  {
+    slug: 'aos-neural',
+    category: 'business',
+    accent: '#22d3ee',
+    sortOrder: 3,
+    name: { ar: 'AOS - الشبكة الذكية', fr: 'AOS - Réseau Neural', en: 'AOS - Neural Network' },
+    description: {
+      ar: 'قالب AOS Tech Store بخلفية شبكة عصبية 3D تمثل خدمات الذكاء الاصطناعي والحلول الرقمية.',
+      fr: 'Template AOS Tech Store avec réseau neuronal 3D pour les services IA et digitaux.',
+      en: 'AOS Tech Store template with a 3D neural network for AI and digital services.',
+    },
+  },
+  {
+    slug: 'aos-paper-to-pixels',
+    category: 'business',
+    accent: '#0b5ed7',
+    sortOrder: 4,
+    name: { ar: 'AOS - من الورق إلى الرقمي', fr: 'AOS - Du Papier au Pixel', en: 'AOS - Paper to Pixels' },
+    description: {
+      ar: 'قالب AOS Tech Store يبرز الطباعة والرقمنة بتحول 3D من الورق إلى البكسل.',
+      fr: 'Template AOS Tech Store montrant l’impression et la numérisation en 3D.',
+      en: 'AOS Tech Store template showing printing and digitization with 3D paper-to-pixels.',
+    },
+  },
+  {
+    slug: 'aos-workshop-diorama',
+    category: 'business',
+    accent: '#ffb020',
+    sortOrder: 5,
+    name: { ar: 'AOS - ورشة تقنية', fr: 'AOS - Atelier Diorama', en: 'AOS - Workshop Diorama' },
+    description: {
+      ar: 'قالب AOS Tech Store بمشهد ديوراما 3D لورشة صيانة وخدمات تقنية.',
+      fr: 'Template AOS Tech Store avec un diorama 3D d’atelier de réparation tech.',
+      en: 'AOS Tech Store template with a 3D tech repair workshop diorama.',
+    },
+  },
+  {
     slug: 'nova',
     category: 'saas',
     accent: '#8b5cff',
-    sortOrder: 1,
+    sortOrder: 7,
     name: { ar: 'Nova - مساعد ذكاء اصطناعي', fr: 'Nova - Assistant IA', en: 'Nova - AI Workspace' },
     description: {
       ar: 'صفحة هبوط داكنة لمنتج ذكاء اصطناعي مع مشهد جسيمات مجرة ثلاثي الأبعاد يتفاعل مع التمرير.',
@@ -66,7 +138,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'mercury',
     category: 'portfolio',
     accent: '#2b3cff',
-    sortOrder: 2,
+    sortOrder: 8,
     name: { ar: 'Mercury - استوديو إبداعي', fr: 'Mercury - Studio Créatif', en: 'Mercury - Creative Studio' },
     description: {
       ar: 'صفحة بورتفوليو لاستوديو تصميم مع كرة كروم سائلة ثلاثية الأبعاد تتفاعل مع الماوس والتمرير.',
@@ -78,7 +150,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'voltrix',
     category: 'events',
     accent: '#00f0ff',
-    sortOrder: 3,
+    sortOrder: 9,
     name: { ar: 'Voltrix - مهرجان ومسابقة ألعاب', fr: 'Voltrix - Festival & Gaming', en: 'Voltrix - Festival & Gaming Event' },
     description: {
       ar: 'صفحة حدث/مهرجان بطابع نيون مع نفق ثلاثي الأبعاد يحلق بداخله المستخدم أثناء التمرير.',
@@ -90,7 +162,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'aeris',
     category: 'travel',
     accent: '#ffd9a0',
-    sortOrder: 4,
+    sortOrder: 10,
     name: { ar: 'Aeris - منتجع وسفر', fr: 'Aeris - Retraite & Voyage', en: 'Aeris - Retreat & Travel' },
     description: {
       ar: 'صفحة منتجع/سفر هادئة مع مشهد جبال منخفض المضلع ثلاثي الأبعاد ودورة نهار وليل مع التمرير.',
@@ -102,7 +174,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'prism',
     category: 'saas',
     accent: '#5b6bff',
-    sortOrder: 5,
+    sortOrder: 11,
     name: { ar: 'Prism - منصة مالية B2B', fr: 'Prism - Fintech B2B', en: 'Prism - Fintech Platform' },
     description: {
       ar: 'صفحة منصة مالية احترافية مع بلورات زجاجية ثلاثية الأبعاد تنكسر وتعيد التشكّل أثناء التمرير.',
@@ -115,7 +187,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'ascend',
     category: 'business',
     accent: '#2563eb',
-    sortOrder: 0,
+    sortOrder: 6,
     name: { ar: 'AOS Tech - متجر التقنية', fr: 'AOS Tech - Boutique Tech', en: 'AOS Tech - Tech Store' },
     description: {
       ar: 'صفحة هبوط عصرية لمتجر AOS Tech: عرض المنتجات والخدمات مع تصميم داكن وحركة ثلاثية الأبعاد.',
@@ -127,7 +199,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'store',
     category: 'store',
     accent: '#0b5ed7',
-    sortOrder: 6,
+    sortOrder: 12,
     name: { ar: 'متجر إلكتروني', fr: 'Boutique en ligne', en: 'Online Store' },
     description: {
       ar: 'قالب متجر كامل مع المنتجات، السلة، الطلبات، تصفية المنتجات وزر واتساب. مناسب للمتاجر والمحلات.',
@@ -139,7 +211,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'company',
     category: 'company',
     accent: '#0f766e',
-    sortOrder: 7,
+    sortOrder: 13,
     name: { ar: 'موقع شركة', fr: 'Site d’entreprise', en: 'Company Website' },
     description: {
       ar: 'موقع مؤسسي أنيق لعرض الخدمات، الأرقام، مراحل العمل وطلب عرض سعر. مناسب للشركات والمكاتب.',
@@ -151,7 +223,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'portfolio',
     category: 'portfolio',
     accent: '#7c3aed',
-    sortOrder: 8,
+    sortOrder: 14,
     name: { ar: 'معرض أعمال', fr: 'Portfolio', en: 'Portfolio' },
     description: {
       ar: 'قالب إبداعي لعرض المشاريع والمهارات والشهادات مع صفحة تواصل. مناسب للمصممين والمصورين والمطورين.',
@@ -163,7 +235,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'card',
     category: 'card',
     accent: '#db2777',
-    sortOrder: 9,
+    sortOrder: 15,
     name: { ar: 'بطاقة أعمال رقمية', fr: 'Carte de visite numérique', en: 'Digital Business Card' },
     description: {
       ar: 'بطاقة رقمية واحدة تجمع الاتصال، واتساب، البريد، الموقع وحفظ جهة الاتصال. مثالية للمهنيين.',
@@ -175,7 +247,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'restaurant',
     category: 'restaurant',
     accent: '#b45309',
-    sortOrder: 10,
+    sortOrder: 16,
     name: { ar: 'مطعم / مقهى', fr: 'Restaurant / Café', en: 'Restaurant / Café' },
     description: {
       ar: 'قائمة طعام رقمية، أوقات العمل، الموقع، حجز طاولة وطلب عبر واتساب. مناسب للمطاعم والمقاهي.',
@@ -187,7 +259,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'landing',
     category: 'landing',
     accent: '#ea580c',
-    sortOrder: 11,
+    sortOrder: 17,
     name: { ar: 'صفحة هبوط', fr: 'Page de vente', en: 'Landing Page' },
     description: {
       ar: 'صفحة تسويقية مركزة تحوّل الزوار إلى عملاء: عرض، مزايا، آراء، أسئلة شائعة ونموذج طلب.',
@@ -199,7 +271,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'medical',
     category: 'medical',
     accent: '#0ea5e9',
-    sortOrder: 12,
+    sortOrder: 18,
     name: { ar: 'عيادة / طبيب', fr: 'Cabinet médical', en: 'Medical Clinic' },
     description: {
       ar: 'موقع طبيب أو عيادة: التخصصات، أوقات العمل، حجز موعد، الموقع واتصال مباشر. ثقة واحترافية.',
@@ -211,7 +283,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'pharmacy',
     category: 'pharmacy',
     accent: '#16a34a',
-    sortOrder: 13,
+    sortOrder: 19,
     name: { ar: 'صيدلية', fr: 'Pharmacie', en: 'Pharmacy' },
     description: {
       ar: 'صيدلية مع عرض المنتجات، الخدمات، أوقات العمل، الطلب عبر واتساب والموقع على الخريطة.',
@@ -223,7 +295,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'lawyer',
     category: 'lawyer',
     accent: '#334155',
-    sortOrder: 14,
+    sortOrder: 20,
     name: { ar: 'محاماة / محاسب', fr: 'Avocat / Comptable', en: 'Lawyer / Accountant' },
     description: {
       ar: 'موقع مكتب محاماة أو محاسبة: التخصصات، الخبرة، طلب استشارة واستمارة تواصل.',
@@ -235,7 +307,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'realestate',
     category: 'realestate',
     accent: '#0f766e',
-    sortOrder: 15,
+    sortOrder: 21,
     name: { ar: 'وكالة عقارية', fr: 'Agence immobilière', en: 'Real Estate Agency' },
     description: {
       ar: 'وكالة عقارية مع عرض العقارات، البيع والإيجار، المعرض، الطلب والموقع.',
@@ -247,7 +319,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'education',
     category: 'education',
     accent: '#2563eb',
-    sortOrder: 16,
+    sortOrder: 22,
     name: { ar: 'مدرسة / مركز تكوين', fr: 'École / Formation', en: 'School / Training' },
     description: {
       ar: 'موقع مدرسة أو مركز تكوين: البرامج، الأساتذة، التسجيل، الآراء ومعلومات الاتصال.',
@@ -259,7 +331,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'fitness',
     category: 'fitness',
     accent: '#dc2626',
-    sortOrder: 17,
+    sortOrder: 23,
     name: { ar: 'قاعة رياضة', fr: 'Salle de sport', en: 'Gym / Fitness' },
     description: {
       ar: 'صفحة قاعة رياضة: البرامج والاشتراكات، المدربون، أوقات العمل والتسجيل عبر واتساب.',
@@ -271,7 +343,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'beauty',
     category: 'beauty',
     accent: '#db2777',
-    sortOrder: 18,
+    sortOrder: 24,
     name: { ar: 'صالون تجميل', fr: 'Salon de beauté', en: 'Beauty Salon' },
     description: {
       ar: 'صالون تجميل وحلاقة: الخدمات، معرض الأعمال، قائمة الأسعار وحجز موعد.',
@@ -283,7 +355,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'photography',
     category: 'photography',
     accent: '#7c3aed',
-    sortOrder: 19,
+    sortOrder: 25,
     name: { ar: 'مصور فوتوغرافي', fr: 'Photographe', en: 'Photographer' },
     description: {
       ar: 'معرض صور احترافي للمصورين: الأعمال، الباقات، آراء العملاء وطلب حجز.',
@@ -295,7 +367,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'wedding',
     category: 'wedding',
     accent: '#c026d3',
-    sortOrder: 20,
+    sortOrder: 26,
     name: { ar: 'تنظيم أعراس ومناسبات', fr: 'Mariage / Événementiel', en: 'Wedding Planner' },
     description: {
       ar: 'موقع تنظيم أعراس: الخدمات، معرض الصور، الباقات ونموذج طلب عرض السعر.',
@@ -307,7 +379,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'travel',
     category: 'travel',
     accent: '#0891b2',
-    sortOrder: 21,
+    sortOrder: 27,
     name: { ar: 'وكالة سياحة وسفر', fr: 'Agence de voyage', en: 'Travel Agency' },
     description: {
       ar: 'وكالة أسفار: العروض والرحلات، الفنادق، البرامج وحجز عبر واتساب.',
@@ -319,7 +391,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'construction',
     category: 'construction',
     accent: '#b45309',
-    sortOrder: 22,
+    sortOrder: 28,
     name: { ar: 'مقاولات وبناء', fr: 'Construction / BTP', en: 'Construction' },
     description: {
       ar: 'شركة بناء ومقاولات: الخدمات، المشاريع المنجزة، الضمانات وطلب عرض سعر.',
@@ -331,7 +403,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'showroom',
     category: 'showroom',
     accent: '#0f172a',
-    sortOrder: 31,
+    sortOrder: 37,
     name: { ar: 'صالة عرض سيارات', fr: 'Showroom Automobile', en: 'Car Showroom' },
     description: {
       ar: 'صالة عرض سيارات فاخرة مع تشكيلة من السيارات الجديدة والمستعملة، خيارات التقسيط، وطلب عرض سعر عبر واتساب.',
@@ -343,7 +415,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'clinic',
     category: 'clinic',
     accent: '#059669',
-    sortOrder: 32,
+    sortOrder: 38,
     name: { ar: 'مركز طبي متخصص / عيادات أسنان', fr: 'Centre Médical / Cabinet Dentaire', en: 'Medical Center / Dental Clinic' },
     description: {
       ar: 'مركز طبي متخصص مع عيادات أسنان، تحليلات طبية، باقات كشف دورية، وحجز موعد عبر واتساب.',
@@ -355,7 +427,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'digital',
     category: 'digital',
     accent: '#6d28d9',
-    sortOrder: 33,
+    sortOrder: 39,
     name: { ar: 'منتجات رقمية', fr: 'Produits numériques', en: 'Digital Products' },
     description: {
       ar: 'متجر منتجات رقمية احترافي: قوالب، كتب إلكترونية، دورات وأدوات مع تحميل فوري، ترخيص واضح وتجربة شراء سهلة.',
@@ -367,7 +439,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'gym',
     category: 'gym',
     accent: '#a16207',
-    sortOrder: 34,
+    sortOrder: 40,
     name: { ar: 'صالة رياضية فاخرة', fr: 'Salle de sport de luxe', en: 'Luxury Gym' },
     description: {
       ar: 'نادٍ رياضي فاخر: البرامج، جدول الحصص، العضويات، المدربون، المرافق ونموذج اشتراك.',
@@ -379,7 +451,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'boutique',
     category: 'boutique',
     accent: '#a87b3f',
-    sortOrder: 35,
+    sortOrder: 41,
     name: { ar: 'بوتيك أزياء ومجوهرات فاخرة', fr: 'Boutique mode & joaillerie', en: 'Luxury Fashion & Jewelry Boutique' },
     description: {
       ar: 'بوتيك فاخر للأزياء والمجوهرات: مجموعات، قطع محدودة، لوك بوك، نموذج حجز موعد تسوق خاص وطلب عبر واتساب.',
@@ -391,7 +463,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'saas',
     category: 'saas',
     accent: '#2563eb',
-    sortOrder: 36,
+    sortOrder: 42,
     name: { ar: 'شركة SaaS / منصة سحابية', fr: 'SaaS / Plateforme cloud', en: 'SaaS / Cloud Platform' },
     description: {
       ar: 'موقع منصة SaaS: مزايا المنتج، لوحة التحكم، خطط الأسعار، خطوات البدء، نموذج تجربة مجانية وأسئلة شائعة.',
@@ -403,7 +475,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'bistro',
     category: 'bistro',
     accent: '#9f1239',
-    sortOrder: 37,
+    sortOrder: 43,
     name: { ar: 'مطعم / كافيه فاخر', fr: 'Restaurant / Café gastronomique', en: 'Luxury Restaurant / Café' },
     description: {
       ar: 'مطعم فاخر: قصة المطعم، قائمة موسمية بفلاتر، فريق المطبخ، معرض صور، آراء الزوار ونموذج حجز طاولة.',
@@ -415,7 +487,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'agency',
     category: 'agency',
     accent: '#f43f5e',
-    sortOrder: 38,
+    sortOrder: 44,
     name: { ar: 'وكالة تسويق رقمي', fr: 'Agence marketing digital', en: 'Digital Marketing Agency' },
     description: {
       ar: 'موقع وكالة تسويق: الخدمات، دراسات حالة بأرقام، منهجية العمل، الفريق، آراء العملاء ونموذج طلب عرض سعر.',
@@ -427,7 +499,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'cleaning',
     category: 'cleaning',
     accent: '#0ea5e9',
-    sortOrder: 39,
+    sortOrder: 45,
     name: { ar: 'شركة تنظيف وصيانة منازل', fr: 'Nettoyage & entretien à domicile', en: 'Home Cleaning & Maintenance' },
     description: {
       ar: 'موقع شركة تنظيف: الخدمات، الباقات، خطوات الحجز، الضمانات، آراء العملاء ونموذج حجز موعد.',
@@ -439,7 +511,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'car-showroom-dz',
     category: 'showroom',
     accent: '#c81622',
-    sortOrder: 40,
+    sortOrder: 46,
     name: { ar: 'معرض سيارات صينية — الجزائر', fr: 'Showroom Auto Chinois — Algérie', en: 'Chinese Car Showroom — Algeria' },
     description: {
       ar: 'معرض سيارات صينية في الجزائر: بيكانتو، جيتور، شيري، شانجان وجيلي بأسعار السوق الجزائرية، تقسيط ميسّر، ضمان المصنع وطلب عرض سعر عبر واتساب.',
@@ -451,7 +523,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'agriculture',
     category: 'agriculture',
     accent: '#4d7c0f',
-    sortOrder: 23,
+    sortOrder: 29,
     name: { ar: 'فلاحة ومنتجات طبيعية', fr: 'Agriculture / Produits', en: 'Agriculture / Farm' },
     description: {
       ar: 'مزرعة أو منتجات فلاحية: المنتجات، الأسعار، الطلب المباشر وقصة المشروع.',
@@ -463,7 +535,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'hotel',
     category: 'hotel',
     accent: '#92400e',
-    sortOrder: 30,
+    sortOrder: 36,
     name: { ar: 'فندق / منتجع سياحي', fr: 'Hôtel / Resort', en: 'Hotel / Resort' },
     description: {
       ar: 'فندق ومنتجع سياحي مع غرف وأجنحة، خدمات الضيافة، الحجز عبر واتساب ومعرض صور فاخرة.',
@@ -475,7 +547,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'electronics',
     category: 'electronics',
     accent: '#1d4ed8',
-    sortOrder: 24,
+    sortOrder: 30,
     name: { ar: 'متجر إلكترونيات', fr: 'Magasin électronique', en: 'Electronics Store' },
     description: {
       ar: 'متجر إلكترونيات وهواتف: المنتجات، الفئات، السلة، الطلب والضمان.',
@@ -487,7 +559,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'fashion',
     category: 'fashion',
     accent: '#be123c',
-    sortOrder: 25,
+    sortOrder: 31,
     name: { ar: 'أزياء وملابس', fr: 'Mode / Vêtements', en: 'Fashion / Clothing' },
     description: {
       ar: 'متجر أزياء وملابس: تشكيلة المنتجات، المقاسات، السلة والطلب عبر واتساب.',
@@ -499,7 +571,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'bakery',
     category: 'bakery',
     accent: '#d97706',
-    sortOrder: 26,
+    sortOrder: 32,
     name: { ar: 'مخبزة وحلويات', fr: 'Boulangerie / Pâtisserie', en: 'Bakery / Pastry' },
     description: {
       ar: 'مخبزة أو محل حلويات: القائمة، الطلبات الخاصة، أوقات العمل وطلب عبر واتساب.',
@@ -511,7 +583,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'carrental',
     category: 'carrental',
     accent: '#475569',
-    sortOrder: 27,
+    sortOrder: 33,
     name: { ar: 'كراء سيارات', fr: 'Location de voitures', en: 'Car Rental' },
     description: {
       ar: 'وكالة كراء سيارات: الأسطول، الأسعار اليومية، الشروط وحجز مباشر.',
@@ -523,7 +595,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'nonprofit',
     category: 'nonprofit',
     accent: '#059669',
-    sortOrder: 28,
+    sortOrder: 34,
     name: { ar: 'جمعية خيرية', fr: 'Association', en: 'Non-profit' },
     description: {
       ar: 'موقع جمعية: المهمة، المشاريع، التطوع، التبرع ومعلومات التواصل.',
@@ -535,7 +607,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'events',
     category: 'events',
     accent: '#9333ea',
-    sortOrder: 29,
+    sortOrder: 35,
     name: { ar: 'تنظيم فعاليات', fr: 'Organisation d’événements', en: 'Event Planning' },
     description: {
       ar: 'شركة تنظيم فعاليات: الخدمات، الأعمال السابقة، الباقات وطلب عرض سعر.',
@@ -548,7 +620,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'dark-gallery',
     category: 'visual',
     accent: '#1e293b',
-    sortOrder: 45,
+    sortOrder: 51,
     name: { ar: 'معرض أعمال داكن فاخر', fr: 'Dark Gallery Luxe', en: 'Dark Gallery' },
     description: {
       ar: 'قالب بصري قوي مع خلفية داكنة وتأثيرات ضوئية، مثالي لعرض الأعمال الفنية والصور الفوتوغرافية الفاخرة.',
@@ -560,7 +632,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'gradient-corporate',
     category: 'visual',
     accent: '#6366f1',
-    sortOrder: 46,
+    sortOrder: 52,
     name: { ar: 'شركة بتدرجات ملونة', fr: 'Gradient Corporate', en: 'Gradient Corporate' },
     description: {
       ar: 'تصميم مؤسسي مع تدرجات لونية عصرية وتأثيرات زجاجية، مناسب للشركات التقنية والابتكارية.',
@@ -572,7 +644,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'minimalist-portfolio',
     category: 'visual',
     accent: '#000000',
-    sortOrder: 47,
+    sortOrder: 53,
     name: { ar: 'معرض أعمال بخلفية بيضاء', fr: 'Minimal Portfolio', en: 'Minimalist Portfolio' },
     description: {
       ar: 'تصميم مينيماليست أنيق مع تباين عالي وعناصر نظيفة، مثالي للمصممين والمطورين والفنانين.',
@@ -584,7 +656,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'bold-branding',
     category: 'visual',
     accent: '#ef4444',
-    sortOrder: 48,
+    sortOrder: 54,
     name: { ar: 'علامة تجارية جريئة', fr: 'Bold Branding', en: 'Bold Branding' },
     description: {
       ar: 'قالب قوي بصري مع ألوان مشبعة وخطوط عريضة وتأثيرات حركية، مناسب للعلامات التجارية الشابة.',
@@ -596,7 +668,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'neumorphic',
     category: 'visual',
     accent: '#64748b',
-    sortOrder: 49,
+    sortOrder: 55,
     name: { ar: 'تصميم نيومورفيز', fr: 'Neumorphism', en: 'Neumorphic Design' },
     description: {
       ar: 'قالب حديث مع تأثيرات ظل ناعمة وتصميم ثلاثي الأبعاد مبهر، مناسب للتطبيقات والأدوات الرقمية.',
@@ -608,7 +680,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'vibrant-commerce',
     category: 'visual',
     accent: '#f97316',
-    sortOrder: 50,
+    sortOrder: 56,
     name: { ar: 'متجر بألوان حيوية', fr: 'Vibrant Commerce', en: 'Vibrant Commerce' },
     description: {
       ar: 'قالب متجر بتصميم ملون ومميز مع تأثيرات بصرية قوية، مثالي للتسويق والحملات التسويقية.',
@@ -620,7 +692,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'elegant-portfolio',
     category: 'visual',
     accent: '#8b5cf6',
-    sortOrder: 51,
+    sortOrder: 57,
     name: { ar: 'معرض أعمال أنيق', fr: 'Elegant Portfolio', en: 'Elegant Portfolio' },
     description: {
       ar: 'تصميم أنيق وفخم مع خطوط رقيقة ومعرض صور منسق، مناسب للمصممين والمصورين والعملاء الفخمين.',
@@ -632,7 +704,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'tech-dashboard',
     category: 'visual',
     accent: '#06b6d4',
-    sortOrder: 52,
+    sortOrder: 58,
     name: { ar: 'لوحة تحكم تقنية', fr: 'Tech Dashboard', en: 'Tech Dashboard' },
     description: {
       ar: 'واجهة لوحة تحكم عصرية مع رسومات بيانية وأرقام، مثالي لمنصات SaaS والتطبيقات التقنية.',
@@ -644,7 +716,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'storyteller',
     category: 'visual',
     accent: '#10b981',
-    sortOrder: 53,
+    sortOrder: 59,
     name: { ar: 'رواية القصة', fr: 'Storytelling', en: 'Storyteller' },
     description: {
       ar: 'قالب سردي مع أقسام متدفقة وقصصية، مناسب للمدونين وصناع المحتوى والحملات.',
@@ -656,7 +728,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'premium-lifestyle',
     category: 'visual',
     accent: '#78716c',
-    sortOrder: 54,
+    sortOrder: 60,
     name: { ar: 'نمط حياة فاخر', fr: 'Premium Lifestyle', en: 'Premium Lifestyle' },
     description: {
       ar: 'تصميم حياة فاخر مع تباين ناعم وتأثيرات ذهبية، مناسب لعلامات الأزياء وأسلوب الحياة الفاخر.',
@@ -668,7 +740,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'bold-portfolio',
     category: 'visual',
     accent: '#ec4899',
-    sortOrder: 55,
+    sortOrder: 61,
     name: { ar: 'معرض أعمال جريء', fr: 'Bold Portfolio', en: 'Bold Portfolio' },
     description: {
       ar: 'قالب قوي وجريء مع ألوان مشبعة وعناصر كبيرة، مثالي للشخصيات المبتكرة والمبدعين.',
@@ -681,7 +753,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'automotive-service',
     category: 'automotive',
     accent: '#dc2626',
-    sortOrder: 56,
+    sortOrder: 62,
     name: { ar: 'خدمة صيانة سيارات', fr: 'Auto Service', en: 'Automotive Service' },
     description: {
       ar: 'ورشة صيانة وخدمات سيارات: الخدمات، الماركات، التقسيط، آراء العملاء وحجز موعد.',
@@ -693,7 +765,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'auto-tuning',
     category: 'automotive',
     accent: '#475569',
-    sortOrder: 57,
+    sortOrder: 63,
     name: { ar: 'تعديل وقطع غيار سيارات', fr: 'Car Tuning & Parts', en: 'Auto Tuning & Parts' },
     description: {
       ar: 'محل بيع قطع غيار وتعديل أجزاء سيارات مع عرض القطع، الفئات وطلب عبر واتساب.',
@@ -705,7 +777,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'insurance-company',
     category: 'automotive',
     accent: '#0ea5e9',
-    sortOrder: 58,
+    sortOrder: 64,
     name: { ar: 'شركة تأمين سيارات', fr: 'Assurance Auto', en: 'Car Insurance' },
     description: {
       ar: 'شركة تأمين للسيارات: التغطية، الأسعار، العروض والطلب المباشر.',
@@ -717,7 +789,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'private-clinic',
     category: 'medical',
     accent: '#10b981',
-    sortOrder: 59,
+    sortOrder: 65,
     name: { ar: 'عيادة خاصة', fr: 'Cabinet Privé', en: 'Private Clinic' },
     description: {
       ar: 'عيادة خاصة مع الأطباء، التخصصات، الباقات الطبية وحجز موعد.',
@@ -729,7 +801,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'dental-center',
     category: 'medical',
     accent: '#38bdf8',
-    sortOrder: 60,
+    sortOrder: 66,
     name: { ar: 'مركز طب أسنان', fr: 'Centre Dentaire', en: 'Dental Center' },
     description: {
       ar: 'مركز طب أسنان متكامل: العلاجات، التجميل، التقسيط والخطط الدورية.',
@@ -741,7 +813,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'mental-health',
     category: 'medical',
     accent: '#818cf8',
-    sortOrder: 61,
+    sortOrder: 67,
     name: { ar: 'عيادة نفسية وعقلية', fr: 'Cabinet de Santé Mentale', en: 'Mental Health Clinic' },
     description: {
       ar: 'عيادة متخصصة في الصحة النفسية والتوجيه المهني، جلسات العلاج والاستشارات.',
@@ -753,7 +825,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'hospital',
     category: 'medical',
     accent: '#14b8a6',
-    sortOrder: 62,
+    sortOrder: 68,
     name: { ar: 'مستشفى خاص', fr: 'Hôpital Privé', en: 'Private Hospital' },
     description: {
       ar: 'مستشفى خاص كامل الخدمات: الأقسام، التخصصات، الحجوزات والسجل الطبي.',
@@ -765,7 +837,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'bakery-patisserie',
     category: 'bakery',
     accent: '#f97316',
-    sortOrder: 63,
+    sortOrder: 69,
     name: { ar: 'مخبز وحلويات تقليدية', fr: 'Boulangerie & Pâtisserie Traditionnelle', en: 'Traditional Bakery & Pastry' },
     description: {
       ar: 'مخبز وحلويات تقليدية: الفطائر، الكيك، الحلوى الشرقية وأوقات العمل.',
@@ -777,7 +849,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'pizzeria',
     category: 'food',
     accent: '#ef4444',
-    sortOrder: 64,
+    sortOrder: 70,
     name: { ar: 'مطعم بيتزا إيطالي', fr: 'Pizzeria Italienne', en: 'Italian Pizzeria' },
     description: {
       ar: 'مطعم بيتزا إيطالي أصيل: البيتزا، المعكرونة، المشروبات والطلبات عبر واتساب.',
@@ -789,7 +861,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'coffee-cafe',
     category: 'food',
     accent: '#84cc16',
-    sortOrder: 65,
+    sortOrder: 71,
     name: { ar: 'مقهى وجبات سريعة', fr: 'Café Rapide', en: 'Fast Food Café' },
     description: {
       ar: 'مقهى وجبات سريعة: الشاورما، البرجر، الحلويات والطلبات السريعة.',
@@ -801,7 +873,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'restaurant-mediterranean',
     category: 'food',
     accent: '#f59e0b',
-    sortOrder: 66,
+    sortOrder: 72,
     name: { ar: 'مطعم البحر الأبيض المتوسط', fr: 'Restaurant Méditerranéen', en: 'Mediterranean Restaurant' },
     description: {
       ar: 'مطعم متخصص في الأطباق المتوسطية، اللحوم، الأسماك وحجز طاولة.',
@@ -813,7 +885,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'delivery-service',
     category: 'food',
     accent: '#f97316',
-    sortOrder: 67,
+    sortOrder: 73,
     name: { ar: 'توصيل طلبات غذائية', fr: 'Livraison de Repas', en: 'Food Delivery Service' },
     description: {
       ar: 'خدمة توصيل طعام للمنزل والمكاتب، الطلب عبر التطبيق أو واتساب.',
@@ -825,7 +897,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'personal-trainer',
     category: 'fitness',
     accent: '#22c55e',
-    sortOrder: 68,
+    sortOrder: 74,
     name: { ar: 'مدرب شخصي', fr: 'Coach Personnel', en: 'Personal Trainer' },
     description: {
       ar: 'مدرب رياضي شخصي: خطط التدريب، التغذية، متابعة النتائج وحجز جلسات.',
@@ -837,7 +909,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'dance-studio',
     category: 'fitness',
     accent: '#ec4899',
-    sortOrder: 69,
+    sortOrder: 75,
     name: { ar: 'نادٍ رقص وجيم', fr: 'Studio Danse & Gym', en: 'Dance Studio & Gym' },
     description: {
       ar: 'مدرسة رقص مع جلسات الرقص، اللياقة البدنية والفعاليات.',
@@ -849,7 +921,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'yoga-studio',
     category: 'fitness',
     accent: '#a3e635',
-    sortOrder: 70,
+    sortOrder: 76,
     name: { ar: 'استوديو يوغا وسلامة ذهن', fr: 'Studio Yoga & Bien-être', en: 'Yoga Studio' },
     description: {
       ar: 'استوديو يوغا وتأمل مع جلسات اليوغا، التأمل والاسترخاء.',
@@ -861,7 +933,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'lawyer-corporate',
     category: 'lawyer',
     accent: '#475569',
-    sortOrder: 71,
+    sortOrder: 77,
     name: { ar: 'محاماة تجارية وقانون فرنسي', fr: 'Cabinet Juridique & Commercial', en: 'Corporate Law Firm' },
     description: {
       ar: 'مكتب محاماة متخصص في القضايا التجارية والقانون الفرنسي، العقود والتمثيل القانوني.',
@@ -873,7 +945,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'accounting-office',
     category: 'lawyer',
     accent: '#64748b',
-    sortOrder: 72,
+    sortOrder: 78,
     name: { ar: 'مكتب محاسبة ومال', fr: 'Cabinet Comptable & Finance', en: 'Accounting & Finance Firm' },
     description: {
       ar: 'مكتب محاسبي للمقاولات الصغيرة والمتوسطة، الإيداع السنوي والقوائم المالية.',
@@ -885,7 +957,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'financial-advisor',
     category: 'lawyer',
     accent: '#1e293b',
-    sortOrder: 73,
+    sortOrder: 79,
     name: { ar: 'مستشار مالي واستثماري', fr: 'Conseiller Financier', en: 'Financial Advisor' },
     description: {
       ar: 'استشارات مالية، التوفير، المعاشات، التأمين والاستثمارات.',
@@ -897,7 +969,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'translation-company',
     category: 'service',
     accent: '#3b82f6',
-    sortOrder: 74,
+    sortOrder: 80,
     name: { ar: 'مكتب ترجمة وتفسير', fr: 'Bureau de Traduction & Interprétation', en: 'Translation & Interpretation Agency' },
     description: {
       ar: 'شركة ترجمة معتمدة من CNDP: الفرنسية، الإنجليزية، العربية والترجمة الفورية.',
@@ -909,7 +981,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'cleaning-service',
     category: 'service',
     accent: '#22d368',
-    sortOrder: 75,
+    sortOrder: 81,
     name: { ar: 'خدمة تنظيف منازل وشركات', fr: 'Service de Nettoyage Domicile & Entreprises', en: 'Home & Office Cleaning Service' },
     description: {
       ar: 'شركة تنظيف معتمدة، منتجات تنظيف، نظافة شاملة للأفراد والمكاتب.',
@@ -921,7 +993,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'plumbing-service',
     category: 'service',
     accent: '#f59e0b',
-    sortOrder: 76,
+    sortOrder: 82,
     name: { ar: 'خدمات سباكة وتصريف مياه', fr: 'Plomberie & Drainage Services', en: 'Plumbing & Drainage Services' },
     description: {
       ar: 'شركة صيانة للمواسير، الانسدادات، سخانات المياه والتدفئة.',
@@ -933,7 +1005,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'electrician-service',
     category: 'service',
     accent: '#eab308',
-    sortOrder: 77,
+    sortOrder: 83,
     name: { ar: 'شركة كهرباء وصيانة', fr: 'Électricien & Maintenance Services', en: 'Electrical & Maintenance Services' },
     description: {
       ar: 'شركة كهرباء معتمدة، تركيبات كهربائية، صيانة الشبكات والأجهزة.',
@@ -945,7 +1017,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'pest-control',
     category: 'service',
     accent: '#a855f7',
-    sortOrder: 78,
+    sortOrder: 84,
     name: { ar: 'مكافحة الحشرات والقوارض', fr: 'Désinsectisation & Dératisation', en: 'Pest Control Service' },
     description: {
       ar: 'شركة مكافحة حشرات وقوارض معتمدة، خدمات شاملة للمنازل والمكاتب.',
@@ -957,7 +1029,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'moving-service',
     category: 'service',
     accent: '#f97316',
-    sortOrder: 79,
+    sortOrder: 85,
     name: { ar: 'خدمة نقل وتخزين', fr: 'Service Déménagement & Stockage', en: 'Moving & Storage Service' },
     description: {
       ar: 'شركة نقل محلات ومنازل مع خدمة التخزين المؤقت وإعادة التجهيز.',
@@ -969,7 +1041,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'landscaping',
     category: 'service',
     accent: '#16a34a',
-    sortOrder: 80,
+    sortOrder: 86,
     name: { ar: 'خدمات تنسيق حدائق', fr: 'Services de Paysagisme', en: 'Landscaping Services' },
     description: {
       ar: 'شركة تنسيق حدائق، زراعة الأشجار، الصيانة الدورية للأراضي الخضراء.',
@@ -981,7 +1053,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'web-development',
     category: 'digital',
     accent: '#6366f1',
-    sortOrder: 81,
+    sortOrder: 87,
     name: { ar: 'تطوير الويب والتطبيقات', fr: 'Développement Web & Apps', en: 'Web Development Agency' },
     description: {
       ar: 'وكالة تطوير مواقع وتطبيقات، تصميم UI/UX، واجهات برمجية وقواعد بيانات.',
@@ -993,7 +1065,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'digital-marketing',
     category: 'agency',
     accent: '#8b5cf6',
-    sortOrder: 82,
+    sortOrder: 88,
     name: { ar: 'تسويق رقمي ووسائل تواصل اجتماعي', fr: 'Marketing Digital & Réseaux Sociaux', en: 'Digital Marketing & Social Media Agency' },
     description: {
       ar: 'وكالة تسويق رقمي، إدارة صفحات التواصل الاجتماعي، الإعلانات الممولة وتحليل البيانات.',
@@ -1005,7 +1077,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'seo-services',
     category: 'agency',
     accent: '#10b981',
-    sortOrder: 83,
+    sortOrder: 89,
     name: { ar: 'تحسين محركات البحث SEO', fr: 'Optimisation SEO', en: 'SEO Services' },
     description: {
       ar: 'خدمات تحسين ظهور المواقع في نتائج البحث، الكلمات المفتاحية والمحتوى.',
@@ -1017,7 +1089,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'graphic-design',
     category: 'visual',
     accent: '#ec4899',
-    sortOrder: 84,
+    sortOrder: 90,
     name: { ar: 'تصميم جرافيكي وهوية بصرية', fr: 'Design Graphique & Identité Visuelle', en: 'Graphic Design Studio' },
     description: {
       ar: 'استوديو تصميم هوية بصرية، شعارات، خطوط، بروشورات وتصاميم إبداعية.',
@@ -1029,7 +1101,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'photography-studio',
     category: 'photography',
     accent: '#f43f5e',
-    sortOrder: 85,
+    sortOrder: 91,
     name: { ar: 'استوديو تصوير احترافي', fr: 'Studio de Photographie Pro', en: 'Professional Photography Studio' },
     description: {
       ar: 'استوديو تصوير احترافي: بورتريه، زفاف، منتجات وفعاليات مع مختبر صور.',
@@ -1041,7 +1113,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'video-production',
     category: 'visual',
     accent: '#ef4444',
-    sortOrder: 86,
+    sortOrder: 92,
     name: { ar: 'إنتاج فيديو ومونتاج', fr: 'Production Vidéo & Montage', en: 'Video Production & Editing' },
     description: {
       ar: 'إنتاج مؤثرات بصرية، أفلام ترويجية، مقاطع إعلانية وتعديل الفيديو.',
@@ -1053,7 +1125,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'content-writer',
     category: 'digital',
     accent: '#14b8a6',
-    sortOrder: 87,
+    sortOrder: 93,
     name: { ar: 'كتابة محتوى إبداعي وإعلامي', fr: 'Écriture de Contenu Créatif & Média', en: 'Creative Content Writing' },
     description: {
       ar: 'خدمات كتابة المقالات، المحتوى الإخباري، المحتوى التسويقي وروابط التواصل.',
@@ -1065,7 +1137,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'ecommerce-dz',
     category: 'store',
     accent: '#8b5cf6',
-    sortOrder: 88,
+    sortOrder: 94,
     name: { ar: 'متجر إلكتروني للجزائر', fr: 'Boutique Électronique Algérie', en: 'E-commerce Algeria' },
     description: {
       ar: 'متجر إلكتروني مصمم خصيصاً للجزائر: الدفع المحلي، التوصيل الوطني والدعم الكامل.',
@@ -1077,7 +1149,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'fashion-boutique',
     category: 'boutique',
     accent: '#be123c',
-    sortOrder: 89,
+    sortOrder: 95,
     name: { ar: 'بوتيك أزياء عصري', fr: 'Boutique Mode Moderne', en: 'Modern Fashion Boutique' },
     description: {
       ar: 'بوتيك أزياء بتصميم عصري، مجموعات موسمية، عروض خاصة وطلب عبر واتساب.',
@@ -1089,7 +1161,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'jewelry-showroom',
     category: 'boutique',
     accent: '#d97706',
-    sortOrder: 90,
+    sortOrder: 96,
     name: { ar: 'معرض مجوهرات فاخر', fr: 'Showroom de Bijoux de Luxe', en: 'Luxury Jewelry Showroom' },
     description: {
       ar: 'معرض مجوهرات فاخرة مع عرض القطع، السلاسل، العقود وطلب عبر واتساب.',
@@ -1101,7 +1173,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'handcrafts',
     category: 'boutique',
     accent: '#9f1239',
-    sortOrder: 91,
+    sortOrder: 97,
     name: { ar: 'حرف يدوية تقليدية', fr: 'Artisanat Traditionnel', en: 'Traditional Handcrafts' },
     description: {
       ar: 'متجر منتجات حرفية محلية: سجاد، فخاريات، خشب وزخارف.',
@@ -1113,7 +1185,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'digital-products',
     category: 'digital',
     accent: '#6366f1',
-    sortOrder: 92,
+    sortOrder: 98,
     name: { ar: 'منتجات رقمية قابلة للتحميل', fr: 'Produits Numériques Téléchargeables', en: 'Downloadable Digital Products' },
     description: {
       ar: 'متجر منتجات رقمية: قوالب، إكسل، كتب إلكترونية، برامج وأدوات.',
@@ -1125,7 +1197,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'online-courses',
     category: 'education',
     accent: '#0ea5e9',
-    sortOrder: 93,
+    sortOrder: 99,
     name: { ar: 'دورات تعليمية أونلاين', fr: 'Cours en Ligne', en: 'Online Courses Platform' },
     description: {
       ar: 'منصة دورات إلكترونية مع دروس فيديو واختبارات وشهادات.',
@@ -1137,7 +1209,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'language-school',
     category: 'education',
     accent: '#14b8a6',
-    sortOrder: 94,
+    sortOrder: 100,
     name: { ar: 'مدرسة لغات أجنبية', fr: 'École de Langues Étrangères', en: 'Foreign Language School' },
     description: {
       ar: 'مدرسة تعليم اللغات الفرنسية والإنجليزية، الدروس الجماعية والخاصة.',
@@ -1149,7 +1221,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'tutoring-service',
     category: 'education',
     accent: '#2563eb',
-    sortOrder: 95,
+    sortOrder: 101,
     name: { ar: 'خدمة دروس خصوصية وتعليم منزلي', fr: 'Cours Particuliers & Enseignement à Domicile', en: 'Private Tutoring Service' },
     description: {
       ar: 'دروس خصوصية لجميع المستويات، التعليم المنزلي، الدعم الأكاديمي.',
@@ -1161,7 +1233,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'travel-tourism',
     category: 'travel',
     accent: '#0891b2',
-    sortOrder: 96,
+    sortOrder: 102,
     name: { ar: 'وكالة سياحة وجولات', fr: 'Agence de Tourisme & Voyages', en: 'Tourism & Tour Agency' },
     description: {
       ar: 'وكالة سفر لبرامج محلية ودولية، حزم عطلات، طيران وفنادق.',
@@ -1173,7 +1245,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'hotel-resort',
     category: 'hotel',
     accent: '#78350f',
-    sortOrder: 97,
+    sortOrder: 103,
     name: { ar: 'فندق ومنتجع سياحي', fr: 'Hôtel & Resort Touristique', en: 'Hotel & Tourist Resort' },
     description: {
       ar: 'فندق متكامل الخدمات: غرف، مطاعم، مسابح، أنشطة واستقبال ضيوف.',
@@ -1185,7 +1257,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'airbnb-property',
     category: 'hotel',
     accent: '#ea580c',
-    sortOrder: 98,
+    sortOrder: 104,
     name: { ar: 'إيجار شقق ومنازل', fr: 'Location d’Appartements & Maisons', en: 'Apartment & House Rental' },
     description: {
       ar: 'إيجار شقق وفلل للسياح والعائلات، حجز عبر موقع أو واتساب.',
@@ -1197,7 +1269,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'car-wash',
     category: 'automotive',
     accent: '#0ea5e9',
-    sortOrder: 99,
+    sortOrder: 105,
     name: { ar: 'غسيل وتلميع سيارات', fr: 'Lavage & Detailing Automobile', en: 'Car Wash & Detailing Service' },
     description: {
       ar: 'خدمة غسيل السيارات الداخلية والخارجية، التلميع والعناية الكاملة.',
@@ -1209,7 +1281,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'tire-service',
     category: 'automotive',
     accent: '#dc2626',
-    sortOrder: 100,
+    sortOrder: 106,
     name: { ar: 'بيع وتركيب إطارات', fr: 'Vente et Montage de Pneus', en: 'Tire Sales & Mounting Service' },
     description: {
       ar: 'متجر إطارات مع بيع وتركيب جميع أنواع الإطارات، ضغط الهواء.',
@@ -1227,7 +1299,7 @@ export const PACKAGES: PackageSeed[] = [
     deliveryDays: 3,
     revisions: 2,
     isPopular: false,
-    sortOrder: 6,
+    sortOrder: 12,
     name: { ar: 'الباقة الأساسية', fr: 'Essentiel', en: 'Essential' },
     description: {
       ar: 'موقع احترافي من 3 صفحات، مناسب للبداية وحضورك الأول على الإنترنت.',
@@ -1251,7 +1323,7 @@ export const PACKAGES: PackageSeed[] = [
     deliveryDays: 5,
     revisions: 4,
     isPopular: true,
-    sortOrder: 7,
+    sortOrder: 13,
     name: { ar: 'باقة الأعمال', fr: 'Business', en: 'Business' },
     description: {
       ar: 'الأكثر طلباً: موقع كامل يعرض خدماتك ويستقبل طلبات العملاء مع تحسين محركات البحث.',
@@ -1275,7 +1347,7 @@ export const PACKAGES: PackageSeed[] = [
     deliveryDays: 7,
     revisions: 7,
     isPopular: false,
-    sortOrder: 8,
+    sortOrder: 14,
     name: { ar: 'الباقة الاحترافية', fr: 'Pro', en: 'Pro' },
     description: {
       ar: 'للمتاجر والمشاريع الجادة: سلة وطلبات، إدارة منتجات، ربط نطاقك الخاص ودعم موسّع.',
