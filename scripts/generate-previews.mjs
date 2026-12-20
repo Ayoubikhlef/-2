@@ -227,9 +227,10 @@ async function captureFullPage(page, outPath) {
 }
 
 async function capturePoster(videoPath, outPath) {
-  // Extract the first frame without -ss (faststart mp4s can decode frame 0
-  // as blank when -ss 0 is used).
-  run('ffmpeg', ['-y', '-i', videoPath, '-frames:v', '1', '-vf', 'scale=960:-1', '-quality', '82', outPath], 'ffmpeg poster');
+  // Grab a frame after the intro settle/pause (recording starts before settle;
+  // frame 0 can be black for 3D/canvas templates). 2s is safely inside the top
+  // pause but after initial render.
+  run('ffmpeg', ['-y', '-ss', '2', '-i', videoPath, '-frames:v', '1', '-vf', 'scale=960:-1', '-quality', '82', outPath], 'ffmpeg poster');
 }
 
 function encodeMp4(input, output) {
