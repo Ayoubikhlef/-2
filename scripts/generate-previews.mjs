@@ -4,6 +4,7 @@
  *
  *   npm run previews                 # all templates (skip up-to-date)
  *   npm run previews:one -- store    # single template
+ *   node scripts/generate-previews.mjs --slug store,agency --force
  *   node scripts/generate-previews.mjs --slug store --force
  *
  * Reads built static demos from dist/templates/, records a smooth auto-scroll
@@ -28,7 +29,13 @@ const MANIFEST_PATH = join(OUT_ROOT, 'manifest.json');
 const args = process.argv.slice(2);
 const force = args.includes('--force');
 const argValue = (flag) => { const i = args.indexOf(flag); return i >= 0 ? args[i + 1] : null; };
-const onlySlug = argValue('--slug') || (!args[0]?.startsWith('-') ? args[0] : null);
+// --slug accepts one or more comma-separated slugs: `--slug a,b` or a single one.
+const onlySlugs = (() => {
+  let v = argValue('--slug');
+  if (!v && !args[0]?.startsWith('-')) v = args[0];
+  if (!v) return [];
+  return v.split(',').map((s) => s.trim()).filter(Boolean);
+})();
 const limit = Number(argValue('--limit') || 0) || undefined;
 
 if (!existsSync(PREVIEWS_SRC)) {
@@ -59,16 +66,21 @@ const server = createServer((req, res) => {
 await new Promise((done) => server.listen(0, '127.0.0.1', done));
 const base = `http://127.0.0.1:${server.address().port}`;
 
-const slugs = readdirSync(PREVIEWS_SRC, { withFileTypes: true })
+const allTemplateSlugs = readdirSync(PREVIEWS_SRC, { withFileTypes: true })
   .filter((e) => e.isDirectory() && existsSync(join(PREVIEWS_SRC, e.name, 'index.html')))
-  .map((e) => e.name)
-  .filter((s) => !onlySlug || s === onlySlug)
+  .map((e) => e.name);
+
+const slugs = allTemplateSlugs
+  .filter((s) => !onlySlugs.length || onlySlugs.includes(s))
   .slice(0, limit);
 
-if (onlySlug && slugs.length === 0) {
-  console.error(`Template "${onlySlug}" not found in dist/templates/.`);
-  server.close();
-  process.exit(1);
+if (onlySlugs.length) {
+  const missing = onlySlugs.filter((s) => !allTemplateSlugs.includes(s));
+  if (missing.length) {
+    console.error(`Template(s) not found: ${missing.join(', ')}`);
+    server.close();
+    process.exit(1);
+  }
 }
 
 const manifest = existsSync(MANIFEST_PATH) ? JSON.parse(readFileSync(MANIFEST_PATH, 'utf8')) : {};
@@ -236,13 +248,13 @@ function encodeWebm(input, output) {
   run('ffmpeg', [
     '-y', '-i', input,
     '-an',
-    '-c:v', 'libvpx-vp9', '-b:v', '0', '-crf', '36',
-    '-vf', 'scale=960:600:force_original_aspect_ratio=decrease,pad=960:600:(ow-iw)/2:(oh-ih)/2,fps=30',
+    '-c:v', 'libvpx-vp9', '-b:v', '0', '-crf', '40',
+    '-vf', 'scale=960:600:force_original_aspect_ratio=decrease,pad=960:600:(ow-iw)/2:(oh-ih)/2,fps=24',
     output,
   ], 'ffmpeg webm');
 }
 
-const is3d = (slug) => /3d|orbit|diorama|globe|neural|aos-/.test(slug);
+const is3d = (slug) => /3d|orbit|diorama|globe|neural|aos-/.test(slug) || ['ascend', 'nova', 'mercury', 'voltrix', 'aeris', 'prism'].includes(slug);
 
 const rows = [];
 let browser;

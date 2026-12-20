@@ -47,6 +47,9 @@ npm run previews
 # generate one template
 npm run previews:one -- store
 
+# generate several templates (comma-separated)
+npm run previews:one -- store,agency
+
 # force regenerate
 node scripts/generate-previews.mjs --slug store --force
 ```
