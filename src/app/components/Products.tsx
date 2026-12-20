@@ -965,7 +965,7 @@ export function Products() {
                         className="group bg-card rounded-xl border border-border hover:border-primary/50 hover:shadow-lg transition-all p-3 text-center"
                       >
                         <div className="h-20 bg-muted rounded-lg mb-2 overflow-hidden">
-                          <img src={rel.image} alt={rel.nameEn || ''} className="w-full h-full object-contain p-2 bg-white/50 dark:bg-white/5" loading="lazy" />
+                          <img src={rel.image} alt={rel.nameEn || ''} className="w-full h-full object-contain p-2 bg-white/50 dark:bg-white/5" loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                         </div>
                         <p className="text-xs font-semibold leading-tight mb-1 line-clamp-2">
                           {language === 'ar' ? rel.nameAr : language === 'fr' ? rel.nameFr : rel.nameEn}
@@ -1158,6 +1158,7 @@ export function Products() {
                             alt={selectedName}
                             loading="lazy"
                             className="w-full h-full object-contain bg-white/50 dark:bg-white/5"
+                            onError={(e) => { e.currentTarget.style.display = 'none'; }}
                           />
                         </div>
                         <div className="min-w-0">
@@ -1397,7 +1398,7 @@ export function Products() {
                         <div className="rounded-2xl bg-card border border-border p-5 space-y-4">
                           <div className="flex items-center gap-4">
                             <div className="w-14 h-14 rounded-xl overflow-hidden bg-muted flex-shrink-0">
-                              <img src={selectedProduct.image} alt={selectedProduct.nameEn || ''} className="w-full h-full object-contain bg-white/50 dark:bg-white/5" loading="lazy" />
+                              <img src={selectedProduct.image} alt={selectedProduct.nameEn || ''} className="w-full h-full object-contain bg-white/50 dark:bg-white/5" loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                             </div>
                             <div className="flex-1 min-w-0">
                               <p className="font-bold text-base truncate">{selectedName}</p>
@@ -1560,6 +1561,7 @@ export function Products() {
                 src={quickViewProduct.image}
                 alt={language === 'ar' ? quickViewProduct.nameAr : quickViewProduct.nameEn}
                 className="w-full h-48 sm:h-56 object-contain bg-muted p-6"
+                onError={(e) => { e.currentTarget.style.display = 'none'; }}
               />
               <button
                 onClick={closeQuickView}

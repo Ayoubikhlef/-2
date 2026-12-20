@@ -102,7 +102,13 @@ export function ProductShowcaseCard({
         {icon ? (
           <span className="uv-sheep-icon-slot">{icon}</span>
         ) : (
-          <img src={image} alt={title} className="uv-sheep-image" loading={eager ? 'eager' : 'lazy'} />
+          <img
+            src={image}
+            alt={title}
+            className="uv-sheep-image"
+            loading={eager ? 'eager' : 'lazy'}
+            onError={(e) => { e.currentTarget.style.display = 'none'; }}
+          />
         )}
       </button>
     </div>
