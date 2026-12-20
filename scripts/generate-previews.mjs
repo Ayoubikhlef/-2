@@ -107,22 +107,26 @@ const HIDE_CSS = `
 
 async function preparePage(page) {
   await page.addStyleTag({ content: HIDE_CSS });
-  await page.evaluate(async () => {
-    // wait for fonts
-    if (document.fonts && document.fonts.ready) await document.fonts.ready.catch(() => {});
-    // wait for images
-    const imgs = Array.from(document.images || []);
-    await Promise.all(imgs.map((img) => {
-      if (img.complete) return;
-      return new Promise((done) => { img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true }); });
-    }));
-    // wait for videos to have a frame
-    const vids = Array.from(document.querySelectorAll('video'));
-    await Promise.all(vids.map((v) => {
-      if (v.readyState >= 2) return;
-      return new Promise((done) => { v.addEventListener('loadeddata', done, { once: true }); v.addEventListener('error', done, { once: true }); setTimeout(done, 1500); });
-    }));
-  });
+  // Bound the wait: a hanging font/image request must not stall the run.
+  await Promise.race([
+    page.evaluate(async () => {
+      // wait for fonts
+      if (document.fonts && document.fonts.ready) await document.fonts.ready.catch(() => {});
+      // wait for images
+      const imgs = Array.from(document.images || []);
+      await Promise.all(imgs.map((img) => {
+        if (img.complete) return;
+        return new Promise((done) => { img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true }); });
+      }));
+      // wait for videos to have a frame
+      const vids = Array.from(document.querySelectorAll('video'));
+      await Promise.all(vids.map((v) => {
+        if (v.readyState >= 2) return;
+        return new Promise((done) => { v.addEventListener('loadeddata', done, { once: true }); v.addEventListener('error', done, { once: true }); setTimeout(done, 1500); });
+      }));
+    }),
+    new Promise((resolve) => setTimeout(resolve, 8000)),
+  ]);
   // extra time for intro animations / 3D scenes to settle
   await page.waitForTimeout(1500);
 }
@@ -198,10 +202,6 @@ async function autoScroll(page) {
   return { durationMs: totalMs };
 }
 
-async function windowScroll(page) {
-  return page.evaluate(() => window.scrollY || 0);
-}
-
 async function captureFullPage(page, outPath) {
   const pngPath = outPath.replace(/\.webp$/, '.tmp.png');
   await page.evaluate(() => window.scrollTo(0, 0)).catch(() => {});
@@ -215,17 +215,19 @@ async function captureFullPage(page, outPath) {
 }
 
 async function capturePoster(videoPath, outPath) {
-  run('ffmpeg', ['-y', '-i', videoPath, '-ss', '0', '-frames:v', '1', '-vf', 'scale=960:-1', '-quality', '82', outPath], 'ffmpeg poster');
+  // Extract the first frame without -ss (faststart mp4s can decode frame 0
+  // as blank when -ss 0 is used).
+  run('ffmpeg', ['-y', '-i', videoPath, '-frames:v', '1', '-vf', 'scale=960:-1', '-quality', '82', outPath], 'ffmpeg poster');
 }
 
 function encodeMp4(input, output) {
   run('ffmpeg', [
     '-y', '-i', input,
     '-an',
-    '-c:v', 'libx264', '-preset', 'slow', '-crf', '28',
+    '-c:v', 'libx264', '-preset', 'slow', '-crf', '32',
     '-pix_fmt', 'yuv420p',
     '-movflags', '+faststart',
-    '-vf', 'scale=960:600:force_original_aspect_ratio=decrease,pad=960:600:(ow-iw)/2:(oh-ih)/2,fps=30',
+    '-vf', 'scale=960:600:force_original_aspect_ratio=decrease,pad=960:600:(ow-iw)/2:(oh-ih)/2,fps=24',
     output,
   ], 'ffmpeg mp4');
 }
@@ -277,6 +279,38 @@ try {
 
     let context;
     try {
+      // Phase 1: full-page fallback. Captured in a separate context
+      // (without recordVideo) because a fullPage screenshot hangs
+      // while a video is being recorded.
+      {
+        const fullContext = await browser.newContext({
+          viewport: { width: 1440, height: 900 },
+          reducedMotion: 'no-preference',
+        });
+        const fullPage = await fullContext.newPage();
+        fullPage.setDefaultTimeout(20000);
+        await fullPage.goto(`${base}/templates/${slug}/`, { waitUntil: 'domcontentloaded', timeout: 30000 }).catch(() => {});
+        await fullPage.waitForLoadState('load', { timeout: 15000 }).catch(() => {});
+        await fullPage.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
+        await preparePage(fullPage);
+        if (is3d(slug)) await waitForCanvas(fullPage);
+        try {
+          await captureFullPage(fullPage, full);
+        } catch (e) {
+          console.log(`.. ${slug}: fullpage skipped (${String(e?.message || e).slice(0, 80)})`);
+          try {
+            const tmpPng = full.replace(/\.webp$/, '.tmp.png');
+            await fullPage.screenshot({ path: tmpPng, fullPage: false });
+            run('ffmpeg', ['-y', '-i', tmpPng, '-vf', 'scale=960:-1', '-quality', '82', full], 'ffmpeg viewport webp');
+            try { rmSync(tmpPng); } catch {}
+          } catch {}
+        }
+        await fullPage.close();
+        await fullContext.close();
+      }
+
+      console.log(`.. ${slug}: recording scroll`);
+      // record scroll
       context = await browser.newContext({
         viewport: { width: 1440, height: 900 },
         deviceScaleFactor: 1,
@@ -285,30 +319,14 @@ try {
       });
       const page = await context.newPage();
       page.setDefaultTimeout(20000);
-      console.log(`.. ${slug}: loading`);
       await page.goto(`${base}/templates/${slug}/`, { waitUntil: 'domcontentloaded', timeout: 30000 }).catch(() => {});
       await page.waitForLoadState('load', { timeout: 15000 }).catch(() => {});
       await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
       await preparePage(page);
       if (is3d(slug)) await waitForCanvas(page);
-      console.log(`.. ${slug}: capturing full page`);
 
-      // full-page fallback before scrolling
-      try {
-        await captureFullPage(page, full);
-      } catch (e) {
-        console.log(`.. ${slug}: fullpage skipped (${String(e?.message || e).slice(0, 80)})`);
-        try {
-          const tmpPng = full.replace(/\.webp$/, '.tmp.png');
-          await page.screenshot({ path: tmpPng, fullPage: false });
-          run('ffmpeg', ['-y', '-i', tmpPng, '-vf', 'scale=960:-1', '-quality', '82', full], 'ffmpeg viewport webp');
-          try { rmSync(tmpPng); } catch {}
-        } catch {}
-      }
-
-      console.log(`.. ${slug}: recording scroll`);
-      // record scroll
       const { durationMs } = await autoScroll(page);
+
 
       const video = page.video();
       await page.close();
