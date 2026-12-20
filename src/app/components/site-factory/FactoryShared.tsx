@@ -3,6 +3,7 @@ import { TemplatePreviewMedia } from './TemplatePreviewMedia';
 import {
   AlertCircle,
   BadgeCheck,
+  Box,
   Check,
   CheckCircle2,
   Copy,
@@ -189,6 +190,20 @@ const TEMPLATE_ICONS: Record<string, typeof CreditCard> = {
   'airbnb-property': BadgeCheck,
   'car-wash': Wallet,
   'tire-service': Wallet,
+
+  // 3D templates
+  ascend: Box,
+  nova: Box,
+  mercury: Box,
+  voltrix: Box,
+  aeris: Box,
+  prism: Box,
+  'aos-devices-orbit': Box,
+  'aos-circuit-city': Box,
+  'aos-delivery-globe': Box,
+  'aos-neural': Box,
+  'aos-paper-to-pixels': Box,
+  'aos-workshop-diorama': Box,
 };
 
 // Maps the extended templates to one of the six designed preview layouts.
