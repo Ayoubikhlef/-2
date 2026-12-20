@@ -1,4 +1,5 @@
 import { useRef, useState, type ReactNode } from 'react';
+import { TemplatePreviewMedia } from './TemplatePreviewMedia';
 import {
   AlertCircle,
   BadgeCheck,
@@ -453,7 +454,6 @@ export function TemplateCard({
 }) {
   const { t, language } = useLanguage();
   const Icon = TEMPLATE_ICONS[template.slug] || BadgeCheck;
-  const [thumbFailed, setThumbFailed] = useState(false);
   const bucket = displayCategory(template.category, template.slug);
   const name = templateName(template, language);
   return (
@@ -471,28 +471,20 @@ export function TemplateCard({
         aria-label={t({ ar: `اختيار قالب ${name}`, fr: `Choisir le modèle ${name}`, en: `Select ${name} template` })}
         className="flex w-full flex-col text-start focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
       >
-        <div className={`relative aspect-[5/4] w-full overflow-hidden ${CATEGORY_TINT[bucket]}`}>
-          {THREE_D_SLUGS.has(template.slug) && (
-            <span className="absolute start-2 top-2 z-10 inline-flex items-center gap-1 rounded-full bg-slate-950/85 px-2.5 py-1 text-[10px] font-extrabold tracking-wide text-white shadow-lg backdrop-blur">
-              <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ backgroundColor: template.accent }} />
-              3D
-            </span>
-          )}
-          {thumbFailed ? (
-            <TemplatePreview slug={template.slug} accent={template.accent} large />
-          ) : (
-            <img
-              src={`/thumbs/${template.slug}.webp`}
-              alt={t({ ar: `معاينة قالب ${name}`, fr: `Aperçu du modèle ${name}`, en: `${name} template preview` })}
-              width={800}
-              height={640}
-              loading="lazy"
-              decoding="async"
-              onError={() => setThumbFailed(true)}
-              className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-            />
-          )}
-        </div>
+        <TemplatePreviewMedia
+          slug={template.slug}
+          name={name}
+          accent={template.accent}
+          fallback={<TemplatePreview slug={template.slug} accent={template.accent} large />}
+          overlay={
+            THREE_D_SLUGS.has(template.slug) ? (
+              <span className="absolute start-2 top-2 z-10 inline-flex items-center gap-1 rounded-full bg-slate-950/85 px-2.5 py-1 text-[10px] font-extrabold tracking-wide text-white shadow-lg backdrop-blur">
+                <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ backgroundColor: template.accent }} />
+                3D
+              </span>
+            ) : null
+          }
+        />
         <div className="card-copy px-3 pb-3 pt-3">
           <div className="flex items-center gap-2">
             <span

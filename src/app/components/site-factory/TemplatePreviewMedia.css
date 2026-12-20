@@ -1,0 +1,18 @@
+.template-fullpage-scroll {
+  transform: translateY(0);
+  transition: transform 0.4s ease-out;
+  will-change: transform;
+}
+
+.template-fullpage-scroll.is-scrolling {
+  transform: translateY(calc(-1 * var(--preview-scroll-distance, 0px)));
+  transition: transform 10s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .template-fullpage-scroll,
+  .template-fullpage-scroll.is-scrolling {
+    transition: none !important;
+    transform: translateY(0) !important;
+  }
+}
