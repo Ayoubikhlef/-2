@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Search } from 'lucide-react';
+import { Search, ShoppingBag, UtensilsCrossed, HeartPulse, Briefcase, Car, MapPinned, GraduationCap, Palette, Box, Wrench } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import type { FactoryTemplate } from './factoryUtils';
 import { TemplateCard } from './FactoryShared';
@@ -10,6 +10,20 @@ import {
   displayCategory,
   type DisplayCategory,
 } from './templateCategories';
+
+const CATEGORY_ICONS: Record<'all' | DisplayCategory, typeof Search> = {
+  all: Search,
+  trade: ShoppingBag,
+  food: UtensilsCrossed,
+  health: HeartPulse,
+  business: Briefcase,
+  auto: Car,
+  property: MapPinned,
+  education: GraduationCap,
+  creative: Palette,
+  '3d': Box,
+  services: Wrench,
+};
 
 const PAGE_SIZE = 24;
 
@@ -107,7 +121,9 @@ export function TemplateGallery({
       </label>
 
       <div className="mb-4 flex flex-wrap items-center gap-2" role="group" aria-label={t({ ar: 'تصنيفات القوالب', fr: 'Catégories de modèles', en: 'Template categories' })}>
-        {chips.map((chip) => (
+        {chips.map((chip) => {
+          const Icon = CATEGORY_ICONS[chip.key] || Search;
+          return (
           <button
             key={chip.key}
             type="button"
@@ -119,10 +135,12 @@ export function TemplateGallery({
                 : 'border-border bg-card text-muted-foreground hover:border-primary/50 hover:text-foreground'
             }`}
           >
+            <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{chip.label}</span>
             <span className={`tabular-nums ${category === chip.key ? 'opacity-80' : 'opacity-60'}`}>{chip.count}</span>
           </button>
-        ))}
+          );
+        })}
         <span className="ms-auto text-xs text-muted-foreground">{countText(filtered.length, language)}</span>
       </div>
 

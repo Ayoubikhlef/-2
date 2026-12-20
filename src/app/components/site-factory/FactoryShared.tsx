@@ -41,7 +41,7 @@ import {
   type FactoryTemplate,
   type Localized,
 } from './factoryUtils';
-import { CATEGORY_TINT, displayCategory } from './templateCategories';
+import { CATEGORY_TINT, displayCategory, isThreeDTemplate } from './templateCategories';
 
 export function Field({
   label,
@@ -439,7 +439,6 @@ function LayoutFallback({ accent }: { accent: string }) {
   );
 }
 
-const THREE_D_SLUGS = new Set(['ascend','nova','mercury','voltrix','aeris','prism','aos-devices-orbit','aos-circuit-city','aos-delivery-globe','aos-neural','aos-paper-to-pixels','aos-workshop-diorama']);
 
 export function TemplateCard({
   template,
@@ -477,7 +476,7 @@ export function TemplateCard({
           accent={template.accent}
           fallback={<TemplatePreview slug={template.slug} accent={template.accent} large />}
           overlay={
-            THREE_D_SLUGS.has(template.slug) ? (
+            isThreeDTemplate(template.slug) ? (
               <span className="absolute start-2 top-2 z-10 inline-flex items-center gap-1 rounded-full bg-slate-950/85 px-2.5 py-1 text-[10px] font-extrabold tracking-wide text-white shadow-lg backdrop-blur">
                 <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ backgroundColor: template.accent }} />
                 3D

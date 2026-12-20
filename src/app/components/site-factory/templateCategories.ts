@@ -17,21 +17,23 @@ export const DISPLAY_CATEGORIES = [
   'property',
   'education',
   'creative',
+  '3d',
   'services',
 ] as const;
 
 export type DisplayCategory = (typeof DISPLAY_CATEGORIES)[number];
 
 export const CATEGORY_LABELS: Record<DisplayCategory, Localized> = {
-  trade: { ar: 'تجارة وأزياء', fr: 'Commerce et mode', en: 'Commerce & fashion' },
-  food: { ar: 'مطاعم وحلويات', fr: 'Restaurants et pâtisseries', en: 'Food & sweets' },
-  health: { ar: 'صحة', fr: 'Santé', en: 'Health' },
-  business: { ar: 'أعمال ومهن', fr: 'Affaires et métiers', en: 'Business' },
-  auto: { ar: 'سيارات', fr: 'Automobile', en: 'Automotive' },
-  property: { ar: 'سياحة وعقار', fr: 'Tourisme et immobilier', en: 'Travel & property' },
-  education: { ar: 'تعليم ورياضة', fr: 'Éducation et sport', en: 'Education & sport' },
-  creative: { ar: 'إبداع وتسويق', fr: 'Création et marketing', en: 'Creative & marketing' },
-  services: { ar: 'خدمات وعناية', fr: 'Services et entretien', en: 'Services & care' },
+  trade: { ar: '????? ??????', fr: 'Commerce et mode', en: 'Commerce & fashion' },
+  food: { ar: '????? ???????', fr: 'Restaurants et p�tisseries', en: 'Food & sweets' },
+  health: { ar: '???', fr: 'Sant�', en: 'Health' },
+  business: { ar: '????? ????', fr: 'Affaires et m�tiers', en: 'Business' },
+  auto: { ar: '??????', fr: 'Automobile', en: 'Automotive' },
+  property: { ar: '????? ?????', fr: 'Tourisme et immobilier', en: 'Travel & property' },
+  education: { ar: '????? ??????', fr: '�ducation et sport', en: 'Education & sport' },
+  creative: { ar: '????? ??????', fr: 'Cr�ation et marketing', en: 'Creative & marketing' },
+  '3d': { ar: '????? 3D', fr: 'Sites 3D', en: '3D websites' },
+  services: { ar: '????? ??????', fr: 'Services et entretien', en: 'Services & care' },
 };
 
 /* Soft category tint used only while a real thumbnail is loading or missing. */
@@ -44,6 +46,7 @@ export const CATEGORY_TINT: Record<DisplayCategory, string> = {
   property: 'bg-[#e6f3f8] dark:bg-[#10252d]',
   education: 'bg-[#f0eafd] dark:bg-[#1e1831]',
   creative: 'bg-[#f7ecf6] dark:bg-[#2a1b2a]',
+  '3d': 'bg-[#e8ecff] dark:bg-[#141a33]',
   services: 'bg-[#e9f5ea] dark:bg-[#132718]',
 };
 
@@ -87,6 +90,25 @@ const BY_CATEGORY: Record<string, DisplayCategory> = {
   service: 'services',
   events: 'services',
 };
+
+export const THREE_D_SLUGS = new Set([
+  'ascend',
+  'nova',
+  'mercury',
+  'voltrix',
+  'aeris',
+  'prism',
+  'aos-devices-orbit',
+  'aos-circuit-city',
+  'aos-delivery-globe',
+  'aos-neural',
+  'aos-paper-to-pixels',
+  'aos-workshop-diorama',
+]);
+
+export function isThreeDTemplate(slug: string): boolean {
+  return THREE_D_SLUGS.has(slug);
+}
 
 /* A few slugs need a more precise bucket than their coarse server category. */
 const BY_SLUG: Record<string, DisplayCategory> = {
@@ -149,5 +171,6 @@ const BY_SLUG: Record<string, DisplayCategory> = {
 };
 
 export function displayCategory(category: string, slug: string): DisplayCategory {
+  if (THREE_D_SLUGS.has(slug)) return '3d';
   return BY_SLUG[slug] || BY_CATEGORY[category] || 'services';
 }
