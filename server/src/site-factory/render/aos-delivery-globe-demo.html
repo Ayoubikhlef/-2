@@ -115,7 +115,10 @@ document.getElementById('faq').innerHTML=FAQS.map(([q,a],i)=>`<details data-reve
 document.getElementById('yr').textContent=new Date().getFullYear();
 document.getElementById('waForm').addEventListener('submit',e=>{e.preventDefault(); const name=document.getElementById('name').value.trim(); const need=document.getElementById('need').value.trim(); window.open(WA+'?text='+encodeURIComponent(`مرحبا، أنا ${name}. ${need}`),'_blank'); document.getElementById('msg').textContent='تم فتح واتساب لإرسال طلبك.'; e.target.reset();});
 const mb=document.querySelector('.menu-btn'), nl=document.querySelector('.nav-links'); if(mb&&nl){mb.addEventListener('click',()=>{const o=nl.classList.toggle('open'); mb.setAttribute('aria-expanded',o);}); nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nl.classList.remove('open'); mb.setAttribute('aria-expanded','false');}));}
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in'); io.unobserve(en.target);}}),{threshold:.18}); document.querySelectorAll('[data-reveal]').forEach(el=>{if(RM)el.classList.add('in'); else io.observe(el);});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in'); io.unobserve(en.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+const _revealNow=()=>document.querySelectorAll('[data-reveal]:not(.in)').forEach(el=>{const r=el.getBoundingClientRect(); if(r.top<innerHeight*.96&&r.bottom>0){el.classList.add('in'); try{io.unobserve(el);}catch(_){}}});
+document.querySelectorAll('[data-reveal]').forEach(el=>{if(RM)el.classList.add('in'); else io.observe(el);});
+if(!RM){_revealNow(); addEventListener('scroll',_revealNow,{passive:true}); addEventListener('resize',_revealNow); setTimeout(_revealNow,180); setTimeout(_revealNow,800);}
 
 /* 3D globe */
 const canvas=document.getElementById('scene');
