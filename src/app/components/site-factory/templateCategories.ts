@@ -24,16 +24,16 @@ export const DISPLAY_CATEGORIES = [
 export type DisplayCategory = (typeof DISPLAY_CATEGORIES)[number];
 
 export const CATEGORY_LABELS: Record<DisplayCategory, Localized> = {
-  trade: { ar: '????? ??????', fr: 'Commerce et mode', en: 'Commerce & fashion' },
-  food: { ar: '????? ???????', fr: 'Restaurants et p�tisseries', en: 'Food & sweets' },
-  health: { ar: '???', fr: 'Sant�', en: 'Health' },
-  business: { ar: '????? ????', fr: 'Affaires et m�tiers', en: 'Business' },
-  auto: { ar: '??????', fr: 'Automobile', en: 'Automotive' },
-  property: { ar: '????? ?????', fr: 'Tourisme et immobilier', en: 'Travel & property' },
-  education: { ar: '????? ??????', fr: '�ducation et sport', en: 'Education & sport' },
-  creative: { ar: '????? ??????', fr: 'Cr�ation et marketing', en: 'Creative & marketing' },
-  '3d': { ar: '????? 3D', fr: 'Sites 3D', en: '3D websites' },
-  services: { ar: '????? ??????', fr: 'Services et entretien', en: 'Services & care' },
+  trade: { ar: 'التجارة والأزياء', fr: 'Commerce et mode', en: 'Commerce & fashion' },
+  food: { ar: 'المطاعم والحلويات', fr: 'Restaurants et pâtisseries', en: 'Food & sweets' },
+  health: { ar: 'الصحة', fr: 'Santé', en: 'Health' },
+  business: { ar: 'الأعمال', fr: 'Affaires et métiers', en: 'Business' },
+  auto: { ar: 'السيارات', fr: 'Automobile', en: 'Automotive' },
+  property: { ar: 'سياحة وعقارية', fr: 'Tourisme et immobilier', en: 'Travel & property' },
+  education: { ar: 'التعليم والرياضة', fr: 'Éducation et sport', en: 'Education & sport' },
+  creative: { ar: 'الإبداع والتسويق', fr: 'Création et marketing', en: 'Creative & marketing' },
+  '3d': { ar: 'مواقع 3D', fr: 'Sites 3D', en: '3D websites' },
+  services: { ar: 'الخدمات والعناية', fr: 'Services et entretien', en: 'Services & care' },
 };
 
 /* Soft category tint used only while a real thumbnail is loading or missing. */
