@@ -266,7 +266,7 @@ function encodeWebm(input, output) {
   ], 'ffmpeg webm');
 }
 
-const is3d = (slug) => /3d|orbit|diorama|globe|neural|aos-/.test(slug) || ['ascend', 'nova', 'mercury', 'voltrix', 'aeris', 'prism', 'portale'].includes(slug);
+const is3d = (slug) => /3d|orbit|diorama|globe|neural|aos-/.test(slug) || ['ascend', 'nova', 'mercury', 'voltrix', 'aeris', 'prism', 'portale', 'slhtte'].includes(slug);
 
 const rows = [];
 let browser;

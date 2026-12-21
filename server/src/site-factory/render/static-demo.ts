@@ -5,6 +5,7 @@ import type { Lang } from '../defaults';
 
 const SLUG_TO_FILE: Record<string, string> = {
   portale: 'portale-demo.html',
+  slhtte: 'slhtte-demo.html',
   ascend: 'ascend-demo.html',
   nova: 'nova-demo.html',
   mercury: 'mercury-demo.html',

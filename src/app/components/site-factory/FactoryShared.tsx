@@ -199,6 +199,7 @@ const TEMPLATE_ICONS: Record<string, typeof CreditCard> = {
   aeris: Box,
   prism: Box,
   portale: Box,
+  slhtte: Box,
   'aos-devices-orbit': Box,
   'aos-circuit-city': Box,
   'aos-delivery-globe': Box,

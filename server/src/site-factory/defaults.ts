@@ -194,6 +194,18 @@ export const TEMPLATES: TemplateSeed[] = [
       en: 'Two-screen relocation card site with a desert portal transition and a floating bank card reveal.',
     },
   },
+  {
+    slug: 'slhtte',
+    category: 'agency',
+    accent: '#e5e5e5',
+    sortOrder: 13,
+    name: { ar: 'Slhtte - وكالة بتأثير سائل', fr: 'Slhtte - Agence à effet liquide', en: 'Slhtte - Liquid Ripple Agency' },
+    description: {
+      ar: 'واجهة وكالة أحادية الشاشة بثلاث صور بورتريه أبيض وأسود وتشويه سائل تفاعلي ثلاثي الأبعاد يتبع المؤشر، مع شعار مدمج بالفرق.',
+      fr: 'Hero d’agence pleine page avec trois portraits en noir et blanc, distorsion liquide 3D qui suit le curseur et logo en mode différence.',
+      en: 'Single-screen agency hero with three black-and-white portraits, cursor-following liquid 3D ripple distortion and a difference-blended wordmark.',
+    },
+  },
 
   {
     slug: 'ascend',
