@@ -67,3 +67,11 @@
 - [ ] Open a folder in VS Code and start the Claude Code panel; confirm it connects without a login prompt (the extension reuses `~/.claude/settings.json`).
 - [ ] If it still asks to log in, run `claude` once in the VS Code terminal, then reopen the panel.
 - Exact next step: owner opens VS Code and starts one session.
+
+## Recently completed (2026-12-21)
+- Fixed catalogue save 413 (payload ~1.07 MB > 1 MB parser limit) by giving `/api/data` a 6 MB JSON parser and returning proper 413/400 errors; admin Hide-all and product edits now save correctly.
+- Admin "Hide all / Show all" products one-click button (`ManageProductsTab.tsx` + `setAllProductsVisibility` in `productStorage.ts`), confirmation dialog, visible count, syncs to server and rolls back on failure. Commit `8d7f769`.
+
+## Recently completed (2026-12-20)
+- Animated scrolling previews for template gallery cards: generator script + card UI (poster at rest, hover/touch lazy video play, max 2 concurrent, poster/fullpage fallbacks), posters/fullpages for all 104 template slugs, store/restaurant videos regenerated (< 1.5 MB each), 3D category filter with icons for all 12 3D slugs, template card icons completed, 3D demo reveal patches.
+- Restored readable Arabic labels in `templateCategories.ts` CATEGORY_LABELS (property/travel label is now `سياحة وعقارية`); category mapping verified: `3d` = 12 3D slugs, fashion/clothes slugs under `trade`, travel/real-estate under `property`.

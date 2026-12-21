@@ -81,5 +81,13 @@ Online IT/office-equipment store for Algeria plus a website-factory builder that
 - `npx tsc --noEmit` fails only on pre-existing `src/lib/capture-error.ts` errors.
 - Server `npx tsc --noEmit` and `npm run build` pass.
 
+## Session notes (2026-12-20)
+- Animated scrolling previews for template gallery cards completed: `scripts/generate-previews.mjs` (Playwright wheel-scroll recording + ffmpeg mp4/webm/poster/fullpage; hash skip; `--slug`/`--force`; fullpage captured in a separate non-recording context; preparePage bounded to 8s; mp4 fps=24 crf=32, webm VP9 crf=36; poster extraction no longer uses `-ss 0`), `TemplatePreviewMedia` wired into `TemplateCard` (poster at rest; hover/touch lazy video play, max 2 concurrent, poster/fullpage fallbacks, reduced-motion respected), npm scripts `previews`/`previews:one` in package.json (uncommitted per owner instruction), README documented.
+- All 104 template slugs now have `/previews/<slug>/poster.webp` and `fullpage.webp` (thumb copies for templates without generated videos); store/restaurant previews regenerated (mp4 < 1.5 MB, webm < 1.5 MB).
+- 2026-12-21: fixed admin catalogue saves failing (incl. Hide all): enriched catalogue JSON is ~1.07 MB, above the 1 MB `standardJson` parser limit, so every `/api/data/save` was rejected before reaching the route. Added a 6 MB `dataJson` parser for `/api/data` (keeps rawBody; route's own 5 MB cap still applies) and explicit 413/400 responses in `errorHandler` for `entity.too.large` / `entity.parse.failed`; verified with isolated express test (1.1 MB data → 200, other routes still 1 MB limit, 6.5 MB → 413).: one click sets `hidden` on every product with a single catalog save (count unchanged, so the shrink guard is not triggered), confirmation dialog, visible-count in header, toggles to "Show all" when all hidden. Commit `8d7f769`.
+- 3D category filter added with icons; all 12 3D slugs mapped (icon `Box`); template card icons complete for all 104 slugs.
+- 3D demo pages (12 `*-demo.html`) got reveal patches: threshold/rootMargin lowered + immediate reveal on load/scroll/resize.
+- `CATEGORY_LABELS` in `templateCategories.ts` had literal `?` placeholders (encoding corruption); restored readable Arabic (incl. `سياحة وعقارية` for the property/travel category) and fixed corrupted fr labels. Category mapping verified: `3d` = exactly the 12 3D slugs; fashion/clothes slugs fall under `trade`; travel/real-estate slugs under `property`.
+
 ---
 Co-Authored-By: Claude Code <noreply@anthropic.com>

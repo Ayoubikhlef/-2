@@ -137,6 +137,16 @@ const standardJson = express.json({
   },
 });
 const factoryJson = express.json({ limit: '12mb' });
+// The whole product catalogue is one JSON value stored through /api/data/save
+// (currently ~1.1 MB after copy enrichment), so the standard 1 MB parser limit
+// rejects every admin catalogue save. The route keeps its own 5 MB cap; allow
+// 6 MB here so it can answer with a proper 413 instead of failing in the parser.
+const dataJson = express.json({
+  limit: '6mb',
+  verify: (req, _res, buffer) => {
+    (req as any).rawBody = Buffer.from(buffer);
+  },
+});
 app.use((req, res, next) => {
   const path = req.path || '';
   // Site-factory carries receipt images as data URLs; AI/video carry product
@@ -148,6 +158,7 @@ app.use((req, res, next) => {
     path.startsWith('/api/ai') ||
     path.startsWith('/api/subscription')
   ) return factoryJson(req, res, next);
+  if (path === '/api/data' || path.startsWith('/api/data/')) return dataJson(req, res, next);
   return standardJson(req, res, next);
 });
 app.use(cookieParser());

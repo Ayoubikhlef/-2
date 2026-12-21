@@ -11,6 +11,14 @@ export function errorHandler(err: any, _req: Request, res: Response, _next: Next
     return res.status(400).json({ error: 'Validation failed', details: err.issues });
   }
 
+  if (err?.type === 'entity.too.large') {
+    return res.status(413).json({ error: 'Payload too large' });
+  }
+
+  if (err?.type === 'entity.parse.failed') {
+    return res.status(400).json({ error: 'Invalid JSON body' });
+  }
+
   console.error('[AOS Critical Error]:', {
     message: err?.message || 'Unknown error',
     stack: err?.stack,
