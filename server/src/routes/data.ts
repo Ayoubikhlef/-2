@@ -50,6 +50,10 @@ const productDeleteSchema = z.object({
   id: z.number().int().positive(),
 });
 
+const visibilityAllSchema = z.object({
+  hidden: z.boolean(),
+});
+
 function parseCatalog(value: string): any[] | null {
   try {
     const parsed = JSON.parse(value);
@@ -139,6 +143,54 @@ dataRouter.post('/products/stock', requireAuth, requireRole('SUPER_ADMIN', 'ADMI
     }
     console.error('[Data] Stock update error:', err);
     res.status(500).json({ error: 'Failed to update stock' });
+  }
+});
+
+// Hide/show every product in one atomic server-side write. The admin browser
+// does not send its local snapshot, so a stale or partial local catalogue can
+// never make the bulk action fail or silently drop products.
+dataRouter.post('/products/visibility-all', requireAuth, requireRole('SUPER_ADMIN', 'ADMIN'), async (req: AuthRequest, res: Response) => {
+  try {
+    const { hidden } = visibilityAllSchema.parse(req.body);
+
+    const result = await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
+      const rows = await tx.$queryRaw<Array<{ value: string }>>`
+        SELECT "value" FROM "Setting" WHERE "key" = ${PRODUCTS_KEY} FOR UPDATE
+      `;
+      const catalog = rows.length > 0 ? parseCatalog(rows[0].value) : null;
+      if (!catalog) return { notFound: true as const };
+
+      let updated = 0;
+      const next = catalog.map((entry) => {
+        if (!entry || typeof entry !== 'object') return entry;
+        if (Boolean(entry.hidden) !== hidden) updated += 1;
+        return { ...entry, hidden };
+      });
+
+      await tx.setting.update({
+        where: { key: PRODUCTS_KEY },
+        data: { value: JSON.stringify(next) },
+      });
+
+      return { notFound: false as const, updated, total: next.length, catalog: next };
+    }, TX_OPTIONS);
+
+    if (result.notFound) {
+      return res.status(404).json({ error: 'Product catalogue not found' });
+    }
+
+    clearCache('data:all');
+    setCache('products', { products: result.catalog }, 30_000);
+    setCache(`data:${PRODUCTS_KEY}`, { value: result.catalog }, 30_000);
+    console.log(`[Data] Catalogue visibility-all hidden=${hidden}: ${result.updated}/${result.total} updated`);
+    emitDataChanged(PRODUCTS_KEY, 'save');
+    res.json({ ok: true, hidden, updated: result.updated, total: result.total, products: result.catalog });
+  } catch (err) {
+    if (err instanceof z.ZodError) {
+      return res.status(400).json({ error: 'Validation failed', details: err.issues });
+    }
+    console.error('[Data] Visibility-all error:', err);
+    res.status(500).json({ error: 'Failed to update product visibility' });
   }
 });
 

@@ -693,6 +693,13 @@ export const api = {
         method: 'POST',
         body: JSON.stringify({ id, delta }),
       }),
+    setProductsVisibilityAll: (hidden: boolean) =>
+      request<{ ok: boolean; hidden: boolean; updated: number; total: number; products: any[] }>(
+        '/data/products/visibility-all',
+        { method: 'POST', body: JSON.stringify({ hidden }) },
+        true,
+        60_000,
+      ),
   },
 
   newsletter: {

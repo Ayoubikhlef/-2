@@ -144,9 +144,9 @@ export function ManageProductsTab({ products, onUpdate }: { products: Product[];
     if (!confirmed) return;
 
     setBulkVisibility(true);
-    const ok = await setAllProductsVisibility(hiding);
+    const result = await setAllProductsVisibility(hiding);
     setBulkVisibility(false);
-    if (!ok) {
+    if (!result.ok) {
       toast.error(
         t({
           ar: 'تعذّر تحديث ظهور المنتجات. تحقّق من الاتصال وأعد المحاولة',
@@ -156,11 +156,12 @@ export function ManageProductsTab({ products, onUpdate }: { products: Product[];
       );
       return;
     }
+    const updatedCount = result.total || count;
     onUpdate();
     toast.success(
       hiding
-        ? t({ ar: `تم إخفاء ${count} منتجًا من المتجر`, fr: `${count} produits masqués du magasin`, en: `${count} products hidden from the store` })
-        : t({ ar: `تم إظهار ${count} منتجًا في المتجر`, fr: `${count} produits affichés dans le magasin`, en: `${count} products shown in the store` }),
+        ? t({ ar: `تم إخفاء ${updatedCount} منتجًا من المتجر`, fr: `${updatedCount} produits masqués du magasin`, en: `${updatedCount} products hidden from the store` })
+        : t({ ar: `تم إظهار ${updatedCount} منتجًا في المتجر`, fr: `${updatedCount} produits affichés dans le magasin`, en: `${updatedCount} products shown in the store` }),
     );
   };
 

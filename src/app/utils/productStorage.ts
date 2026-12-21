@@ -221,15 +221,36 @@ export async function toggleProductVisibility(id: number): Promise<boolean> {
 }
 
 /**
- * Hide (or show) every product in the catalogue with a single server write.
- * The product count stays the same, so the API shrink guard is not involved.
+ * Hide (or show) every product with one atomic server-side write.
+ * The server returns the updated catalogue so the local copy is refreshed
+ * even if it was stale or incomplete.
  */
-export async function setAllProductsVisibility(hidden: boolean): Promise<boolean> {
-  const products = getStoredProducts([]);
-  if (products.length === 0) return false;
-  if (products.every((p) => Boolean(p.hidden) === hidden)) return true;
-  const next = products.map((p) => ({ ...p, hidden }));
-  return saveProductsAndSync(next, products);
+export async function setAllProductsVisibility(
+  hidden: boolean
+): Promise<{ ok: boolean; total: number }> {
+  try {
+    const result = await api.data.setProductsVisibilityAll(hidden);
+    const serverProducts = Array.isArray(result.products) ? result.products : null;
+    if (serverProducts && serverProducts.length > 0) {
+      saveProducts(serverProducts, { sync: false });
+    } else {
+      const latest = getStoredProducts([]);
+      if (latest.length > 0) {
+        saveProducts(latest.map((p) => ({ ...p, hidden })), { sync: false });
+      }
+    }
+    return { ok: true, total: result.total ?? serverProducts?.length ?? 0 };
+  } catch (err: any) {
+    // Old server without the endpoint: fall back to the whole-catalog save.
+    if (err?.status === 404) {
+      const products = getStoredProducts([]);
+      if (products.length === 0) return { ok: false, total: 0 };
+      const next = products.map((p) => ({ ...p, hidden }));
+      const ok = await saveProductsAndSync(next, products);
+      return { ok, total: ok ? next.length : 0 };
+    }
+    return { ok: false, total: 0 };
+  }
 }
 
 export function getProductBySku(sku: string): Product | undefined {

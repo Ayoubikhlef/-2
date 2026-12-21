@@ -69,6 +69,7 @@
 - Exact next step: owner opens VS Code and starts one session.
 
 ## Recently completed (2026-12-21)
+- Admin Hide-all/Show-all now one atomic server call (`POST /api/data/products/visibility-all`, returns full updated catalogue); one click works even with a stale local admin copy.
 - Fixed catalogue save 413 (payload ~1.07 MB > 1 MB parser limit) by giving `/api/data` a 6 MB JSON parser and returning proper 413/400 errors; admin Hide-all and product edits now save correctly.
 - Admin "Hide all / Show all" products one-click button (`ManageProductsTab.tsx` + `setAllProductsVisibility` in `productStorage.ts`), confirmation dialog, visible count, syncs to server and rolls back on failure. Commit `8d7f769`.
 
