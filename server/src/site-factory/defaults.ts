@@ -206,6 +206,18 @@ export const TEMPLATES: TemplateSeed[] = [
       en: 'Single-screen agency hero with three black-and-white portraits, cursor-following liquid 3D ripple distortion and a difference-blended wordmark.',
     },
   },
+  {
+    slug: 'oat-ember',
+    category: 'restaurant',
+    accent: '#8B5E3C',
+    sortOrder: 14,
+    name: { ar: 'Oat & Ember - محمصة قهوة', fr: 'Oat & Ember - Torréfacteur café', en: 'Oat & Ember - Coffee Roastery' },
+    description: {
+      ar: 'تجربة قهوة سينمائية بصفحة واحدة: شلال سبلاش، فيديو يُقصّ بالتمرير فوق خلفية الكتان، وكاروسيل ثلاثي الأبعاد لأكياس القهوة مع كشف دائري.',
+      fr: 'Expérience café cinématique en une page : splash en spirale, film au scroll détouré sur fond lin, et carrousel 3D de sacs de café avec révélation circulaire.',
+      en: 'Single-page cinematic coffee experience: spiral splash, scroll-scrubbed keyed film on linen, and a 3D coffee-bag ring carousel with circle reveal.',
+    },
+  },
 
   {
     slug: 'ascend',
