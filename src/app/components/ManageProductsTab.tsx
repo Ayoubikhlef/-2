@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
-import { addProduct, updateProduct, updateProductAndSync, deleteProduct, copyProduct, toggleProductVisibility, pullProductsFromServer } from '../utils/productStorage';
+import { addProduct, updateProduct, updateProductAndSync, deleteProduct, copyProduct, toggleProductVisibility, setAllProductsVisibility, pullProductsFromServer } from '../utils/productStorage';
 import { api } from '../utils/api';
 import { getAllCategories, getBuiltInCategories, getCustomCategories, addCustomCategory, removeCustomCategory, type CustomCategory } from '../utils/categoryStorage';
 import { normalizeImageUrl, isImageUrl } from '../utils/imageUrl';
@@ -45,7 +45,11 @@ export function ManageProductsTab({ products, onUpdate }: { products: Product[];
   const [specs, setSpecs] = useState<ProductSpec[]>([]);
   const [imageBroken, setImageBroken] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [bulkVisibility, setBulkVisibility] = useState(false);
   const [deletingId, setDeletingId] = useState<number | null>(null);
+
+  const visibleCount = products.filter((p) => !p.hidden).length;
+  const allHidden = products.length > 0 && visibleCount === 0;
 
   const handleEdit = (product: Product) => {
     setEditing(product);
@@ -116,6 +120,47 @@ export function ManageProductsTab({ products, onUpdate }: { products: Product[];
       next
         ? t({ ar: `تم إخفاء «${product.nameAr}» من المتجر`, fr: `« ${product.nameAr} » masqué du magasin`, en: `“${product.nameEn}” hidden from the store` })
         : t({ ar: `تم إظهار «${product.nameAr}» في المتجر`, fr: `« ${product.nameAr} » affiché dans le magasin`, en: `“${product.nameEn}” shown in the store` }),
+    );
+  };
+
+  /** Hide (or restore) the whole catalogue at once, e.g. before a re-import. */
+  const handleBulkVisibility = async () => {
+    if (bulkVisibility || products.length === 0) return;
+    const hiding = !allHidden;
+    const count = products.length;
+    const confirmed = confirm(
+      hiding
+        ? t({
+            ar: `سيتم إخفاء كل المنتجات (${count} منتجًا) من المتجر. هل أنت متأكد؟`,
+            fr: `Tous les produits (${count}) seront masqués du magasin. Confirmer ?`,
+            en: `All ${count} products will be hidden from the store. Continue?`,
+          })
+        : t({
+            ar: `سيتم إظهار كل المنتجات (${count} منتجًا) في المتجر. هل أنت متأكد؟`,
+            fr: `Tous les produits (${count}) seront affichés dans le magasin. Confirmer ?`,
+            en: `All ${count} products will be shown in the store. Continue?`,
+          }),
+    );
+    if (!confirmed) return;
+
+    setBulkVisibility(true);
+    const ok = await setAllProductsVisibility(hiding);
+    setBulkVisibility(false);
+    if (!ok) {
+      toast.error(
+        t({
+          ar: 'تعذّر تحديث ظهور المنتجات. تحقّق من الاتصال وأعد المحاولة',
+          fr: 'Impossible de modifier la visibilité des produits. Vérifiez la connexion',
+          en: 'Could not update product visibility. Check your connection and retry',
+        }),
+      );
+      return;
+    }
+    onUpdate();
+    toast.success(
+      hiding
+        ? t({ ar: `تم إخفاء ${count} منتجًا من المتجر`, fr: `${count} produits masqués du magasin`, en: `${count} products hidden from the store` })
+        : t({ ar: `تم إظهار ${count} منتجًا في المتجر`, fr: `${count} produits affichés dans le magasin`, en: `${count} products shown in the store` }),
     );
   };
 
@@ -519,15 +564,40 @@ export function ManageProductsTab({ products, onUpdate }: { products: Product[];
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex items-center justify-between gap-3 mb-6 flex-wrap">
         <p className="text-sm text-white/60">
-          {t({ ar: `${products.length} منتج`, fr: `${products.length} produits`, en: `${products.length} products` })}
+          {t({ ar: `${products.length} منتج (${visibleCount} ظاهر)`, fr: `${products.length} produits (${visibleCount} visibles)`, en: `${products.length} products (${visibleCount} visible)` })}
         </p>
-        <button onClick={handleNew}
-          className="inline-flex items-center gap-2 rounded-full bg-primary text-slate-950 px-5 py-2.5 text-sm font-bold hover:bg-primary/90 transition-all">
-          <Plus className="w-4 h-4" />
-          {t({ ar: 'إضافة منتج', fr: 'Ajouter produit', en: 'Add Product' })}
-        </button>
+        <div className="flex items-center gap-2 flex-wrap">
+          <button
+            type="button"
+            onClick={() => void handleBulkVisibility()}
+            disabled={bulkVisibility || products.length === 0}
+            title={allHidden
+              ? t({ ar: 'إظهار كل المنتجات في المتجر', fr: 'Afficher tous les produits dans le magasin', en: 'Show all products in the store' })
+              : t({ ar: 'إخفاء كل المنتجات من المتجر بضغطة زر', fr: 'Masquer tous les produits du magasin en un clic', en: 'Hide all products from the store in one click' })}
+            aria-label={allHidden
+              ? t({ ar: 'إظهار كل المنتجات', fr: 'Afficher tous les produits', en: 'Show all products' })
+              : t({ ar: 'إخفاء كل المنتجات', fr: 'Masquer tous les produits', en: 'Hide all products' })}
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold transition-all border disabled:opacity-50 disabled:cursor-not-allowed ${
+              allHidden
+                ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/25'
+                : 'bg-red-500/15 text-red-300 border-red-500/30 hover:bg-red-500/25'
+            }`}
+          >
+            {bulkVisibility
+              ? <Loader2 className="w-4 h-4 animate-spin" />
+              : allHidden ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
+            {allHidden
+              ? t({ ar: 'إظهار الكل', fr: 'Tout afficher', en: 'Show all' })
+              : t({ ar: 'إخفاء الكل', fr: 'Tout masquer', en: 'Hide all' })}
+          </button>
+          <button onClick={handleNew}
+            className="inline-flex items-center gap-2 rounded-full bg-primary text-slate-950 px-5 py-2.5 text-sm font-bold hover:bg-primary/90 transition-all">
+            <Plus className="w-4 h-4" />
+            {t({ ar: 'إضافة منتج', fr: 'Ajouter produit', en: 'Add Product' })}
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-3">

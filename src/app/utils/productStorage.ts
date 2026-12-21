@@ -220,6 +220,18 @@ export async function toggleProductVisibility(id: number): Promise<boolean> {
   return saveProductsAndSync(next, products);
 }
 
+/**
+ * Hide (or show) every product in the catalogue with a single server write.
+ * The product count stays the same, so the API shrink guard is not involved.
+ */
+export async function setAllProductsVisibility(hidden: boolean): Promise<boolean> {
+  const products = getStoredProducts([]);
+  if (products.length === 0) return false;
+  if (products.every((p) => Boolean(p.hidden) === hidden)) return true;
+  const next = products.map((p) => ({ ...p, hidden }));
+  return saveProductsAndSync(next, products);
+}
+
 export function getProductBySku(sku: string): Product | undefined {
   const products = getStoredProducts([]);
   return products.find((p) => p.sku === sku);
