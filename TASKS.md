@@ -72,6 +72,12 @@
 - Admin Hide-all/Show-all now one atomic server call (`POST /api/data/products/visibility-all`, returns full updated catalogue); one click works even with a stale local admin copy.
 - Fixed catalogue save 413 (payload ~1.07 MB > 1 MB parser limit) by giving `/api/data` a 6 MB JSON parser and returning proper 413/400 errors; admin Hide-all and product edits now save correctly.
 - Admin "Hide all / Show all" products one-click button (`ManageProductsTab.tsx` + `setAllProductsVisibility` in `productStorage.ts`), confirmation dialog, visible count, syncs to server and rolls back on failure. Commit `8d7f769`.
+- Portale 3D template built (`portale/`) and added to website-factory gallery: single-file demo `server/src/site-factory/render/portale-demo.html`, template seed (`defaults.ts` sortOrder 12), `demo.ts` slugs/accents, 3D category/icon, previews + thumbnail generated, Vercel CSP updated for `assets.uberdesigner.ai`. Verified desktop/mobile/iframe under production CSP.
+
+## Open — Portale and catalog follow-ups
+- [ ] After push/deploy: open `/templates/portale/` live and gallery card, confirm Render seeds template row + previews/thumb serve from Vercel.
+- [ ] Catalogue is 455 hidden / 0 visible in production; use admin «إظهار الكل» when storefront should show products.
+- [ ] 447/455 product images still use dead APL URLs (`www.apltech.dz/uploads/...` 404); re-import catalog from new APL storage host (`https://api.apltech.191-45-1-178.sslip.io/storage/...`) with local image download when source data is available.
 
 ## Recently completed (2026-12-20)
 - Animated scrolling previews for template gallery cards: generator script + card UI (poster at rest, hover/touch lazy video play, max 2 concurrent, poster/fullpage fallbacks), posters/fullpages for all 104 template slugs, store/restaurant videos regenerated (< 1.5 MB each), 3D category filter with icons for all 12 3D slugs, template card icons completed, 3D demo reveal patches.

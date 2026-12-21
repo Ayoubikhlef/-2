@@ -182,6 +182,18 @@ export const TEMPLATES: TemplateSeed[] = [
       en: 'Premium B2B fintech page with refractive 3D glass crystals that morph on scroll.',
     },
   },
+  {
+    slug: 'portale',
+    category: 'saas',
+    accent: '#99b6d2',
+    sortOrder: 12,
+    name: { ar: 'Portale - بطاقة الانتقال', fr: 'Portale - Carte de relocalisation', en: 'Portale - Relocation Card' },
+    description: {
+      ar: 'موقع من شاشتين لبطاقة بنكية للانتقال: مشهد صحراوي ببطاقة زجاجية، انتقال ثلاثي الأبعاد عبر البوابة، وشاشة ثانية ببطاقة عائمة.',
+      fr: 'Site en deux écrans pour une carte bancaire de relocalisation : désert, portail 3D au scroll et carte flottante.',
+      en: 'Two-screen relocation card site with a desert portal transition and a floating bank card reveal.',
+    },
+  },
 
   {
     slug: 'ascend',

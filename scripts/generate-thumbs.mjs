@@ -133,6 +133,14 @@ try {
         ).catch(() => null),
         new Promise((done) => setTimeout(done, 5000)),
       ]);
+      if (slug === 'portale') {
+        // Reduced motion skips the preloader; wait for the short fade-in/unlock.
+        await page.waitForFunction(
+          () => !document.documentElement.hasAttribute('data-locked'),
+          null,
+          { timeout: 15000 },
+        ).catch(() => null);
+      }
       await page.waitForTimeout(200);
       const png = await page.screenshot({ type: 'png' });
       const dataUrl = `data:image/png;base64,${png.toString('base64')}`;

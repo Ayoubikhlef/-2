@@ -1,0 +1,45 @@
+.preloader {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.wordmark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(1351 * var(--u));
+  transform: translate(-50%, -50%);
+  opacity: 0.15;
+}
+
+.wordmark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.counter {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+@media (max-width: 1023px) {
+  .wordmark {
+    left: var(--edge);
+    right: var(--edge);
+    width: auto;
+    transform: translateY(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark,
+  .counter {
+    display: none;
+  }
+}

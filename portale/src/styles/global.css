@@ -1,0 +1,170 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--white);
+}
+
+html[data-locked],
+html[data-locked] body {
+  overflow: hidden;
+}
+
+html[data-cursor='fine'] body,
+html[data-cursor='fine'] a,
+html[data-cursor='fine'] button {
+  cursor: none;
+}
+
+body {
+  min-height: 100svh;
+  background: var(--white);
+  color: var(--ink);
+  font-family: 'Geist', system-ui, sans-serif;
+  font-weight: 400;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  isolation: isolate;
+}
+
+img {
+  display: block;
+  max-width: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+}
+
+.word {
+  display: inline-block;
+}
+
+/* Typography tokens: every text box is trimmed to cap height and baseline. */
+.t-display {
+  font-size: var(--display-size);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: var(--display-leading);
+  text-box: trim-both cap alphabetic;
+}
+
+.t-body {
+  font-size: var(--body-size);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: var(--body-leading);
+  text-box: trim-both cap alphabetic;
+}
+
+.t-small {
+  font-size: var(--small-size);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  text-box: trim-both cap alphabetic;
+}
+
+.t-small-strong {
+  font-size: var(--small-size);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-box: trim-both cap alphabetic;
+}
+
+.t-nav {
+  font-size: var(--nav-size);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-box: trim-both cap alphabetic;
+}
+
+.t-ui {
+  font-size: var(--ui-size);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-box: trim-both cap alphabetic;
+}
+
+.t-counter {
+  font-size: var(--counter-size);
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-box: trim-both cap alphabetic;
+}
+
+.t-card {
+  font-size: var(--card-text-size);
+  font-weight: 400;
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
+}
+
+@supports not (text-box: trim-both cap alphabetic) {
+  .t-display {
+    margin-block: calc(var(--display-leading) / -2 + 0.35em)
+      calc(var(--display-leading) / -2 + 0.36em);
+  }
+  .t-body {
+    margin-block: calc(var(--body-leading) / -2 + 0.35em)
+      calc(var(--body-leading) / -2 + 0.36em);
+  }
+  .t-small {
+    margin-block: calc(var(--small-size) * 1.15 / -2 + 0.35em)
+      calc(var(--small-size) * 1.15 / -2 + 0.36em);
+  }
+  .t-small-strong {
+    margin-block: calc(var(--small-size) * 1.2 / -2 + 0.35em)
+      calc(var(--small-size) * 1.2 / -2 + 0.36em);
+  }
+  .t-nav {
+    margin-block: calc(var(--nav-size) * 1.2 / -2 + 0.35em)
+      calc(var(--nav-size) * 1.2 / -2 + 0.36em);
+  }
+  .t-ui {
+    margin-block: calc(var(--ui-size) * 1.2 / -2 + 0.35em)
+      calc(var(--ui-size) * 1.2 / -2 + 0.36em);
+  }
+  .t-counter,
+  .t-card {
+    margin-block: calc(-0.5em + 0.35em) calc(-0.5em + 0.36em);
+  }
+}

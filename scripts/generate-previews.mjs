@@ -143,6 +143,17 @@ async function preparePage(page) {
   await page.waitForTimeout(1500);
 }
 
+async function waitForIntro(page) {
+  // Portale locks the page while its ~3 s intro plays. Wait for it to finish so
+  // the preview starts on the finished hero instead of the preloader.
+  await page.waitForFunction(
+    () => !document.documentElement.hasAttribute('data-locked'),
+    null,
+    { timeout: 15000 },
+  ).catch(() => {});
+  await page.waitForTimeout(400);
+}
+
 async function waitForCanvas(page) {
   // For WebGL/3D templates: wait until a canvas exists and has non-zero size.
   await page.waitForFunction(() => {
@@ -255,7 +266,7 @@ function encodeWebm(input, output) {
   ], 'ffmpeg webm');
 }
 
-const is3d = (slug) => /3d|orbit|diorama|globe|neural|aos-/.test(slug) || ['ascend', 'nova', 'mercury', 'voltrix', 'aeris', 'prism'].includes(slug);
+const is3d = (slug) => /3d|orbit|diorama|globe|neural|aos-/.test(slug) || ['ascend', 'nova', 'mercury', 'voltrix', 'aeris', 'prism', 'portale'].includes(slug);
 
 const rows = [];
 let browser;
@@ -306,6 +317,7 @@ try {
         await fullPage.waitForLoadState('load', { timeout: 15000 }).catch(() => {});
         await fullPage.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
         await preparePage(fullPage);
+        if (slug === 'portale') await waitForIntro(fullPage);
         if (is3d(slug)) await waitForCanvas(fullPage);
         try {
           await captureFullPage(fullPage, full);
@@ -336,6 +348,7 @@ try {
       await page.waitForLoadState('load', { timeout: 15000 }).catch(() => {});
       await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
       await preparePage(page);
+      if (slug === 'portale') await waitForIntro(page);
       if (is3d(slug)) await waitForCanvas(page);
 
       const { durationMs } = await autoScroll(page);

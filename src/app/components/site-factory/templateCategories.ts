@@ -98,6 +98,7 @@ export const THREE_D_SLUGS = new Set([
   'voltrix',
   'aeris',
   'prism',
+  'portale',
   'aos-devices-orbit',
   'aos-circuit-city',
   'aos-delivery-globe',
