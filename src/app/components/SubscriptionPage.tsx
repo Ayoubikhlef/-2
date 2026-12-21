@@ -117,6 +117,7 @@ const STATUS_LABEL: Record<string, { ar: string; fr: string; en: string }> = {
 const METHOD_LABEL: Record<string, { ar: string; fr: string; en: string }> = {
   chargily: { ar: 'بطاقة CIB / الذهبية', fr: 'Carte CIB / Edahabia', en: 'CIB / Edahabia card' },
   paypal: { ar: 'PayPal', fr: 'PayPal', en: 'PayPal' },
+  slickpay: { ar: 'SlickPay', fr: 'SlickPay', en: 'SlickPay' },
   ccp: { ar: 'تحويل CCP', fr: 'Virement CCP', en: 'CCP transfer' },
   baridimob: { ar: 'BaridiMob', fr: 'BaridiMob', en: 'BaridiMob' },
   admin: { ar: 'تفعيل من الإدارة', fr: 'Activé par l’admin', en: 'Activated by admin' },
@@ -157,6 +158,7 @@ export function SubscriptionPage() {
   const [plans, setPlans] = useState<SubscriptionPlan[]>([]);
   const [chargily, setChargily] = useState(false);
   const [paypal, setPaypal] = useState(false);
+  const [slickpay, setSlickpay] = useState(false);
   const [me, setMe] = useState<SubscriptionMe | null>(null);
   const [loading, setLoading] = useState(true);
   const [plansError, setPlansError] = useState(false);
@@ -184,6 +186,7 @@ export function SubscriptionPage() {
       setMe(data);
       setChargily(Boolean(data.chargily));
       setPaypal(Boolean(data.paypal));
+      setSlickpay(Boolean((data as any).slickpay));
     } catch {
       // The public plans still render; the account card is optional.
     }
@@ -197,6 +200,7 @@ export function SubscriptionPage() {
       setPlans(data.plans);
       setChargily(Boolean(data.chargily));
       setPaypal(Boolean(data.paypal));
+      setSlickpay(Boolean((data as any).slickpay));
     } catch {
       setPlans([]);
       setPlansError(true);
@@ -229,8 +233,8 @@ export function SubscriptionPage() {
   }, [user, loadMe]);
 
   useEffect(() => {
-    if (!chargily && !paypal) setMethod('ccp');
-  }, [chargily, paypal]);
+    if (!chargily && !paypal && !slickpay) setMethod('ccp');
+  }, [chargily, paypal, slickpay]);
 
   const active = me?.subscription || null;
   const previews = me?.previews || null;
@@ -639,6 +643,25 @@ export function SubscriptionPage() {
                             {t({ ar: 'دفع آمن عبر PayPal — يُفعّل الاشتراك تلقائياً بعد التأكيد.', fr: 'Paiement sécurisé via PayPal — activation automatique.', en: 'Secure PayPal checkout — activated automatically after confirmation.' })}
                           </span>
                         </span>
+                      </button>
+                    )}
+                    {slickpay && (
+                      <button
+                        type="button"
+                        onClick={() => setMethod('slickpay')}
+                        className={`rounded-2xl border p-4 text-left transition ${
+                          method === 'slickpay'
+                            ? 'border-emerald-500 bg-emerald-50'
+                            : 'border-gray-200 bg-white hover:border-gray-300'
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-3">
+                          <span className="block text-sm font-bold">{t(METHOD_LABEL.slickpay)}</span>
+                          <span className="rounded-md bg-emerald-600 px-2 py-1 text-[10px] font-black tracking-wide text-white">SlickPay</span>
+                        </div>
+                        <p className="mt-1 text-xs text-gray-500">
+                          {t({ ar: 'دفع آمن عبر SlickPay (CIB/Edahabia) مع تفعيل بعد التأكيد.', fr: 'Paiement sécurisé via SlickPay (CIB/Edahabia) avec activation après confirmation.', en: 'Secure SlickPay checkout (CIB/Edahabia) with activation after confirmation.' })}
+                        </p>
                       </button>
                     )}
                     <button

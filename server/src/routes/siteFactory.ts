@@ -7,6 +7,7 @@ import { requireAuth, requireRole } from '../middleware/auth';
 import * as factory from '../site-factory/service';
 import { isCloudflareConfigured } from '../site-factory/cloudflare';
 import { isPaypalConfigured } from '../services/paypal';
+import { isSlickpayConfigured } from '../services/slickpay';
 import { normalizeSubdomain } from '../site-factory/subdomain';
 import { isDemoTemplate, renderTemplateDemo } from '../site-factory/demo';
 
@@ -115,7 +116,7 @@ const createRequestSchema = z.object({
   products: z.array(productSchema).max(30, 'الحد الأقصى 30 منتجاً.').optional(),
   subdomain: z.string().trim().min(3, 'الاسم الفرعي قصير جداً.').max(40, 'الاسم الفرعي طويل جداً.'),
   customDomain: z.string().max(120).optional().nullable(),
-  paymentMethod: z.enum(['ccp', 'baridimob', 'cash', 'whatsapp', 'paypal']).optional(),
+  paymentMethod: z.enum(['ccp', 'baridimob', 'cash', 'whatsapp', 'paypal', 'slickpay']).optional(),
   website: z.string().max(200).optional(),
 });
 
@@ -165,6 +166,7 @@ siteFactoryRouter.get('/public/config', publicLimiter, async (_req, res) => {
     ...catalog,
     cloudflareConfigured: isCloudflareConfigured(),
     paypal: isPaypalConfigured(),
+    slickpay: isSlickpayConfigured(),
   });
 });
 

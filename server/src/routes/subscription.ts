@@ -31,10 +31,12 @@ import {
   completeSiteCheckout,
 } from '../services/paypalCheckout';
 
+import { isSlickpayConfigured, createSlickpayInvoice, getSlickpayInvoice, slickpayPaidStatus } from '../services/slickpay';
+
 export const subscriptionRouter = Router();
 
 const planSchema = z.enum(['monthly', 'quarterly', 'yearly']);
-const methodSchema = z.enum(['chargily', 'paypal', 'ccp', 'baridimob']);
+const methodSchema = z.enum(['chargily', 'paypal', 'slickpay', 'ccp', 'baridimob']);
 
 function paymentView(payment: any) {
   return {
@@ -93,6 +95,7 @@ subscriptionRouter.get('/plans', (_req, res: Response) => {
     currency: 'DZD',
     chargily: isChargilyConfigured(),
     paypal: isPaypalConfigured(),
+    slickpay: isSlickpayConfigured(),
     previews: { limit: ACCOUNT_FREE_PREVIEWS },
   });
 });
@@ -125,6 +128,7 @@ subscriptionRouter.get('/me', requireAuth, async (req: AuthRequest, res: Respons
     // The subscription page also reads this flag from /me; without it, a
     // signed-in customer would lose the PayPal option after the plans request.
     paypal: isPaypalConfigured(),
+    slickpay: isSlickpayConfigured(),
     plans: planList(),
   });
 });
@@ -155,6 +159,13 @@ subscriptionRouter.post('/checkout', requireAuth, async (req: AuthRequest, res: 
     return res.status(400).json({
       error: 'PayPal is not configured yet',
       code: 'paypal_not_configured',
+    });
+  }
+
+  if (method === 'slickpay' && !isSlickpayConfigured()) {
+    return res.status(400).json({
+      error: 'SlickPay is not configured yet',
+      code: 'slickpay_not_configured',
     });
   }
 
@@ -261,11 +272,77 @@ subscriptionRouter.post('/checkout', requireAuth, async (req: AuthRequest, res: 
     }
   }
 
+  if (method === 'slickpay') {
+    try {
+      const user = await prisma.user.findUnique({ where: { id: userId }, select: { name: true, email: true } });
+      const parts = (user?.name || 'Client AOS').trim().split(/\s+/).filter(Boolean);
+      const inv = await createSlickpayInvoice({
+        amount: plan.price,
+        firstname: parts[0] || 'Client',
+        lastname: parts.slice(1).join(' ') || 'AOS',
+        email: user?.email || undefined,
+        url: `${publicBaseUrl()}/api/subscription/slickpay/return?reference=${encodeURIComponent(reference)}&invoice={invoice_id}`,
+        note: `AOS Subscription ${plan.id} ${reference}`,
+        items: [{ name: `Abonnement ${plan.name.fr}`, price: Math.round(plan.price), quantity: 1 }],
+      });
+      const updated = await prisma.subscriptionPayment.update({
+        where: { id: payment.id },
+        data: { providerRef: String(inv.id || ''), checkoutUrl: inv.paymentUrl },
+      });
+      return res.json({
+        mode: 'redirect',
+        checkoutUrl: inv.paymentUrl,
+        payment: paymentView(updated),
+      });
+    } catch (err: any) {
+      await prisma.subscriptionPayment
+        .update({ where: { id: payment.id }, data: { status: 'failed', note: String(err?.message || err).slice(0, 300) } })
+        .catch(() => null);
+      console.error('[Subscription] SlickPay invoice failed:', err?.message || err);
+      return res.status(502).json({ error: 'SlickPay checkout could not be started', code: 'slickpay_error' });
+    }
+  }
+
   res.json({
     mode: 'manual',
     payment: paymentView(payment),
     instructions: await manualPaymentDetails(),
   });
+});
+
+/* -------------------------------------------------------------------------
+ * SlickPay return (subscription)
+ * ---------------------------------------------------------------------- */
+
+subscriptionRouter.get('/slickpay/return', async (req, res: Response) => {
+  const invoiceId = String(req.query.invoice || req.query.invoice_id || req.query.id || '');
+  const reference = String(req.query.reference || '');
+  const payment = reference
+    ? await prisma.subscriptionPayment.findUnique({ where: { reference } })
+    : null;
+  if (!payment || payment.method !== 'slickpay') {
+    return res.redirect(303, `${publicBaseUrl()}/subscription?status=failed&payment=slickpay_invalid`);
+  }
+  try {
+    if (invoiceId) {
+      const inv = await getSlickpayInvoice(invoiceId);
+      if (slickpayPaidStatus(inv)) {
+        if (payment.status !== 'paid') {
+          const plan = planOf(payment.plan);
+          if (plan) {
+            await prisma.subscriptionPayment.update({ where: { id: payment.id }, data: { providerRef: String(invoiceId) } });
+            await activateSubscription({ userId: payment.userId, plan: plan.id, paymentId: payment.id, price: payment.amount });
+          }
+        }
+        return res.redirect(303, `${publicBaseUrl()}/subscription?status=success&payment=${encodeURIComponent(payment.reference)}&provider=slickpay`);
+      }
+      return res.redirect(303, `${publicBaseUrl()}/subscription?status=failed&payment=${encodeURIComponent(payment.reference)}&provider=slickpay`);
+    }
+    return res.redirect(303, `${publicBaseUrl()}/subscription?status=failed&payment=${encodeURIComponent(payment.reference)}&provider=slickpay`);
+  } catch (err: any) {
+    console.error('[Subscription] SlickPay return failed:', err?.message || err);
+    return res.redirect(303, `${publicBaseUrl()}/subscription?status=failed&payment=${encodeURIComponent(payment.reference)}&provider=slickpay`);
+  }
 });
 
 /* -------------------------------------------------------------------------

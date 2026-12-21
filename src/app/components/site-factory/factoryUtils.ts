@@ -136,10 +136,20 @@ export const PAYMENT_OPTIONS: Array<{ value: Draft['paymentMethod']; label: Loca
     value: 'paypal',
     label: { ar: 'PayPal', fr: 'PayPal', en: 'PayPal' },
     desc: {
-      ar: 'دفع آمن بالبطاقة عبر PayPal — يُأكد الدفع تلقائياً.',
-      fr: 'Paiement sécurisé via PayPal — confirmation automatique.',
-      en: 'Secure PayPal checkout — confirmed automatically.',
+      ar: 'دفع آمن ومباشر عبر PayPal مع تأكيد تلقائي.',
+      fr: 'Paiement sécurisé via PayPal avec confirmation automatique.',
+      en: 'Secure PayPal checkout with automatic confirmation.',
     },
+  },
+  {
+    value: 'slickpay',
+    label: { ar: 'SlickPay', fr: 'SlickPay', en: 'SlickPay' },
+    desc: {
+      ar: 'الدفع عبر SlickPay (CIB / Edahabia) مع تأكيد تلقائي.',
+      fr: 'Paiement via SlickPay (CIB / Edahabia) avec confirmation automatique.',
+      en: 'Pay via SlickPay (CIB / Edahabia) with automatic confirmation.',
+    },
+  },
   },
   {
     value: 'ccp',

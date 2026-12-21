@@ -61,6 +61,7 @@ export function fallbackFactoryConfig(): FactoryConfig {
     } satisfies FactorySettings,
     cloudflareConfigured: false,
     paypal: false,
+    slickpay: false,
   };
 }
 
@@ -76,6 +77,7 @@ function normalize(raw: any): FactoryConfig | null {
     settings: raw.settings as FactorySettings,
     cloudflareConfigured: Boolean(raw.cloudflareConfigured),
     paypal: Boolean(raw.paypal),
+    slickpay: Boolean(raw.slickpay),
   };
 }
 

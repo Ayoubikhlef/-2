@@ -13,7 +13,7 @@ import { getSiteSettings } from '../utils/siteSettingsStorage';
 import { submitOrderToSheet } from '../utils/googleForm';
 import { api } from '../utils/api';
 
-type PaymentMethod = 'cod' | 'paypal';
+type PaymentMethod = 'cod' | 'paypal' | 'slickpay';
 
 export function OrderForm() {
   const { items, total, deliveryFee, deliveryMethod, setDeliveryWilaya, clear } = useCart();
@@ -36,6 +36,7 @@ export function OrderForm() {
   } | null>(null);
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('cod');
   const [paypalEnabled, setPaypalEnabled] = useState(false);
+  const [slickpayEnabled, setSlickpayEnabled] = useState(false);
   const [couponCode, setCouponCode] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState<{ code: string; discount: number; type: 'percentage' | 'fixed' } | null>(null);
   const [couponError, setCouponError] = useState('');
@@ -59,13 +60,22 @@ export function OrderForm() {
 
   useEffect(() => {
     api.paypal.config().then((data) => setPaypalEnabled(Boolean(data.paypal))).catch(() => setPaypalEnabled(false));
+    api.slickpay.config().then((data) => setSlickpayEnabled(Boolean(data.slickpay))).catch(() => setSlickpayEnabled(false));
     const params = new URLSearchParams(window.location.search);
     const status = params.get('paypal');
     if (status === 'success') {
-      toast.success(t({ ar: 'تم استلام دفع PayPal وتم تأكيد طلبك.', fr: 'Paiement PayPal reçu, commande confirmée.', en: 'PayPal payment received; order confirmed.' }));
+      toast.success(t({ ar: 'تم استلام دفع PayPal وتأكيد الطلب.', fr: 'Paiement PayPal reçu, commande confirmée.', en: 'PayPal payment received; order confirmed.' }));
       window.history.replaceState({}, '', window.location.pathname + window.location.hash);
     } else if (status === 'failed' || status === 'cancelled') {
-      toast.error(t({ ar: 'لم يكتمل دفع PayPal. يمكنك إعادة المحاولة أو الدفع عند الاستلام.', fr: 'Paiement PayPal incomplet. Réessayez ou payez à la livraison.', en: 'PayPal payment incomplete. Retry or pay on delivery.' }));
+      toast.error(t({ ar: 'لم يكتمل دفع PayPal. يمكنك المحاولة مرة أخرى أو الدفع عند الاستلام.', fr: 'Paiement PayPal incomplet. Réessayez ou payez à la livraison.', en: 'PayPal payment incomplete. Retry or pay on delivery.' }));
+      window.history.replaceState({}, '', window.location.pathname + window.location.hash);
+    }
+    const sp = params.get('slickpay');
+    if (sp === 'success') {
+      toast.success(t({ ar: 'تم استلام دفع SlickPay وتأكيد الطلب.', fr: 'Paiement SlickPay reçu, commande confirmée.', en: 'SlickPay payment received; order confirmed.' }));
+      window.history.replaceState({}, '', window.location.pathname + window.location.hash);
+    } else if (sp === 'failed' || sp === 'pending') {
+      toast.error(t({ ar: 'لم يكتمل دفع SlickPay. يمكنك المحاولة مرة أخرى أو الدفع عند الاستلام.', fr: 'Paiement SlickPay incomplet. Réessayez ou payez à la livraison.', en: 'SlickPay payment incomplete. Retry or pay on delivery.' }));
       window.history.replaceState({}, '', window.location.pathname + window.location.hash);
     }
   }, [t]);
@@ -176,10 +186,16 @@ export function OrderForm() {
       setLastOrder(savedRecord);
 
       // Online payment: the order is already stored on the server with its
-      // verified total; the browser only sends its id to create the PayPal
-      // order, then leaves for PayPal's approval page.
+      // verified total; the browser only sends its id to create the hosted
+      // checkout, then leaves for the provider approval page.
       if (paymentMethod === 'paypal') {
         const checkout = await api.paypal.checkout({ kind: 'order', ref: savedRecord.id });
+        window.location.assign(checkout.checkoutUrl);
+        return;
+      }
+      if (paymentMethod === 'slickpay') {
+        const checkout = await api.slickpay.checkout({ kind: 'order', ref: savedRecord.id });
+        if (!checkout?.checkoutUrl) throw new Error('Missing SlickPay checkout URL');
         window.location.assign(checkout.checkoutUrl);
         return;
       }
@@ -403,16 +419,28 @@ ${discountAmount > 0 ? `🎉 ${t({ ar: 'الخصم:', fr: 'Réduction:', en: 'Di
                     <Banknote className="h-5 w-5 shrink-0 text-primary" />
                     {t({ ar: 'الدفع عند الاستلام', fr: 'Paiement à la livraison', en: 'Cash on Delivery' })}
                   </button>
-                  {paypalEnabled && (
+                                    {paypalEnabled && (
                     <button
                       type="button"
                       onClick={() => setPaymentMethod('paypal')}
-                      className={`flex items-center gap-2 rounded-xl border p-3 text-start text-sm font-semibold transition ${
+                      className={`px-4 py-3 rounded-xl border-2 text-sm font-semibold transition-all ${
                         paymentMethod === 'paypal' ? 'border-primary bg-primary/5 ring-1 ring-primary/30' : 'border-border hover:border-primary/30'
                       }`}
                     >
-                      <CreditCard className="h-5 w-5 shrink-0 text-primary" />
-                      {t({ ar: 'دفع آمن عبر PayPal', fr: 'Paiement sécurisé via PayPal', en: 'Secure payment via PayPal' })}
+                      <CreditCard size={16} className="inline mr-2" />
+                      {t({ ar: 'الدفع الآمن عبر PayPal', fr: 'Paiement sécurisé via PayPal', en: 'Secure payment via PayPal' })}
+                    </button>
+                  )}
+                  {slickpayEnabled && (
+                    <button
+                      type="button"
+                      onClick={() => setPaymentMethod('slickpay')}
+                      className={`px-4 py-3 rounded-xl border-2 text-sm font-semibold transition-all ${
+                        paymentMethod === 'slickpay' ? 'border-primary bg-primary/5 ring-1 ring-primary/30' : 'border-border hover:border-primary/30'
+                      }`}
+                    >
+                      <CreditCard size={16} className="inline mr-2" />
+                      {t({ ar: 'الدفع عبر SlickPay (CIB/Edahabia)', fr: 'Paiement via SlickPay (CIB/Edahabia)', en: 'Pay via SlickPay (CIB/Edahabia)' })}
                     </button>
                   )}
                 </div>

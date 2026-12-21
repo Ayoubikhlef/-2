@@ -399,7 +399,7 @@ export type VideoSpeech = {
 /* ------------------------------------------------------------------ */
 
 export type SubscriptionPlanId = 'monthly' | 'quarterly' | 'yearly';
-export type SubscriptionPaymentMethod = 'chargily' | 'paypal' | 'ccp' | 'baridimob';
+export type SubscriptionPaymentMethod = 'chargily' | 'paypal' | 'slickpay' | 'ccp' | 'baridimob';
 export type LocalizedText = { ar: string; fr: string; en: string };
 
 export type SubscriptionPlan = {
@@ -441,6 +441,7 @@ export type SubscriptionMe = {
   payments: SubscriptionPayment[];
   chargily: boolean;
   paypal: boolean;
+  slickpay?: boolean;
   plans: SubscriptionPlan[];
 };
 
@@ -619,6 +620,7 @@ export const api = {
         currency: string;
         chargily: boolean;
         paypal: boolean;
+        slickpay?: boolean;
         previews: { limit: number };
       }>('/subscription/plans'),
     me: () => request<SubscriptionMe>('/subscription/me', {}, true, 25000),
@@ -808,6 +810,16 @@ export const api = {
     config: () => request<{ paypal: boolean }>('/paypal/config', {}, true, 15000),
     checkout: (data: { kind: 'order' | 'site'; ref: string }) =>
       request<{ mode: 'redirect'; checkoutUrl: string; reference: string }>('/paypal/checkout', {
+        method: 'POST',
+        body: JSON.stringify(data),
+      }),
+  },
+
+  /** SlickPay redirect checkout for store orders and site-factory deposits. */
+  slickpay: {
+    config: () => request<{ slickpay: boolean; mode?: string }>('/slickpay/config', {}, true, 15000),
+    checkout: (data: { kind: 'order' | 'site'; ref: string }) =>
+      request<{ mode: 'redirect'; checkoutUrl: string; invoiceId?: number | null }>('/slickpay/checkout', {
         method: 'POST',
         body: JSON.stringify(data),
       }),

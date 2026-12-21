@@ -731,11 +731,13 @@ export function PaymentDetails({
   amount,
   showNote = true,
   paypal = false,
+  slickpay = false,
 }: {
   settings: FactorySettings;
   amount: number;
   showNote?: boolean;
   paypal?: boolean;
+  slickpay?: boolean;
 }) {
   const { t, language } = useLanguage();
   const hasAccount = Boolean(settings.ccp || settings.baridimob);
@@ -765,9 +767,17 @@ export function PaymentDetails({
       {paypal ? (
         <div className="rounded-xl border border-primary/30 bg-primary/5 p-3.5 text-xs leading-relaxed text-foreground">
           {t({
-            ar: 'بعد إرسال الطلب ستُحوّل إلى PayPal لإتمام الدفعة المقدمة، ثم يُأكد طلبك تلقائياً.',
-            fr: 'Après l’envoi, vous serez redirigé vers PayPal pour le versement, puis la commande sera confirmée automatiquement.',
+            ar: 'بعد إرسال الطلب سيتم تحويلك إلى PayPal لدفع العربون، ثم تتأكد الطلبية تلقائياً.',
+            fr: "Après l'envoi, vous serez redirigé vers PayPal pour le versement, puis la commande sera confirmée automatiquement.",
             en: 'After submitting you will be redirected to PayPal for the deposit, then your request is confirmed automatically.',
+          })}
+        </div>
+      ) : slickpay ? (
+        <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-3.5 text-xs leading-relaxed text-foreground">
+          {t({
+            ar: 'بعد إرسال الطلب سيتم تحويلك إلى SlickPay (CIB/Edahabia) لدفع العربون، ثم تتأكد الطلبية تلقائياً.',
+            fr: "Après l'envoi, vous serez redirigé vers SlickPay (CIB/Edahabia) pour le versement, puis la commande sera confirmée automatiquement.",
+            en: 'After submitting you will be redirected to SlickPay (CIB/Edahabia) for the deposit, then your request is confirmed automatically.',
           })}
         </div>
       ) : hasAccount ? (
