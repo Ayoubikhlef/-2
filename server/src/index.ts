@@ -294,6 +294,7 @@ app.use('/api/site-factory', siteFactoryRouter);
 app.use('/api/site-admin', siteAdminRouter);
 app.use('/api/subscription', subscriptionRouter);
 app.use('/api/paypal', paypalRouter);
+app.use('/api/slickpay', slickpayRouter);
 app.use('/api/calculator', calculatorRouter);
 app.use('/api/visits', visitLimiter, visitRouter);
 
