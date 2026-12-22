@@ -215,6 +215,7 @@ const TEMPLATE_ICONS: Record<string, typeof CreditCard> = {
   'rovin-chrome-footer': Box,
   'harborlux-summit': Box,
   'cave-ostara-cheese': Box,
+  'maison-levain-bakery': Box,
   'aos-devices-orbit': Box,
   'aos-circuit-city': Box,
   'aos-delivery-globe': Box,

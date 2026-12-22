@@ -387,6 +387,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'maison-levain-bakery',
+    category: 'restaurant',
+    accent: '#F1D58A',
+    sortOrder: 29,
+    name: { ar: 'Maison Levain - مخبز باريس', fr: 'Maison Levain - Boulangerie Paris', en: 'Maison Levain - Paris Bakery Scroll Film' },
+    description: {
+      ar: 'فيلم تمرير سينمائي لمخبز باريسي: هبوط من أسطح باريس إلى الواجهة ثم الداخل مع مشاهد حركة سلسة ونصوص متحركة.',
+      fr: 'Film au scroll cinématique pour boulangerie parisienne : plongée des toits jusqu’à la vitrine puis l’intérieur, avec motion fluide.',
+      en: 'Cinematic scroll-film bakery site: rooftop-to-storefront dive, seamless frame-scrubbed motion, and timed typographic beats.',
+    },
+  },
+  {
     slug: 'ascend',
     category: 'business',
     accent: '#2563eb',

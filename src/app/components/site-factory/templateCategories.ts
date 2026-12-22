@@ -115,6 +115,7 @@ export const THREE_D_SLUGS = new Set([
   'rovin-chrome-footer',
   'harborlux-summit',
   'cave-ostara-cheese',
+  'maison-levain-bakery',
   'aos-devices-orbit',
   'aos-circuit-city',
   'aos-delivery-globe',

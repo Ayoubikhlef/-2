@@ -21,6 +21,7 @@ const SLUG_TO_FILE: Record<string, string> = {
   'rovin-chrome-footer': 'rovin-chrome-footer-demo.html',
   'harborlux-summit': 'harborlux-summit-demo.html',
   'cave-ostara-cheese': 'cave-ostara-cheese-demo.html',
+  'maison-levain-bakery': 'maison-levain-bakery-demo.html',
   ascend: 'ascend-demo.html',
   nova: 'nova-demo.html',
   mercury: 'mercury-demo.html',
