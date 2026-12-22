@@ -459,6 +459,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'kerbside-streetwear',
+    category: 'ecommerce',
+    accent: '#4F7FAE',
+    sortOrder: -9,
+    name: { ar: 'KERBSIDE - ستريت وير 3D', fr: 'KERBSIDE - Streetwear 3D', en: 'KERBSIDE - Skate Streetwear Drop' },
+    description: {
+      ar: 'صفحة دروب ستريت وير سينمائية: هيرو تفاعلي، كاروسيل موديلات، ومسار منتجات يتحرك مع التمرير بحركة ناعمة.',
+      fr: 'Landing streetwear cinématique : hero interactif, carrousel modèles et track produits au scroll avec motion fluide.',
+      en: 'Cinematic streetwear drop landing: interactive hero, runway carousel, and scroll-driven product track with smooth motion.',
+    },
+  },
+  {
     slug: 'ascend',
     category: 'business',
     accent: '#2563eb',
