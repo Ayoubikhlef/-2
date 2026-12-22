@@ -267,6 +267,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'jack-3d-portfolio',
+    category: 'portfolio',
+    accent: '#8A97A3',
+    sortOrder: 19,
+    name: { ar: 'Jack - بورتفوليو مصمم 3D', fr: 'Jack - Portfolio créateur 3D', en: 'Jack - 3D Creator Portfolio' },
+    description: {
+      ar: 'صفحة هيرو داكنة لمصمم ثلاثي الأبعاد: عنوان ضخم بتدرج معدني، شخصية 3D، وعرض أعمال بأسلوب سينمائي.',
+      fr: 'Hero sombre pour créateur 3D : grand titre dégradé métallique, personnage 3D et présentation portfolio cinématique.',
+      en: 'Dark 3D creator hero: oversized metallic gradient headline, 3D character, and cinematic portfolio presentation.',
+    },
+  },
+  {
     slug: 'ascend',
     category: 'business',
     accent: '#2563eb',
