@@ -315,6 +315,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'perle-dress-rail',
+    category: 'fashion',
+    accent: '#B88068',
+    sortOrder: 23,
+    name: { ar: 'PERLÉ - بوتيك فساتين سهرة', fr: 'PERLÉ - Rail de robes de soirée', en: 'PERLÉ - Evening Dress Rail Hero' },
+    description: {
+      ar: 'واجهة بوتيك أنثوية فاخرة: سكة فساتين سهرة في غرفة وردية واقعية مع معاينة تفاعلية وإضافة إلى الحقيبة.',
+      fr: 'Hero boutique féminin premium : rail de robes de soirée dans un décor rose photo-réaliste avec aperçu interactif et ajout au sac.',
+      en: 'Premium evening-wear hero: a photo-real blush boutique rail with hover turn, product view, and animated add-to-bag.',
+    },
+  },
+  {
     slug: 'ascend',
     category: 'business',
     accent: '#2563eb',

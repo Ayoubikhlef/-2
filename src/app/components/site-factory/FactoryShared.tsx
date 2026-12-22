@@ -209,6 +209,7 @@ const TEMPLATE_ICONS: Record<string, typeof CreditCard> = {
   'aero-drift-sneaker': Box,
   'lumen-wick-candle': Box,
   'maison-verrel-rail': Box,
+  'perle-dress-rail': Box,
   'aos-devices-orbit': Box,
   'aos-circuit-city': Box,
   'aos-delivery-globe': Box,

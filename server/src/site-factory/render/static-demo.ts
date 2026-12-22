@@ -15,6 +15,7 @@ const SLUG_TO_FILE: Record<string, string> = {
   'aero-drift-sneaker': 'aero-drift-sneaker-demo.html',
   'lumen-wick-candle': 'lumen-wick-candle-demo.html',
   'maison-verrel-rail': 'maison-verrel-rail-demo.html',
+  'perle-dress-rail': 'perle-dress-rail-demo.html',
   ascend: 'ascend-demo.html',
   nova: 'nova-demo.html',
   mercury: 'mercury-demo.html',
