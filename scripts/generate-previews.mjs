@@ -266,7 +266,7 @@ function encodeWebm(input, output) {
   ], 'ffmpeg webm');
 }
 
-const is3d = (slug) => /3d|orbit|diorama|globe|neural|aos-/.test(slug) || ['ascend', 'nova', 'mercury', 'voltrix', 'aeris', 'prism', 'portale', 'slhtte', 'oat-ember', 'vestra', 'harlow-barbershop', 'copperline-gym', 'krung-travel', 'aero-drift-sneaker', 'lumen-wick-candle', 'maison-verrel-rail', 'perle-dress-rail', 'virtualfit-tryon', 'velia-creative-ai', 'rovin-chrome-footer', 'harborlux-summit', 'cave-ostara-cheese', 'maison-levain-bakery', 'halden-peaks-alpine', 'ember-bun-burger'].includes(slug);
+const is3d = (slug) => /3d|orbit|diorama|globe|neural|aos-/.test(slug) || ['ascend', 'nova', 'mercury', 'voltrix', 'aeris', 'prism', 'portale', 'slhtte', 'oat-ember', 'vestra', 'harlow-barbershop', 'copperline-gym', 'krung-travel', 'aero-drift-sneaker', 'lumen-wick-candle', 'maison-verrel-rail', 'perle-dress-rail', 'virtualfit-tryon', 'velia-creative-ai', 'rovin-chrome-footer', 'harborlux-summit', 'cave-ostara-cheese', 'maison-levain-bakery', 'halden-peaks-alpine', 'ember-bun-burger', 'seoul-street-menu'].includes(slug);
 
 const rows = [];
 let browser;

@@ -423,6 +423,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'seoul-street-menu',
+    category: 'restaurant',
+    accent: '#B9803A',
+    sortOrder: 32,
+    name: { ar: 'Seoul Street - قائمة طعام تفاعلية', fr: 'Seoul Street - Menu street-food animé', en: 'Seoul Street - Drop Build Menu' },
+    description: {
+      ar: 'قائمة مطعم كوري تفاعلية: كل طبق يُبنى أمامك بحركة سقوط المكونات والنار/البخار مع تنقل مقطعي بين الأقسام.',
+      fr: 'Menu coréen interactif : chaque plat se construit en vidéo (ingrédients, flammes, vapeur) avec navigation par sections.',
+      en: 'Interactive Korean street-food menu: each dish builds itself with drop/steam/flame motion and stepped section navigation.',
+    },
+  },
+  {
     slug: 'ascend',
     category: 'business',
     accent: '#2563eb',
