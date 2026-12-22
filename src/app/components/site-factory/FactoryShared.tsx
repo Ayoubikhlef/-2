@@ -213,6 +213,7 @@ const TEMPLATE_ICONS: Record<string, typeof CreditCard> = {
   'virtualfit-tryon': Box,
   'velia-creative-ai': Box,
   'rovin-chrome-footer': Box,
+  'harborlux-summit': Box,
   'aos-devices-orbit': Box,
   'aos-circuit-city': Box,
   'aos-delivery-globe': Box,

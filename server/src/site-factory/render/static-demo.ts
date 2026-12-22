@@ -19,6 +19,7 @@ const SLUG_TO_FILE: Record<string, string> = {
   'virtualfit-tryon': 'virtualfit-tryon-demo.html',
   'velia-creative-ai': 'velia-creative-ai-demo.html',
   'rovin-chrome-footer': 'rovin-chrome-footer-demo.html',
+  'harborlux-summit': 'harborlux-summit-demo.html',
   ascend: 'ascend-demo.html',
   nova: 'nova-demo.html',
   mercury: 'mercury-demo.html',

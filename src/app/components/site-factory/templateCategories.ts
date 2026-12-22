@@ -113,6 +113,7 @@ export const THREE_D_SLUGS = new Set([
   'virtualfit-tryon',
   'velia-creative-ai',
   'rovin-chrome-footer',
+  'harborlux-summit',
   'aos-devices-orbit',
   'aos-circuit-city',
   'aos-delivery-globe',

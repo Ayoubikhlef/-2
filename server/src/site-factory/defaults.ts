@@ -363,6 +363,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'harborlux-summit',
+    category: 'realestate',
+    accent: '#F2B8C0',
+    sortOrder: 27,
+    name: { ar: 'Harborlux - بنتهاوس مطل على الميناء', fr: 'Harborlux - Penthouse vue port', en: 'Harborlux - Claim Your Summit' },
+    description: {
+      ar: 'هيرو عقاري سينمائي فاخر: افتتاح أبواب، انتقال درون، طبقات بارالاكس، ومشهد ميناء ممطر ليلي.',
+      fr: 'Hero immobilier cinématique premium : ouverture de portes, transition drone, parallax en couches et skyline portuaire sous la pluie.',
+      en: 'Cinematic luxury real-estate hero: opening doors, drone tilt reveal, layered parallax, and rainy harbour skyline.',
+    },
+  },
+  {
     slug: 'ascend',
     category: 'business',
     accent: '#2563eb',
