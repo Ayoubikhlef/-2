@@ -2869,6 +2869,7 @@ const ACCENTS: Record<string, [string, string]> = {
   'perle-dress-rail': ['#B88068', '#F2BDB6'],
   'virtualfit-tryon': ['#7FA6D6', '#A9C3E6'],
   'velia-creative-ai': ['#3B2116', '#D4612F'],
+  'rovin-chrome-footer': ['#3A5EA8', '#D4D4D4'],
   bistro: ['#9f1239', '#1c1917'],
   agency: ['#f43f5e', '#111827'],
   cleaning: ['#0ea5e9', '#0f172a'],
@@ -2877,7 +2878,7 @@ const ACCENTS: Record<string, [string, string]> = {
 
 const cache = new Map<string, RenderedSite>();
 
-const CUSTOM_DEMO_SLUGS = new Set(['ascend','nova','mercury','voltrix','aeris','prism','portale','slhtte','oat-ember','vestra','harlow-barbershop','copperline-gym','krung-travel','jack-3d-portfolio','aero-drift-sneaker','lumen-wick-candle','maison-verrel-rail','perle-dress-rail','virtualfit-tryon','velia-creative-ai','aos-devices-orbit','aos-circuit-city','aos-delivery-globe','aos-neural','aos-paper-to-pixels','aos-workshop-diorama']);
+const CUSTOM_DEMO_SLUGS = new Set(['ascend','nova','mercury','voltrix','aeris','prism','portale','slhtte','oat-ember','vestra','harlow-barbershop','copperline-gym','krung-travel','jack-3d-portfolio','aero-drift-sneaker','lumen-wick-candle','maison-verrel-rail','perle-dress-rail','virtualfit-tryon','velia-creative-ai','rovin-chrome-footer','aos-devices-orbit','aos-circuit-city','aos-delivery-globe','aos-neural','aos-paper-to-pixels','aos-workshop-diorama']);
 
 export const DEMO_SLUGS = Array.from(
   new Set([

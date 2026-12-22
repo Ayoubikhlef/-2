@@ -212,6 +212,7 @@ const TEMPLATE_ICONS: Record<string, typeof CreditCard> = {
   'perle-dress-rail': Box,
   'virtualfit-tryon': Box,
   'velia-creative-ai': Box,
+  'rovin-chrome-footer': Box,
   'aos-devices-orbit': Box,
   'aos-circuit-city': Box,
   'aos-delivery-globe': Box,

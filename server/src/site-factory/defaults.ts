@@ -351,6 +351,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'rovin-chrome-footer',
+    category: 'business',
+    accent: '#3A5EA8',
+    sortOrder: 26,
+    name: { ar: 'Rovin - فوتر كروم ثلاثي الأبعاد', fr: 'Rovin - Footer chrome 3D', en: 'Rovin - Chrome Orbit Footer' },
+    description: {
+      ar: 'فوتر فاخر لتطبيق مالي: كرة كروم لامعة مع إضاءة زرقاء، بطاقات زجاجية، وتخطيط روابط أنيق.',
+      fr: 'Footer premium pour app fintech : sphère chrome brillante, lumière bleue, cartes vitrées et mise en page élégante.',
+      en: 'Premium fintech footer: glossy chrome orb with blue rim light, frosted feature cards, and clean link layout.',
+    },
+  },
+  {
     slug: 'ascend',
     category: 'business',
     accent: '#2563eb',

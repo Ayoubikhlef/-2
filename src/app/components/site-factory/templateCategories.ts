@@ -112,6 +112,7 @@ export const THREE_D_SLUGS = new Set([
   'perle-dress-rail',
   'virtualfit-tryon',
   'velia-creative-ai',
+  'rovin-chrome-footer',
   'aos-devices-orbit',
   'aos-circuit-city',
   'aos-delivery-globe',
