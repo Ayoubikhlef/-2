@@ -114,6 +114,7 @@ export const THREE_D_SLUGS = new Set([
   'velia-creative-ai',
   'rovin-chrome-footer',
   'harborlux-summit',
+  'cave-ostara-cheese',
   'aos-devices-orbit',
   'aos-circuit-city',
   'aos-delivery-globe',

@@ -375,6 +375,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'cave-ostara-cheese',
+    category: 'restaurant',
+    accent: '#C2A670',
+    sortOrder: 28,
+    name: { ar: 'Cave Ostara - أجبان فاخرة', fr: 'Cave Ostara - Fromage affiné', en: 'Cave Ostara - Aged Cheese Gallery' },
+    description: {
+      ar: 'صفحة هبوط فاخرة لمحل أجبان: أقسام ملء الشاشة، فيديوهات سينمائية، وانتقالات تمرير مقطعية بتفاصيل ذهبية.',
+      fr: 'Landing page premium pour affineur : sections plein écran, vidéos culinaires cinématiques et transitions au scroll avec accents dorés.',
+      en: 'Premium cheese-affineur landing: full-screen sections, cinematic food videos, stepped scroll transitions, and gold-accented art direction.',
+    },
+  },
+  {
     slug: 'ascend',
     category: 'business',
     accent: '#2563eb',

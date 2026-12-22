@@ -214,6 +214,7 @@ const TEMPLATE_ICONS: Record<string, typeof CreditCard> = {
   'velia-creative-ai': Box,
   'rovin-chrome-footer': Box,
   'harborlux-summit': Box,
+  'cave-ostara-cheese': Box,
   'aos-devices-orbit': Box,
   'aos-circuit-city': Box,
   'aos-delivery-globe': Box,
