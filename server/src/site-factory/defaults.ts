@@ -327,6 +327,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'virtualfit-tryon',
+    category: 'fashion',
+    accent: '#7FA6D6',
+    sortOrder: 24,
+    name: { ar: 'VirtualFit - تجربة قياس افتراضية', fr: 'VirtualFit - Essayage virtuel spatial', en: 'VirtualFit - Spatial Try-On Arc' },
+    description: {
+      ar: 'واجهة قياس افتراضية بأسلوب visionOS: أقواس ملابس زجاجية حول موديل مع مسح ضوئي وتبديل فوري للقطع.',
+      fr: 'Hero d’essayage virtuel style visionOS : arc 3D de cartes vitrées, scan lumineux et changement instantané de tenue.',
+      en: 'VisionOS-style virtual try-on hero: 3D glass garment arc, scan-line reveal, and instant outfit switching.',
+    },
+  },
+  {
     slug: 'ascend',
     category: 'business',
     accent: '#2563eb',
