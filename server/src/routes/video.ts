@@ -195,6 +195,13 @@ videoRouter.post('/upload', optionalAuth, async (req: AuthRequest, res: Response
     const saved = await saveUploadedImage(body.image);
     res.json(saved);
   } catch (err: any) {
+    const msg = String(err?.message || '');
+    if (msg === 'Unsupported image format' || msg === 'Empty image') {
+      return res.status(400).json({ error: 'Unsupported image format', code: 'ai_invalid_image' });
+    }
+    if (msg === 'Image too large') {
+      return res.status(413).json({ error: 'Image is too large (max 5MB)', code: 'image_too_large' });
+    }
     console.error('[Video] Upload error:', err?.name || 'Error');
     res.status(500).json({ error: 'Image upload failed', code: 'video_error' });
   }

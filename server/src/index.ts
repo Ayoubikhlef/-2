@@ -57,6 +57,7 @@ import { isOriginAllowed } from './utils/cors';
 import { isTrustedProxy, resolveClientIp } from './utils/trustProxy';
 import { fixMojibakeData } from './utils/encoding';
 import { ensureSiteFactoryDefaults } from './site-factory/service';
+import { csrfProtection } from './middleware/csrf';
 
 const app = express();
 const server = http.createServer(app);
@@ -104,7 +105,7 @@ const apiCors = cors({
   },
   credentials: true,
   methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'Accept', 'X-Requested-With'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'Accept', 'X-Requested-With', 'X-CSRF-Token'],
 });
 
 // Generated client websites live on *.pages.dev (and later their own domains),
@@ -114,7 +115,7 @@ const factoryCors = cors({
   origin: '*',
   credentials: false,
   methods: ['GET', 'POST', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Accept', 'X-Requested-With'],
+  allowedHeaders: ['Content-Type', 'Accept', 'X-Requested-With', 'X-CSRF-Token'],
   maxAge: 600,
 });
 app.use(['/api/site-factory/public', '/api/site-factory/preview'], factoryCors);
@@ -164,6 +165,7 @@ app.use((req, res, next) => {
 });
 app.use(cookieParser());
 app.use(hpp());
+app.use('/api', csrfProtection);
 
 // The email-confirmation and password-reset screens submit plain HTML forms
 // (no JavaScript), so those endpoints accept form encoding in addition to JSON.

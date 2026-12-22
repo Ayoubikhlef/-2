@@ -12,6 +12,7 @@ import { TrustBadges } from './AnnouncementBar';
 import { getSiteSettings } from '../utils/siteSettingsStorage';
 import { submitOrderToSheet } from '../utils/googleForm';
 import { api } from '../utils/api';
+import { TURNSTILE_ENABLED, TurnstileWidget, preloadTurnstile } from './TurnstileWidget';
 
 type PaymentMethod = 'cod' | 'paypal' | 'slickpay';
 
@@ -51,6 +52,12 @@ export function OrderForm() {
   const [submitting, setSubmitting] = useState(false);
   const submitLock = useRef(false);
   const [whatsappLink, setWhatsappLink] = useState('');
+  const [captchaToken, setCaptchaToken] = useState('');
+  const [captchaReset, setCaptchaReset] = useState(0);
+
+  useEffect(() => {
+    preloadTurnstile();
+  }, []);
 
   // Keep the cart's delivery estimate in sync with the address form.
   useEffect(() => {
@@ -151,6 +158,14 @@ export function OrderForm() {
       }));
       return;
     }
+    if (TURNSTILE_ENABLED && !captchaToken) {
+      toast.error(t({
+        ar: 'أكمل التحقق الأمني أولاً ثم أعد المحاولة.',
+        fr: 'Complétez la vérification de sécurité puis réessayez.',
+        en: 'Complete the security check first, then try again.',
+      }));
+      return;
+    }
     const normalizedPhone = formData.phone.replace(/[\s\-.]/g, '');
 
     setSubmitting(true);
@@ -181,6 +196,7 @@ export function OrderForm() {
         paymentMethod,
         discount: discountAmount > 0 ? discountAmount : undefined,
         discountCode: appliedCoupon?.code,
+        captchaToken: captchaToken || undefined,
       });
 
       setLastOrder(savedRecord);
@@ -290,6 +306,10 @@ ${discountAmount > 0 ? `🎉 ${t({ ar: 'الخصم:', fr: 'Réduction:', en: 'Di
     } finally {
       submitLock.current = false;
       setSubmitting(false);
+      if (TURNSTILE_ENABLED && captchaToken) {
+        setCaptchaToken('');
+        setCaptchaReset((value) => value + 1);
+      }
     }
   };
 
@@ -447,6 +467,13 @@ ${discountAmount > 0 ? `🎉 ${t({ ar: 'الخصم:', fr: 'Réduction:', en: 'Di
               </div>
 
               <TrustBadges />
+              <TurnstileWidget
+                language={language}
+                onToken={setCaptchaToken}
+                resetKey={captchaReset}
+                action="order-create"
+                className="pt-1"
+              />
               <button
                 type="submit"
                 disabled={submitting}

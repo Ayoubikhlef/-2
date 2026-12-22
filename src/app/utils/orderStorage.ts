@@ -34,6 +34,7 @@ export type OrderRecord = {
   paymentMethod?: string;
   discount?: number;
   discountCode?: string;
+  captchaToken?: string;
 };
 
 /**
@@ -69,6 +70,16 @@ export function describeOrderError(err: any, language: 'ar' | 'fr' | 'en'): stri
     if (language === 'ar') return 'لا يمكن إتمام الطلب بهذا الرقم لأنه محظور من المتجر. تواصل معنا إن كنت تعتقد أن ذلك خطأ.';
     if (language === 'fr') return 'Ce numéro est bloqué par la boutique, la commande ne peut pas être passée. Contactez-nous si vous pensez qu’il s’agit d’une erreur.';
     return 'This phone number is blocked by the store, so the order cannot be placed. Contact us if you think this is a mistake.';
+  }
+  if (err?.code === 'CAPTCHA_FAILED') {
+    if (language === 'ar') return 'فشل التحقق الأمني. أكمل التحقق ثم أعد المحاولة.';
+    if (language === 'fr') return 'La vérification de sécurité a échoué. Réessayez.';
+    return 'The security check failed. Please try again.';
+  }
+  if (err?.code === 'CAPTCHA_UNAVAILABLE') {
+    if (language === 'ar') return 'التحقق الأمني غير متاح مؤقتاً. حاول بعد لحظات.';
+    if (language === 'fr') return 'La vérification de sécurité est temporairement indisponible.';
+    return 'The security check is temporarily unavailable. Please try again.';
   }
   return null;
 }
@@ -233,6 +244,7 @@ async function saveOrderInternal(order: Omit<OrderRecord, 'id' | 'createdAt' | '
       source: order.source,
       paymentMethod: order.paymentMethod,
       discountCode: order.discountCode,
+      captchaToken: order.captchaToken,
       // The same id is used locally and on the server, so retries are
       // idempotent and the admin list cannot show the order twice.
       id: record.id,

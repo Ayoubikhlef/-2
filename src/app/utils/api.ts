@@ -37,6 +37,7 @@ export function setStoredUser(user: any | null) {
 }
 
 const SESSION_MARKER = 'aos_session';
+const CSRF_COOKIE = 'aos_csrf';
 
 /**
  * The refresh token is HttpOnly, so JavaScript cannot see it. This readable,
@@ -53,6 +54,12 @@ export function hasSessionMarker(): boolean {
 export function clearSessionMarker() {
   if (typeof document === 'undefined') return;
   document.cookie = `${SESSION_MARKER}=; Max-Age=0; path=/; SameSite=Lax`;
+}
+
+function getCsrfToken(): string {
+  if (typeof document === 'undefined') return '';
+  const match = document.cookie.match(/(?:^|;\s*)aos_csrf=([^;]+)/);
+  return match ? decodeURIComponent(match[1]) : '';
 }
 
 function getUrls(path: string): string[] {
@@ -102,6 +109,11 @@ async function request<T>(
     ...(options.headers as Record<string, string>),
   };
   if (token) headers['Authorization'] = `Bearer ${token}`;
+  const method = String(options.method || 'GET').toUpperCase();
+  if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
+    const csrf = getCsrfToken();
+    if (csrf) headers['X-CSRF-Token'] = csrf;
+  }
 
   const urls = getUrls(path);
   let lastError: Error | null = null;
@@ -120,6 +132,12 @@ async function request<T>(
         error.status = res.status;
         error.code = body.code;
         error.details = body.details;
+        // Prime CSRF cookie once for first unsafe request in a fresh session.
+        if (res.status === 403 && body.code === 'csrf_invalid' && retryAuth) {
+          clearTimeout(timeout);
+          await fetch(getUrls('/health')[0], { credentials: 'include' }).catch(() => null);
+          return request<T>(path, options, false, timeoutMs);
+        }
         // Auto-refresh once on expired token (admin polling on mobile/Safari).
         if (res.status === 401 && retryAuth && path !== '/auth/refresh' && path !== '/auth/login') {
           clearTimeout(timeout);
@@ -167,6 +185,11 @@ async function requestBlob(
   const token = getAccessToken();
   const headers: Record<string, string> = { ...(options.headers as Record<string, string>) };
   if (token) headers['Authorization'] = `Bearer ${token}`;
+  const method = String(options.method || 'GET').toUpperCase();
+  if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
+    const csrf = getCsrfToken();
+    if (csrf) headers['X-CSRF-Token'] = csrf;
+  }
 
   const response = await fetch(getUrls(path)[0], {
     ...options,
@@ -959,13 +982,19 @@ export const api = {
  */
 async function siteAdminRequest<T>(path: string, options: RequestInit = {}): Promise<T> {
   const url = getUrls(path)[0];
+  const method = String(options.method || 'GET').toUpperCase();
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    ...(options.headers as Record<string, string>),
+  };
+  if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
+    const csrf = getCsrfToken();
+    if (csrf) headers['X-CSRF-Token'] = csrf;
+  }
   const res = await fetch(url, {
     ...options,
     credentials: 'include',
-    headers: {
-      'Content-Type': 'application/json',
-      ...(options.headers as Record<string, string>),
-    },
+    headers,
   });
   const body = await res.json().catch(() => ({}));
   if (!res.ok) {

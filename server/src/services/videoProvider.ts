@@ -355,6 +355,14 @@ export async function getVideoJobBuffer(jobId: string): Promise<Buffer | null> {
 /* ------------------------------------------------------------------ */
 
 const IMAGE_DATA_URL_PATTERN = /^data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+/=]+$/;
+const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+
+function sniffImageMime(buffer: Buffer): 'png' | 'jpg' | 'webp' | null {
+  if (buffer.length >= 8 && buffer[0] === 0x89 && buffer[1] === 0x50 && buffer[2] === 0x4e && buffer[3] === 0x47) return 'png';
+  if (buffer.length >= 3 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) return 'jpg';
+  if (buffer.length >= 12 && buffer.toString('ascii', 0, 4) === 'RIFF' && buffer.toString('ascii', 8, 12) === 'WEBP') return 'webp';
+  return null;
+}
 
 async function cleanupOldUploads(maxAgeMs = 2 * 60 * 60 * 1000): Promise<void> {
   try {
@@ -388,6 +396,17 @@ export async function saveUploadedImage(dataUrl: string): Promise<{ filename: st
   const buffer = Buffer.from(base64, 'base64');
   if (!buffer.length) {
     throw new Error('Empty image');
+  }
+  if (buffer.length > MAX_UPLOAD_BYTES) {
+    throw new Error('Image too large');
+  }
+  const sniffed = sniffImageMime(buffer);
+  if (!sniffed) {
+    throw new Error('Unsupported image format');
+  }
+  const normalizedMime = mime === 'jpeg' ? 'jpg' : mime;
+  if (sniffed !== normalizedMime) {
+    throw new Error('Unsupported image format');
   }
   await fs.promises.mkdir(UPLOAD_DIR, { recursive: true });
   await cleanupOldUploads().catch(() => undefined);

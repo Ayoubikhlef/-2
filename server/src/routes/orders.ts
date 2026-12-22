@@ -15,6 +15,8 @@ import { quoteOrderDelivery, parseLocalityIdFromLabel } from '../services/delive
 import type { PricedItemInput } from '../data/deliveryTariff';
 import { findActiveBlock } from '../services/customerFlags';
 import { enqueueJob } from '../utils/jobs';
+import { isTurnstileConfigured, verifyTurnstileToken } from '../services/turnstile';
+import { resolveClientIp } from '../utils/trustProxy';
 
 export const orderRouter = Router();
 
@@ -344,6 +346,7 @@ const createOrderSchema = z
     source: z.enum(['form', 'quick-order', 'service-booking']),
     paymentMethod: z.enum(['cod', 'cib', 'dzapi', 'paypal']).optional(),
     discountCode: z.string().max(50).optional(),
+    captchaToken: z.string().trim().max(4096).optional(),
   })
   .superRefine((data, ctx) => {
     // Product orders require delivery address; service bookings do not.
@@ -366,6 +369,22 @@ orderRouter.post('/', createOrderLimiter, async (req: Request, res: Response) =>
       `[Orders] POST create source=${data.source} email=${data.email ? 'yes' : 'empty'} ` +
       `wilaya=${JSON.stringify(data.wilaya)} items=${data.items.length} ua=${req.headers['user-agent'] || 'n/a'}`
     );
+
+    if (isTurnstileConfigured()) {
+      const captcha = await verifyTurnstileToken(data.captchaToken, resolveClientIp(req), 'order-create');
+      if (!captcha.ok) {
+        if (captcha.unavailable) {
+          return res.status(503).json({
+            error: 'The security check is temporarily unavailable. Please try again in a moment.',
+            code: 'CAPTCHA_UNAVAILABLE',
+          });
+        }
+        return res.status(400).json({
+          error: 'The security check failed. Please complete it again.',
+          code: 'CAPTCHA_FAILED',
+        });
+      }
+    }
 
     // Owner-imposed block: checked before pricing, stock or duplicate handling
     // so a blocked phone/email cannot place any order, signed in or as a guest.
