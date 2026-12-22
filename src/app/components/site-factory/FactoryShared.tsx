@@ -202,6 +202,7 @@ const TEMPLATE_ICONS: Record<string, typeof CreditCard> = {
   slhtte: Box,
   'oat-ember': Box,
   vestra: Box,
+  'harlow-barbershop': Box,
   'aos-devices-orbit': Box,
   'aos-circuit-city': Box,
   'aos-delivery-globe': Box,

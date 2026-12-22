@@ -2859,6 +2859,7 @@ const ACCENTS: Record<string, [string, string]> = {
   slhtte: ['#e5e5e5', '#8a8a8a'],
   'oat-ember': ['#8B5E3C', '#F2ECE4'],
   vestra: ['#18222D', '#56616A'],
+  'harlow-barbershop': ['#B8893A', '#141821'],
   bistro: ['#9f1239', '#1c1917'],
   agency: ['#f43f5e', '#111827'],
   cleaning: ['#0ea5e9', '#0f172a'],
@@ -2867,7 +2868,7 @@ const ACCENTS: Record<string, [string, string]> = {
 
 const cache = new Map<string, RenderedSite>();
 
-const CUSTOM_DEMO_SLUGS = new Set(['ascend','nova','mercury','voltrix','aeris','prism','portale','slhtte','oat-ember','vestra','aos-devices-orbit','aos-circuit-city','aos-delivery-globe','aos-neural','aos-paper-to-pixels','aos-workshop-diorama']);
+const CUSTOM_DEMO_SLUGS = new Set(['ascend','nova','mercury','voltrix','aeris','prism','portale','slhtte','oat-ember','vestra','harlow-barbershop','aos-devices-orbit','aos-circuit-city','aos-delivery-globe','aos-neural','aos-paper-to-pixels','aos-workshop-diorama']);
 
 export const DEMO_SLUGS = Array.from(
   new Set([

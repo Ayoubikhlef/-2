@@ -102,6 +102,7 @@ export const THREE_D_SLUGS = new Set([
   'slhtte',
   'oat-ember',
   'vestra',
+  'harlow-barbershop',
   'aos-devices-orbit',
   'aos-circuit-city',
   'aos-delivery-globe',

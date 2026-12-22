@@ -231,6 +231,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'harlow-barbershop',
+    category: 'beauty',
+    accent: '#B8893A',
+    sortOrder: 16,
+    name: { ar: 'Harlow & Sons - حلاقة بتجربة تمرير سينمائية', fr: 'Harlow & Sons - Barbier immersif au scroll', en: 'Harlow & Sons - Scroll Walk-In Barbershop' },
+    description: {
+      ar: 'صفحة هبوط لحلاقة كلاسيكية بتجربة دخول سينمائية: تمرير يأخذك من الشارع إلى كرسي الحلاقة مع أسعار وخدمات بتصميم داكن وأنيق.',
+      fr: 'Landing page de barbier classique avec entrée immersive au scroll : de la rue jusqu’au fauteuil, avec services et tarifs dans une ambiance bois et laiton.',
+      en: 'Classic barbershop landing with a scroll-driven walk-in: from street to barber chair, with services and a price list in dark walnut and brass.',
+    },
+  },
+  {
     slug: 'ascend',
     category: 'business',
     accent: '#2563eb',
