@@ -255,6 +255,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'krung-travel',
+    category: 'travel',
+    accent: '#D98B6A',
+    sortOrder: 18,
+    name: { ar: 'Krung Travel - حجز سفر سينمائي', fr: 'Krung Travel - Voyage cinématique', en: 'Krung Travel - Cinematic Travel Booking' },
+    description: {
+      ar: 'صفحة حجز سفر فاخرة لبانكوك: هيرو سينمائي بشرائح وسُحب متحركة، شريط بحث، وبطاقات إقامة مع انتقال تفصيلي للحجز.',
+      fr: 'Landing page de voyage premium pour Bangkok : hero cinématique avec nuages et transitions, barre de recherche et cartes d’hébergement avec page détail.',
+      en: 'Premium Bangkok travel booking landing: cinematic hero slides with drifting clouds, search bar, stay cards, and a shared-element property detail flow.',
+    },
+  },
+  {
     slug: 'ascend',
     category: 'business',
     accent: '#2563eb',
