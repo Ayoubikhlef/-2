@@ -366,7 +366,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'harborlux-summit',
     category: 'realestate',
     accent: '#F2B8C0',
-    sortOrder: 27,
+    sortOrder: -1,
     name: { ar: 'Harborlux - بنتهاوس مطل على الميناء', fr: 'Harborlux - Penthouse vue port', en: 'Harborlux - Claim Your Summit' },
     description: {
       ar: 'هيرو عقاري سينمائي فاخر: افتتاح أبواب، انتقال درون، طبقات بارالاكس، ومشهد ميناء ممطر ليلي.',
@@ -378,7 +378,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'cave-ostara-cheese',
     category: 'restaurant',
     accent: '#C2A670',
-    sortOrder: 28,
+    sortOrder: -2,
     name: { ar: 'Cave Ostara - أجبان فاخرة', fr: 'Cave Ostara - Fromage affiné', en: 'Cave Ostara - Aged Cheese Gallery' },
     description: {
       ar: 'صفحة هبوط فاخرة لمحل أجبان: أقسام ملء الشاشة، فيديوهات سينمائية، وانتقالات تمرير مقطعية بتفاصيل ذهبية.',
@@ -390,7 +390,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'maison-levain-bakery',
     category: 'restaurant',
     accent: '#F1D58A',
-    sortOrder: 29,
+    sortOrder: -3,
     name: { ar: 'Maison Levain - مخبز باريس', fr: 'Maison Levain - Boulangerie Paris', en: 'Maison Levain - Paris Bakery Scroll Film' },
     description: {
       ar: 'فيلم تمرير سينمائي لمخبز باريسي: هبوط من أسطح باريس إلى الواجهة ثم الداخل مع مشاهد حركة سلسة ونصوص متحركة.',
@@ -402,7 +402,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'halden-peaks-alpine',
     category: 'realestate',
     accent: '#B9ACD8',
-    sortOrder: 30,
+    sortOrder: -4,
     name: { ar: 'Halden Peaks - برج جبلي فاخر', fr: 'Halden Peaks - Tour alpine de luxe', en: 'Halden Peaks - Alpine Tower Ride' },
     description: {
       ar: 'تجربة تمرير سينمائية لبرج سكني جبلي: رحلة مصعد من الواجهة إلى اللوبي والبنتهاوس ثم سطح المسبح الليلي.',
@@ -414,7 +414,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'ember-bun-burger',
     category: 'restaurant',
     accent: '#E3B23C',
-    sortOrder: 31,
+    sortOrder: -5,
     name: { ar: 'Ember & Bun - برغر سينمائي', fr: 'Ember & Bun - Burger cinématique', en: 'Ember & Bun - Smash Burger Scroll Story' },
     description: {
       ar: 'قصة تمرير سينمائية لمطعم برغر: مكوّنات تسقط، صوص ينسكب، طبقات تنفصل ثم تتجمع مع مشهد نهائي لخط البرغر.',
@@ -426,7 +426,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'seoul-street-menu',
     category: 'restaurant',
     accent: '#B9803A',
-    sortOrder: 32,
+    sortOrder: -6,
     name: { ar: 'Seoul Street - قائمة طعام تفاعلية', fr: 'Seoul Street - Menu street-food animé', en: 'Seoul Street - Drop Build Menu' },
     description: {
       ar: 'قائمة مطعم كوري تفاعلية: كل طبق يُبنى أمامك بحركة سقوط المكونات والنار/البخار مع تنقل مقطعي بين الأقسام.',
