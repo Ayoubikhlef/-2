@@ -25,6 +25,7 @@ const SLUG_TO_FILE: Record<string, string> = {
   'halden-peaks-alpine': 'halden-peaks-alpine-demo.html',
   'ember-bun-burger': 'ember-bun-burger-demo.html',
   'seoul-street-menu': 'seoul-street-menu-demo.html',
+  'ember-wick-scents': 'ember-wick-scents-demo.html',
   ascend: 'ascend-demo.html',
   nova: 'nova-demo.html',
   mercury: 'mercury-demo.html',

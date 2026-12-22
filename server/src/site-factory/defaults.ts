@@ -435,6 +435,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'ember-wick-scents',
+    category: 'ecommerce',
+    accent: '#D8C28A',
+    sortOrder: -7,
+    name: { ar: 'Ember & Wick - عطور منزلية 3D', fr: 'Ember & Wick - Scents 3D', en: 'Ember & Wick - Home Scents 3D Hero' },
+    description: {
+      ar: 'هيرو منتج ثلاثي الأبعاد لعلامة عطور منزلية: صف منتجات، انتقال كاميرا سلس، وتفاصيل شراء تفاعلية بحركة راقية.',
+      fr: 'Hero e-commerce 3D pour parfums d’intérieur : line-up produit, transition caméra fluide et interactions d’achat élégantes.',
+      en: '3D home-fragrance e-commerce hero: product line-up, smooth camera transition, and polished interactive shopping motion.',
+    },
+  },
+  {
     slug: 'ascend',
     category: 'business',
     accent: '#2563eb',

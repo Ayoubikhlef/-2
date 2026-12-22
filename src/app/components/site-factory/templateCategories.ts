@@ -119,6 +119,7 @@ export const THREE_D_SLUGS = new Set([
   'halden-peaks-alpine',
   'ember-bun-burger',
   'seoul-street-menu',
+  'ember-wick-scents',
   'aos-devices-orbit',
   'aos-circuit-city',
   'aos-delivery-globe',
