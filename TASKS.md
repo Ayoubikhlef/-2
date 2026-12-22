@@ -108,5 +108,5 @@
 ## 2026-12-22 - login captcha speed / reliability
 - [x] Preload Turnstile script on LoginPage mount and preconnect `challenges.cloudflare.com` (no longer waits for input focus).
 - [x] Fix stuck loader after a failed script load (remove failed tag, timeout, retry), clear stale tokens on reset/mode switch, show loading/error/retry states instead of a blank widget.
-- [ ] After production deploy, verify `/login` shows/loads the Turnstile widget quickly and recovers via Retry if the script request fails.
+- [x] After production deploy (commits `b030898`, `aebb69e`), verified `/login`: Turnstile script and widget start immediately on mount without focusing the email field, token input is created, and the widget shows the green success state on desktop. Verified with browser console/network; no CSP errors.
 

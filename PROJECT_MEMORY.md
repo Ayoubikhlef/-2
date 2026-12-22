@@ -72,6 +72,7 @@ Online IT/office-equipment store for Algeria plus a website-factory builder that
 ## Session notes (2026-12-22) - login Turnstile speed / reliability
 - Customer-login captcha was slow because the Cloudflare Turnstile script only started loading when the email field was focused, and the widget only mounted after focus. A failed load also left the failed script tag in the DOM, so retries waited forever with no visible error (widget never appeared).
 - Fix: preload Turnstile on LoginPage mount, preconnect/dns-prefetch `challenges.cloudflare.com` in `index.html`, keep login/2FA widgets mounted immediately, and rewrite `TurnstileWidget` loader with timeout, failed-tag cleanup, token clearing on reset/unmount, visible loading status, and retry UI on error. No server/CSP change needed (production CSP already allows `challenges.cloudflare.com`).
+- Verified live on `/login` after Vercel deploy (`b030898`, `aebb69e`): script starts on mount without focus, widget renders and obtains a valid token, no CSP/console errors.
 
 ## Current uncommitted work (leave untouched unless asked)
 - `package.json`, `package-lock.json`.
