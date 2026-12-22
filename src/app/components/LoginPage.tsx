@@ -21,7 +21,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { TURNSTILE_ENABLED, TurnstileWidget } from './TurnstileWidget';
+import { TURNSTILE_ENABLED, TurnstileWidget, preloadTurnstile } from './TurnstileWidget';
 
 type Mode =
   | 'login'
@@ -242,7 +242,12 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
   const [oauthProvider, setOauthProvider] = useState<'google' | 'github' | null>(null);
   const [captchaToken, setCaptchaToken] = useState('');
   const [captchaReset, setCaptchaReset] = useState(0);
-  const [captchaFocused, setCaptchaFocused] = useState(false);
+
+  // Start fetching Turnstile as soon as the sign-in view opens so the widget
+  // is ready before the user finishes typing (instead of waiting for focus).
+  useEffect(() => {
+    preloadTurnstile();
+  }, []);
 
   // Password-reset links may still arrive as ?token=... on the storefront;
   // the "invalid link" page links back with ?forgot=1 to open recovery.
@@ -864,7 +869,6 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                   value={form.email}
                   onChange={(event) => setForm({ ...form, email: event.target.value })}
                   onFocus={(event) => {
-                    setCaptchaFocused(true);
                     requestAnimationFrame(() => (event.target as HTMLElement).scrollIntoView({ behavior: 'smooth', block: 'center' }));
                   }}
                   placeholder={t({ ar: 'البريد الإلكتروني', fr: 'E-mail', en: 'Email' })}
@@ -933,7 +937,6 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                 onToken={setCaptchaToken}
                 resetKey={captchaReset}
                 className="pt-1"
-                show={captchaFocused}
               />
 
               <button type="submit" disabled={loading} className={primaryClass}>
@@ -982,7 +985,6 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                 onToken={setCaptchaToken}
                 resetKey={captchaReset}
                 className="pt-1"
-                show={captchaFocused}
               />
 
               <button type="submit" disabled={loading} className={primaryClass}>

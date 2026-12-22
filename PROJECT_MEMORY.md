@@ -69,6 +69,10 @@ Online IT/office-equipment store for Algeria plus a website-factory builder that
 - Data caveat: historical orders/users/subscriptions/site requests and the 452-product catalogue remain in the old Neon project (`square-fog-05548554`, branch `br-solitary-frost-b5msz7o7`) and are retained but unreachable until the Free quota resets on 2027-01-01 (or the Neon org is upgraded). New Render DB has the seeded admin, settings and 106 site-factory templates, but no historical rows and no product catalogue. Recovery notes (including old/new connection strings) are kept outside git in `C:\Users\PC\AppData\Local\Temp\opencode\aos-db-recovery-notes.txt`.
 - Next: after 2027-01-01 (or a Neon upgrade) export the old Neon data and merge it into the current Render DB; meanwhile new orders/users/site requests accumulate on Render Postgres. Also decide whether to upgrade the Render DB before it expires on 2027-01-21 or move to another managed Postgres.
 
+## Session notes (2026-12-22) - login Turnstile speed / reliability
+- Customer-login captcha was slow because the Cloudflare Turnstile script only started loading when the email field was focused, and the widget only mounted after focus. A failed load also left the failed script tag in the DOM, so retries waited forever with no visible error (widget never appeared).
+- Fix: preload Turnstile on LoginPage mount, preconnect/dns-prefetch `challenges.cloudflare.com` in `index.html`, keep login/2FA widgets mounted immediately, and rewrite `TurnstileWidget` loader with timeout, failed-tag cleanup, token clearing on reset/unmount, visible loading status, and retry UI on error. No server/CSP change needed (production CSP already allows `challenges.cloudflare.com`).
+
 ## Current uncommitted work (leave untouched unless asked)
 - `package.json`, `package-lock.json`.
 - `public/404.html`, `public/offline.html`, `public/privacy.html`, `public/sitemap.xml`.

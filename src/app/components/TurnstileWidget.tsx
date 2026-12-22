@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Loader2, RotateCw } from 'lucide-react';
 
 /**
  * Cloudflare Turnstile widget for the customer sign-in form.
@@ -29,46 +30,89 @@ export const TURNSTILE_SITE_KEY = String(
 export const TURNSTILE_ENABLED = Boolean(TURNSTILE_SITE_KEY);
 
 const SCRIPT_ID = 'aos-turnstile-script';
-let scriptPromise: Promise<void> | null = null;
+const SCRIPT_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+const SCRIPT_TIMEOUT_MS = 12_000;
 
-function loadTurnstileScript(): Promise<void> {
+let loaderPromise: Promise<TurnstileApi> | null = null;
+
+/**
+ * Warm up the Cloudflare script before the user focuses/needs the widget so
+ * the challenge is already ready by the time they submit the form.
+ */
+export function preloadTurnstile(): void {
+  if (typeof window === 'undefined' || !TURNSTILE_SITE_KEY) return;
+  void loadTurnstileScript().catch(() => {
+    /* the widget shows its own retry UI if a later attempt also fails */
+  });
+}
+
+function loadTurnstileScript(): Promise<TurnstileApi> {
   if (typeof window === 'undefined') return Promise.reject(new Error('NO_WINDOW'));
-  if (window.turnstile) return Promise.resolve();
-  if (scriptPromise) return scriptPromise;
+  if (window.turnstile) return Promise.resolve(window.turnstile);
+  if (loaderPromise) return loaderPromise;
 
-  scriptPromise = new Promise<void>((resolve, reject) => {
-    const existing = document.getElementById(SCRIPT_ID) as HTMLScriptElement | null;
-    if (existing) {
-      existing.addEventListener('load', () => resolve(), { once: true });
-      existing.addEventListener('error', () => reject(new Error('TURNSTILE_LOAD_FAILED')), {
-        once: true,
-      });
-      // The tag can already be loaded when this module is evaluated late.
-      if (window.turnstile) resolve();
-      return;
-    }
+  loaderPromise = new Promise<TurnstileApi>((resolve, reject) => {
+    // A tag left behind by an earlier failed attempt never fires load/error
+    // again; remove it so a retry starts a clean request.
+    document.getElementById(SCRIPT_ID)?.remove();
 
     const script = document.createElement('script');
     script.id = SCRIPT_ID;
-    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.src = SCRIPT_SRC;
     script.async = true;
-    script.defer = true;
-    script.onload = () => resolve();
-    script.onerror = () => {
-      scriptPromise = null;
-      reject(new Error('TURNSTILE_LOAD_FAILED'));
-    };
+
+    let settled = false;
+    const timer = window.setTimeout(() => {
+      fail(new Error('TURNSTILE_LOAD_TIMEOUT'));
+    }, SCRIPT_TIMEOUT_MS);
+
+    function cleanup() {
+      window.clearTimeout(timer);
+      script.onload = null;
+      script.onerror = null;
+    }
+
+    function fail(error: Error) {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      loaderPromise = null;
+      script.remove();
+      reject(error);
+    }
+
+    function succeed() {
+      if (settled) return;
+      if (!window.turnstile) {
+        fail(new Error('TURNSTILE_API_MISSING'));
+        return;
+      }
+      settled = true;
+      cleanup();
+      resolve(window.turnstile);
+    }
+
+    script.onload = succeed;
+    script.onerror = () => fail(new Error('TURNSTILE_LOAD_FAILED'));
     document.head.appendChild(script);
   });
 
-  return scriptPromise;
+  return loaderPromise;
 }
 
-const LOAD_ERROR: Record<TurnstileLanguage, string> = {
-  ar: 'تعذّر تحميل التحقق الأمني. أعد تحميل الصفحة ثم حاول مرة أخرى.',
-  fr: 'Impossible de charger la vérification de sécurité. Rechargez la page puis réessayez.',
-  en: 'The security check could not load. Reload the page and try again.',
+const STATUS_COPY: Record<TurnstileLanguage, { loading: string; retry: string }> = {
+  ar: { loading: 'جارٍ تجهيز التحقق الأمني…', retry: 'إعادة المحاولة' },
+  fr: { loading: 'Préparation de la vérification de sécurité…', retry: 'Réessayer' },
+  en: { loading: 'Preparing the security check…', retry: 'Retry' },
 };
+
+const LOAD_ERROR: Record<TurnstileLanguage, string> = {
+  ar: 'تعذّر تحميل التحقق الأمني. تحقق من اتصالك ثم أعد المحاولة.',
+  fr: 'Impossible de charger la vérification de sécurité. Vérifiez votre connexion puis réessayez.',
+  en: 'The security check could not load. Check your connection and try again.',
+};
+
+type WidgetStatus = 'loading' | 'ready' | 'failed';
 
 export function TurnstileWidget({
   language,
@@ -83,50 +127,22 @@ export function TurnstileWidget({
   action?: string;
   resetKey?: number;
   className?: string;
-  /** Only mount the heavy Cloudflare script when true (lazy load on focus). */
+  /** Only mount the widget when true (kept for callers that hide the form). */
   show?: boolean;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetRef = useRef<string | null>(null);
   const tokenHandler = useRef(onToken);
   tokenHandler.current = onToken;
-  const [failed, setFailed] = useState(false);
+  const [status, setStatus] = useState<WidgetStatus>('loading');
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (!show || !TURNSTILE_SITE_KEY) return;
     let cancelled = false;
-    setFailed(false);
+    setStatus('loading');
 
-    loadTurnstileScript()
-      .then(() => {
-        if (cancelled || !containerRef.current || !window.turnstile) return;
-        if (widgetRef.current) {
-          try {
-            window.turnstile.remove(widgetRef.current);
-          } catch {
-            /* the widget was already removed */
-          }
-        }
-        widgetRef.current = window.turnstile.render(containerRef.current, {
-          sitekey: TURNSTILE_SITE_KEY,
-          theme: 'dark',
-          language,
-          action,
-          callback: (token: string) => tokenHandler.current(token),
-          'expired-callback': () => tokenHandler.current(''),
-          'timeout-callback': () => tokenHandler.current(''),
-          'error-callback': () => {
-            tokenHandler.current('');
-            return true;
-          },
-        });
-      })
-      .catch(() => {
-        if (!cancelled) setFailed(true);
-      });
-
-    return () => {
-      cancelled = true;
+    const removeWidget = () => {
       if (widgetRef.current && window.turnstile) {
         try {
           window.turnstile.remove(widgetRef.current);
@@ -136,18 +152,72 @@ export function TurnstileWidget({
       }
       widgetRef.current = null;
     };
-  }, [action, language, resetKey, show]);
+
+    removeWidget();
+
+    loadTurnstileScript()
+      .then((turnstile) => {
+        if (cancelled || !containerRef.current) return;
+        removeWidget();
+        widgetRef.current = turnstile.render(containerRef.current, {
+          sitekey: TURNSTILE_SITE_KEY,
+          theme: 'dark',
+          language,
+          action,
+          callback: (token: string) => tokenHandler.current(token),
+          'expired-callback': () => tokenHandler.current(''),
+          'timeout-callback': () => tokenHandler.current(''),
+          'error-callback': () => {
+            tokenHandler.current('');
+            if (!cancelled) setStatus('failed');
+            return true;
+          },
+        });
+        setStatus('ready');
+      })
+      .catch(() => {
+        if (!cancelled) setStatus('failed');
+      });
+
+    return () => {
+      cancelled = true;
+      removeWidget();
+      // Drop any token tied to the removed widget so a stale token is never
+      // submitted after a reset, error or mode switch.
+      tokenHandler.current('');
+    };
+  }, [action, attempt, language, resetKey, show]);
 
   if (!TURNSTILE_SITE_KEY) return null;
 
+  const copy = STATUS_COPY[language];
+
   return (
     <div className={`flex min-h-[65px] flex-col items-center justify-center gap-1 ${className}`}>
-      <div ref={containerRef} />
-      {failed && (
-        <p role="alert" className="text-center text-[11px] font-medium leading-relaxed text-rose-300">
-          {LOAD_ERROR[language]}
-        </p>
-      )}
+      <div className="relative flex min-h-[65px] w-full items-center justify-center">
+        <div ref={containerRef} className={status === 'ready' ? '' : 'invisible'} />
+        {status === 'loading' && (
+          <p className="absolute inset-0 flex items-center justify-center gap-2 text-center text-[12px] font-medium text-slate-400">
+            <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+            {copy.loading}
+          </p>
+        )}
+        {status === 'failed' && (
+          <div role="alert" className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 text-center">
+            <p className="text-[11px] font-medium leading-relaxed text-rose-300">
+              {LOAD_ERROR[language]}
+            </p>
+            <button
+              type="button"
+              onClick={() => setAttempt((value) => value + 1)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-[11.5px] font-semibold text-slate-200 transition hover:border-sky-400/45 hover:bg-white/10 hover:text-white"
+            >
+              <RotateCw className="h-3 w-3" aria-hidden="true" />
+              {copy.retry}
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

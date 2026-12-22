@@ -105,3 +105,8 @@
 - [ ] After 2027-01-01 Neon quota reset (or a Neon upgrade), export old Neon data and merge historical users/orders/subscriptions/site requests/catalogue into the current Render DB. Old Neon project: `square-fog-05548554`, branch `br-solitary-frost-b5msz7o7`; recovery notes outside git at `C:\Users\PC\AppData\Local\Temp\opencode\aos-db-recovery-notes.txt`.
 - [ ] Decide before 2027-01-21 whether to upgrade the Render Postgres free plan or migrate to another managed Postgres.
 
+## 2026-12-22 - login captcha speed / reliability
+- [x] Preload Turnstile script on LoginPage mount and preconnect `challenges.cloudflare.com` (no longer waits for input focus).
+- [x] Fix stuck loader after a failed script load (remove failed tag, timeout, retry), clear stale tokens on reset/mode switch, show loading/error/retry states instead of a blank widget.
+- [ ] After production deploy, verify `/login` shows/loads the Turnstile widget quickly and recovers via Retry if the script request fails.
+
