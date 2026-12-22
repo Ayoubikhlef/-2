@@ -411,6 +411,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'ember-bun-burger',
+    category: 'restaurant',
+    accent: '#E3B23C',
+    sortOrder: 31,
+    name: { ar: 'Ember & Bun - برغر سينمائي', fr: 'Ember & Bun - Burger cinématique', en: 'Ember & Bun - Smash Burger Scroll Story' },
+    description: {
+      ar: 'قصة تمرير سينمائية لمطعم برغر: مكوّنات تسقط، صوص ينسكب، طبقات تنفصل ثم تتجمع مع مشهد نهائي لخط البرغر.',
+      fr: 'Histoire au scroll pour burger : ingrédients qui tombent, sauce versée, couches qui explosent puis se referment, finale en line-up.',
+      en: 'Cinematic smash-burger scroll story: dropping ingredients, sauce pour, exploded layers, and a finale landing on a burger line-up.',
+    },
+  },
+  {
     slug: 'ascend',
     category: 'business',
     accent: '#2563eb',

@@ -217,6 +217,7 @@ const TEMPLATE_ICONS: Record<string, typeof CreditCard> = {
   'cave-ostara-cheese': Box,
   'maison-levain-bakery': Box,
   'halden-peaks-alpine': Box,
+  'ember-bun-burger': Box,
   'aos-devices-orbit': Box,
   'aos-circuit-city': Box,
   'aos-delivery-globe': Box,

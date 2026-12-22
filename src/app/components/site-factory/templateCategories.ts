@@ -117,6 +117,7 @@ export const THREE_D_SLUGS = new Set([
   'cave-ostara-cheese',
   'maison-levain-bakery',
   'halden-peaks-alpine',
+  'ember-bun-burger',
   'aos-devices-orbit',
   'aos-circuit-city',
   'aos-delivery-globe',
