@@ -92,6 +92,8 @@
 - [x] Add SlickPay option in SubscriptionPage, OrderForm, Factory wizard/config.
 - [x] KYC approved 2026-12-21; Algérie Poste bank account linked; live prod key verified 2026-12-22.
 - [x] Remove `{invoice_id}` URL placeholder (SlickPay returns 422), add `webhook_url`, webhook subscription activation + confirmations, paid-status handling (`completed=1`/`pay_status=1`/French statuses), sandbox→live 401 retry (2026-12-22).
+- [x] Fix frontend SlickPay build break (`factoryUtils.ts` extra `},` + missing `slickpay` in FactoryConfig/Draft) — root Vite build passes (2026-12-22).
 - [ ] Set `SLICKPAY_MODE=live` in Render dashboard (requires owner dashboard access) and test end-to-end with a real 100+ DZD payment.
+- [ ] Confirm Render deploy succeeds for the factoryUtils fix (screenshot showed all 3 SlickPay commits failing quickly; fix pushed 2026-12-22).
 - [ ] Confirm SlickPay return URL / webhook behavior in live mode (invoice id substitution is no longer used; verify stored-ref fallback + webhook delivery).
 

@@ -61,6 +61,7 @@ Online IT/office-equipment store for Algeria plus a website-factory builder that
 - SlickPay KYC approved (KYC History: 21 Dec 2026, Approved); bank account linked (Algérie Poste CCP ****9322). Production key verified on `https://prodapi.slick-pay.com/api/v2` (dev API rejects it with 401).
 - Live checkout blockers fixed in code: SlickPay rejects `{invoice_id}` placeholders in `url` (422), so order/site/subscription return URLs are now plain and the return endpoints fall back to stored `order.paymentStatus` / `siteRequest.paymentRef` / `subscriptionPayment.providerRef`; `webhook_url` sent on every invoice; webhook also activates subscription payments and sends order/site confirmations; `slickpayPaidStatus` accepts `completed=1`, `pay_status=1`, and French paid statuses; `spFetch` retries the live API when the sandbox API returns 401 (so live keys work while Render `SLICKPAY_MODE` is still `sandbox`).
 - Pending: set `SLICKPAY_MODE=live` in Render dashboard when access is available (no valid Render API key in this session) and run a real 100+ DZD live test.
+- Follow-up: Render deploys were failing because root Vite build hit a syntax error in `src/app/components/site-factory/factoryUtils.ts` (extra `},` in PAYMENT_OPTIONS) plus missing `slickpay` in `FactoryConfig`/`Draft` types from the SlickPay commit. Fixed; root `npx vite build` and server `npx tsc --noEmit` pass (root tsc only retains pre-existing `src/lib/capture-error.ts` errors).
 
 ## Current uncommitted work (leave untouched unless asked)
 - `package.json`, `package-lock.json`.

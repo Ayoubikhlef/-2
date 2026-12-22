@@ -54,6 +54,7 @@ export interface FactoryConfig {
   settings: FactorySettings;
   cloudflareConfigured: boolean;
   paypal: boolean;
+  slickpay?: boolean;
 }
 
 export interface FactoryResult {
@@ -106,7 +107,7 @@ export interface Draft {
   products: ProductDraft[];
   subdomain: string;
   customDomain: string;
-  paymentMethod: '' | 'ccp' | 'baridimob' | 'cash' | 'whatsapp' | 'paypal';
+  paymentMethod: '' | 'ccp' | 'baridimob' | 'cash' | 'whatsapp' | 'paypal' | 'slickpay';
 }
 
 export const MAX_SERVICES = 8;
@@ -149,7 +150,6 @@ export const PAYMENT_OPTIONS: Array<{ value: Draft['paymentMethod']; label: Loca
       fr: 'Paiement via SlickPay (CIB / Edahabia) avec confirmation automatique.',
       en: 'Pay via SlickPay (CIB / Edahabia) with automatic confirmation.',
     },
-  },
   },
   {
     value: 'ccp',
