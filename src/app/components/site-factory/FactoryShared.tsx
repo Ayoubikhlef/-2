@@ -216,6 +216,7 @@ const TEMPLATE_ICONS: Record<string, typeof CreditCard> = {
   'harborlux-summit': Box,
   'cave-ostara-cheese': Box,
   'maison-levain-bakery': Box,
+  'halden-peaks-alpine': Box,
   'aos-devices-orbit': Box,
   'aos-circuit-city': Box,
   'aos-delivery-globe': Box,

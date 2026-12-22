@@ -399,6 +399,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'halden-peaks-alpine',
+    category: 'realestate',
+    accent: '#B9ACD8',
+    sortOrder: 30,
+    name: { ar: 'Halden Peaks - برج جبلي فاخر', fr: 'Halden Peaks - Tour alpine de luxe', en: 'Halden Peaks - Alpine Tower Ride' },
+    description: {
+      ar: 'تجربة تمرير سينمائية لبرج سكني جبلي: رحلة مصعد من الواجهة إلى اللوبي والبنتهاوس ثم سطح المسبح الليلي.',
+      fr: 'Expérience scroll cinématique pour tour alpine : ascenseur visuel de la façade au lobby, penthouse et rooftop de nuit.',
+      en: 'Cinematic alpine tower scroll ride: elevator-style journey from facade to lobby, penthouse, rooftop pool, and night finale.',
+    },
+  },
+  {
     slug: 'ascend',
     category: 'business',
     accent: '#2563eb',
