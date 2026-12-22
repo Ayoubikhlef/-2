@@ -303,6 +303,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'maison-verrel-rail',
+    category: 'fashion',
+    accent: '#C2A877',
+    sortOrder: 22,
+    name: { ar: 'Maison Verrel - بوتيك الأزياء الراقية', fr: 'Maison Verrel - Boutique rail luxe', en: 'Maison Verrel - The Rail Boutique Hero' },
+    description: {
+      ar: 'واجهة متجر أزياء فاخرة: سكة ملابس منحنية تمرر القطع بتأثير مادي، مع عرض سريع وسلة شراء بتجربة سلسة.',
+      fr: 'Hero boutique luxe : rail de vêtements incurvé avec défilement inertiel, aperçu rapide et ajout au panier animé.',
+      en: 'Luxury fashion hero: a curved clothing rail with inertial scrolling, hover turn, quick-view, and animated add-to-cart.',
+    },
+  },
+  {
     slug: 'ascend',
     category: 'business',
     accent: '#2563eb',

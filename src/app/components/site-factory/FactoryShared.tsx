@@ -208,6 +208,7 @@ const TEMPLATE_ICONS: Record<string, typeof CreditCard> = {
   'jack-3d-portfolio': Box,
   'aero-drift-sneaker': Box,
   'lumen-wick-candle': Box,
+  'maison-verrel-rail': Box,
   'aos-devices-orbit': Box,
   'aos-circuit-city': Box,
   'aos-delivery-globe': Box,
