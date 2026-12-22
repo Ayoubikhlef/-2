@@ -279,6 +279,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'aero-drift-sneaker',
+    category: 'ecommerce',
+    accent: '#EC8961',
+    sortOrder: 20,
+    name: { ar: 'Aero Drift - اختيار حذاء رياضي', fr: 'Aero Drift - Sélecteur de sneakers', en: 'Aero Drift - Sneaker Colourway Selector' },
+    description: {
+      ar: 'صفحة منتج تفاعلية لأحذية رياضية: اختيار ألوان وموديلات مع تبديل ثيم كامل وحركة سلسة بأسلوب واجهات الألعاب.',
+      fr: 'Hero e-commerce interactif pour sneakers : sélection de coloris et modèles avec changement de thème complet et animations façon interface jeu.',
+      en: 'Interactive sneaker product hero: colourway selector with full theme switching, smooth transitions, and game-UI-inspired details.',
+    },
+  },
+  {
     slug: 'ascend',
     category: 'business',
     accent: '#2563eb',

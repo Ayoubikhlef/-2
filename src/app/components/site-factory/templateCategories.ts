@@ -106,6 +106,7 @@ export const THREE_D_SLUGS = new Set([
   'copperline-gym',
   'krung-travel',
   'jack-3d-portfolio',
+  'aero-drift-sneaker',
   'aos-devices-orbit',
   'aos-circuit-city',
   'aos-delivery-globe',
