@@ -63,7 +63,7 @@ export const PAYMENT_GATEWAYS: PaymentGatewayConfig[] = [
     },
     fees: { percentage: 2.0 },
     processingTime: { ar: '5-10 دقائق', fr: '5-10 minutes', en: '5-10 minutes' },
-    available: false, // غير متوفر حالياً للشركات الناشئة - يتطلب إجراءات بيروقراطية
+    available: true,
     minAmount: 5000,
     maxAmount: 1000000,
   },

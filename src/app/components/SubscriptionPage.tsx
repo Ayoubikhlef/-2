@@ -649,19 +649,28 @@ export function SubscriptionPage() {
                       <button
                         type="button"
                         onClick={() => setMethod('slickpay')}
-                        className={`rounded-2xl border p-4 text-left transition ${
+                        className={`group relative flex items-center gap-3 overflow-hidden rounded-2xl border p-4 text-start transition ${
                           method === 'slickpay'
-                            ? 'border-emerald-500 bg-emerald-50'
-                            : 'border-gray-200 bg-white hover:border-gray-300'
+                            ? 'border-emerald-500/70 bg-emerald-500/10 ring-1 ring-emerald-500/30 shadow-[0_0_0_1px_rgba(16,185,129,.12)]'
+                            : 'border-border bg-card hover:border-emerald-400/50 hover:bg-emerald-500/[0.04]'
                         }`}
                       >
-                        <div className="flex items-start justify-between gap-3">
-                          <span className="block text-sm font-bold">{t(METHOD_LABEL.slickpay)}</span>
-                          <span className="rounded-md bg-emerald-600 px-2 py-1 text-[10px] font-black tracking-wide text-white">SlickPay</span>
-                        </div>
-                        <p className="mt-1 text-xs text-gray-500">
-                          {t({ ar: 'دفع آمن عبر SlickPay (CIB/Edahabia) مع تفعيل بعد التأكيد.', fr: 'Paiement sécurisé via SlickPay (CIB/Edahabia) avec activation après confirmation.', en: 'Secure SlickPay checkout (CIB/Edahabia) with activation after confirmation.' })}
-                        </p>
+                        <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-500 text-white shadow-[0_10px_24px_-10px_rgba(16,185,129,.95)]">
+                          <span className="absolute inset-0 rounded-xl bg-gradient-to-br from-emerald-400 via-teal-300 to-cyan-400 opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-70" aria-hidden="true" />
+                          <span className="absolute -end-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-lime-300 shadow-[0_0_0_3px_rgba(132,204,22,.18)]">
+                            <span className="absolute inset-0 rounded-full bg-lime-300 animate-ping opacity-75" aria-hidden="true" />
+                          </span>
+                          <CreditCard className="relative h-5 w-5 animate-[pulse_2.2s_ease-in-out_infinite]" aria-hidden="true" />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="flex flex-wrap items-center gap-2">
+                            <span className="block text-sm font-bold">{t(METHOD_LABEL.slickpay)}</span>
+                            <span className="rounded-md bg-gradient-to-r from-emerald-600 to-teal-500 px-2 py-0.5 text-[10px] font-black tracking-wide text-white shadow-sm">CIB / Edahabia</span>
+                          </span>
+                          <span className="mt-0.5 block text-[11px] text-muted-foreground">
+                            {t({ ar: 'دفع آمن عبر SlickPay (CIB/Edahabia) مع تفعيل بعد التأكيد.', fr: 'Paiement sécurisé via SlickPay (CIB/Edahabia) avec activation après confirmation.', en: 'Secure SlickPay checkout (CIB/Edahabia) with activation after confirmation.' })}
+                          </span>
+                        </span>
                       </button>
                     )}
                     <button
