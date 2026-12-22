@@ -9,6 +9,7 @@ const SLUG_TO_FILE: Record<string, string> = {
   'oat-ember': 'oat-ember-demo.html',
   vestra: 'vestra-demo.html',
   'harlow-barbershop': 'harlow-barbershop-demo.html',
+  'copperline-gym': 'copperline-gym-demo.html',
   ascend: 'ascend-demo.html',
   nova: 'nova-demo.html',
   mercury: 'mercury-demo.html',

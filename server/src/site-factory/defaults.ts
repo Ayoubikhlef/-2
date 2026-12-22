@@ -243,6 +243,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'copperline-gym',
+    category: 'gym',
+    accent: '#C06B35',
+    sortOrder: 17,
+    name: { ar: 'Copperline Gym - نادي رياضي بتجربة 3D', fr: 'Copperline Gym - Salle de sport en 3D', en: 'Copperline Gym - 3D Gym Fly-Through' },
+    description: {
+      ar: 'صفحة هيرو سينمائية لنادٍ رياضي: تمرير يحرك كاميرا داخل القاعة بين المعدات واللافتات حتى عرض علوي كامل مع خطط الاشتراك.',
+      fr: 'Hero immersif pour salle de sport : le scroll pilote une caméra 3D dans la salle, des panneaux aux zones, jusqu’à une vue aérienne avec abonnements.',
+      en: 'Cinematic gym hero: scroll drives a 3D camera fly-through across the floor, past signs and zones, to an overhead view with membership plans.',
+    },
+  },
+  {
     slug: 'ascend',
     category: 'business',
     accent: '#2563eb',
