@@ -13,6 +13,7 @@ const SLUG_TO_FILE: Record<string, string> = {
   'krung-travel': 'krung-travel-demo.html',
   'jack-3d-portfolio': 'jack-3d-portfolio-demo.html',
   'aero-drift-sneaker': 'aero-drift-sneaker-demo.html',
+  'lumen-wick-candle': 'lumen-wick-candle-demo.html',
   ascend: 'ascend-demo.html',
   nova: 'nova-demo.html',
   mercury: 'mercury-demo.html',

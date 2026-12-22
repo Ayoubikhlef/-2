@@ -107,6 +107,7 @@ export const THREE_D_SLUGS = new Set([
   'krung-travel',
   'jack-3d-portfolio',
   'aero-drift-sneaker',
+  'lumen-wick-candle',
   'aos-devices-orbit',
   'aos-circuit-city',
   'aos-delivery-globe',

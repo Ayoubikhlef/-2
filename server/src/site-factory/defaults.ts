@@ -291,6 +291,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'lumen-wick-candle',
+    category: 'ecommerce',
+    accent: '#E3A04A',
+    sortOrder: 21,
+    name: { ar: 'Lumen & Wick - متجر شموع فاخر', fr: 'Lumen & Wick - Bougies premium', en: 'Lumen & Wick - Premium Candle Landing' },
+    description: {
+      ar: 'صفحة هبوط فاخرة لشموع عطرية: فيديو بطولي يتشكل فيه المنتج، ثم لوحة سكرول ومعرض صور بتحريك سينمائي.',
+      fr: 'Landing page premium pour bougies : hero vidéo où le produit se forme, puis panneau au scroll et grille photo éditoriale.',
+      en: 'Premium candle landing: hero video where the product forms from particles, then a scroll panel and editorial photo grid.',
+    },
+  },
+  {
     slug: 'ascend',
     category: 'business',
     accent: '#2563eb',
