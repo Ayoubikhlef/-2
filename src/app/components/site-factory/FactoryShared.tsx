@@ -211,6 +211,7 @@ const TEMPLATE_ICONS: Record<string, typeof CreditCard> = {
   'maison-verrel-rail': Box,
   'perle-dress-rail': Box,
   'virtualfit-tryon': Box,
+  'velia-creative-ai': Box,
   'aos-devices-orbit': Box,
   'aos-circuit-city': Box,
   'aos-delivery-globe': Box,

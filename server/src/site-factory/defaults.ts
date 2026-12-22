@@ -339,6 +339,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'velia-creative-ai',
+    category: 'saas',
+    accent: '#3B2116',
+    sortOrder: 25,
+    name: { ar: 'Velia - منصة إبداع بالذكاء الاصطناعي', fr: 'Velia - Direction créative IA', en: 'Velia - Creative AI Landing' },
+    description: {
+      ar: 'صفحة هبوط فاخرة لمنصة ذكاء اصطناعي إبداعية: فيديوهات سينمائية، Bento grid، وحركات ظهور متدرجة بسلاسة.',
+      fr: 'Landing page premium pour plateforme créative IA : vidéos cinématiques, grille bento et animations d’apparition fluides.',
+      en: 'Premium AI creative-direction landing: cinematic video hero, bento grid, and smooth staggered reveal animations.',
+    },
+  },
+  {
     slug: 'ascend',
     category: 'business',
     accent: '#2563eb',
