@@ -70,6 +70,8 @@
 
 ## Recently completed (2026-12-21)
 - Slhtte 3D liquid-ripple template added to website-factory gallery: single-file demo `server/src/site-factory/render/slhtte-demo.html` (copied from `C:\Users\PC\Desktop\liquid-ripple-agency\liquid-ripple-agency.html`), `static-demo.ts` slug, `demo.ts` custom slug/accents, `defaults.ts` template seed (category `agency`, sortOrder 13), 3D category/icon, preview generator `is3d`; thumbnail + preview video/poster/fullpage generated. Audits 60/60 core, 45/45 interaction, 287/287 layout, 12/12 production-CSP/iframe. Commit `9c25dbb` pushed; live verified: `/templates/slhtte/` 200 clean under production CSP (11/11), API lists 105 templates incl. slhtte, gallery 3D filter (14) shows Slhtte card with 3D badge + loaded poster/preview assets.
+- Oat & Ember single-file page (`C:\Users\PC\Desktop\coffee-spiral-scroll\index.html`) brief-alignment: ring drops stay until splash end; nav link hit targets ≥24px and bell/search buttons ≥24px (geometry preserved); outline letter-spacing removed; small-tier Sign In padding restored; orbit pulse time accumulates only while section 2 is visible. Full Playwright audit 63/63 + 9-viewport responsive/touch/text audit clean.
+- Oat & Ember template deployed to Vercel (preview): https://coffee-spiral-scroll-36msiit0h-ayoubikhlefs-projects.vercel.app.
 - Admin Hide-all/Show-all now one atomic server call (`POST /api/data/products/visibility-all`, returns full updated catalogue); one click works even with a stale local admin copy.
 - Fixed catalogue save 413 (payload ~1.07 MB > 1 MB parser limit) by giving `/api/data` a 6 MB JSON parser and returning proper 413/400 errors; admin Hide-all and product edits now save correctly.
 - Admin "Hide all / Show all" products one-click button (`ManageProductsTab.tsx` + `setAllProductsVisibility` in `productStorage.ts`), confirmation dialog, visible count, syncs to server and rolls back on failure. Commit `8d7f769`.
@@ -83,3 +85,13 @@
 ## Recently completed (2026-12-20)
 - Animated scrolling previews for template gallery cards: generator script + card UI (poster at rest, hover/touch lazy video play, max 2 concurrent, poster/fullpage fallbacks), posters/fullpages for all 104 template slugs, store/restaurant videos regenerated (< 1.5 MB each), 3D category filter with icons for all 12 3D slugs, template card icons completed, 3D demo reveal patches.
 - Restored readable Arabic labels in `templateCategories.ts` CATEGORY_LABELS (property/travel label is now `سياحة وعقارية`); category mapping verified: `3d` = 12 3D slugs, fashion/clothes slugs under `trade`, travel/real-estate under `property`.
+
+## 2026-03-17 - SlickPay
+- [x] Extract SlickPay API keys from dashboard (stored in server/.env, gitignored).
+- [x] Add SlickPay service + routes (checkout/return/webhook) for orders + subscriptions + site-factory deposits.
+- [x] Add SlickPay option in SubscriptionPage, OrderForm, Factory wizard/config.
+- [x] KYC approved 2026-12-21; Algérie Poste bank account linked; live prod key verified 2026-12-22.
+- [x] Remove `{invoice_id}` URL placeholder (SlickPay returns 422), add `webhook_url`, webhook subscription activation + confirmations, paid-status handling (`completed=1`/`pay_status=1`/French statuses), sandbox→live 401 retry (2026-12-22).
+- [ ] Set `SLICKPAY_MODE=live` in Render dashboard (requires owner dashboard access) and test end-to-end with a real 100+ DZD payment.
+- [ ] Confirm SlickPay return URL / webhook behavior in live mode (invoice id substitution is no longer used; verify stored-ref fallback + webhook delivery).
+

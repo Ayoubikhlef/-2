@@ -281,8 +281,9 @@ subscriptionRouter.post('/checkout', requireAuth, async (req: AuthRequest, res: 
         firstname: parts[0] || 'Client',
         lastname: parts.slice(1).join(' ') || 'AOS',
         email: user?.email || undefined,
-        url: `${publicBaseUrl()}/api/subscription/slickpay/return?reference=${encodeURIComponent(reference)}&invoice={invoice_id}`,
+        url: `${publicBaseUrl()}/api/subscription/slickpay/return?reference=${encodeURIComponent(reference)}`,
         note: `AOS Subscription ${plan.id} ${reference}`,
+        webhookUrl: `${publicBaseUrl()}/api/slickpay/webhook`,
         items: [{ name: `Abonnement ${plan.name.fr}`, price: Math.round(plan.price), quantity: 1 }],
       });
       const updated = await prisma.subscriptionPayment.update({
@@ -315,13 +316,23 @@ subscriptionRouter.post('/checkout', requireAuth, async (req: AuthRequest, res: 
  * ---------------------------------------------------------------------- */
 
 subscriptionRouter.get('/slickpay/return', async (req, res: Response) => {
-  const invoiceId = String(req.query.invoice || req.query.invoice_id || req.query.id || '');
+  let invoiceId = String(req.query.invoice || req.query.invoice_id || req.query.id || '').trim();
+  if (invoiceId === '{invoice_id}' || invoiceId === '{id}') invoiceId = '';
   const reference = String(req.query.reference || '');
   const payment = reference
     ? await prisma.subscriptionPayment.findUnique({ where: { reference } })
     : null;
   if (!payment || payment.method !== 'slickpay') {
     return res.redirect(303, `${publicBaseUrl()}/subscription?status=failed&payment=slickpay_invalid`);
+  }
+  // Fallback: use the invoice id stored at checkout when SlickPay redirects
+  // back without an invoice id in the query string.
+  if (!invoiceId) {
+    const stored = String(payment.providerRef || '').trim();
+    if (/^\d+$/.test(stored)) invoiceId = stored;
+  }
+  if (payment.status === 'paid') {
+    return res.redirect(303, `${publicBaseUrl()}/subscription?status=success&payment=${encodeURIComponent(payment.reference)}&provider=slickpay`);
   }
   try {
     if (invoiceId) {

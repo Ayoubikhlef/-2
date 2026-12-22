@@ -6,12 +6,17 @@ import { emitOrderUpdated } from '../services/live';
 import { isSlickpayConfigured, createSlickpayInvoice, getSlickpayInvoice, slickpayPaidStatus } from '../services/slickpay';
 import { getFactorySettings } from '../site-factory/service';
 import { sendOrderConfirmation, sendSiteConfirmation } from '../services/confirmation';
+import { activateSubscription, planOf } from '../services/subscription';
 
 export const slickpayRouter = Router();
 
 function publicBaseUrl(): string {
   const configured = (process.env.PUBLIC_SITE_URL || '').trim().replace(/\/+$/, '');
   return configured || 'https://aos-tech.store';
+}
+
+function slickpayWebhookUrl(): string {
+  return `${publicBaseUrl()}/api/slickpay/webhook`;
 }
 
 const checkoutSchema = z.object({
@@ -50,8 +55,9 @@ slickpayRouter.post('/checkout', async (req: Request, res: Response) => {
         phone: order.phone || undefined,
         email: order.email || undefined,
         address: order.address || undefined,
-        url: `${publicBaseUrl()}/api/slickpay/return?kind=order&ref=${encodeURIComponent(order.id)}&invoice={invoice_id}`,
+        url: `${publicBaseUrl()}/api/slickpay/return?kind=order&ref=${encodeURIComponent(order.id)}`,
         note: `AOS Order ${order.id}`,
+        webhookUrl: slickpayWebhookUrl(),
         items: [{ name: `Commande ${order.id}`, price: Math.round(order.total), quantity: 1 }],
       });
       await prisma.order.update({ where: { id: order.id }, data: { paymentMethod: 'slickpay', paymentStatus: String(inv.id || 'pending') } }).catch(() => null);
@@ -74,8 +80,9 @@ slickpayRouter.post('/checkout', async (req: Request, res: Response) => {
       lastname,
       phone: sr.phone || undefined,
       email: sr.email || undefined,
-      url: `${publicBaseUrl()}/api/slickpay/return?kind=site&ref=${encodeURIComponent(ref)}&invoice={invoice_id}`,
+      url: `${publicBaseUrl()}/api/slickpay/return?kind=site&ref=${encodeURIComponent(ref)}`,
       note: `AOS Site ${ref}`,
+      webhookUrl: slickpayWebhookUrl(),
       items: [{ name: `AOS Website ${ref} deposit`, price: Math.round(deposit), quantity: 1 }],
     });
     await prisma.siteRequest.update({
@@ -151,7 +158,14 @@ slickpayRouter.get('/return', async (req: Request, res: Response) => {
 slickpayRouter.post('/webhook', async (req: Request, res: Response) => {
   try {
     const body: any = req.body || {};
-    const invoiceId = body.invoice_id || body.id || body?.data?.id || body?.data?.invoice_id;
+    const invoiceId =
+      body.invoice_id ||
+      body.invoiceId ||
+      body.id ||
+      body?.invoice?.id ||
+      body?.data?.id ||
+      body?.data?.invoice_id ||
+      body?.data?.invoice?.id;
     const ref = String(body.reference || body?.meta?.ref || body?.data?.note || '');
     if (!invoiceId) return res.json({ ok: true, ignored: 'missing_invoice_id' });
     const inv = await getSlickpayInvoice(invoiceId);
@@ -164,9 +178,10 @@ slickpayRouter.post('/webhook', async (req: Request, res: Response) => {
       const orderId = orderMatch[1];
       const order = await prisma.order.findUnique({ where: { id: orderId } });
       if (order && order.status !== 'completed') {
-        await prisma.order.update({ where: { id: orderId }, data: { status: 'completed', paymentMethod: 'slickpay', paymentStatus: 'paid' } });
+        await prisma.order.update({ where: { id: orderId }, data: { status: 'completed', paymentMethod: 'slickpay', paymentStatus: 'paid', providerRef: String(invoiceId) } });
         clearCache('orders:list');
         emitOrderUpdated(orderId, 'slickpay-webhook');
+        void sendOrderConfirmation(orderId).catch((err: any) => console.error('[SlickPay] order confirmation error:', err?.message || err));
       }
       return res.json({ ok: true, orderId });
     }
@@ -182,6 +197,23 @@ slickpayRouter.post('/webhook', async (req: Request, res: Response) => {
       }
       return res.json({ ok: true, siteRef: ref });
     }
+
+    // Subscription invoices are noted as: AOS Subscription <plan> <payment reference>
+    const subMatch = note.match(/AOS Subscription\s+(\S+)\s+(\S+)/i);
+    if (subMatch?.[2]) {
+      const reference = subMatch[2];
+      const payment =
+        (await prisma.subscriptionPayment.findUnique({ where: { reference } })) ||
+        (await prisma.subscriptionPayment.findFirst({ where: { method: 'slickpay', providerRef: String(invoiceId) } }));
+      if (!payment || payment.method !== 'slickpay') return res.json({ ok: true, ignored: 'unknown_subscription' });
+      if (payment.status === 'paid') return res.json({ ok: true, duplicate: true, subscriptionRef: payment.reference });
+      const plan = planOf(payment.plan);
+      if (!plan) return res.json({ ok: true, ignored: 'unknown_plan' });
+      await prisma.subscriptionPayment.update({ where: { id: payment.id }, data: { providerRef: String(invoiceId) } });
+      await activateSubscription({ userId: payment.userId, plan: plan.id, paymentId: payment.id, price: payment.amount });
+      return res.json({ ok: true, activated: true, subscriptionRef: payment.reference });
+    }
+
     return res.json({ ok: true, ignored: 'unresolved_reference' });
   } catch (err: any) {
     console.error('[SlickPay] webhook failed:', err?.message || err);

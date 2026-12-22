@@ -19,21 +19,31 @@ function authHeader() {
 }
 
 async function spFetch<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${apiBase()}${path}`, {
-    ...init,
-    headers: { ...authHeader(), ...(init?.headers || {}) },
-  });
-  const text = await res.text();
-  let data: any = null;
-  try { data = text ? JSON.parse(text) : null; } catch { data = { raw: text }; }
-  if (!res.ok) {
+  // Sandbox mode uses the dev API first. Production SlickPay keys are rejected
+  // by the dev API with 401, so in that case retry the live API instead of
+  // failing every checkout when SLICKPAY_MODE is still set to sandbox.
+  const bases = slickpayMode() === 'live' ? [BASE] : [DEV_BASE, BASE];
+  let lastError: any = null;
+  for (let index = 0; index < bases.length; index += 1) {
+    const base = bases[index];
+    const res = await fetch(`${base}${path}`, {
+      ...init,
+      headers: { ...authHeader(), ...(init?.headers || {}) },
+    });
+    const text = await res.text();
+    let data: any = null;
+    try { data = text ? JSON.parse(text) : null; } catch { data = { raw: text }; }
+    if (res.ok) return data as T;
     const msg = data?.message || data?.error || `SlickPay HTTP ${res.status}`;
     const err: any = new Error(msg);
     err.status = res.status;
     err.data = data;
-    throw err;
+    lastError = err;
+    const canRetryLive = index < bases.length - 1 && res.status === 401;
+    if (!canRetryLive) throw err;
+    console.warn('[SlickPay] sandbox API rejected the configured key; retrying live API');
   }
-  return data as T;
+  throw lastError;
 }
 
 export type SlickpayInvoiceInput = {
@@ -91,6 +101,9 @@ export async function getSlickpayInvoice(invoiceId: number | string): Promise<an
 }
 
 export function slickpayPaidStatus(inv: any): boolean {
-  const s = String(inv?.payment_status || inv?.status || '').toLowerCase();
-  return s === 'paid' || s === 'completed' || s === 'success' || inv?.paid === true || inv?.is_paid === true;
+  if (!inv) return false;
+  if (inv.paid === true || inv.is_paid === true) return true;
+  if (Number(inv.completed) === 1 || Number(inv.pay_status) === 1) return true;
+  const s = String(inv.payment_status || inv.status || '').trim().toLowerCase();
+  return ['paid', 'completed', 'success', 'payé', 'payée', 'paye', 'payee', 'réussi', 'reussi', 'valide', 'validé', 'validee', 'validée'].includes(s);
 }

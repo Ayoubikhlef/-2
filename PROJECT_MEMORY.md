@@ -57,6 +57,11 @@ Online IT/office-equipment store for Algeria plus a website-factory builder that
 - 2026-12-19: تم توليد ملفات الأمواج المصغّرة (thumbs) للقوالب AOS الجديدة (aos-devices-orbit, aos-circuit-city, aos-delivery-globe, aos-neural, aos-paper-to-pixels, aos-workshop-diorama) عبر scripts/generate-thumbs.mjs؛ 6 ملفات جديدة في public/thumbs بسعة 800px، وقالب aos-workshop-diorama استُبدلت صورته بمقارنة الصورة المطلوبة 'Modern Blue-Lit Office Showroom.png' (800x362 webp).
 - ملاحظة: لم يُعاد البناء المحلي لأن prebuild يعيد كتابة public/sitemap.xml (ملف ممنوع).
 
+## Session notes (2026-12-22) - SlickPay live activation
+- SlickPay KYC approved (KYC History: 21 Dec 2026, Approved); bank account linked (Algérie Poste CCP ****9322). Production key verified on `https://prodapi.slick-pay.com/api/v2` (dev API rejects it with 401).
+- Live checkout blockers fixed in code: SlickPay rejects `{invoice_id}` placeholders in `url` (422), so order/site/subscription return URLs are now plain and the return endpoints fall back to stored `order.paymentStatus` / `siteRequest.paymentRef` / `subscriptionPayment.providerRef`; `webhook_url` sent on every invoice; webhook also activates subscription payments and sends order/site confirmations; `slickpayPaidStatus` accepts `completed=1`, `pay_status=1`, and French paid statuses; `spFetch` retries the live API when the sandbox API returns 401 (so live keys work while Render `SLICKPAY_MODE` is still `sandbox`).
+- Pending: set `SLICKPAY_MODE=live` in Render dashboard when access is available (no valid Render API key in this session) and run a real 100+ DZD live test.
+
 ## Current uncommitted work (leave untouched unless asked)
 - `package.json`, `package-lock.json`.
 - `public/404.html`, `public/offline.html`, `public/privacy.html`, `public/sitemap.xml`.
@@ -100,6 +105,16 @@ Online IT/office-equipment store for Algeria plus a website-factory builder that
 - Gallery wiring: `slhtte` added to `static-demo.ts` (`SLUG_TO_FILE`), `demo.ts` (`CUSTOM_DEMO_SLUGS`, `ACCENTS` `#e5e5e5/#8a8a8a`), `defaults.ts` (`TEMPLATES` category `agency`, sortOrder 13, neutral accent, ar/fr/en name + description), `templateCategories.ts` (`THREE_D_SLUGS` -> display category `3d`), `FactoryShared.tsx` (`TEMPLATE_ICONS` `Box`), `scripts/generate-previews.mjs` (`is3d` includes `slhtte`). CSP unchanged (data fonts + https images already allowed under `/templates/(.*)`).
 - Audits: core 60/60, interaction/responsive 45/45, layout 287/287 across 19 viewports (no console errors, no horizontal scroll); built `dist/templates/slhtte/` matches source hash, 106 templates built; production-CSP verification 12/12 (direct 1440x900 DPR2 canvas 2880x1800, photos 1050x1406, fonts loaded, no CSP violations/errors; same-origin iframe 1440x900 ok). Generated `public/thumbs/slhtte.webp` (800x500 grayscale) and `public/previews/slhtte/{preview.mp4,preview.webm,poster.webp,fullpage.webp}` + manifest entry (hash `3b655348852b`, 1.2s, 16 preview entries). Server tsc clean; root tsc only pre-existing `src/lib/capture-error.ts`; `npx vite build` pass.
 - Live verification (commit `9c25dbb`): `/templates/slhtte/` 200 (321,907 bytes) under production CSP with 0 console/CSP errors, 3 photos 1050x1406, 4 fonts loaded, WebGL2 canvas 2880x1800 at DPR2, photo rects `[24,156,396,504] [522,156,396,504] [1020,156,396,504]`, wordmark 634px, mobile 390x844 reduced-motion still clean; `/api/site-factory/public/config` lists 105 templates incl. `slhtte`; gallery shows 3D filter `14` and the Slhtte card with 3D badge + poster (`previews/slhtte/poster.webp` 200, video/webm/fullpage/manifest 200).
+
+## Session notes (2026-12-21) - Oat & Ember single-file page
+- Deliverable: `C:\Users\PC\Desktop\coffee-spiral-scroll\index.html` (single file, inline CSS + one ES module, Three.js 0.170 via importmap, fonts/GLBs embedded).
+- Brief-alignment fixes: splash ring drops stay until splash end (`k` clamped, no `k>=1` cutoff); nav link hit targets ≥24px and bell/search buttons ≥24px at 1440×900/1024×768/390×844 (text, underline, icon and gap geometry preserved); removed extra `.outline` `letter-spacing:.005em`; small-tier Sign In side padding restored to brief base `30n`; orbit pulse `time` accumulates seconds only while section 2 is on screen (pauses when off).
+- Audit: 63/63 (splash rAF ~1.9–2.1s with 34 flung ring drops on the last frame, film cache removed ~10.7s, keyed film, scroll→reel mapping, tags on only t∈(6.30,7.30) with 102,950 px screenshot diff, dive/circle clip radii, landing timeline 0.40/0.55/0.60/0.70/0.765/1.35/1.53s, rewind ×4.12, switch timing 600ms·√steps with swap at k .45, drag 40px ignored / 61px switches, click thirds, queueing, wheel never switches, resize 768×1024/390×844/1440×900, reduced motion end-to-end).
+- Responsive/touch/text across 9 viewports: no horizontal scroll, no text <11px, all targets ≥24px; inline module script passes `node --check`; reload with scrollY>20 skips splash.
+- Deployed to Vercel (first deploy auto-assigned production; explicit preview):
+  https://coffee-spiral-scroll-36msiit0h-ayoubikhlefs-projects.vercel.app (also
+  https://coffee-spiral-scroll-2klzfn6bd-ayoubikhlefs-projects.vercel.app).
+- Remaining: 447/455 product images dead (APL), production catalogue hidden (use admin «إظهار الكل»).
 
 ---
 Co-Authored-By: Claude Code <noreply@anthropic.com>
