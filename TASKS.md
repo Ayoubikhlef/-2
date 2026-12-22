@@ -93,7 +93,15 @@
 - [x] KYC approved 2026-12-21; Algérie Poste bank account linked; live prod key verified 2026-12-22.
 - [x] Remove `{invoice_id}` URL placeholder (SlickPay returns 422), add `webhook_url`, webhook subscription activation + confirmations, paid-status handling (`completed=1`/`pay_status=1`/French statuses), sandbox→live 401 retry (2026-12-22).
 - [x] Fix frontend SlickPay build break (`factoryUtils.ts` extra `},` + missing `slickpay` in FactoryConfig/Draft) — root Vite build passes (2026-12-22).
-- [ ] Set `SLICKPAY_MODE=live` in Render dashboard (requires owner dashboard access) and test end-to-end with a real 100+ DZD payment.
-- [ ] Confirm Render deploy succeeds for the factoryUtils fix (screenshot showed all 3 SlickPay commits failing quickly; fix pushed 2026-12-22).
+- [x] Set `SLICKPAY_MODE=live` in Render dashboard; `/api/slickpay/config` returns `mode:"live"` (2026-12-22).
+- [x] Confirm Render deploy succeeds for the factoryUtils fix; deploy `298a7a3` is live and `/api/health` returns 200 (2026-12-22).
+- [ ] Test a real 100+ DZD payment end-to-end (order, subscription, site deposit).
 - [ ] Confirm SlickPay return URL / webhook behavior in live mode (invoice id substitution is no longer used; verify stored-ref fallback + webhook delivery).
+
+## 2026-12-22 - production API outage / database switch
+- [x] Diagnose Render restart loop: Neon project `aos` hit Free-plan 100 CU-hrs quota (`110.13` used); compute suspended, so `prisma db push` failed with P1001/53000 and no port opened.
+- [x] Create free Render Postgres `aos-db` (Oregon, PG18, expires 2027-01-21), point Render `DATABASE_URL` at its internal URL, set `SLICKPAY_MODE=live` and production `CORS_ORIGIN`, redeploy.
+- [x] Verify live: `/api/health` 200, `/api/subscription/plans` 200, `/api/slickpay/config` `{slickpay:true,mode:"live"}`, `/api/ai/status` available, AI generate 200, `/subscription` and `/ai-tools` render without the old errors.
+- [ ] After 2027-01-01 Neon quota reset (or a Neon upgrade), export old Neon data and merge historical users/orders/subscriptions/site requests/catalogue into the current Render DB. Old Neon project: `square-fog-05548554`, branch `br-solitary-frost-b5msz7o7`; recovery notes outside git at `C:\Users\PC\AppData\Local\Temp\opencode\aos-db-recovery-notes.txt`.
+- [ ] Decide before 2027-01-21 whether to upgrade the Render Postgres free plan or migrate to another managed Postgres.
 
