@@ -7,6 +7,7 @@ const SLUG_TO_FILE: Record<string, string> = {
   portale: 'portale-demo.html',
   slhtte: 'slhtte-demo.html',
   'oat-ember': 'oat-ember-demo.html',
+  vestra: 'vestra-demo.html',
   ascend: 'ascend-demo.html',
   nova: 'nova-demo.html',
   mercury: 'mercury-demo.html',

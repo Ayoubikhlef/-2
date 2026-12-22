@@ -218,7 +218,18 @@ export const TEMPLATES: TemplateSeed[] = [
       en: 'Single-page cinematic coffee experience: spiral splash, scroll-scrubbed keyed film on linen, and a 3D coffee-bag ring carousel with circle reveal.',
     },
   },
-
+  {
+    slug: 'vestra',
+    category: 'fashion',
+    accent: '#18222D',
+    sortOrder: 15,
+    name: { ar: 'VESTRA - تجربة جاكيت تفاعلية', fr: 'VESTRA - Essayage veste interactif', en: 'VESTRA - Virtual Try-On Outerwear' },
+    description: {
+      ar: 'صفحة هيرو فاخرة لعلامة ملابس رجالية: موديل ثابت وتتبدّل الجاكيتات بحركة سلسة مع شريط منتجات وعرض سريع للسلة.',
+      fr: 'Hero e-commerce premium pour outerwear homme : le mannequin reste fixe tandis que les vestes changent avec une transition fluide et un rail produit.',
+      en: 'Premium menswear hero: a static model swaps outerwear with a smooth fly-on transition, product rail, and cart pill.',
+    },
+  },
   {
     slug: 'ascend',
     category: 'business',

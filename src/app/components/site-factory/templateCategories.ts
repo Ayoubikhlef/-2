@@ -101,6 +101,7 @@ export const THREE_D_SLUGS = new Set([
   'portale',
   'slhtte',
   'oat-ember',
+  'vestra',
   'aos-devices-orbit',
   'aos-circuit-city',
   'aos-delivery-globe',
