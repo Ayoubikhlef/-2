@@ -471,6 +471,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'aperture-row-camera',
+    category: 'ecommerce',
+    accent: '#3D7BFF',
+    sortOrder: -10,
+    name: { ar: 'APERTURE ROW - متجر كاميرات', fr: 'APERTURE ROW - Boutique caméras vintage', en: 'APERTURE ROW - Vintage Camera Shop' },
+    description: {
+      ar: 'متجر كاميرات عتيقة بتجربة بصرية عالية: حلقة عدسة دوّارة، درج تفاصيل، وتفاعل سلس بنفس جودة الموشن.',
+      fr: 'Boutique photo vintage immersive : anneau d’objectif rotatif, tiroir produit et interactions fluides haut de gamme.',
+      en: 'Immersive vintage camera shop: rotating lens-ring hero, product drawer, and smooth high-quality motion interactions.',
+    },
+  },
+  {
     slug: 'ascend',
     category: 'business',
     accent: '#2563eb',
