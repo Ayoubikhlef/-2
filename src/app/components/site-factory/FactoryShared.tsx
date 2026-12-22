@@ -223,6 +223,7 @@ const TEMPLATE_ICONS: Record<string, typeof CreditCard> = {
   'haven-smart-home': Box,
   'kerbside-streetwear': Box,
   'aperture-row-camera': Box,
+  'orvel-fragrance-store': Box,
   'aos-devices-orbit': Box,
   'aos-circuit-city': Box,
   'aos-delivery-globe': Box,

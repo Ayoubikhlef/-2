@@ -483,6 +483,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'orvel-fragrance-store',
+    category: 'ecommerce',
+    accent: '#6C533D',
+    sortOrder: -11,
+    name: { ar: 'ORVEL - متجر عطور', fr: 'ORVEL - Boutique parfums', en: 'ORVEL - Oval Fragrance Store' },
+    description: {
+      ar: 'متجر عطور تحريري بتصميم هادئ: أشكال بيضاوية، انتقالات سلسة بين الفئات والمنتجات، وحركة راقية.',
+      fr: 'Boutique parfum éditoriale : formes ovales, transitions fluides entre catégories/produits et motion élégant.',
+      en: 'Editorial fragrance store: oval imagery, smooth transitions across category/product views, and refined motion.',
+    },
+  },
+  {
     slug: 'ascend',
     category: 'business',
     accent: '#2563eb',

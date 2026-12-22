@@ -29,6 +29,7 @@ const SLUG_TO_FILE: Record<string, string> = {
   'haven-smart-home': 'haven-smart-home-demo.html',
   'kerbside-streetwear': 'kerbside-streetwear-demo.html',
   'aperture-row-camera': 'aperture-row-camera-demo.html',
+  'orvel-fragrance-store': 'orvel-fragrance-store-demo.html',
   ascend: 'ascend-demo.html',
   nova: 'nova-demo.html',
   mercury: 'mercury-demo.html',

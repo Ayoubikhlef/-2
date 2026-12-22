@@ -123,6 +123,7 @@ export const THREE_D_SLUGS = new Set([
   'haven-smart-home',
   'kerbside-streetwear',
   'aperture-row-camera',
+  'orvel-fragrance-store',
   'aos-devices-orbit',
   'aos-circuit-city',
   'aos-delivery-globe',
