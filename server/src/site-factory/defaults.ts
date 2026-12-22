@@ -447,6 +447,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'haven-smart-home',
+    category: 'saas',
+    accent: '#7EE8D0',
+    sortOrder: -8,
+    name: { ar: 'HAVEN - لوحة منزل ذكي', fr: 'HAVEN - Dashboard maison intelligente', en: 'HAVEN - Smart Home Spatial Dashboard' },
+    description: {
+      ar: 'لوحة تحكم منزل ذكي بأسلوب مكاني: فيديو غرفة حي، زجاج ضبابي، تحكم حرارة/إضاءة/موسيقى بحركة سلسة.',
+      fr: 'Dashboard smart home spatial : vidéo de salon, verre dépoli, contrôles thermostat/lumière/musique avec motion fluide.',
+      en: 'Spatial smart-home dashboard: living-room video backdrop, frosted glass UI, thermostat/light/music controls with smooth motion.',
+    },
+  },
+  {
     slug: 'ascend',
     category: 'business',
     accent: '#2563eb',

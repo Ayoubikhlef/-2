@@ -120,6 +120,7 @@ export const THREE_D_SLUGS = new Set([
   'ember-bun-burger',
   'seoul-street-menu',
   'ember-wick-scents',
+  'haven-smart-home',
   'aos-devices-orbit',
   'aos-circuit-city',
   'aos-delivery-globe',
