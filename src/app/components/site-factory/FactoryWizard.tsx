@@ -55,6 +55,7 @@ import {
   type FactoryTemplate,
   type Lang,
 } from './factoryUtils';
+import { isThreeDTemplate } from './templateCategories';
 
 type SubdomainState = {
   status: 'idle' | 'checking' | 'available' | 'taken' | 'error';
@@ -135,6 +136,7 @@ export function FactoryWizard({
   const deposit = Math.round((price * (Number(settings.depositPercent) || 0)) / 100);
   const isServiceTemplate = usesServices(draft.templateSlug);
   const isProductTemplate = usesProducts(draft.templateSlug);
+  const is3DSelected = isThreeDTemplate(draft.templateSlug);
 
   function update<K extends keyof Draft>(key: K, value: Draft[K]) {
     setDraft((previous) => ({ ...previous, [key]: value }));
@@ -1241,11 +1243,19 @@ export function FactoryWizard({
                         ? t({ ar: 'قائمة الطعام', fr: 'Le menu', en: 'The menu' })
                         : t({ ar: 'المنتجات', fr: 'Produits', en: 'Products' })
                     }
-                    description={t({
-                      ar: 'أضف المنتجات أو الأطباق التي تريد عرضها مع السعر. يمكنك إضافة صورة لكل عنصر.',
-                      fr: 'Ajoutez les produits ou plats avec leur prix. Une image par élément est possible.',
-                      en: 'Add the products or dishes with prices. An image per item is optional.',
-                    })}
+                    description={
+                      is3DSelected
+                        ? t({
+                            ar: 'هذا قالب 3D بملف واحد. أدخل أسماء منتجاتك وأسعارها ووصفها هنا لتظهر في طلبك وملف site-data.json داخل ملف ZIP، ثم يمكنك تعديل مصفوفة المنتجات داخل index.html بعد التحميل (شرح ذلك موجود في README). الصور المرفوعة هنا مرجعية ولا تُزرع تلقائياً داخل تصميم الـ 3D.',
+                            fr: "Ce modèle 3D est un site en un seul fichier. Saisissez vos produits (nom, prix, description) pour qu'ils figurent dans la demande et le fichier site-data.json du ZIP. Ensuite, modifiez le tableau des produits dans index.html (voir le README). Les images ajoutées ici servent de référence et ne sont pas injectées automatiquement dans le design 3D.",
+                            en: 'This 3D template is a single-file site. Enter your products (name, price, description) so they are saved with the request and included in site-data.json inside the ZIP. After download, edit the product array in index.html (see README). Images added here are reference only and are not auto-injected into the 3D design.',
+                          })
+                        : t({
+                            ar: 'أضف المنتجات أو الأطباق التي تريد عرضها مع السعر. يمكنك إضافة صورة لكل عنصر.',
+                            fr: "Ajoutez les produits ou plats avec leur prix. Une image par élément est possible.",
+                            en: 'Add the products or dishes with prices. An image per item is optional.',
+                          })
+                    }
                   >
                     <div className="space-y-2.5">
                       {draft.products.map((row, index) => (

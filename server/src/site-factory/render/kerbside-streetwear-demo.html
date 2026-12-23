@@ -330,7 +330,7 @@ html.intro .hero .dot{opacity:0}
 <div class="ov b" aria-hidden="true"><div class="lg"><svg viewBox="0 0 24 24"><path d="M12 0c.9 6.3 5.7 11.1 12 12-6.3.9-11.1 5.7-12 12-.9-6.3-5.7-11.1-12-12C6.3 11.1 11.1 6.3 12 0z"/></svg></div></div>
 
 <header class="nav" id="nav">
-  <a href="#hero" class="logo bk" data-go="0">Kerbside</a>
+  <a href="#hero" class="logo bk" data-go="0" id="siteLogo">Kerbside</a>
   <nav class="links" aria-label="Main">
     <a href="#drop" data-go="2">Shop</a>
     <a href="#drop" data-go="2">Collection</a>
@@ -418,11 +418,11 @@ html.intro .hero .dot{opacity:0}
         <svg class="star" viewBox="0 0 24 24"><path d="M12 0c.9 6.3 5.7 11.1 12 12-6.3.9-11.1 5.7-12 12-.9-6.3-5.7-11.1-12-12C6.3 11.1 11.1 6.3 12 0z"/></svg>
         <span class="x" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg></span>
         <div class="hot"><b>Archive Tee</b></div>
-        <div class="wm bk">Kerbside</div>
+        <div class="wm bk" id="siteLogo2">Kerbside</div>
       </div>
       <div class="copy">
         <div class="lbl"><span class="sq"></span>Campaign 02</div>
-        <h2><span class="l1 bk">Kerbside on</span><span class="l2 it">Concrete.</span></h2>
+        <h2><span class="l1 bk" id="siteLogo3">Kerbside on</span><span class="l2 it">Concrete.</span></h2>
         <a href="#campaign" class="btn solid light"><span class="in"></span><span class="t">View Campaign</span><svg viewBox="0 0 25 20"><path d="M1 10h21M14 2l8 8-8 8"/></svg></a>
       </div>
     </div>
@@ -538,11 +538,21 @@ html.intro .hero .dot{opacity:0}
   FM.addEventListener('change', layout);
 
   /* ---------------- runway ring (reel 4.40 - 5.27 s, 0.85 s per step) ---------------- */
-  const LOOKS = [
-    { look: 'Look 1 / Drop 01', name: 'Archive Hoodie', meta: 'Example model&nbsp; 185 cm · 72 kg<br>Wears L tee / XL hoodie', t1: 'Archive hoodie', t2: 'Cargo pant', th1: 'g-zip', n1: 'Archive Zip Hoodie', s1: 'Washed Grey · $165', th2: 'g-jeans', n2: 'Baggy Denim Jeans', s2: 'Mid Blue · $175', cta: 'Add Look – $340' },
-    { look: 'Look 2 / Drop 01', name: 'Kerb Skate Tee', meta: 'Example model&nbsp; 182 cm · 70 kg<br>Wears L tee / M jeans', t1: 'Boxy tee', t2: 'Baggy jeans', th1: 'g-tee', n1: 'Boxy Tee', s1: 'Washed Grey · $95', th2: 'g-jeans', n2: 'Baggy Denim Jeans', s2: 'Mid Blue · $175', cta: 'Add Look – $270' },
-    { look: 'Look 3 / Drop 01', name: 'Denim Trucker', meta: 'Example model&nbsp; 184 cm · 74 kg<br>Wears L jacket / M jeans', t1: 'Trucker jacket', t2: 'Baggy jeans', th1: 'g-jacket', n1: 'Denim Trucker', s1: 'Mid Blue · $185', th2: 'g-jeans', n2: 'Baggy Denim Jeans', s2: 'Mid Blue · $175', cta: 'Add Look – $360' }
+  const AOS=window.__AOS_SITE__||{};
+  if(AOS.siteName){const nm=String(AOS.siteName); ['siteLogo','siteLogo2','siteLogo3'].forEach(id=>{const el=document.getElementById(id); if(el) el.textContent= id==='siteLogo3'? (nm+' on') : nm;}); document.title=AOS.tagline?(nm+' - '+AOS.tagline):nm;}
+  const AOS_PRODUCTS=(Array.isArray(AOS.products)&&AOS.products.length?AOS.products:null);
+  const CUR=AOS.currency||'$';
+  const LOOKS_DEF = [
+    { look: 'Look 1 / Drop 01', name: 'Archive Hoodie', meta: 'Example model&nbsp; 185 cm &middot; 72 kg<br>Wears L tee / XL hoodie', t1: 'Archive hoodie', t2: 'Cargo pant', th1: 'g-zip', n1: 'Archive Zip Hoodie', s1: 'Washed Grey - $165', th2: 'g-jeans', n2: 'Baggy Denim Jeans', s2: 'Mid Blue - $175', cta: 'Add Look - $340' },
+    { look: 'Look 2 / Drop 01', name: 'Kerb Skate Tee', meta: 'Example model&nbsp; 182 cm &middot; 70 kg<br>Wears L tee / M jeans', t1: 'Boxy tee', t2: 'Baggy jeans', th1: 'g-tee', n1: 'Boxy Tee', s1: 'Washed Grey - $95', th2: 'g-jeans', n2: 'Baggy Denim Jeans', s2: 'Mid Blue - $175', cta: 'Add Look - $270' },
+    { look: 'Look 3 / Drop 01', name: 'Denim Trucker', meta: 'Example model&nbsp; 184 cm &middot; 74 kg<br>Wears L jacket / M jeans', t1: 'Trucker jacket', t2: 'Baggy jeans', th1: 'g-jacket', n1: 'Denim Trucker', s1: 'Mid Blue - $185', th2: 'g-jeans', n2: 'Baggy Denim Jeans', s2: 'Mid Blue - $175', cta: 'Add Look - $360' }
   ];
+  const LOOKS=(AOS_PRODUCTS?LOOKS_DEF.map((t,i)=>{
+    const p1=AOS_PRODUCTS[i % AOS_PRODUCTS.length];
+    const p2=AOS_PRODUCTS[(i+1) % AOS_PRODUCTS.length];
+    const pr1=Math.round(Number(p1.price)||0); const pr2=Math.round(Number(p2.price)||0);
+    return {...t, name:String(p1.name||t.name), n1:String(p1.name||t.n1), s1:String(p1.category||'Item')+' - '+CUR+pr1, n2:String(p2.name||t.n2), s2:String(p2.category||'Item')+' - '+CUR+pr2, cta:'Add Look - '+CUR+(pr1+pr2), t1:String(p1.category||t.t1), t2:String(p2.category||t.t2)};
+  }):LOOKS_DEF);
   /* model data-i: 0 denim (look 3), 1 hoodie (look 1), 2 tee (look 2); look k shows model LM[k] in the centre */
   const LM = [1, 2, 0];
   const models = [...document.querySelectorAll('.model')];

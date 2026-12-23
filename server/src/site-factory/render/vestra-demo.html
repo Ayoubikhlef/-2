@@ -149,12 +149,17 @@ const HG=(u,w)=>`https://images.higgs.ai/?default=1&output=webp&url=${encodeURIC
 const CDN='https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
 const BASE=CDN+'hf_20261115_071307_1d0f42d5-b05f-4e21-bf76-f52fb4b12bb5.png';
 const SHEET=CDN+'hf_20261115_071304_55f839b8-7976-43af-8b07-b439c6be0936.png';
-const P=[
+const AOS=window.__AOS_SITE__||{};
+if(AOS.siteName){document.title=AOS.tagline?(AOS.siteName+' - '+AOS.tagline):AOS.siteName; const el=document.getElementById('siteLogo'); if(el) el.textContent=AOS.siteName;}
+const AOS_PRODUCTS=(Array.isArray(AOS.products)&&AOS.products.length?AOS.products:null);
+const CUR=AOS.currency||'$';
+const P_DEF=[
   {t:'Alpine Puffer',pr:'$238.00',nm:'Alpine Puffer Jacket',sub:'Ice Grey',wear:'hf_20261115_071402_80cf9c12-dd74-45cf-a639-1f8580543ff3.png',box:[134,79,760,863]},
   {t:'Ridge Fleece',pr:'$148.00',nm:'Ridge Fleece Jacket',sub:'Sage',wear:'hf_20261115_071402_63307d14-96fd-4b18-bae5-034018df0692.png',box:[1138,79,790,863]},
   {t:'Drift Shell',pr:'$196.00',nm:'Drift Shell Jacket',sub:'Light Grey',wear:'hf_20261115_071402_01ef6ea1-a2e6-4d0d-83ce-cbae31202ccc.png',box:[137,1024,748,901]},
   {t:'Harbor Parka',pr:'$284.00',nm:'Harbor Parka',sub:'Navy',wear:'hf_20261115_071400_47a4d43c-8f7c-4f0a-b860-1dc753202b92.png',box:[1146,1011,776,966]}
 ];
+const P=(AOS_PRODUCTS?P_DEF.map((t,i)=>{const ap=AOS_PRODUCTS[i%AOS_PRODUCTS.length]; const price=Math.round(Number(ap.price)||0); return {...t,t:String(ap.name||t.t),nm:String(ap.name||t.nm),pr:CUR+price+'.00',sub:String(ap.category||t.sub)};}):P_DEF);
 const N=P.length, PW=2048, PH=1360;
 // garment region on the plates (plate px): centre + width, used as the landing target
 const TORSO={cx:1012,cy:640,w:600};
@@ -340,6 +345,20 @@ const start=()=>{if(started)return;started=true;const t0=performance.now(),D=600
 Promise.all([baseImg,wears[0]].map(im=>im.decode().catch(()=>{}))).then(start);
 setTimeout(start,1800); // failsafe
 })();
+</script>
+
+<script>
+(()=>{try{
+  const A=window.__AOS_SITE__; if(!A||!A.siteName) return;
+  const name=String(A.siteName);
+  document.title = A.tagline ? (name+' - '+A.tagline) : name;
+  // common logo hooks
+  ['siteLogo','siteLogo2','siteLogo3','logo','brand','brandName'].forEach(id=>{const el=document.getElementById(id); if(el && el.textContent && el.textContent.trim().length<60) el.textContent=name.toUpperCase();});
+  // elements with data-site-name
+  document.querySelectorAll('[data-site-name]').forEach(el=>el.textContent=name);
+  // meta description already set by server; also set og/title-like headings if marked
+  const h=document.querySelector('[data-site-tagline]'); if(h && A.tagline) h.textContent=A.tagline;
+}catch(e){} })();
 </script>
 </body>
 </html>

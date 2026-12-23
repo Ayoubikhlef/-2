@@ -1,5 +1,7 @@
 /* Shared types, labels and helpers for the website factory UI. */
 
+import { isThreeDTemplate } from './templateCategories';
+
 export type Lang = 'ar' | 'fr' | 'en';
 export type Localized = { ar: string; fr: string; en: string };
 
@@ -389,6 +391,7 @@ export function usesServices(slug: string): boolean {
 }
 
 export function usesProducts(slug: string): boolean {
+  if (isThreeDTemplate(slug)) return true;
   return [
     'store', 'restaurant',
     'pharmacy', 'agriculture', 'electronics', 'fashion', 'carrental', 'bakery',

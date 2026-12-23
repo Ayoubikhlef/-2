@@ -406,7 +406,7 @@ body.rec #cur{display:block}body.rec,body.rec *{cursor:none!important}
 <header id="hdr">
   <a id="brand" href="#top">
     <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#3d7bff"/><g id="logoBlades" stroke="#0b0c0e" stroke-width="1.6" fill="none"></g><circle cx="20" cy="20" r="19" fill="none" stroke="#fff" stroke-opacity=".25"/></svg>
-    <span><b>APERTURE ROW</b><small>VINTAGE CAMERAS · BERLIN</small></span>
+    <span><b id="siteLogo">APERTURE ROW</b><small id="siteTag">VINTAGE CAMERAS · BERLIN</small></span>
   </a>
   <nav>
     <a data-go="bench">THE BENCH</a><a data-go="catalog">CATALOG</a><a data-go="visit">VISIT</a>
@@ -471,7 +471,7 @@ body.rec #cur{display:block}body.rec,body.rec *{cursor:none!important}
   </form>
 </section>
 
-<footer><div class="big">APERTURE ROW</div><div class="row2"><span>© 2026 Aperture Row · Vintage cameras, serviced in Berlin</span><span>Instagram · Newsletter · Imprint</span></div></footer>
+<footer><div class="big" id="siteLogo2">APERTURE ROW</div><div class="row2"><span id="siteFoot">© 2026 Aperture Row</span><span>Instagram · Newsletter · Imprint</span></div></footer>
 
 <div id="scrim"></div>
 <aside id="drawer">
@@ -506,41 +506,49 @@ const A={
  a7:'20261123_063529_160252d7-09c5-4e0f-99f4-8b7f443705d7',a8:'20261123_063528_8f1f255c-addc-4ec1-8c5e-4b04a91439ed',
  p1:'20261123_063528_7094557c-58c4-4ba4-9166-0336dd238901',p2:'20261123_063529_aa416f7c-8fd5-4a58-bd98-25614addbb3f',p3:'20261123_063555_769d745e-3f9e-4c8d-a6d9-95f7f2da27f5',p4:'20261123_063554_53d93f22-8b9c-4147-8f61-a53f9d8785ce'};
 /* accessories: [asset, x, y (fractions of item width from centre), rotation, size (fraction of item width)] */
-const CAMS=[
+const AOS=window.__AOS_SITE__||{};
+if(AOS.siteName){const b=document.getElementById('siteLogo'); if(b) b.textContent=String(AOS.siteName).toUpperCase(); const t=document.getElementById('siteTag'); if(t) t.textContent=(AOS.tagline||AOS.category||'').toUpperCase(); const f=document.getElementById('siteFoot'); if(f) f.textContent='© 2026 '+AOS.siteName; const b2=document.getElementById('siteLogo2'); if(b2) b2.textContent=String(AOS.siteName).toUpperCase(); document.title=AOS.tagline?(AOS.siteName+' - '+AOS.tagline):AOS.siteName;}
+const AOS_PRODUCTS=(Array.isArray(AOS.products)&&AOS.products.length?AOS.products:null);
+const CUR=AOS.currency||'€';
+const CAMS_DEF=[
  {img:'cam1',sc:1,name:'Ranger 35',type:'Rangefinder',year:1966,f:'f/2',price:890,col:0,
   desc:'A pocketable 35mm rangefinder with a bright-frame finder and a whisper-quiet leaf shutter. The camera street photographers keep for life.',
-  chips:['Rangefinder','35mm','Leaf shutter'],specs:[['Format','35mm film'],['Lens','50mm f/2, fixed'],['Shutter','Leaf · 1s – 1/500'],['Metering','Selenium, coupled'],['Weight','520 g'],['Made','1966']],
-  cond:['Grade A · excellent','Seals replaced','Shutter timed'],shots:['p1','p4','p2'],
+  chips:['Rangefinder','35mm','Leaf shutter'],specs:[['Format','35mm film'],['Lens','50mm f/2, fixed'],['Shutter','Leaf � 1s - 1/500'],['Metering','Selenium, coupled'],['Weight','520 g'],['Made','1966']],
+  cond:['Grade A � excellent','Seals replaced','Shutter timed'],shots:['p1','p4','p2'],
   acc:[['a1',-.66,-.12,-22,.2],['a3',.66,.2,0,.2],['a4',-.52,.44,24,.22],['a6',.6,-.4,0,.24]]},
- {img:'cam2',sc:1.42,name:'Okta 6×6',type:'Twin-lens reflex',year:1958,f:'f/3.5',price:1150,col:2,
+ {img:'cam2',sc:1.42,name:'Okta 6x6',type:'Twin-lens reflex',year:1958,f:'f/3.5',price:1150,col:2,
   desc:'Look down into the ground glass and the world goes square. A medium format TLR with a sharp 75mm taking lens and a crank that feels like clockwork.',
-  chips:['Medium format','120 film','Waist-level'],specs:[['Format','6×6 cm on 120'],['Lens','75mm f/3.5'],['Shutter','Leaf · 1s – 1/500'],['Finder','Waist-level, bright screen'],['Weight','1,080 g'],['Made','1958']],
-  cond:['Grade A · excellent','New focusing screen','Film counter checked'],shots:['p3','p2','p1'],
+  chips:['Medium format','120 film','Waist-level'],specs:[['Format','6x6 cm on 120'],['Lens','75mm f/3.5'],['Shutter','Leaf � 1s - 1/500'],['Finder','Waist-level, bright screen'],['Weight','1,080 g'],['Made','1958']],
+  cond:['Grade A � excellent','New focusing screen','Film counter checked'],shots:['p3','p2','p1'],
   acc:[['a7',-.6,-.16,-14,.22],['a5',.62,.06,12,.24],['a3',-.46,.46,0,.17],['a8',.48,.48,0,.17]]},
  {img:'cam3',sc:1,name:'Norda SLR',type:'Single-lens reflex',year:1974,f:'f/1.8',price:640,col:1,
   desc:'All-mechanical, built like a tank, with a split-prism finder that snaps into focus. The SLR we hand to every first-time film shooter.',
-  chips:['SLR','35mm','Fully mechanical'],specs:[['Format','35mm film'],['Lens','50mm f/1.8'],['Shutter','Focal-plane · 1s – 1/1000'],['Metering','TTL match-needle'],['Weight','740 g'],['Made','1974']],
-  cond:['Grade A+ · near mint','Mirror foam new','Meter calibrated'],shots:['p4','p1','p3'],
+  chips:['SLR','35mm','Fully mechanical'],specs:[['Format','35mm film'],['Lens','50mm f/1.8'],['Shutter','Focal-plane � 1s - 1/1000'],['Metering','TTL match-needle'],['Weight','740 g'],['Made','1974']],
+  cond:['Grade A+ � near mint','Mirror foam new','Meter calibrated'],shots:['p4','p1','p3'],
   acc:[['a2',-.64,-.22,16,.2],['a8',.62,.3,0,.18],['a4',.54,-.44,-30,.22],['a1',-.56,.42,38,.19]]},
  {img:'cam4',sc:1,name:'Pip 90',type:'Compact',year:1994,f:'f/3.5',price:280,col:0,
   desc:'A champagne point-and-shoot with a sharp little zoom and a flash that makes every night out look like 1996.',
-  chips:['Compact','Autofocus','Zoom'],specs:[['Format','35mm film'],['Lens','38–90mm f/3.5–7.8'],['Exposure','Programmed AE'],['Flash','Built-in, red-eye'],['Weight','285 g'],['Made','1994']],
-  cond:['Grade A · excellent','Clean LCD','Battery included'],shots:['p2','p1','p3'],
+  chips:['Compact','Autofocus','Zoom'],specs:[['Format','35mm film'],['Lens','38-90mm f/3.5-7.8'],['Exposure','Programmed AE'],['Flash','Built-in, red-eye'],['Weight','285 g'],['Made','1994']],
+  cond:['Grade A � excellent','Clean LCD','Battery included'],shots:['p2','p1','p3'],
   acc:[['a1',-.64,.08,10,.19],['a2',.64,-.2,-26,.19],['a4',-.44,-.48,70,.2],['a3',.52,.46,0,.17]]},
  {img:'cam5',sc:1,name:'Kino 8',type:'Super 8 cine',year:1971,f:'f/1.8',price:420,col:1,
   desc:'Home movies the way they should feel: grainy, golden and a little shaky. Power zoom, auto exposure and a viewfinder that hums.',
-  chips:['Super 8','Cine','Power zoom'],specs:[['Format','Super 8 cartridge'],['Lens','8–40mm f/1.8 zoom'],['Speeds','18 / 24 fps'],['Metering','Through-the-lens'],['Weight','1,240 g'],['Made','1971']],
-  cond:['Grade B+ · very good','Motor serviced','Zoom tested'],shots:['p3','p4','p2'],
+  chips:['Super 8','Cine','Power zoom'],specs:[['Format','Super 8 cartridge'],['Lens','8-40mm f/1.8 zoom'],['Speeds','18 / 24 fps'],['Metering','Through-the-lens'],['Weight','1,240 g'],['Made','1971']],
+  cond:['Grade B+ � very good','Motor serviced','Zoom tested'],shots:['p3','p4','p2'],
   acc:[['a6',-.64,-.2,0,.24],['a8',.62,.36,0,.17],['a4',.56,-.46,20,.22],['a2',-.52,.46,-40,.18]]},
- {img:'cam6',sc:1.2,name:'Falta 6×9',type:'Folding',year:1953,f:'f/4.5',price:560,col:2,
+ {img:'cam6',sc:1.2,name:'Falta 6x9',type:'Folding',year:1953,f:'f/4.5',price:560,col:2,
   desc:'Unfold the bellows and you are holding the biggest negative that still fits in a coat pocket: eight huge frames on every roll.',
-  chips:['Folding','120 film','6×9 negatives'],specs:[['Format','6×9 cm on 120'],['Lens','105mm f/4.5'],['Shutter','Leaf · 1s – 1/250'],['Focus','Scale, front cell'],['Weight','690 g'],['Made','1953']],
-  cond:['Grade A · excellent','Bellows light-tight','Shutter timed'],shots:['p1','p3','p4'],
+  chips:['Folding','120 film','6x9 negatives'],specs:[['Format','6x9 cm on 120'],['Lens','105mm f/4.5'],['Shutter','Leaf � 1s - 1/250'],['Focus','Scale, front cell'],['Weight','690 g'],['Made','1953']],
+  cond:['Grade A � excellent','Bellows light-tight','Shutter timed'],shots:['p1','p3','p4'],
   acc:[['a7',.62,-.24,20,.22],['a5',-.64,.1,-15,.24],['a6',.56,.44,0,.22],['a3',-.46,-.48,0,.16]]}
 ];
+const CAMS=(AOS_PRODUCTS?CAMS_DEF.map((t,i)=>{
+  const ap=AOS_PRODUCTS[i % AOS_PRODUCTS.length];
+  return {...t,name:String(ap.name||t.name),type:String(ap.category||t.type),price:Math.round(Number(ap.price)||t.price),desc:String(ap.description||t.desc)};
+}):CAMS_DEF);
 const N=CAMS.length;let HT=0;
 const EXTRA=[['Tomo Half','Half-frame · 1965',310,0,'Reserved'],['Brio 35','Compact · 1989',160,0,''],['Velo 400','Instant · 1978',190,1,'Sold out'],['Luma 6×7','Medium format SLR · 1982',1690,2,'Waitlist']];
-const eur=n=>n.toLocaleString('en-US').replace(/,/g,',')+' €';
+const eur=n=>CUR+n.toLocaleString('en-US').replace(/,/g,',');
 const pad=n=>String(n).padStart(2,'0');
 
 /* ---------- build ring svg ---------- */

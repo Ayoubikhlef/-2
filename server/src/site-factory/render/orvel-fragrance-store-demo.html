@@ -99,7 +99,7 @@ button:focus-visible{outline:2px solid var(--type);outline-offset:4px;border-rad
 </head>
 <body>
 <main id="stage">
-  <div class="nav" id="brand"><button data-go="home">ORVEL</button></div>
+  <div class="nav" id="brand"><button data-go="home" id="siteLogo">ORVEL</button></div>
   <div class="nav" id="right"><button data-go="home">MENU</button><button id="cart" aria-live="polite">CART</button></div>
   <div id="line" aria-hidden="true"><i></i><i></i></div>
   <section class="view" id="home" aria-label="Categories"><div class="fill"></div><div id="pairs"></div><div id="words"></div></section>
@@ -124,8 +124,12 @@ button:focus-visible{outline:2px solid var(--type);outline-offset:4px;border-rad
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=document.documentElement;
 const SRC={b1:'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261222_141717_255998d1-bca5-4f3c-b1e6-95251e4dc5e6.png&w=1360&q=85',b2:'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261222_141720_75731872-b218-4c50-aaff-e91b78d67509.png&w=1360&q=85',b3:'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261222_141722_2791536f-8ab6-4cf0-8e6b-d91bdc94f79d.png&w=1360&q=85',i1:'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261222_141945_59aa5714-813c-4675-bab5-bee200936477.png&w=1360&q=85',i2:'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261222_141948_cec2bc09-deaa-4e0e-901e-13a9dbf0d85d.png&w=1360&q=85',i3:'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261222_141951_ca31af0a-4cdf-4337-aa63-c2069adc9218.png&w=1360&q=85',hero:'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261222_141725_b00649df-57c0-4de1-9c2b-13bad80bf7b2.png&w=1360&q=85'};
 const still=matchMedia('(prefers-reduced-motion:reduce)');
+const AOS=window.__AOS_SITE__||{};
+if(AOS.siteName){const b=document.getElementById('siteLogo'); if(b) b.textContent=String(AOS.siteName).toUpperCase(); document.title=AOS.tagline?(AOS.siteName+' - '+AOS.tagline):AOS.siteName;}
+const AOS_PRODUCTS=(Array.isArray(AOS.products)&&AOS.products.length?AOS.products:null);
+const CUR=AOS.currency||'$';
 /* sheet, cell, name, family, price, tags, notes, copy, bottle framing [zoom,x,y] */
-const P=[
+const P_DEF=[
  [1,0,'GARDEN ROSE AND PALE MUSK','floral',220,'ROSE',['ROSE','MUSK','PEAR'],['A CLEAR MORNING ROSE,','STILL COOL FROM THE NIGHT,','RESTING ON PALE MUSK','AND A LITTLE GREEN PEAR.'],[1.2,0,-.03]],
  [1,1,'SPLIT CEDAR AND DRY AMBER','woody',280,'CEDAR',['CEDAR','AMBER','RESIN'],['DRY CEDAR, FRESHLY SPLIT,','WARMED BY SLOW AMBER','AND A THREAD OF RESIN','THAT STAYS UNTIL EVENING.'],[1.1,0,-.01]],
  [1,2,'DUSK IRIS AND COLD SLATE','floral',240,'IRIS',['IRIS','SLATE','SMOKE'],['POWDERED IRIS AT DUSK','OVER COOL, WET SLATE,','WITH A FAINT LINE OF SMOKE','TO KEEP IT QUIET.'],[1.2,.02,-.03]],
@@ -138,8 +142,24 @@ const P=[
  [3,1,'LEMON GROVE AND SEA LIGHT','citrus',210,'LEMON',['LEMON','SALT','THYME'],['A LEMON GROVE AT NOON,','WITH THE SEA JUST BEHIND IT.','SHARP PEEL, SALTED AIR','AND A TOUCH OF THYME.'],[1.2,.02,-.04]],
  [3,2,'NEROLI BLOSSOM BODY OIL','oils',160,'NEROLI',['NEROLI','ALMOND','TEA'],['WHITE NEROLI BLOSSOM','PRESSED INTO ALMOND OIL.','WARM IT IN YOUR HANDS,','THEN LET IT SETTLE.'],[1.16,.04,0]],
  [3,3,'BLACK VANILLA AND SILK OIL','oils',180,'VANILLA',['VANILLA','SILK','RUM'],['BLACK VANILLA PODS','STEEPED FOR NINETY DAYS','IN A LIGHT, DRY OIL','THAT FEELS LIKE SILK.'],[1.2,-.02,-.05]]
-].map((p,i)=>({i,s:p[0],c:p[1],name:p[2],fam:p[3],price:p[4],tags:p[5].split(' '),notes:p[6],copy:p[7],z:p[8]}));
-const CATS=[['NEW IN',[2,6],['IRIS','VIOLET','FIG','LEMON']],['GIFTS',[4,5],['FIG','PEONY','ROSE','VANILLA']],['FLORAL',[0,1],['ROSE','IRIS','PEONY','VIOLET']],['WOODY',[7,8],['CEDAR','VETIVER','FIG','SANDALWOOD']],['CITRUS',[3,9],['ORANGE','LEMON','NEROLI']],['OILS',[10,11],['NEROLI','VANILLA','ROSE','CEDAR']]];
+];
+const P=(AOS_PRODUCTS?P_DEF.map((t,i)=>{
+  const ap=AOS_PRODUCTS[i % AOS_PRODUCTS.length];
+  const name=String(ap.name||t[2]).toUpperCase();
+  const cat=String(ap.category||t[3]).toLowerCase();
+  const desc=String(ap.description||'').trim();
+  const notes=(name.split(/\s+/).filter(Boolean).slice(0,3));
+  const copy=desc ? (desc.toUpperCase().match(/.{1,34}(\s|$)/g)||[]).map(x=>x.trim()).filter(Boolean).slice(0,4) : [name, (cat.toUpperCase()||'SIGNATURE'), 'SELECTED FOR YOU.'];
+  return {i,s:t[0],c:t[1],name,fam:cat,price:Math.round(Number(ap.price)||t[4]),tags:notes.length?notes:t[6],notes:notes.length?notes:t[6],copy:copy.length?copy:t[7],z:t[8]};
+}) : P_DEF.map((p,i)=>({i,s:p[0],c:p[1],name:p[2],fam:p[3],price:p[4],tags:p[5].split(' '),notes:p[6],copy:p[7],z:p[8]})));
+const CATS=(AOS_PRODUCTS?(()=>{
+  const cats=[['ALL',[P[0].i,P[1].i],P.slice(0,4).map(p=>(p.notes[0]||p.name.split(' ')[0]||'ITEM').toUpperCase())]];
+  const groups={};
+  P.forEach((p,i)=>{const k=(p.fam||'collection').toLowerCase(); (groups[k]=groups[k]||[]).push(i);});
+  Object.keys(groups).forEach((k)=>{const idx=groups[k]; if(cats.length<6) cats.push([k.toUpperCase(), [idx[0], idx[1]??idx[0]], idx.slice(0,4).map(j=>(P[j].notes[0]||P[j].name.split(' ')[0]||'ITEM').toUpperCase())]);});
+  while(cats.length<6){ const j=(cats.length*2)%P.length; cats.push([('PICK '+(cats.length-Object.keys(groups).length)), [P[j].i, P[(j+1)%P.length].i], P.slice(j,j+4).map(p=>(p.notes[0]||'ITEM').toUpperCase())]); }
+  return cats;
+})():[['NEW IN',[2,6],['IRIS','VIOLET','FIG','LEMON']],['GIFTS',[4,5],['FIG','PEONY','ROSE','VANILLA']],['FLORAL',[0,1],['ROSE','IRIS','PEONY','VIOLET']],['WOODY',[7,8],['CEDAR','VETIVER','FIG','SANDALWOOD']],['CITRUS',[3,9],['ORANGE','LEMON','NEROLI']],['OILS',[10,11],['NEROLI','VANILLA','ROSE','CEDAR']]]);
 
 /* easing: curves fitted to the reel */
 const bz=(a,b,c,d)=>x=>{if(x<=0)return 0;if(x>=1)return 1;let l=0,h=1,t=.5;for(let i=0;i<20;i++){t=(l+h)/2;3*a*t*(1-t)**2+3*c*t*t*(1-t)+t**3<x?l=t:h=t}return 3*b*t*(1-t)**2+3*d*t*t*(1-t)+t**3};
@@ -185,7 +205,7 @@ class Oval{constructor(p,host,big){this.p=p;this.big=big;this.c=1;this.f=0;this.
    this.hit.addEventListener('pointerdown',v=>this.touch=v.pointerType!=='mouse');
    this.hit.addEventListener('click',()=>{if(busy)return;if(this.touch&&!this.on){if(Oval.last&&Oval.last!==this)Oval.last.hover(0);Oval.last=this;this.hover(1);return}open(this.p)})}}
  set(p){this.p=p;const h=this.big&&p.i===4;const[a,b]=this.disc.children;a.style.cssText=h?`background-image:url(${SRC.hero});background-size:100% 100%`:bg('b'+p.s,p.c);b.style.cssText=bg('i'+p.s,p.c);
-  const[z,x,y]=h?[1.04,0,-.02]:p.z;a.style.transform=`translate(${x*100}%,${y*100}%) scale(${z})`;b.style.transform='translateY(2%) scale(1.04)';this.pr.textContent='$'+p.price;this.tp.textContent=p.name;this.tag.firstChild.textContent=p.fam;if(this.hit)this.hit.setAttribute('aria-label',p.name+', $'+p.price)}
+  const[z,x,y]=h?[1.04,0,-.02]:p.z;a.style.transform=`translate(${x*100}%,${y*100}%) scale(${z})`;b.style.transform='translateY(2%) scale(1.04)';this.pr.textContent=CUR+p.price;this.tp.textContent=p.name;this.tag.firstChild.textContent=p.fam;if(this.hit)this.hit.setAttribute('aria-label',p.name+', '+CUR+p.price)}
  base(w,h){this.bw=w;this.bh=h;Object.assign(this.disc.style,{width:w+'px',height:h+'px',left:-w/2+'px',top:-h/2+'px'})}
  size(w,h){this.w=w;this.h=h}
  fit(as,gap){const w=this.w/2+gap,h=this.h/2+gap;this.el.querySelector('path').setAttribute('d',`M0 ${h}A${w} ${h} 0 0 1 0 ${-h}A${w} ${h} 0 0 1 0 ${h}`);this.len=this.el.querySelector('path').getTotalLength();this.tl=this.el.querySelector('text').getComputedTextLength();
@@ -302,7 +322,7 @@ async function pick(i,push=true){if(busy)return;busy=true;queued=0;if(steps.leng
 function resetHome(){words.forEach(w=>{w.op=1;w.sx=1;w.b.style.clipPath='';w.b.style.visibility=''});pairs.flat().forEach(o=>o.reset())}
 
 /* product */
-const PR=[.6,1,1.6],SZ=['30 ML','50 ML','100 ML'];const cost=()=>'$'+Math.round(cur.price*PR[size]/10)*10;
+const PR=[.6,1,1.6],SZ=['30 ML','50 ML','100 ML'];const cost=()=>CUR+Math.round(cur.price*PR[size]/10)*10;
 function fillProduct(){$('#pp').textContent=cost();$('.notes').innerHTML=cur.notes.map(n=>`<span>${n}</span>`).join('');$('.copy').innerHTML=cur.copy.join('<br>');$('#crumb button').textContent=CATS[cat][0]+' * '+cur.tags[0]+' * ORVEL';
  $$('.sizes button').forEach((b,i)=>b.setAttribute('aria-pressed',i===size));$$('.thumbs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===cur.i))}
 $('.sizes').innerHTML=SZ.map(s=>`<button>${s}</button>`).join('');$$('.sizes button').forEach((b,i)=>b.onclick=()=>{size=i;fillProduct()});

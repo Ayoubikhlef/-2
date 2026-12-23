@@ -536,5 +536,19 @@ setTimeout(begin, 4000); /* failsafe */
 addEventListener('resize', () => placePill(cur, false));
 })();
 </script>
+
+<script>
+(()=>{try{
+  const A=window.__AOS_SITE__; if(!A||!A.siteName) return;
+  const name=String(A.siteName);
+  document.title = A.tagline ? (name+' - '+A.tagline) : name;
+  // common logo hooks
+  ['siteLogo','siteLogo2','siteLogo3','logo','brand','brandName'].forEach(id=>{const el=document.getElementById(id); if(el && el.textContent && el.textContent.trim().length<60) el.textContent=name.toUpperCase();});
+  // elements with data-site-name
+  document.querySelectorAll('[data-site-name]').forEach(el=>el.textContent=name);
+  // meta description already set by server; also set og/title-like headings if marked
+  const h=document.querySelector('[data-site-tagline]'); if(h && A.tagline) h.textContent=A.tagline;
+}catch(e){} })();
+</script>
 </body>
 </html>

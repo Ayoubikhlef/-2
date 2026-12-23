@@ -140,3 +140,13 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - Verified locally and live on `https://aos-tech.store`: H1 immediate, products empty-state panel, zero stale product image requests, Services WebP images with width/height, no empty `src`, hash anchors land on lazy sections, no Turnstile requests on initial homepage, `/login` Turnstile loads immediately, no horizontal overflow.
 - Remaining minor issue: pre-existing production console 403 from `/api/visits/track` first CSRF-priming request (retry logic); optional follow-up.
 - Operational follow-ups unchanged: real 100+ DZD SlickPay live test; merge old Neon data after 2027-01-01; decide Render Postgres `aos-db` before it expires 2027-01-21.
+
+
+## Session notes (2026-12-23) - 3D Site Factory: auto customer data/products
+- Problem: 3D template requests/previews/ZIPs used the generic landing renderer (3D slugs not handled by `renderSite`), so customer 3D sites did not ship the real 3D demo HTML.
+- Fix: `server/src/site-factory/render/static-demo.ts` now renders 3D sites as the real static demo HTML (`renderStaticSite`) with injected customer title/description/robots and `window.__AOS_SITE__` (siteName/contact/products/services/currency/lang). ZIP now includes `index.html` + `site-data.json` + `README.txt` (AR/EN edit instructions). `render/index.ts` routes 3D slugs to static demo; `service.getSiteZip` regenerates 3D ZIPs from current config.
+- Wizard: `usesProducts()` now includes 3D slugs; `FactoryWizard` shows a 3D-specific note (products saved + reference in ZIP; images are reference unless template supports dynamic images).
+- Per-template product auto-mapping (tested, no JS errors, motion preserved): `maison-verrel-rail`, `orvel-fragrance-store`, `aperture-row-camera`, `kerbside-streetwear`, `perle-dress-rail`, `ember-wick-scents`, `oat-ember`, `vestra`, `virtualfit-tryon`.
+- Remaining 3D demos received a safe branding/data hook (title/site name from `__AOS_SITE__` where possible); product arrays still need per-template mapping for full in-design replacement.
+- Verification: server `npx tsc --noEmit` pass; Playwright smoke on rendered HTML pass for patched templates. Frontend `tsc --noEmit` still fails only on pre-existing `src/lib/capture-error.ts` Sentry/process errors.
+- Local review: static rendered previews served at `http://localhost:7916/<slug>/` (generated in temp). Vite ran on `http://127.0.0.1:5173/`; local backend API dev had Prisma/DB env error.

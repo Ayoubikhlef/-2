@@ -169,7 +169,7 @@ details p{font-size:12.5px;line-height:1.55;color:var(--ink);margin-top:10px}
 </head>
 <body>
 <header class="nav" id="nav">
-  <a class="logo" href="/" aria-label="PERLÉ home">PERLÉ</a>
+  <a class="logo" href="/" aria-label="Home" id="siteLogo">PERLÉ</a>
   <button class="pill" id="pill" aria-label="Open your bag">YOUR BAG <span class="count" id="pillCount">0</span></button>
 </header>
 
@@ -188,7 +188,7 @@ details p{font-size:12.5px;line-height:1.55;color:var(--ink);margin-top:10px}
         <div class="hits" id="hits"></div>
         <button class="sticker" id="sticker" tabindex="-1">Peek at this piece</button>
         <button class="bag" id="bag" aria-label="Open your bag"><img alt="" id="bagImg" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261114_134055_faa0ec42-af98-4a01-80bc-75e40bdfc913.png&w=2048&q=85"><span class="count" id="bagCount">0</span></button>
-        <div class="credit">Created by Perlé Atelier.</div>
+        <div class="credit" id="siteCredit"></div>
       </div>
     </div>
   </div>
@@ -208,7 +208,7 @@ details p{font-size:12.5px;line-height:1.55;color:var(--ink);margin-top:10px}
       <div class="views"><button aria-pressed="true" data-view="model">Modelled</button><button aria-pressed="false" data-view="hanger">On its hanger</button></div>
     </div>
     <div class="info">
-      <div class="mark">PERLÉ</div>
+      <div class="mark" id="siteLogo2">PERLÉ</div>
       <h2 id="pdpName">Golden Hour</h2>
       <div class="price" id="pdpPrice">$128.00</div>
       <p class="desc" id="pdpDesc"></p>
@@ -225,7 +225,7 @@ details p{font-size:12.5px;line-height:1.55;color:var(--ink);margin-top:10px}
 <div class="scrim" id="bagScrim" aria-hidden="true">
   <div class="panel bagp" role="dialog" aria-modal="true" aria-labelledby="bagTitle">
     <button class="x" data-close aria-label="Close"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9"/></svg></button>
-    <h2 id="bagTitle">Your pearl-pink picks.</h2>
+    <h2 id="bagTitle">Your picks.</h2>
     <div class="list" id="list"></div>
     <div class="tot"><span>Subtotal</span><b id="sub2">$0.00</b></div>
   </div>
@@ -254,7 +254,11 @@ const SPR=[[145,43,381,1091,326],[746,42,327,835,904],[1328,42,291,1026,1470],[1
 /* same for the side-view sheet; row top = 54 / 1192 */
 const SPR_SIDE=[[231,56,264,1056,368],[808,54,221,844,915],[1368,54,215,1025,1462],[1925,54,242,1047,2049],[2489,55,227,1048,2595],[3038,54,261,1111,3157],[238,1194,243,913,363],[707,1190,425,1042,917],[1346,1192,243,1034,1464],[1926,1191,232,1038,2038],[2467,1193,268,1040,2597],[3007,1174,312,1074,3170]];
 const BAG_IN={x:186,y:712};             /* bag mouth in stage px: where a bagged dress flies to */
-const P=[
+const AOS=window.__AOS_SITE__||{};
+if(AOS.siteName){const nm=String(AOS.siteName); const el=document.getElementById('siteLogo'); if(el) el.textContent=nm.toUpperCase(); const el2=document.getElementById('siteLogo2'); if(el2) el2.textContent=nm.toUpperCase(); const cr=document.getElementById('siteCredit'); if(cr) cr.textContent=nm; document.title=AOS.tagline?(nm+' - '+AOS.tagline):nm;}
+const AOS_PRODUCTS=(Array.isArray(AOS.products)&&AOS.products.length?AOS.products:null);
+const CUR=AOS.currency||'$';
+const P_DEF=[
  ["Golden Hour",128,"Peach satin","A liquid peach slip that pools at the hem. Cowl neck, bias cut, made for long dinners.","Heavy satin with a soft fishtail. True to size; the bias cut skims the body."],
  ["Pearl Drop",96,"Shell pink","A shell-pink mini with pearl-strung straps and a pearl hem that catches every light.","Satin with strung glass pearls. Fitted through the body; size up for room."],
  ["Champagne Toast",112,"Champagne","Champagne satin gathered at one side, so the dress sits like a pour of bubbles.","Satin with side ruching. True to size; the ruching gives a little stretch."],
@@ -268,6 +272,10 @@ const P=[
  ["Lilac Haze",104,"Pale lilac","A pale lilac slip that looks pink in candlelight and silver at dawn.","Fluid satin, bias cut. True to size."],
  ["Garden Party",98,"Cream floral","A cream slip printed with tiny blush blooms and finished with tie straps.","Printed satin with adjustable ties. True to size."]
 ];
+const P=(AOS_PRODUCTS?P_DEF.map((t,i)=>{
+  const ap=AOS_PRODUCTS[i % AOS_PRODUCTS.length];
+  return [String(ap.name||t[0]), Math.round(Number(ap.price)||t[1]), String(ap.category||t[2]), String(ap.description||t[3]), String(ap.description||t[4])];
+}):P_DEF);
 const SIZES=["XS","S","M","L","XL"];
 const $=id=>document.getElementById(id);
 const root=document.documentElement, stage=$("stage"), track=$("track"), rack=$("rack"), cap=$("cap");
@@ -289,7 +297,7 @@ SPR.forEach((s,i)=>{
   d._h=s[3]*S; d._k=Math.min(1.42,(FLOOR-HOOK_Y)/(s[3]*S)); d._wf=s[2]*S; d._ws=ss[2]*S; d._hs=ss[3]*S;
   d.style.setProperty("--k",d._k);
   $("dresses").appendChild(d);D.push(d);
-  const b=document.createElement("button");b.className="hit";b.setAttribute("aria-label",`${P[i][0]}, $${P[i][1]}`);
+  const b=document.createElement("button");b.className="hit";b.setAttribute("aria-label",`${P[i][0]}, ${CUR}${P[i][1]}`);
   b.addEventListener("pointerenter",e=>{lastPointer=e.pointerType;if(e.pointerType==="mouse")setHover(i)});
   b.addEventListener("focus",()=>setHover(i));
   b.addEventListener("click",()=>{if(lastPointer!=="mouse"&&hover!==i){setHover(i);return}open(i)});
@@ -375,7 +383,7 @@ pScrim.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=
 SIZES.forEach(z=>{const b=document.createElement("button");b.textContent=z;b.setAttribute("aria-pressed","false");b.addEventListener("click",()=>{size=z;$("sizes").querySelectorAll("button").forEach(q=>q.setAttribute("aria-pressed",q===b));$("hint").classList.remove("warn")});$("sizes").appendChild(b)});
 function open(i){
   cur=i;size="M";const p=P[i];   /* M is preselected so Put in bag always works; any chip changes it */
-  $("pdpName").textContent=p[0];$("pdpPrice").textContent=`$${p[1]}.00`;$("pdpDesc").textContent=p[3];$("pdpFit").textContent=p[4];
+  $("pdpName").textContent=p[0];$("pdpPrice").textContent=`${CUR}${p[1]}.00`; $("pdpDesc").textContent=p[3];$("pdpFit").textContent=p[4];
   $("sizes").querySelectorAll("button").forEach(q=>q.setAttribute("aria-pressed",q.textContent===size?"true":"false"));
   $("hint").classList.remove("warn");$("fit").open=false;const a=$("add");a.textContent="Put in bag";a.classList.remove("done");a.disabled=false;
   setView("model");lockOpen(pScrim);requestAnimationFrame(photos);
@@ -434,7 +442,7 @@ function renderBag(){
     r.innerHTML=`<div class="thumb"><div style="width:${w*k}px;height:${h*k}px;background-image:url('${SHEET}');background-size:${SW*k}px ${SH*k}px;background-position:${-x*k}px ${-y*k}px"></div></div><div><div class="nm">${p[0]}</div><div class="mt">${p[2]} · Size ${it.size}</div><div class="pr">$${p[1]}.00</div></div><button class="rm">Remove</button>`;
     r.querySelector(".rm").addEventListener("click",()=>{bag.splice(n,1);onRail[it.i]=true;D[it.i].classList.remove("gone");place();counts();renderBag()});
     L.appendChild(r)});
-  $("sub2").textContent="$"+bag.reduce((s,it)=>s+P[it.i][1],0).toFixed(2);
+  $("sub2").textContent=CUR+bag.reduce((s,it)=>s+P[it.i][1],0).toFixed(2);
 }
 function openBag(){pScrim.classList.remove("open");pScrim.setAttribute("aria-hidden","true");renderBag();lockOpen(bScrim)}
 $("bag").addEventListener("click",openBag);$("pill").addEventListener("click",openBag);

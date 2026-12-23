@@ -214,13 +214,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <script>
 (()=>{
 /* garments: sheet crop (garment sheet 2048x1360, 640px boxes) + model column (model sheet 2688x1520, 524px window) */
-const ITEMS=[
+const AOS=window.__AOS_SITE__||{};
+if(AOS.siteName){document.title=AOS.tagline?(AOS.siteName+' - '+AOS.tagline):AOS.siteName;}
+const AOS_PRODUCTS=(Array.isArray(AOS.products)&&AOS.products.length?AOS.products:null);
+const CUR=AOS.currency||'$';
+const ITEMS_DEF=[
   {n:"Basic T-shirt",  p:45,  g:[1.14,3.06],  m:.37,  c:[["White","#f4f2ee"],["Ash","#c9c7c2"],["Charcoal","#3b3c3f"],["Navy","#27324d"]]},
   {n:"Basic Sweater",  p:105, g:[49.7,1.39],  m:25.0, c:[["White","#f6f4ef"],["Oat","#ddd3c2"],["Sage","#b9c2ae"],["Black","#1f1f21"]]},
   {n:"Linen Shirt",    p:95,  g:[98.2,3.33],  m:49.86,c:[["White","#f7f6f1"],["Sand","#d9ccb4"],["Sky","#bcd0e2"],["Olive","#717556"]]},
   {n:"Grey Hoodie",    p:110, g:[1.14,93.3],  m:74.77,c:[["Heather","#a9a9a8"],["Bone","#e6e1d6"],["Forest","#33463a"],["Black","#1f1f21"]]},
   {n:"Ringer Tee",     p:55,  g:[49.7,95.3],  m:99.35,c:[["White / Black","#f4f2ee"],["Cream / Navy","#efe6d3"],["Grey / Red","#c9c7c2"],["White / Green","#e9efe8"]]},
 ];
+const ITEMS=(AOS_PRODUCTS?ITEMS_DEF.map((t,i)=>{const ap=AOS_PRODUCTS[i%AOS_PRODUCTS.length]; const price=Math.round(Number(ap.price)||t.p); return {...t,n:String(ap.name||t.n),p:price};}):ITEMS_DEF);
 const N=ITEMS.length, COPIES=2, TOTAL=N*COPIES;
 const $=s=>document.getElementById(s);
 const arc=$('arc'),stage=$('stage'),cur=$('cur'),room=$('room'),ghost=$('ghost');
@@ -376,6 +381,20 @@ document.fonts&&document.fonts.ready.then(placePill);
 if(!reduce){shown=-1;mCur.style.visibility='hidden'}
 requestAnimationFrame(frame);
 })();
+</script>
+
+<script>
+(()=>{try{
+  const A=window.__AOS_SITE__; if(!A||!A.siteName) return;
+  const name=String(A.siteName);
+  document.title = A.tagline ? (name+' - '+A.tagline) : name;
+  // common logo hooks
+  ['siteLogo','siteLogo2','siteLogo3','logo','brand','brandName'].forEach(id=>{const el=document.getElementById(id); if(el && el.textContent && el.textContent.trim().length<60) el.textContent=name.toUpperCase();});
+  // elements with data-site-name
+  document.querySelectorAll('[data-site-name]').forEach(el=>el.textContent=name);
+  // meta description already set by server; also set og/title-like headings if marked
+  const h=document.querySelector('[data-site-tagline]'); if(h && A.tagline) h.textContent=A.tagline;
+}catch(e){} })();
 </script>
 </body>
 </html>

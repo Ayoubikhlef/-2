@@ -5,6 +5,7 @@ import { renderShell, initials } from './shell';
 import { jsonLdFor, pageFor } from './sections';
 import { SITE_CSS } from './styles';
 import { SITE_JS } from './client';
+import { hasStaticDemo, renderStaticSite } from './static-demo';
 
 const LANGS: Lang[] = ['ar', 'fr', 'en'];
 
@@ -124,6 +125,11 @@ function siteDescription(config: RenderConfig): string {
 }
 
 export function renderSite(input: RenderConfig): RenderedSite {
+  // Standalone 3D templates are hand-authored single-file sites. Ship that
+  // HTML (with safe head metadata and an editable data reference) instead of
+  // falling back to the generic landing layout.
+  if (hasStaticDemo(input.templateSlug)) return renderStaticSite(input);
+
   const config: RenderConfig = {
     ...input,
     templateSlug: resolveLayout(input.templateSlug),

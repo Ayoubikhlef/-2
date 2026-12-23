@@ -11,6 +11,7 @@ import {
 import { checkSubdomain, normalizeSubdomain } from './subdomain';
 import { decryptDashboardToken, encryptDashboardToken } from './adminAccess';
 import { renderSite } from './render';
+import { hasStaticDemo } from './render/static-demo';
 import type { RenderedFile, RenderConfig, RenderProduct, RenderService } from './render/types';
 import { deleteCloudflareProject, deployToCloudflare, isCloudflareConfigured } from './cloudflare';
 import { createZip } from './zip';
@@ -926,7 +927,7 @@ export async function regenerateSite(siteId: string) {
 export async function getSiteZip(siteId: string): Promise<{ buffer: Buffer; filename: string }> {
   const site = await prisma.site.findUnique({
     where: { id: siteId },
-    select: { files: true, subdomain: true },
+    select: { files: true, subdomain: true, templateSlug: true },
   });
   if (!site) throw new NotFound('الموقع غير موجود.');
   const files = objectOrNull(site.files);
@@ -934,9 +935,10 @@ export async function getSiteZip(siteId: string): Promise<{ buffer: Buffer; file
     throw new BadRequest('لا توجد ملفات جاهزة. أعد توليد الموقع أولاً.');
   }
   let rendered = files as Record<string, RenderedFile>;
-  // Published/preview renders are both valid ZIP sources. Regenerate if the
-  // stored files predate a data change.
-  if (!rendered['index.html']) {
+  // Standalone 3D templates always regenerate so the ZIP/README reflects current
+  // customer products and site details. Other sites are regenerated only when
+  // the stored files predate a data change.
+  if (!rendered['index.html'] || hasStaticDemo(site.templateSlug)) {
     const generated = renderSite(await buildConfig(siteId, false));
     rendered = generated.files;
   }

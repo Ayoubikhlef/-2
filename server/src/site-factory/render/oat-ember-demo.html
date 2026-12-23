@@ -458,7 +458,10 @@ const labelsEl = document.getElementById('labels');
 const pagerEl = document.getElementById('pager');
 const cta = document.getElementById('cta');
 
-const PRODUCTS = [
+const AOS=window.__AOS_SITE__||{};
+if(AOS.siteName){document.title=AOS.tagline?(AOS.siteName+' - '+AOS.tagline):AOS.siteName; const el=document.getElementById('siteLogo'); if(el) el.textContent=AOS.siteName;}
+const AOS_PRODUCTS=(Array.isArray(AOS.products)&&AOS.products.length?AOS.products:null);
+const PRODUCTS_DEF = [
   {name: 'Cerrado', notes: 'Cerrado · Cocoa / Hazelnut', bag: '#4A3427', label: '#C9A27E', ink: '#F2E6D6', labelInk: '#2F2219'},
   {name: 'Sidamo', notes: 'Sidamo · Peach / Jasmine', bag: '#6B4A35', label: '#A8613A', ink: '#F2E4D2', labelInk: '#F6EADB'},
   {name: 'Antioquia', notes: 'Antioquia · Toffee', bag: '#EDE3D3', label: '#5C5B42', ink: '#2F2219', labelInk: '#EFE7DA'},
@@ -466,6 +469,7 @@ const PRODUCTS = [
   {name: 'Tarrazú', notes: 'Tarrazú · Honey / Citrus', bag: '#B9946F', label: '#4F3424', ink: '#2F2219', labelInk: '#F2E4D2'},
   {name: 'Yirgacheffe', notes: 'Yirgacheffe · Bergamot', bag: '#E3D3BF', label: '#7A4B30', ink: '#2F2219', labelInk: '#F3E6D6'}
 ];
+const PRODUCTS=(AOS_PRODUCTS?PRODUCTS_DEF.map((t,i)=>{const ap=AOS_PRODUCTS[i%AOS_PRODUCTS.length]; const name=String(ap.name||t.name); return {...t,name,notes:String(ap.description||ap.category||t.notes)};}):PRODUCTS_DEF.map(x=>({...x})));
 const N = PRODUCTS.length, STEP = Math.PI * 2 / N;
 
 const renderer = new THREE.WebGLRenderer({canvas: rc, antialias: true, alpha: true});
@@ -978,6 +982,20 @@ addEventListener('resize', () => { sizeFilmCanvas(); sizeRib(); sizeRing(); upda
 sizeFilmCanvas(); sizeRing(); updateFilm(); applyLanding(); runSplash();
 if (!RM) cacheFilm().catch(() => {});
 buildRing().then(() => { sizeRing(); applyLanding(); updateFilm(); requestDraw(); });
+</script>
+
+<script>
+(()=>{try{
+  const A=window.__AOS_SITE__; if(!A||!A.siteName) return;
+  const name=String(A.siteName);
+  document.title = A.tagline ? (name+' - '+A.tagline) : name;
+  // common logo hooks
+  ['siteLogo','siteLogo2','siteLogo3','logo','brand','brandName'].forEach(id=>{const el=document.getElementById(id); if(el && el.textContent && el.textContent.trim().length<60) el.textContent=name.toUpperCase();});
+  // elements with data-site-name
+  document.querySelectorAll('[data-site-name]').forEach(el=>el.textContent=name);
+  // meta description already set by server; also set og/title-like headings if marked
+  const h=document.querySelector('[data-site-tagline]'); if(h && A.tagline) h.textContent=A.tagline;
+}catch(e){} })();
 </script>
 </body>
 </html>

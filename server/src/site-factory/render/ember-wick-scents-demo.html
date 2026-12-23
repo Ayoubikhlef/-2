@@ -127,7 +127,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div class="right"><a href="#">Login</a><a href="#" class="basket" id="basket" aria-label="Basket, 0 items">Basket <span class="dot" id="bdot"><b id="bcount" aria-hidden="true"></b></span></a><span class="sr" aria-live="polite" id="blive"></span></div>
   </nav>
 
-  <h1 class="logo">Ember &amp; Wick</h1>
+  <h1 class="logo" id="siteLogo">Ember &amp; Wick</h1>
 
   <div class="hot" id="hot" aria-hidden="true"></div>
 
@@ -166,7 +166,11 @@ const $ = s => document.querySelector(s);
 const ghost = $('#ghost'); const stageEl = $('#stage'), canvas = $('#gl'), hot = $('#hot'), editEl = $('#edit'), blk = $('#blk');
 
 /* ---------- products (mockup order, left to right) ---------- */
-const PRODUCTS = [
+const AOS=window.__AOS_SITE__||{};
+if(AOS.siteName){const el=document.getElementById('siteLogo'); if(el) el.textContent=AOS.siteName; document.title=AOS.tagline?(AOS.siteName+' - '+AOS.tagline):AOS.siteName;}
+const AOS_PRODUCTS=(Array.isArray(AOS.products)&&AOS.products.length?AOS.products:null);
+const CUR=AOS.currency||'€';
+const PRODUCTS_DEF = [
   {key:'vanilla', name:'Vanilla Bean Candle', price:'€28.00', l1:'VANILLA BEAN', l2:'SCENTED CANDLE'},
   {key:'fig',     name:'Fig & Cedar Candle',  price:'€42.00', l1:'FIG & CEDAR',  l2:'SCENTED CANDLE'},
   {key:'reed',    name:'Fig & Cedar Diffuser',price:'€54.00', l1:'FIG & CEDAR',  l2:'REED DIFFUSER'},
@@ -174,6 +178,13 @@ const PRODUCTS = [
   {key:'votive',  name:'Fig & Cedar Votive',  price:'€16.00', l1:'FIG & CEDAR',  l2:'VOTIVE'},
   {key:'tea',     name:'Black Tea Candle',    price:'€46.00', l1:'BLACK TEA',    l2:'SCENTED CANDLE'},
 ];
+const PRODUCTS=(AOS_PRODUCTS?PRODUCTS_DEF.map((t,i)=>{
+  const ap=AOS_PRODUCTS[i % AOS_PRODUCTS.length];
+  const name=String(ap.name||t.name);
+  const priceNum=Math.round(Number(ap.price)||0);
+  const words=name.toUpperCase().split(/\s+/).filter(Boolean);
+  return {...t, name, price: CUR+priceNum+'.00', l1:(words.slice(0,3).join(' ')||t.l1), l2:(String(ap.category||t.l2)).toUpperCase()};
+}):PRODUCTS_DEF);
 /* mockup boxes in the 1440x900 frame: [left, right, top(body/lid top), bottom] */
 const BOX = {
   vanilla:[193,361,553,700], fig:[374,563,438,698], reed:[593,762,348,700],
@@ -274,7 +285,7 @@ function labelTexture(l1, l2, w, h){
   const id = g.getImageData(0,0,c.width,c.height); for(let i=0;i<id.data.length;i+=4){ const n=(Math.random()-.5)*10; id.data[i]+=n; id.data[i+1]+=n; id.data[i+2]+=n*.6; } g.putImageData(id,0,0);
   g.fillStyle = '#1C1305'; g.textAlign = 'center';
   const cx = c.width/2;
-  let fs=c.height*0.27; g.font = `500 ${fs}px Lora`; const mw=g.measureText('Ember & Wick').width; if(mw>c.width*0.84){ fs*=c.width*0.84/mw; g.font = `500 ${fs}px Lora`; } g.fillText('Ember & Wick', cx, c.height*0.47-fs*0.45);
+  let fs=c.height*0.27; g.font = `500 ${fs}px Lora`; const _nm=((window.__AOS_SITE__&&window.__AOS_SITE__.siteName)||'Ember & Wick'); const mw=g.measureText(_nm).width; if(mw>c.width*0.84){ fs*=c.width*0.84/mw; g.font = `500 ${fs}px Lora`; } g.fillText('Ember & Wick', cx, c.height*0.47-fs*0.45);
   g.fillRect(cx - c.width*0.04, c.height*0.47+fs*0.12, c.width*0.08, Math.max(1, c.height*0.008));
   let f2=Math.min(c.height*0.115, fs*0.5); g.font = `600 ${f2}px Geist`;
   if('letterSpacing' in g) g.letterSpacing = `${c.height*0.012}px`;
@@ -547,6 +558,7 @@ function stepSpin(dt){
 /* ---------- name swap: per-character crossfade wave (30 chars/s, soft 6-char window) ---------- */
 const nameEl = $('#name'), priceEl = $('#price');
 let nameNow = PRODUCTS[1].name, priceNow = PRODUCTS[1].price, swapAnim = null;
+const priceInitEl=document.getElementById('price'); if(priceInitEl) priceInitEl.textContent=priceNow;
 function charSpans(str){ return [...str].map(ch=>`<span>${ch===' '?' ':ch.replace('&','&amp;')}</span>`).join(''); }
 function renderName(oldS, newS){
   nameEl.innerHTML = `<span class="layer size">${charSpans(newS.length>oldS.length?newS:oldS)}</span><span class="layer o">${charSpans(oldS)}</span><span class="layer n">${charSpans(newS)}</span>`;

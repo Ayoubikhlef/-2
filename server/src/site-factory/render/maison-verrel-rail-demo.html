@@ -188,7 +188,7 @@ body.cart-open .drawer{transform:none}
   <div class="stage" id="stage">
     <div class="util"><a href="#">Our Ateliers</a><a href="#">Care</a><a href="#">Journal</a><a href="#">Sign In</a></div>
     <header class="nav">
-      <a class="logo" href="#">MAISON VERREL</a>
+      <a class="logo" href="#" id="siteLogo">MAISON VERREL</a>
       <nav class="links"><a href="#">Home</a><a href="#">Atelier</a><a href="#">The Rail</a><a href="#">Contact</a></nav>
       <div class="tools">
         <button class="search" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="#2A2420" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>Search</button>
@@ -257,10 +257,18 @@ const BOX={
   front:[[79,552,175],[76,900,511],[76,913,848],[80,550,1179],[1024,936,177],[1024,940,513],[1024,894,851],[1024,938,1185]],
   back:[[76,515,176],[60,890,508],[60,901,845],[76,520,1180],[1026,931,175],[1026,929,508],[1024,901,845],[1024,934,1184]]
 };
-const NAMES=['Noir Tailored Blazer','Ivory Belted Trench','Oxblood Silk Slip','Taupe Wool Blazer','Champagne Bias Slip','Pearl Silk Slip','Taupe Belted Trench','Oxblood Satin Gown'];
-const PRICE=690;
-const ORDER=[0,1,2,3,4,0,5,6,7,0,4,1,2,3,5,6,7,1,4,3];
+const AOS=window.__AOS_SITE__||{};
+if(AOS.siteName){const el=document.getElementById('siteLogo'); if(el) el.textContent=String(AOS.siteName).toUpperCase(); document.title=AOS.tagline?(AOS.siteName+' - '+AOS.tagline):AOS.siteName;}
+const AOS_PRODUCTS=(Array.isArray(AOS.products)&&AOS.products.length?AOS.products:null);
+const NAMES=AOS_PRODUCTS?AOS_PRODUCTS.map(p=>String(p.name||'Product')):['Noir Tailored Blazer','Ivory Belted Trench','Oxblood Silk Slip','Taupe Wool Blazer','Champagne Bias Slip','Pearl Silk Slip','Taupe Belted Trench','Oxblood Satin Gown'];
+const PRICE=AOS_PRODUCTS?Math.round(Number(AOS_PRODUCTS[0]?.price)||690):690;
+const PRICES=AOS_PRODUCTS?AOS_PRODUCTS.map(p=>Math.round(Number(p.price)||0)):NAMES.map(()=>PRICE);
+const ORDER=(AOS_PRODUCTS
+  ? Array.from({length:Math.max(8, AOS_PRODUCTS.length*2)},(_,i)=>i%AOS_PRODUCTS.length)
+  : [0,1,2,3,4,0,5,6,7,0,4,1,2,3,5,6,7,1,4,3]);
 const TILT=ORDER.map((_,i)=>[-5,4,-3,6,-4,3,-6,4,-3,5][i%10]);
+const PRICE_OF=k=>PRICES[k]??PRICE;
+const CUR=AOS.currency||'$';
 
 const $=s=>document.querySelector(s);
 const root=document.documentElement, page=$('#page'), zone=$('#zone'), itemsEl=$('#items');
@@ -281,7 +289,7 @@ function paintFace(el,view,k,s){
 /* build garments */
 const G=ORDER.map((k,i)=>{
   const g=document.createElement('div');g.className='g';
-  g.innerHTML=`<div class="drop"><div class="sway"><div class="lift"><div class="face side"></div><div class="face front"></div><div class="tag">$${PRICE}</div></div></div></div><div class="shadow"></div><button class="hit" aria-label="${NAMES[k]}, $${PRICE}"></button>`;
+  const p=PRICE_OF(k); g.innerHTML=`<div class="drop"><div class="sway"><div class="lift"><div class="face side"></div><div class="face front"></div><div class="tag">${CUR}${p}</div></div></div></div><div class="shadow"></div><button class="hit" aria-label="${NAMES[k]}, ${CUR}${p}"></button>`;
   itemsEl.appendChild(g);
   return {k,i,el:g,drop:g.firstChild,sway:g.querySelector('.sway'),side:g.querySelector('.side'),front:g.querySelector('.front'),tag:g.querySelector('.tag'),shadow:g.querySelector('.shadow'),hit:g.querySelector('.hit'),off:0,a:0,av:0,len:0};
 });
@@ -363,7 +371,7 @@ const footLeft=$('#footLeft');
 function setHover(i){
   if(hov===i)return; if(hov>=0)G[hov].el.classList.remove('hov');
   hov=i;
-  if(i>=0){G[i].el.classList.add('hov');$('#lName').textContent=NAMES[G[i].k];$('#lPrice').textContent=`$${PRICE}.00`;footLeft.classList.add('on');}
+  if(i>=0){G[i].el.classList.add('hov');$('#lName').textContent=NAMES[G[i].k];$('#lPrice').textContent=`${CUR}${PRICE_OF(G[i].k)}.00`;footLeft.classList.add('on');}
   else footLeft.classList.remove('on');
 }
 const touch=matchMedia('(hover: none)').matches;
@@ -406,7 +414,7 @@ function openQV(i){
   if(qvIdx>=0&&qvIdx!==i){G[qvIdx].el.style.visibility='';G[qvIdx].front.style.opacity='';}
   qvIdx=i;const token=++qvToken;
   clearQVAnims();
-  $('#qvCount').textContent=`${i+1} / ${G.length}`;$('#qvName').textContent=NAMES[k];$('#qvPrice').textContent=`$${PRICE}.00`;$('#qvMetaName').textContent=NAMES[k];
+  $('#qvCount').textContent=`${i+1} / ${G.length}`;$('#qvName').textContent=NAMES[k];$('#qvPrice').textContent=`${CUR}${PRICE_OF(k)}.00`;$('#qvMetaName').textContent=NAMES[k];
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.view==='front'));
   document.querySelectorAll('#sizes button').forEach((b,j)=>b.classList.toggle('on',j===0));
   /* text first, so the phone layout can size the image to the room left above it */
@@ -451,13 +459,14 @@ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',
 document.querySelectorAll('#sizes button').forEach(b=>b.addEventListener('click',()=>document.querySelectorAll('#sizes button').forEach(x=>x.classList.toggle('on',x===b))));
 
 /* cart */
-const cart=[{k:3,size:'M',q:1},{k:4,size:'S',q:1},{k:1,size:'M',q:1}];
+const cart=(AOS_PRODUCTS?AOS_PRODUCTS.slice(0,Math.min(3,AOS_PRODUCTS.length)).map((_,i)=>({k:i%NAMES.length,size:['M','S','M'][i]||'M',q:1})):[{k:3,size:'M',q:1},{k:4,size:'S',q:1},{k:1,size:'M',q:1}]);
 let loading=false;
 function renderCart(newFirst){
   const list=$('#dList');list.innerHTML='';
   cart.forEach((it,j)=>{
     const row=document.createElement('div');row.className='item'+(newFirst&&j===0?' new':'');
-    row.innerHTML=`<div class="i-thumb"><div class="face"></div></div><div><div class="i-name">${NAMES[it.k]}</div><div class="i-sub">${it.size}<br>$${PRICE}.00</div><div><span class="qty"><button aria-label="Decrease">−</button><span>${it.q}</span><button aria-label="Increase">+</button></span><button class="trash" aria-label="Remove"><svg viewBox="0 0 24 24" fill="none" stroke="#1A1716" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div></div><div class="i-price">$${(PRICE*it.q).toFixed(2)}</div>`;
+    const ip=PRICE_OF(it.k);
+    row.innerHTML=`<div class="i-thumb"><div class="face"></div></div><div><div class="i-name">${NAMES[it.k]}</div><div class="i-sub">${it.size}<br>${CUR}${ip}.00</div><div><span class="qty"><button aria-label="Decrease">-</button><span>${it.q}</span><button aria-label="Increase">+</button></span><button class="trash" aria-label="Remove"><svg viewBox="0 0 24 24" fill="none" stroke="#1A1716" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div></div><div class="i-price">${CUR}${(ip*it.q).toFixed(2)}</div>`;
     const c=crop('front',it.k), s=Math.min(96*U/c.h,76*U/ (c.w*.92));
     const f=row.querySelector('.face');paintFace(f,'front',it.k,s);f.style.top=Math.max(0,(96*U-c.h*s)/2)+'px';f.style.left=(38*U-c.w*s/2)+'px';
     const [dec,inc]=row.querySelectorAll('.qty button');
@@ -467,7 +476,7 @@ function renderCart(newFirst){
   });
   const n=cart.reduce((a,b)=>a+b.q,0);
   $('#dCount').textContent=n;const bd=$('#badge');if(bd.textContent!=String(n)){bd.textContent=n;bd.classList.remove('pop');void bd.offsetWidth;bd.classList.add('pop');}
-  $('#dTotal').textContent='$'+(cart.reduce((a,b)=>a+b.q*PRICE,0)).toLocaleString('en-US',{minimumFractionDigits:2});
+  $('#dTotal').textContent=CUR+(cart.reduce((a,b)=>a+b.q*PRICE_OF(b.k),0)).toLocaleString('en-US',{minimumFractionDigits:2});
 }
 function openCart(){document.body.classList.add('cart-open');}
 function closeCart(){document.body.classList.remove('cart-open');}
