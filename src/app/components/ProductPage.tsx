@@ -17,7 +17,7 @@ import { toast } from 'sonner';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useCart } from '../contexts/CartContext';
 import { products as defaultProducts, type Product } from '../data/products';
-import { loadProductsFromServer } from '../utils/productStorage';
+import { getStoredProducts, loadProductsFromServer } from '../utils/productStorage';
 import { findProductBySlug, productPath } from '../utils/productPath';
 import { applyProductSeo, getProductPricing } from '../utils/productSeo';
 import { getSiteSettings } from '../utils/siteSettingsStorage';
@@ -37,7 +37,7 @@ function productText(product: Product, language: 'ar' | 'fr' | 'en') {
 export function ProductPage({ slug }: { slug: string }) {
   const { language, t } = useLanguage();
   const { addItem } = useCart();
-  const [products, setProducts] = useState<Product[]>(defaultProducts);
+  const [products, setProducts] = useState<Product[]>(() => getStoredProducts([]));
   const [activeImage, setActiveImage] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [reviews, setReviews] = useState<Review[]>([]);
@@ -45,11 +45,11 @@ export function ProductPage({ slug }: { slug: string }) {
   useEffect(() => {
     window.scrollTo(0, 0);
     let cancelled = false;
-    loadProductsFromServer(defaultProducts)
+    loadProductsFromServer(defaultProducts, { allowBundledFallback: false })
       .then((list) => {
-        if (!cancelled && list && list.length) setProducts(list);
+        if (!cancelled) setProducts(Array.isArray(list) ? list : []);
       })
-      .catch(() => { /* keep the bundled catalog */ });
+      .catch(() => { /* keep the cached server catalog only */ });
     return () => { cancelled = true; };
   }, []);
 

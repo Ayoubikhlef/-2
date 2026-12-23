@@ -197,7 +197,7 @@ export function MaintenancePage() {
     <div className="mt-page" dir="ltr" lang="en">
       <header className="mt-header">
         <a className="mt-logo" href="/" aria-label={brand.name}>
-          <img src={brand.logo} alt={brand.name} width="48" height="48" />
+          <img src={brand.logoSmall || brand.logo} alt={brand.name} width="48" height="48" decoding="async" />
         </a>
       </header>
 

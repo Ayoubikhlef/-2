@@ -190,35 +190,35 @@ const defaultContent: SiteContent = {
         id: 'office',
         title: { ar: 'خدمات المكتب', fr: 'Services de bureautique', en: 'Office Services' },
         description: { ar: 'طباعة، مسح ضوئي، نسخ وتغليف المستندات', fr: 'Impression, numérisation, photocopie et plastification', en: 'Printing, scanning, photocopying and lamination' },
-        image: '/products/31.jpg',
+        image: '/products/31.webp',
         color: 'from-blue-500 to-blue-600',
       },
       {
         id: 'documents',
         title: { ar: 'إعداد الوثائق', fr: 'Préparation de documents', en: 'Document Preparation' },
         description: { ar: 'مساعدة في كتابة المذكرات، الأطروحات، الأبحاث والسيرة الذاتية', fr: 'Mémoires, thèses, recherches et CV professionnels', en: 'Dissertations, theses, research and professional CVs' },
-        image: '/products/33.jpg',
+        image: '/products/33.webp',
         color: 'from-green-500 to-green-600',
       },
       {
         id: 'visa',
         title: { ar: 'مواعيد التأشيرة', fr: 'Rendez-vous Visa', en: 'Visa Appointments' },
         description: { ar: 'مساعدة في حجز المواعيد للإجراءات القنصلية', fr: 'Réservation de créneaux pour démarches consulaires', en: 'Booking slots for consular procedures' },
-        image: '/products/32.jpg',
+        image: '/products/32.webp',
         color: 'from-purple-500 to-purple-600',
       },
       {
         id: 'it-supplies',
         title: { ar: 'مستلزمات الإعلام الآلي', fr: 'Fournitures informatiques', en: 'IT Supplies' },
         description: { ar: 'معدات كمبيوتر، قطع غيار، وإكسسوارات للأفراد والشركات في الجزائر', fr: 'Équipements PC, pièces et accessoires pour particuliers et entreprises en Algérie', en: 'Computer equipment, spare parts, and accessories for individuals and businesses across Algeria' },
-        image: '/products/05.jpg',
+        image: '/products/05.webp',
         color: 'from-cyan-500 to-blue-600',
       },
       {
         id: 'ai-tools',
         title: { ar: 'أدوات الذكاء الاصطناعي للتجارة الإلكترونية', fr: 'Outils IA pour le e-commerce', en: 'AI Tools for E-commerce' },
         description: { ar: 'توليد أوصاف منتجات بالذكاء الاصطناعي، دردشات العملاء الآلية، تحليل المخزون الذكي', fr: 'Génération de descriptions de produits par IA, chatbots clients automatisés, analyse intelligente des stocks', en: 'AI-generated product descriptions, automated customer service chatbots, intelligent inventory analysis' },
-        image: '/products/30.jpg',
+        image: '/products/30.webp',
         color: 'from-violet-500 to-purple-600',
       },
       {
@@ -230,9 +230,9 @@ const defaultContent: SiteContent = {
       },
     ],
     digitizationItems: [
-      { title: { ar: 'تنسيقات متعددة', fr: 'Formats multiples', en: 'Multiple Formats' }, description: { ar: 'PDF، Word، Excel وجميع التنسيقات الشائعة', fr: 'PDF, Word, Excel et tous les formats courants', en: 'PDF, Word, Excel and all common formats' }, color: 'from-emerald-500 to-emerald-600', image: '/services/formats.jpg' },
-      { title: { ar: 'خدمة سريعة', fr: 'Service rapide', en: 'Fast Service' }, description: { ar: 'إنجاز سريع دون المساس بالجودة', fr: 'Réalisation rapide sans compromettre la qualité', en: 'Fast delivery without compromising quality' }, color: 'from-purple-500 to-purple-600', image: '/services/fast-service.jpg' },
-      { title: { ar: 'سرية تامة', fr: 'Confidentialité totale', en: 'Complete Confidentiality' }, description: { ar: 'نحافظ على خصوصية وأمان مستنداتك', fr: 'Nous protégeons la confidentialité de vos documents', en: 'We protect your documents\' privacy' }, color: 'from-orange-500 to-orange-600', image: '/services/confidentiality.jpg' },
+      { title: { ar: 'تنسيقات متعددة', fr: 'Formats multiples', en: 'Multiple Formats' }, description: { ar: 'PDF، Word، Excel وجميع التنسيقات الشائعة', fr: 'PDF, Word, Excel et tous les formats courants', en: 'PDF, Word, Excel and all common formats' }, color: 'from-emerald-500 to-emerald-600', image: '/services/formats.webp' },
+      { title: { ar: 'خدمة سريعة', fr: 'Service rapide', en: 'Fast Service' }, description: { ar: 'إنجاز سريع دون المساس بالجودة', fr: 'Réalisation rapide sans compromettre la qualité', en: 'Fast delivery without compromising quality' }, color: 'from-purple-500 to-purple-600', image: '/services/fast-service.webp' },
+      { title: { ar: 'سرية تامة', fr: 'Confidentialité totale', en: 'Complete Confidentiality' }, description: { ar: 'نحافظ على خصوصية وأمان مستنداتك', fr: 'Nous protégeons la confidentialité de vos documents', en: 'We protect your documents\' privacy' }, color: 'from-orange-500 to-orange-600', image: '/services/confidentiality.webp' },
     ],
   },
   footer: {
@@ -286,14 +286,29 @@ function getAll(): SiteContent {
         ...(defaultContent.services.digitizationItems[index] ?? {}),
         ...item,
         // Saved content written before photos existed keeps the default image.
-        image: item.image ?? defaultContent.services.digitizationItems[index]?.image,
+        image: item.image?.trim() || defaultContent.services.digitizationItems[index]?.image,
       }));
+    const cards = (parsed.services?.cards ?? defaultContent.services.cards)
+      .filter((card) => card.id !== 'visa')
+      .map((card, index) => {
+        // Old server content stored without an image (or with an empty one)
+        // used to render <img src=""> on the live site. Restore the default
+        // photo for that card id so the Services grid keeps its visuals.
+        const fallback =
+          defaultContent.services.cards.find((entry) => entry.id === card.id) ??
+          defaultContent.services.cards[index];
+        return {
+          ...fallback,
+          ...card,
+          image: card.image?.trim() || fallback?.image,
+        };
+      });
     const merged: SiteContent = {
       hero: { ...defaultContent.hero, ...parsed.hero },
       whyUs: { ...defaultContent.whyUs, ...parsed.whyUs, features: parsed.whyUs?.features ?? defaultContent.whyUs.features },
       faq: { ...defaultContent.faq, ...parsed.faq, items: faqItems },
       about: { ...defaultContent.about, ...parsed.about },
-      services: { ...defaultContent.services, ...parsed.services, cards: (parsed.services?.cards ?? defaultContent.services.cards).filter((card) => card.id !== 'visa'), digitizationItems },
+      services: { ...defaultContent.services, ...parsed.services, cards, digitizationItems },
       footer: { ...defaultContent.footer, ...parsed.footer },
     };
     return scrubLegacyBrand(applyIdentityOverrides(merged));
@@ -357,7 +372,7 @@ export function updateSiteContent(update: Partial<SiteContent>): SiteContent {
       digitizationItems: items.map((item, index) => ({
         ...(defaultContent.services.digitizationItems[index] ?? {}),
         ...item,
-        image: item.image ?? defaultContent.services.digitizationItems[index]?.image,
+        image: item.image?.trim() || defaultContent.services.digitizationItems[index]?.image,
       })),
     };
   }

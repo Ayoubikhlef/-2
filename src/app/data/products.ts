@@ -56,10 +56,10 @@ export const products: Product[] = [
     seoKeywords: '',
     hidden: false,
     images: [
-      '/products/08.jpg',
-      '/products/27.jpg',
+      '/products/08.webp',
+      '/products/27.webp',
     ],
-    image: '/products/07.jpg',
+    image: '/products/07.webp',
     category: 'mice',
     brand: 'Generic',
     specs: [
@@ -94,10 +94,10 @@ export const products: Product[] = [
     seoKeywords: '',
     hidden: false,
     images: [
-      '/products/13.jpg',
-      '/products/29.jpg',
+      '/products/13.webp',
+      '/products/29.webp',
     ],
-    image: '/products/17.jpg',
+    image: '/products/17.webp',
     category: 'monitors',
     brand: 'Generic',
     specs: [
@@ -133,10 +133,10 @@ export const products: Product[] = [
     seoKeywords: '',
     hidden: false,
     images: [
-      '/products/14.jpg',
-      '/products/37.jpg',
+      '/products/14.webp',
+      '/products/37.webp',
     ],
-    image: '/products/19.jpg',
+    image: '/products/19.webp',
     category: 'storage',
     brand: 'Generic',
     specs: [
@@ -172,10 +172,10 @@ export const products: Product[] = [
     seoKeywords: '',
     hidden: false,
     images: [
-      '/products/26.jpg',
-      '/products/10.jpg',
+      '/products/26.webp',
+      '/products/10.webp',
     ],
-    image: '/products/01.jpg',
+    image: '/products/01.webp',
     category: 'printers',
     brand: 'Canon',
     specs: [
@@ -211,8 +211,8 @@ export const products: Product[] = [
     seoKeywords: '',
     hidden: false,
     images: [
-      '/products/28.jpg',
-      '/products/16.jpg',
+      '/products/28.webp',
+      '/products/16.webp',
     ],
     image: '/products/34.webp',
     category: 'storage',
@@ -248,10 +248,10 @@ export const products: Product[] = [
     seoKeywords: '',
     hidden: false,
     images: [
-      '/products/12.jpg',
-      '/products/39.jpg',
+      '/products/12.webp',
+      '/products/39.webp',
     ],
-    image: '/products/35.jpg',
+    image: '/products/35.webp',
     category: 'accessories',
     brand: 'Generic',
     specs: [
@@ -284,10 +284,10 @@ export const products: Product[] = [
     seoKeywords: '',
     hidden: false,
     images: [
-      '/products/04.jpg',
-      '/products/21.jpg',
+      '/products/04.webp',
+      '/products/21.webp',
     ],
-    image: '/products/06.jpg',
+    image: '/products/06.webp',
     category: 'accessories',
     brand: 'Generic',
     specs: [
@@ -320,10 +320,10 @@ export const products: Product[] = [
     seoKeywords: '',
     hidden: false,
     images: [
-      '/products/17.jpg',
-      '/products/02.jpg',
+      '/products/17.webp',
+      '/products/02.webp',
     ],
-    image: '/products/17.jpg',
+    image: '/products/17.webp',
     category: 'laptops',
     brand: 'Dell',
     specs: [
@@ -359,10 +359,10 @@ export const products: Product[] = [
     seoKeywords: '',
     hidden: false,
     images: [
-      '/products/16.jpg',
-      '/products/28.jpg',
+      '/products/16.webp',
+      '/products/28.webp',
     ],
-    image: '/products/28.jpg',
+    image: '/products/28.webp',
     category: 'accessories',
     brand: 'Generic',
     specs: [
@@ -397,10 +397,10 @@ export const products: Product[] = [
     seoKeywords: '',
     hidden: false,
     images: [
-      '/products/03.jpg',
-      '/products/11.jpg',
+      '/products/03.webp',
+      '/products/11.webp',
     ],
-    image: '/products/03.jpg',
+    image: '/products/03.webp',
     category: 'accessories',
     brand: 'Generic',
     specs: [
@@ -435,10 +435,10 @@ export const products: Product[] = [
     seoKeywords: '',
     hidden: false,
     images: [
-      '/products/09.jpg',
-      '/products/38.jpg',
+      '/products/09.webp',
+      '/products/38.webp',
     ],
-    image: '/products/09.jpg',
+    image: '/products/09.webp',
     category: 'networking',
     brand: 'TP-Link',
     specs: [
@@ -473,10 +473,10 @@ export const products: Product[] = [
     seoKeywords: '',
     hidden: false,
     images: [
-      '/products/22.jpg',
-      '/products/19.jpg',
+      '/products/22.webp',
+      '/products/19.webp',
     ],
-    image: '/products/22.jpg',
+    image: '/products/22.webp',
     category: 'storage',
     brand: 'Samsung',
     specs: [
@@ -511,10 +511,10 @@ export const products: Product[] = [
     seoKeywords: '',
     hidden: false,
     images: [
-      '/products/15.jpg',
-      '/products/25.jpg',
+      '/products/15.webp',
+      '/products/25.webp',
     ],
-    image: '/products/15.jpg',
+    image: '/products/15.webp',
     category: 'accessories',
     brand: 'Generic',
     specs: [
@@ -549,10 +549,10 @@ export const products: Product[] = [
     seoKeywords: '',
     hidden: false,
     images: [
-      '/products/23.jpg',
-      '/products/12.jpg',
+      '/products/23.webp',
+      '/products/12.webp',
     ],
-    image: '/products/23.jpg',
+    image: '/products/23.webp',
     category: 'accessories',
     brand: 'Generic',
     specs: [
@@ -587,10 +587,10 @@ export const products: Product[] = [
     seoKeywords: '',
     hidden: false,
     images: [
-      '/products/30.jpg',
-      '/products/21.jpg',
+      '/products/30.webp',
+      '/products/21.webp',
     ],
-    image: '/products/30.jpg',
+    image: '/products/30.webp',
     category: 'accessories',
     brand: 'Generic',
     specs: [

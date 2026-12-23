@@ -28,6 +28,8 @@ export interface BrandConfig {
   description: string;
   domain: string;
   logo: string;
+  /** Small optimized mark for header/footer (the 512px logo stays for OG/PWA). */
+  logoSmall?: string;
   colors: {
     primary: string;
     gradientTo: string;

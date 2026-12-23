@@ -80,7 +80,9 @@ export function getStoredProducts(defaults: Product[]): Product[] {
     const raw = localStorage.getItem(STORAGE_KEY_LOCAL);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length > 0) {
+      // An empty stored array is a real value (the server catalogue is empty
+      // or fully hidden). Only a missing/corrupt entry may use defaults.
+      if (Array.isArray(parsed)) {
         return parsed.map(normalizeProduct);
       }
     }
@@ -267,18 +269,22 @@ export function getProductsOnSale(products: Product[]): Product[] {
 
 export async function loadProductsFromServer(
   defaults: Product[],
-  opts: { fresh?: boolean } = {}
+  opts: { fresh?: boolean; allowBundledFallback?: boolean } = {}
 ): Promise<Product[]> {
-  if (isPendingLocalWrite()) return getStoredProducts(defaults);
+  const { allowBundledFallback = true } = opts;
+  if (isPendingLocalWrite()) return getStoredProducts(allowBundledFallback ? defaults : []);
   const revisionAtStart = readCatalogRevision();
   try {
     const result = await api.fetchProducts({ fresh: opts.fresh });
-    if (result.products && result.products.length > 0) {
+    if (result && Array.isArray(result.products)) {
       // A local delete/edit happened while this request was in flight: the
       // server response is already outdated.
       if (readCatalogRevision() !== revisionAtStart || isPendingLocalWrite()) {
-        return getStoredProducts(defaults);
+        return getStoredProducts(allowBundledFallback ? defaults : []);
       }
+      // The server list is the source of truth - including an empty list.
+      // Falling back to the bundled catalogue here used to resurrect old
+      // products whenever the live catalogue was empty or fully hidden.
       localStorage.setItem(STORAGE_KEY_LOCAL, JSON.stringify(result.products));
       localStorage.setItem(INIT_KEY, 'true');
       return result.products.map(normalizeProduct) as Product[];
@@ -286,17 +292,20 @@ export async function loadProductsFromServer(
   } catch {
     // server unavailable, use local
   }
-  return getStoredProducts(defaults);
+  return getStoredProducts(allowBundledFallback ? defaults : []);
 }
 
 /** The server copy is what visitors actually see — treat it as the truth. */
 export async function pullProductsFromServer(
   defaults: Product[],
-  opts: { fresh?: boolean } = {}
+  opts: { fresh?: boolean; allowBundledFallback?: boolean } = {}
 ): Promise<Product[]> {
   // Admin pulls bypass the CDN by default so a fresh delete/edit is visible
   // immediately instead of after the shared-cache window.
-  const products = await loadProductsFromServer(defaults, { fresh: opts.fresh ?? true });
+  const products = await loadProductsFromServer(defaults, {
+    fresh: opts.fresh ?? true,
+    allowBundledFallback: opts.allowBundledFallback,
+  });
   dispatchChange();
   return products;
 }

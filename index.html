@@ -14,8 +14,6 @@
 
     <link rel="preconnect" href="https://iueefgma6y.onrender.com" />
     <link rel="dns-prefetch" href="https://iueefgma6y.onrender.com" />
-    <link rel="preconnect" href="https://challenges.cloudflare.com" />
-    <link rel="dns-prefetch" href="https://challenges.cloudflare.com" />
     <link rel="canonical" href="https://aos-tech.store/" />
 
     <!-- Open Graph -->
@@ -41,7 +39,7 @@
       html.dark body { background: #0f172a; }
       /* Source text stays in the HTML for crawlers, but must never flash on
          screen while React mounts. Shown again only without JavaScript. */
-      #seo-fallback { display: none; max-width: 880px; margin: 0 auto; padding: 56px 22px; font-family: 'Tajawal', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif; color: #0f172a; line-height: 1.85; }
+      #seo-fallback { display: none; max-width: 880px; margin: 0 auto; padding: 56px 22px; font-family: 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, -apple-system, sans-serif; color: #0f172a; line-height: 1.85; }
       html.dark #seo-fallback { color: #e2e8f0; }
       #seo-fallback h1 { font-size: 1.65rem; line-height: 1.5; margin: 0 0 14px; }
       #seo-fallback h2 { font-size: 1.1rem; margin: 26px 0 8px; }
@@ -76,10 +74,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
-    <!-- Fonts (self-hosted) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <!-- Fonts (self-hosted in /fonts; only the LCP heading faces are preloaded) -->
+    <link rel="preload" href="/fonts/ibm-plex-arabic-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bricolage-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://images.unsplash.com" />
 
     <!-- JSON-LD Structured Data -->

@@ -669,7 +669,7 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
         {/* Compact brand lockup on phones and tablets. */}
         <div className="aos-auth-brand mx-auto text-center lg:hidden" dir="ltr">
           <img
-            src="/aos-logo-white.png"
+            src="/aos-logo-white.webp"
             alt="AOS Tech Store"
             width="908"
             height="520"
@@ -704,7 +704,7 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
           <div className="relative z-10">
             <div className="text-center" dir="ltr">
               <img
-                src="/aos-logo-white.png"
+                src="/aos-logo-white.webp"
                 alt="AOS Tech Store"
                 width="908"
                 height="520"

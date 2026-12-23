@@ -5,30 +5,21 @@ import { Toaster } from 'sonner';
 import { Header } from './components/Header';
 import { MaintenancePage } from './components/MaintenancePage';
 import { Hero } from './components/Hero';
-import { Products } from './components/Products';
-import { Services } from './components/Services';
-import { DigitalServices } from './components/DigitalServices';
-import { ServiceBooking } from './components/ServiceBooking';
-import { WhyUs } from './components/WhyUs';
-import { FAQ } from './components/FAQ';
-import { Contact } from './components/Contact';
-import { Wishlist } from './components/Wishlist';
 import { Footer } from './components/Footer';
-import { NewsletterForm } from './components/NewsletterForm';
 import { AnnouncementBar, TrustBadges } from './components/AnnouncementBar';
 import { StatsSection } from './components/StatsSection';
-import { Testimonials } from './components/Testimonials';
 import { ScrollProgress } from './components/ScrollProgress';
 import { LanguageProvider } from './contexts/LanguageContext';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { CartProvider } from './contexts/CartContext';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { ScrollToTop } from './components/ScrollToTop';
+import { NearViewport } from './components/NearViewport';
+import { useAfterIntent } from './utils/useAfterIntent';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { NotFound } from './components/NotFound';
 import { brand } from './config/brand';
 import { SkeletonCard } from './components/SkeletonCard';
-import { OrderTracking } from './components/OrderTracking';
 import { startAutoSync } from './utils/globalSync';
 import { normalizeNavHref } from './utils/siteSettingsStorage';
 import { productPathFromUrl } from './utils/productPath';
@@ -64,6 +55,17 @@ const SecurityChecklistPage = lazy(() =>
 const SiteAdminPage = lazy(() =>
   import('./components/SiteAdminPage').then(m => ({ default: m.SiteAdminPage })),
 );
+const Products = lazy(() => import('./components/Products').then(m => ({ default: m.Products })));
+const Wishlist = lazy(() => import('./components/Wishlist').then(m => ({ default: m.Wishlist })));
+const ServiceBooking = lazy(() => import('./components/ServiceBooking').then(m => ({ default: m.ServiceBooking })));
+const Services = lazy(() => import('./components/Services').then(m => ({ default: m.Services })));
+const DigitalServices = lazy(() => import('./components/DigitalServices').then(m => ({ default: m.DigitalServices })));
+const WhyUs = lazy(() => import('./components/WhyUs').then(m => ({ default: m.WhyUs })));
+const Testimonials = lazy(() => import('./components/Testimonials').then(m => ({ default: m.Testimonials })));
+const FAQ = lazy(() => import('./components/FAQ').then(m => ({ default: m.FAQ })));
+const Contact = lazy(() => import('./components/Contact').then(m => ({ default: m.Contact })));
+const OrderTracking = lazy(() => import('./components/OrderTracking').then(m => ({ default: m.OrderTracking })));
+const NewsletterForm = lazy(() => import('./components/NewsletterForm').then(m => ({ default: m.NewsletterForm })));
 function LiquidBackground() {
   // Static washes on purpose: the old version animated three 120px-blurred
   // layers behind the whole page. That kept the compositor busy on every
@@ -91,13 +93,40 @@ function AdminFallback() {
   );
 }
 
+// Requested hash -> how many below-the-fold sections must mount eagerly so
+// the anchor scroll lands on the final layout instead of a placeholder.
+const ANCHOR_ORDER: Record<string, number> = {
+  '#products': 1,
+  '#wishlist': 2,
+  '#booking': 3,
+  '#services': 4,
+  '#digital-services': 5,
+  '#digital-quote': 5,
+  '#ai-studio': 5,
+  '#testimonials': 7,
+  '#faq': 8,
+  '#contact': 9,
+  '#order-tracking': 11,
+};
+
+function SectionSkeleton() {
+  return (
+    <div className="py-16 px-4" aria-hidden="true" data-section-skeleton="true">
+      <div className="max-w-6xl mx-auto space-y-4 animate-pulse">
+        <div className="h-7 bg-muted rounded w-1/3 mx-auto" />
+        <div className="h-40 bg-muted rounded-2xl" />
+      </div>
+    </div>
+  );
+}
+
 /** Neutral splash for the customer login route (never the admin one). */
 function LoginFallback() {
   return (
     <div className="fixed inset-0 z-[100] grid place-items-center bg-gray-950" dir="rtl">
       <div className="text-center">
         <img
-          src="/aos-logo-white.png"
+          src="/aos-logo-white.webp"
           alt="AOS Tech Store"
           width="908"
           height="520"
@@ -279,10 +308,13 @@ export default function App() {
   const isProductPage = Boolean(productSlug);
   const is404 = !isFactoryPage && !isProductPage && !isLoginRoute && !isPremiumRoute && !isAiToolsRoute && !isCalculatorRoute && !isSubscriptionRoute && !isChecklistRoute && !isSiteAdminRoute && typeof window !== 'undefined' && hash && !['#products', '#booking', '#services', '#digital-services', '#digital-quote', '#ai-studio', '#hqpanel', '#contact', '#checkout', '#about', '#terms', '#privacy', '#loyalty', '#account', '#wishlist', '#faq', '#web', '#demo', '#order-tracking', '#premium-list'].includes(hash);
   const [maintenance, setMaintenance] = useState(false);
-  // Render immediately for returning visitors (the flag is cached locally)
-  // and refresh it in the background. Only the very first visit waits, with
-  // a short cap so a cold API never freezes the site.
-  const [maintenanceChecked, setMaintenanceChecked] = useState(() => hasMaintenanceCache());
+  // Render the page immediately and apply maintenance mode as soon as the
+  // server answers. Waiting for that request on first visits (the old splash
+  // screen) delayed the LCP heading until a cold API replied.
+  const [maintenanceChecked, setMaintenanceChecked] = useState(true);
+  // Floating widgets load on first visitor intent instead of on first paint.
+  const showFloating = useAfterIntent(6000);
+  const eagerSectionsUpTo = ANCHOR_ORDER[hash] || 0;
 
   useEffect(() => {
     const onHashChange = () => {
@@ -306,15 +338,40 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const sectionHash = ['#products', '#booking', '#services', '#digital-services', '#digital-quote', '#ai-studio', '#contact', '#wishlist', '#faq', '#order-tracking', '#premium-list'];
-    if (sectionHash.includes(hash)) {
-      const id = hash.slice(1);
-      const timer = setTimeout(() => {
-        const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 120);
-      return () => clearTimeout(timer);
-    }
+    const sectionHash = ['#products', '#booking', '#services', '#digital-services', '#digital-quote', '#ai-studio', '#testimonials', '#contact', '#wishlist', '#faq', '#order-tracking', '#premium-list'];
+    if (!sectionHash.includes(hash)) return;
+    const id = hash.slice(1);
+    let cancelled = false;
+    let timer = 0;
+    let tries = 0;
+    const scrollWhenReady = () => {
+      if (cancelled) return;
+      const el = document.getElementById(id);
+      const pendingAbove = el
+        ? Array.from(
+            document.querySelectorAll('[data-near-viewport="pending"], [data-section-skeleton], [aria-busy="true"]')
+          ).some((node) => {
+            if (node === el || el.contains(node)) return false;
+            const pos = node.compareDocumentPosition(el);
+            return Boolean(pos & Node.DOCUMENT_POSITION_FOLLOWING);
+          })
+        : true;
+      const wrapperPending = el?.getAttribute('data-near-viewport') === 'pending';
+      if (el && !wrapperPending && !pendingAbove && document.fonts?.status !== 'loading') {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      if (++tries < 80) {
+        timer = window.setTimeout(scrollWhenReady, 100);
+      } else if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+    timer = window.setTimeout(scrollWhenReady, 120);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
   }, [hash]);
 
   useEffect(() => {
@@ -349,21 +406,9 @@ export default function App() {
         .then((module) => module.prefetchFactoryConfig())
         .catch(() => {});
     }
-    const preload = () => {
-      import('./components/Admin');
-      import('./components/OrderForm');
-      // Wake the factory catalog API early so /create-website opens instantly.
-      if (!isFactoryPage) {
-        import('./utils/siteFactoryConfig')
-          .then((module) => module.prefetchFactoryConfig())
-          .catch(() => {});
-      }
-    };
-    if ('requestIdleCallback' in window) {
-      (window as any).requestIdleCallback(preload, { timeout: 5000 });
-    } else {
-      setTimeout(preload, 3000);
-    }
+    // Do not prefetch Admin, OrderForm or the factory catalog on the homepage:
+    // those chunks and requests are unused until the visitor needs them and
+    // were adding ~80-110 KiB to the initial mobile load.
   }, []);
 
   useEffect(() => {
@@ -607,27 +652,59 @@ export default function App() {
                   <>
                     <Hero />
                     <StatsSection />
-                    <Products />
-                    <Wishlist />
-                    <ServiceBooking />
-                    <Services />
-                    <DigitalServices />
-                    <WhyUs />
-                    <Testimonials />
-                    <FAQ />
-                    <Contact />
-                    <Suspense fallback={<div className="py-20 text-center text-muted-foreground animate-pulse">Loading...</div>}>
-                      <OrderForm />
-                    </Suspense>
-                    <OrderTracking />
-                    <NewsletterForm />
+                    <NearViewport id="products" eager={eagerSectionsUpTo >= 1} rootMargin="500px 0px" minHeight={460}>
+                      <Suspense fallback={<SectionSkeleton />}><Products /></Suspense>
+                    </NearViewport>
+                    <NearViewport id="wishlist" eager={eagerSectionsUpTo >= 2} minHeight={620}>
+                      <Suspense fallback={<SectionSkeleton />}><Wishlist /></Suspense>
+                    </NearViewport>
+                    <NearViewport id="booking" eager={eagerSectionsUpTo >= 3} minHeight={1900}>
+                      <Suspense fallback={<SectionSkeleton />}><ServiceBooking /></Suspense>
+                    </NearViewport>
+                    <NearViewport id="services" eager={eagerSectionsUpTo >= 4} minHeight={2800}>
+                      <Suspense fallback={<SectionSkeleton />}><Services /></Suspense>
+                    </NearViewport>
+                    <NearViewport id="digital-services" eager={eagerSectionsUpTo >= 5} minHeight={13000}>
+                      <Suspense fallback={<SectionSkeleton />}><DigitalServices /></Suspense>
+                    </NearViewport>
+                    <NearViewport eager={eagerSectionsUpTo >= 6} minHeight={700}>
+                      <Suspense fallback={<SectionSkeleton />}><WhyUs /></Suspense>
+                    </NearViewport>
+                    <NearViewport id="testimonials" eager={eagerSectionsUpTo >= 7} minHeight={1200}>
+                      <Suspense fallback={<SectionSkeleton />}><Testimonials /></Suspense>
+                    </NearViewport>
+                    <NearViewport id="faq" eager={eagerSectionsUpTo >= 8} minHeight={1100}>
+                      <Suspense fallback={<SectionSkeleton />}><FAQ /></Suspense>
+                    </NearViewport>
+                    <NearViewport id="contact" eager={eagerSectionsUpTo >= 9} minHeight={2300}>
+                      <Suspense fallback={<SectionSkeleton />}><Contact /></Suspense>
+                    </NearViewport>
+                    <NearViewport
+                      eager={
+                        eagerSectionsUpTo >= 10 ||
+                        (typeof window !== 'undefined' &&
+                        /[?&](?:paypal|slickpay)=/.test(window.location.search))
+                      }
+                      rootMargin="800px 0px"
+                      minHeight={1900}
+                    >
+                      <Suspense fallback={<SectionSkeleton />}>
+                        <OrderForm />
+                      </Suspense>
+                    </NearViewport>
+                    <NearViewport id="order-tracking" eager={eagerSectionsUpTo >= 11} minHeight={420}>
+                      <Suspense fallback={<SectionSkeleton />}><OrderTracking /></Suspense>
+                    </NearViewport>
+                    <NearViewport eager={eagerSectionsUpTo >= 12} minHeight={420}>
+                      <Suspense fallback={<SectionSkeleton />}><NewsletterForm /></Suspense>
+                    </NearViewport>
                     <Footer />
                   </>
                 )}
               </main>
               {(isProductPage || isPremiumRoute || isAiToolsRoute || isCalculatorRoute || isSubscriptionRoute || isChecklistRoute) && <Footer />}
               <ScrollToTop />
-              {currentHash !== '#demo' && !isFactoryPage && !isProductPage && !isSiteAdminRoute && (
+              {showFloating && currentHash !== '#demo' && !isFactoryPage && !isProductPage && !isSiteAdminRoute && (
                 <>
                   <Suspense fallback={null}><WABubble /></Suspense>
                   <Suspense fallback={null}><AIAssistant /></Suspense>

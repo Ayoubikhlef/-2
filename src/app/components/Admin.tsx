@@ -2,7 +2,7 @@ import { useEffect, useState, useCallback, useRef, lazy, Suspense } from 'react'
 import { useLanguage } from '../contexts/LanguageContext';
 import { getOrders, clearOrders, updateOrderStatus, removeOrder, getOrderStats, loadOrdersFromServer, pushUnsyncedOrders, OrderRecord, OrderStatus } from '../utils/orderStorage';
 import { getStoredProducts, initializeProducts, pullProductsFromServer } from '../utils/productStorage';
-import { products as defaultProducts, type Product } from '../data/products';
+import { type Product } from '../data/products';
 import { getStoredServices, initializeServices } from '../utils/serviceStorage';
 import { defaultServices, type ServiceCategory } from '../data/services';
 import { RefreshCw, Trash2, ChevronDown, Phone, MapPin, Mail, DollarSign, Package, Eye, EyeOff, Lock, Lightbulb, Wrench, FileText, Globe, Settings, Star, MailOpen, Download, Shield, ArrowRight, Sparkles, MessageCircle } from 'lucide-react';
@@ -15,6 +15,9 @@ import { brand } from '../config/brand';
 import { getPaymentLabel } from '../utils/paymentProvider';
 import { api } from '../utils/api';
 import { subscribeAdminRealtime } from '../utils/adminRealtime';
+
+// Pulling never falls back to a bundled demo catalogue.
+const defaults: Product[] = [];
 
 const ManageProductsTab = lazy(() => import('./ManageProductsTab').then(m => ({ default: m.ManageProductsTab })));
 const ManageServicesTab = lazy(() => import('./ManageServicesTab').then(m => ({ default: m.ManageServicesTab })));
@@ -117,11 +120,12 @@ export function Admin() {
 
   useEffect(() => {
     if (isAuthenticated) {
-      initializeProducts(defaultProducts);
-      setManageProducts(getStoredProducts(defaultProducts));
+      initializeProducts([]);
+      setManageProducts(getStoredProducts([]));
       // The store on the server is what the shop shows; pull it so the panel
-      // never lists a stale/local-only copy of the catalogue.
-      pullProductsFromServer(defaultProducts).then(setManageProducts).catch(() => {});
+      // never lists a stale/local-only copy of the catalogue. The bundled demo
+      // catalogue is never used as a fallback.
+      pullProductsFromServer(defaults, { allowBundledFallback: false }).then(setManageProducts).catch(() => {});
       initializeServices(defaultServices);
       setManageServices(getStoredServices(defaultServices));
     }
@@ -250,7 +254,7 @@ export function Admin() {
       await syncAllFromServer();
       const serverOrders = await loadOrdersFromServer();
       setOrders(serverOrders);
-      setManageProducts(await pullProductsFromServer(defaultProducts));
+      setManageProducts(await pullProductsFromServer(defaults, { allowBundledFallback: false }));
       setManageServices(getStoredServices(defaultServices));
       toast.success(t({ ar: 'تم تحديث جميع البيانات', fr: 'Toutes les données actualisées', en: 'All data refreshed' }));
     } catch (error) {
@@ -289,7 +293,7 @@ export function Admin() {
         await syncAllFromServer();
         if (disposed) return;
         setOrders(getOrders());
-        setManageProducts(getStoredProducts(defaultProducts));
+        setManageProducts(getStoredProducts([]));
         setManageServices(getStoredServices(defaultServices));
       } catch {
         await refreshOrders(true);
@@ -318,7 +322,7 @@ export function Admin() {
       }
     };
 
-    setManageProducts(getStoredProducts(defaultProducts));
+    setManageProducts(getStoredProducts([]));
     setManageServices(getStoredServices(defaultServices));
     void refreshOrders(true);
     const interval = setInterval(() => { void refreshOrders(); }, 15000);
@@ -345,7 +349,7 @@ export function Admin() {
 
     const onChanged = () => {
       setOrders(getOrders());
-      setManageProducts(getStoredProducts(defaultProducts));
+      setManageProducts(getStoredProducts([]));
       setManageServices(getStoredServices(defaultServices));
     };
     document.addEventListener('visibilitychange', onVisibleOrFocus);
@@ -1184,7 +1188,7 @@ export function Admin() {
           <ManageProductsTab
             products={manageProducts}
             onUpdate={() => {
-              setManageProducts(getStoredProducts(defaultProducts));
+              setManageProducts(getStoredProducts([]));
             }}
           />
         ) : tab === 'manage-services' ? (

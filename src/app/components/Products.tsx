@@ -2,7 +2,8 @@ import { useState, useMemo, useEffect, useCallback, useRef, memo } from 'react';
 import { createPortal } from 'react-dom';
 import { ShoppingCart, Plus, Minus, X, User, Phone, Mail, MapPin, CheckCircle, Info, Heart, Search, Camera, Share2, Eye, Banknote, Home, Store, SlidersHorizontal, RotateCcw, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
-import { products as defaultProducts, wilayas, getMunicipalities, type Product } from '../data/products';
+import { wilayas, getMunicipalities } from '../data/locations';
+import type { Product } from '../data/products';
 import { getStoredProducts, loadProductsFromServer } from '../utils/productStorage';
 import { saveOrder, describeOrderError } from '../utils/orderStorage';
 import { getDeliveryQuote, type DeliveryMethod } from '../data/deliveryFees';
@@ -25,7 +26,9 @@ import { submitOrderToSheet } from '../utils/googleForm';
 import { productPath } from '../utils/productPath';
 
 function loadProducts() {
-  return getStoredProducts(defaultProducts);
+  // Never fall back to the bundled demo catalogue on the storefront: when the
+  // server catalogue is empty the section must stay empty, not show old items.
+  return getStoredProducts([]);
 }
 
 type OrderData = {
@@ -231,8 +234,8 @@ export function Products() {
     // Never trap the page in a skeleton if the API is cold or unreachable.
     fallback = window.setTimeout(() => finish(loadProducts()), 8000);
 
-    loadProductsFromServer(defaultProducts)
-      .then((list) => finish(list && list.length ? list : loadProducts()))
+    loadProductsFromServer([], { allowBundledFallback: false })
+      .then((list) => finish(Array.isArray(list) ? list : []))
       .catch(() => finish(loadProducts()));
 
     return () => {
@@ -607,7 +610,7 @@ export function Products() {
     : '';
 
   return (
-    <section id="products" className="py-20 bg-gradient-to-b from-white/80 to-slate-50/70 dark:from-transparent dark:to-transparent">
+    <section id="products" aria-busy={loading || undefined} className="py-20 bg-gradient-to-b from-white/80 to-slate-50/70 dark:from-transparent dark:to-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="mb-4">
@@ -620,6 +623,36 @@ export function Products() {
 
         {loading ? (
           <SkeletonGrid />
+        ) : products.length === 0 ? (
+          <div className="mx-auto max-w-xl rounded-3xl border border-border bg-card/70 px-6 py-14 text-center shadow-sm">
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+              <Store className="h-7 w-7" />
+            </div>
+            <p className="text-xl font-bold text-foreground mb-2">
+              {t({ ar: 'المنتجات ستتوفر قريباً', fr: 'Produits bientôt disponibles', en: 'Products coming soon' })}
+            </p>
+            <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+              {t({
+                ar: 'نعمل حالياً على تحديث قائمة المنتجات. يمكنك تصفح خدماتنا المكتبية والرقمية أو التواصل معنا مباشرة.',
+                fr: 'Nous mettons à jour notre catalogue. Découvrez nos services ou contactez-nous directement.',
+                en: 'We are updating our catalogue. Browse our services or contact us directly.',
+              })}
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="#services"
+                className="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
+              >
+                {t({ ar: 'تصفح الخدمات', fr: 'Voir les services', en: 'View services' })}
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center justify-center rounded-xl border border-border bg-background px-5 py-2.5 text-sm font-semibold text-foreground transition hover:border-primary hover:text-primary"
+              >
+                {t({ ar: 'اتصل بنا', fr: 'Nous contacter', en: 'Contact us' })}
+              </a>
+            </div>
+          </div>
         ) : (
         <>
         {/* Search + Filters */}
@@ -803,7 +836,7 @@ export function Products() {
             <ProductCard
               key={product.id}
               product={product}
-              priority={index < 6}
+              priority={false}
               quantity={quantities[product.id] || 1}
               onDetails={openProductDetails}
               onOrder={openOrderModal}

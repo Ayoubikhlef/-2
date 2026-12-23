@@ -3,12 +3,11 @@ import { X, Send, Bot, Sparkles, ShoppingCart, Copy, Check, Trash2, RefreshCw } 
 import { motion, AnimatePresence } from 'motion/react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useCart } from '../contexts/CartContext';
-import { products as defaultProducts } from '../data/products';
 import { getStoredProducts } from '../utils/productStorage';
 import { api, getAccessToken } from '../utils/api';
 
 function loadProducts() {
-  return getStoredProducts(defaultProducts).filter((product) => !product.hidden);
+  return getStoredProducts([]).filter((product) => !product.hidden);
 }
 const STORAGE_KEY = 'aos_chat_history';
 

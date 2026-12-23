@@ -276,7 +276,9 @@ export default defineConfig(({ mode }) => {
         output: {
           manualChunks: {
             vendor: ['react', 'react-dom', 'motion'],
-            ui: ['lucide-react', 'sonner'],
+            // Note: lucide-react is intentionally not grouped into a shared
+            // manual chunk. Doing so pulled every icon used anywhere in the
+            // app (admin, AI tools, ...) into the homepage's initial bundle.
           },
         },
       },

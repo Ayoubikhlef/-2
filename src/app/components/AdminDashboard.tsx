@@ -3,7 +3,6 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { getOrders, type OrderRecord } from '../utils/orderStorage';
 import { getStoredProducts } from '../utils/productStorage';
 import { api } from '../utils/api';
-import { products as defaultProducts } from '../data/products';
 import { wilayas } from '../data/products';
 import { motion } from 'motion/react';
 import {
@@ -33,7 +32,7 @@ export function AdminDashboard() {
   const [products, setProducts] = useState<any[]>([]);
   const [visits, setVisits] = useState<{ visitors: number; today: number } | null>(null);
 
-  const refresh = () => { setOrders(getOrders()); setProducts(getStoredProducts(defaultProducts)); };
+  const refresh = () => { setOrders(getOrders()); setProducts(getStoredProducts([])); };
 
   useEffect(() => { refresh(); }, []);
 

@@ -1,5 +1,6 @@
 import { useRef, useState, useEffect } from 'react';
 import { motion, useMotionValue, useSpring } from 'motion/react';
+import { whenNearViewport } from '../utils/viewportLoader';
 import './TiltedCard.css';
 
 const springValues = {
@@ -65,34 +66,15 @@ export default function TiltedCard({
   }, [imageSrc, priority]);
 
   // Start loading when the card approaches the viewport. Once triggered we use
-  // eager loading, which is reliable inside the transformed card. We use a
-  // position check driven by scroll/resize (instead of native lazy loading or
-  // IntersectionObserver) because both are unreliable inside 3D transforms.
+  // eager loading, which is reliable inside the transformed card. The position
+  // check is batched through one shared rAF manager (instead of native lazy
+  // loading or IntersectionObserver, which are unreliable inside 3D transforms,
+  // and instead of one scroll listener + reflow per card).
   useEffect(() => {
     if (priority || inView) return;
     const node = ref.current;
     if (!node) return;
-    let done = false;
-    const check = () => {
-      if (done || !node.isConnected) return;
-      const rect = node.getBoundingClientRect();
-      const vh = window.innerHeight || document.documentElement.clientHeight;
-      if (rect.top < vh + 300 && rect.bottom > -300) {
-        done = true;
-        setInView(true);
-        window.removeEventListener('scroll', check);
-        window.removeEventListener('resize', check);
-      }
-    };
-    // Cover the case where the card is already near the viewport on mount.
-    const timer = window.setTimeout(check, 120);
-    window.addEventListener('scroll', check, { passive: true });
-    window.addEventListener('resize', check, { passive: true });
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener('scroll', check);
-      window.removeEventListener('resize', check);
-    };
+    return whenNearViewport(node, () => setInView(true));
   }, [priority, inView, imageSrc]);
 
   const x = useMotionValue();
@@ -194,8 +176,8 @@ export default function TiltedCard({
                 key={attempt}
                 src={resolvedSrc}
                 alt={altText}
-                width={800}
-                height={800}
+                width={500}
+                height={500}
                 loading="eager"
                 decoding="async"
                 draggable={false}

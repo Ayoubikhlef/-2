@@ -11,7 +11,7 @@ export const services = [
       fr: 'Impression, numérisation, photocopie et plastification',
       en: 'Printing, scanning, photocopying and lamination'
     },
-    image: '/products/31.jpg',
+    image: '/products/31.webp',
     color: 'from-blue-500 to-blue-600'
   },
   {
@@ -26,7 +26,7 @@ export const services = [
       fr: 'Mémoires, thèses, recherches et CV professionnels',
       en: 'Dissertations, theses, research and professional CVs'
     },
-    image: '/products/33.jpg',
+    image: '/products/33.webp',
     color: 'from-green-500 to-green-600'
   },
   {
@@ -41,7 +41,7 @@ export const services = [
       fr: 'Réservation de créneaux pour démarches consulaires',
       en: 'Booking slots for consular procedures'
     },
-    image: '/products/32.jpg',
+    image: '/products/32.webp',
     color: 'from-purple-500 to-purple-600'
   },
   {
@@ -56,7 +56,7 @@ export const services = [
       fr: 'Équipements PC, pièces et accessoires pour particuliers et entreprises en Algérie',
       en: 'Computer equipment, spare parts, and accessories for individuals and businesses across Algeria'
     },
-    image: '/products/05.jpg',
+    image: '/products/05.webp',
     color: 'from-cyan-500 to-blue-600'
   }
 ];

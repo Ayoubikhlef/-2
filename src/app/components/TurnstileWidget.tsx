@@ -188,7 +188,7 @@ export function TurnstileWidget({
     };
   }, [action, attempt, language, resetKey, show]);
 
-  if (!TURNSTILE_SITE_KEY) return null;
+  if (!TURNSTILE_SITE_KEY || !show) return null;
 
   const copy = STATUS_COPY[language];
 

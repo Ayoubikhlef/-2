@@ -40,7 +40,7 @@ const products: DemoProduct[] = [
     desc: { ar: 'معالج i7، ذاكرة 16GB، قرص SSD 512GB', fr: 'i7, 16 Go RAM, SSD 512 Go', en: 'i7, 16GB RAM, 512GB SSD' },
     price: 89000,
     oldPrice: 105000,
-    image: '/products/17.jpg',
+    image: '/products/17.webp',
     category: 'computers',
     rating: 4.8,
     badge: { ar: 'الأكثر مبيعاً', fr: 'Best-seller', en: 'Best-seller' },
@@ -50,7 +50,7 @@ const products: DemoProduct[] = [
     name: { ar: 'حاسوب مكتبي للألعاب', fr: 'PC gamer bureau', en: 'Gaming desktop PC' },
     desc: { ar: 'RTX 4060، Ryzen 7، تبريد مائي', fr: 'RTX 4060, Ryzen 7, watercooling', en: 'RTX 4060, Ryzen 7, water cooling' },
     price: 145000,
-    image: '/products/19.jpg',
+    image: '/products/19.webp',
     category: 'computers',
     rating: 4.9,
   },
@@ -60,7 +60,7 @@ const products: DemoProduct[] = [
     desc: { ar: '3 مراوح RGB، زجاج مقسّى', fr: '3 ventilateurs RGB, verre trempé', en: '3 RGB fans, tempered glass' },
     price: 12500,
     oldPrice: 15000,
-    image: '/products/14.jpg',
+    image: '/products/14.webp',
     category: 'accessories',
     rating: 4.6,
   },
@@ -69,7 +69,7 @@ const products: DemoProduct[] = [
     name: { ar: 'ماوس لاسلكي', fr: 'Souris sans fil', en: 'Wireless mouse' },
     desc: { ar: 'استجابة سريعة، بطارية تدوم 70 ساعة', fr: 'Réponse rapide, 70h d’autonomie', en: 'Fast response, 70h battery' },
     price: 3500,
-    image: '/products/07.jpg',
+    image: '/products/07.webp',
     category: 'accessories',
     rating: 4.7,
   },
@@ -78,7 +78,7 @@ const products: DemoProduct[] = [
     name: { ar: 'شاحن USB-C 65W', fr: 'Chargeur USB-C 65W', en: 'USB-C charger 65W' },
     desc: { ar: 'شحن سريع للحاسوب والهاتف', fr: 'Charge rapide PC et téléphone', en: 'Fast charging for laptop and phone' },
     price: 4200,
-    image: '/products/12.jpg',
+    image: '/products/12.webp',
     category: 'accessories',
     rating: 4.5,
   },
@@ -88,7 +88,7 @@ const products: DemoProduct[] = [
     desc: { ar: 'طباعة، نسخ، ومسح — 22 صفحة/دقيقة', fr: 'Impression, copie, scan — 22 ppm', en: 'Print, copy, scan — 22 ppm' },
     price: 78000,
     oldPrice: 85000,
-    image: '/products/01.jpg',
+    image: '/products/01.webp',
     category: 'printers',
     rating: 4.8,
   },
@@ -271,10 +271,10 @@ export function DemoStorePage() {
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <img src="/products/17.jpg" alt="Laptop" className="rounded-2xl object-cover w-full h-40 md:h-48 border border-white/10" loading="lazy" />
-            <img src="/products/07.jpg" alt="Mouse" className="rounded-2xl object-cover w-full h-40 md:h-48 border border-white/10" loading="lazy" />
-            <img src="/products/01.jpg" alt="Printer" className="rounded-2xl object-cover w-full h-40 md:h-48 border border-white/10" loading="lazy" />
-            <img src="/products/19.jpg" alt="PC" className="rounded-2xl object-cover w-full h-40 md:h-48 border border-white/10" loading="lazy" />
+            <img src="/products/17.webp" alt="Laptop" className="rounded-2xl object-cover w-full h-40 md:h-48 border border-white/10" loading="lazy" />
+            <img src="/products/07.webp" alt="Mouse" className="rounded-2xl object-cover w-full h-40 md:h-48 border border-white/10" loading="lazy" />
+            <img src="/products/01.webp" alt="Printer" className="rounded-2xl object-cover w-full h-40 md:h-48 border border-white/10" loading="lazy" />
+            <img src="/products/19.webp" alt="PC" className="rounded-2xl object-cover w-full h-40 md:h-48 border border-white/10" loading="lazy" />
           </div>
         </div>
       </section>

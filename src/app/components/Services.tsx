@@ -41,6 +41,7 @@ export function Services() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
           {content.services.cards.map((service, index) => {
             const Icon = cardIcons[index] || Printer;
+            const image = service.image?.trim();
             return (
               <motion.div
                 key={service.id}
@@ -50,14 +51,22 @@ export function Services() {
                 transition={{ delay: index * 0.1, duration: 0.5 }}
                 className="group card-copy bg-white dark:bg-card rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-border overflow-hidden"
               >
-                <div className="relative h-40 sm:h-48 overflow-hidden">
-                  <img
-                    src={service.image}
-                    alt={service.title[language]}
-                    loading="lazy"
-                    className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
-                  />
-                  
+                <div className={`relative h-40 sm:h-48 overflow-hidden ${image ? '' : `bg-gradient-to-br ${service.color || 'from-blue-500 to-blue-600'}`}`}>
+                  {image ? (
+                    <img
+                      src={image}
+                      alt={service.title[language]}
+                      width={800}
+                      height={450}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+                      <Icon className="h-16 w-16 text-white/90" />
+                    </div>
+                  )}
                   <div className="absolute top-4 left-4 bg-background p-3 rounded-xl">
                     <Icon className="w-6 h-6 text-primary" />
                   </div>
@@ -87,7 +96,10 @@ export function Services() {
                     <img
                       src={item.image}
                       alt={item.title[language]}
+                      width={800}
+                      height={450}
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
                     />
                   ) : (

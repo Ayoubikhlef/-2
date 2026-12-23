@@ -44,23 +44,16 @@ export function Hero() {
       {/* Content */}
       <div className="relative w-full px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
         <div className="max-w-3xl xl:max-w-4xl">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
-              className="text-[clamp(3.5rem,10vw,7rem)] mb-6 text-slate-900 leading-[1.05] font-semibold dark:text-white"
-            >
+          <div>
+            {/* The H1 is the LCP element on mobile: render it immediately
+                instead of fading it in after a delay. */}
+            <h1 className="text-[clamp(3.5rem,10vw,7rem)] mb-6 text-slate-900 leading-[1.05] font-semibold dark:text-white">
               {t(content.hero.title)}
               <br />
               <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
                 {t(content.hero.brandName)}
               </span>
-            </motion.h1>
+            </h1>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -127,7 +120,7 @@ export function Hero() {
               </span>
               <ArrowRight className="h-5 w-5 shrink-0 text-primary transition group-hover:translate-x-1 rtl:rotate-180" />
             </motion.a>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

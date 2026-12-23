@@ -70,7 +70,7 @@ export function Header() {
         <div className="flex justify-between items-center h-16 md:h-20">
           {/* Logo */}
           <a href="/" className="flex items-center gap-2 shrink-0" aria-label={brand.name}>
-            <img src={brand.logo} alt={brand.name} className="h-10 md:h-12 w-auto" width="48" height="48" />
+            <img src={brand.logoSmall || brand.logo} alt={brand.name} className="h-10 md:h-12 w-auto" width="48" height="48" decoding="async" />
           </a>
 
           {/* Desktop Navigation */}

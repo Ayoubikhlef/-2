@@ -28,7 +28,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <img src={brand.logo} alt={brand.name} className="h-14 w-auto mb-4" width="56" height="56" />
+            <img src={brand.logoSmall || brand.logo} alt={brand.name} className="h-14 w-auto mb-4" width="56" height="56" decoding="async" />
             <p className="text-foreground text-sm font-semibold mb-1">{brand.name}</p>
             <p className="text-muted-foreground text-sm leading-relaxed mb-2">
               {t(content.footer.description)}

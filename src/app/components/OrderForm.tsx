@@ -12,7 +12,7 @@ import { TrustBadges } from './AnnouncementBar';
 import { getSiteSettings } from '../utils/siteSettingsStorage';
 import { submitOrderToSheet } from '../utils/googleForm';
 import { api } from '../utils/api';
-import { TURNSTILE_ENABLED, TurnstileWidget, preloadTurnstile } from './TurnstileWidget';
+import { TURNSTILE_ENABLED, TurnstileWidget } from './TurnstileWidget';
 
 type PaymentMethod = 'cod' | 'paypal' | 'slickpay';
 
@@ -54,10 +54,32 @@ export function OrderForm() {
   const [whatsappLink, setWhatsappLink] = useState('');
   const [captchaToken, setCaptchaToken] = useState('');
   const [captchaReset, setCaptchaReset] = useState(0);
+  // Cloudflare Turnstile is heavy (third-party script + challenge iframe), so
+  // it only starts loading when the checkout section approaches the viewport
+  // or the visitor interacts with the form.
+  const checkoutRef = useRef<HTMLElement | null>(null);
+  const [captchaReady, setCaptchaReady] = useState(false);
 
   useEffect(() => {
-    preloadTurnstile();
-  }, []);
+    if (captchaReady) return;
+    const node = checkoutRef.current;
+    if (!node) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setCaptchaReady(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setCaptchaReady(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '500px 0px' },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [captchaReady]);
 
   // Keep the cart's delivery estimate in sync with the address form.
   useEffect(() => {
@@ -314,7 +336,7 @@ ${discountAmount > 0 ? `🎉 ${t({ ar: 'الخصم:', fr: 'Réduction:', en: 'Di
   };
 
   return (
-    <section id="checkout" className="py-20 bg-gradient-to-b from-slate-50/80 to-white/70 dark:from-transparent dark:to-transparent">
+    <section ref={checkoutRef} id="checkout" className="py-20 bg-gradient-to-b from-slate-50/80 to-white/70 dark:from-transparent dark:to-transparent">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-center mb-12">
           {t({ ar: 'إتمام الطلب', fr: 'Finaliser la commande', en: 'Checkout' })}
@@ -473,6 +495,7 @@ ${discountAmount > 0 ? `🎉 ${t({ ar: 'الخصم:', fr: 'Réduction:', en: 'Di
                 resetKey={captchaReset}
                 action="order-create"
                 className="pt-1"
+                show={captchaReady}
               />
               <button
                 type="submit"
