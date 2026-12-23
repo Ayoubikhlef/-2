@@ -124,6 +124,7 @@ export const THREE_D_SLUGS = new Set([
   'kerbside-streetwear',
   'aperture-row-camera',
   'orvel-fragrance-store',
+  'bloom-ai-hero',
   'aos-devices-orbit',
   'aos-circuit-city',
   'aos-delivery-globe',

@@ -495,6 +495,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'bloom-ai-hero',
+    category: 'saas',
+    accent: '#C7C7C7',
+    sortOrder: -12,
+    name: { ar: 'Bloom - منصة تصميم الأزهار بالذكاء الاصطناعي', fr: 'Bloom - Plateforme IA de design floral', en: 'Bloom - AI Floral Design Platform' },
+    description: {
+      ar: 'صفحة هبوط سينمائية لمنصة تصميم زهور بالذكاء الاصطناعي: فيديو خلفية كامل الشاشة مع واجهة زجاجية سائلة وحركة ناعمة.',
+      fr: 'Landing cinématique pour plateforme de design floral IA : vidéo plein écran, glassmorphism liquide et motion fluide.',
+      en: 'Cinematic AI floral-design landing: full-screen video background, liquid-glass UI, and smooth motion.',
+    },
+  },
+  {
     slug: 'ascend',
     category: 'business',
     accent: '#2563eb',
