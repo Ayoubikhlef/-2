@@ -225,6 +225,7 @@ const TEMPLATE_ICONS: Record<string, typeof CreditCard> = {
   'aperture-row-camera': Box,
   'orvel-fragrance-store': Box,
   'bloom-ai-hero': Sparkles,
+  'nexova-404-planet': Globe,
   'aos-devices-orbit': Box,
   'aos-circuit-city': Box,
   'aos-delivery-globe': Box,

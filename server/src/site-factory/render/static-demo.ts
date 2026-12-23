@@ -32,6 +32,7 @@ const SLUG_TO_FILE: Record<string, string> = {
   'aperture-row-camera': 'aperture-row-camera-demo.html',
   'orvel-fragrance-store': 'orvel-fragrance-store-demo.html',
   'bloom-ai-hero': 'bloom-ai-hero-demo.html',
+  'nexova-404-planet': 'nexova-404-planet-demo.html',
   ascend: 'ascend-demo.html',
   nova: 'nova-demo.html',
   mercury: 'mercury-demo.html',

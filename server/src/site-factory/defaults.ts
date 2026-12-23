@@ -495,6 +495,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'nexova-404-planet',
+    category: 'saas',
+    accent: '#06B6D4',
+    sortOrder: -13,
+    name: { ar: 'NEXOVA - صفحة 404 سينمائية', fr: 'NEXOVA - Page 404 cinématique', en: 'NEXOVA - Cinematic 404 Planet' },
+    description: {
+      ar: 'صفحة 404 سينمائية لشركة استضافة: خلفية فيديو كوكب من الفضاء، زجاج سائل، وتنقل احترافي.',
+      fr: "Page 404 cinématique pour hébergeur : vidéo spatiale en fond, glassmorphism liquide et navigation premium.",
+      en: 'Cinematic hosting 404 page: space video background, liquid-glass UI, and premium navigation/footer.',
+    },
+  },
+  {
     slug: 'bloom-ai-hero',
     category: 'saas',
     accent: '#C7C7C7',

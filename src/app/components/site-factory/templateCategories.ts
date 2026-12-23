@@ -125,6 +125,7 @@ export const THREE_D_SLUGS = new Set([
   'aperture-row-camera',
   'orvel-fragrance-store',
   'bloom-ai-hero',
+  'nexova-404-planet',
   'aos-devices-orbit',
   'aos-circuit-city',
   'aos-delivery-globe',
