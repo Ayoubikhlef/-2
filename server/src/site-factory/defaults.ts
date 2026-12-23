@@ -495,6 +495,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'atelia-spatial-closet',
+    category: 'fashion',
+    accent: '#8A7D70',
+    sortOrder: -14,
+    name: { ar: 'Atelia - خزانة تسوق مكانية AR', fr: 'Atelia - Dressing spatial AR', en: 'Atelia - Spatial AR Closet' },
+    description: {
+      ar: 'واجهة تسوق ثلاثية الأبعاد داخل خزانة فاخرة: نافذة تحريرية، جدار تصنيفات، وبطاقة منتج منبثقة بحركة سلسة.',
+      fr: "Interface shopping spatiale dans un dressing luxe : fenêtre éditoriale, mur de catégories et carte produit pop-out avec motion fluide.",
+      en: 'Spatial AR closet shopping interface: editorial window, 3D category wall, and pop-out product card with smooth motion.',
+    },
+  },
+  {
     slug: 'nexova-404-planet',
     category: 'saas',
     accent: '#06B6D4',

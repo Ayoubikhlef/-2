@@ -2883,6 +2883,7 @@ const ACCENTS: Record<string, [string, string]> = {
   'orvel-fragrance-store': ['#6C533D', '#E6D0C8'],
   'bloom-ai-hero': ['#c7c7c7', '#f5f5f5'],
   'nexova-404-planet': ['#06b6d4', '#020617'],
+  'atelia-spatial-closet': ['#70655e', '#1a120c'],
   bistro: ['#9f1239', '#1c1917'],
   agency: ['#f43f5e', '#111827'],
   cleaning: ['#0ea5e9', '#0f172a'],
@@ -2891,7 +2892,7 @@ const ACCENTS: Record<string, [string, string]> = {
 
 const cache = new Map<string, RenderedSite>();
 
-const CUSTOM_DEMO_SLUGS = new Set(['ascend','nova','mercury','voltrix','aeris','prism','portale','slhtte','oat-ember','vestra','harlow-barbershop','copperline-gym','krung-travel','jack-3d-portfolio','aero-drift-sneaker','lumen-wick-candle','maison-verrel-rail','perle-dress-rail','virtualfit-tryon','velia-creative-ai','rovin-chrome-footer','harborlux-summit','cave-ostara-cheese','maison-levain-bakery','halden-peaks-alpine','ember-bun-burger','seoul-street-menu','ember-wick-scents','haven-smart-home','kerbside-streetwear','aperture-row-camera','orvel-fragrance-store','bloom-ai-hero','nexova-404-planet','aos-devices-orbit','aos-circuit-city','aos-delivery-globe','aos-neural','aos-paper-to-pixels','aos-workshop-diorama']);
+const CUSTOM_DEMO_SLUGS = new Set(['ascend','nova','mercury','voltrix','aeris','prism','portale','slhtte','oat-ember','vestra','harlow-barbershop','copperline-gym','krung-travel','jack-3d-portfolio','aero-drift-sneaker','lumen-wick-candle','maison-verrel-rail','perle-dress-rail','virtualfit-tryon','velia-creative-ai','rovin-chrome-footer','harborlux-summit','cave-ostara-cheese','maison-levain-bakery','halden-peaks-alpine','ember-bun-burger','seoul-street-menu','ember-wick-scents','haven-smart-home','kerbside-streetwear','aperture-row-camera','orvel-fragrance-store','bloom-ai-hero','nexova-404-planet','atelia-spatial-closet','aos-devices-orbit','aos-circuit-city','aos-delivery-globe','aos-neural','aos-paper-to-pixels','aos-workshop-diorama']);
 
 export const DEMO_SLUGS = Array.from(
   new Set([
