@@ -130,3 +130,13 @@ Online IT/office-equipment store for Algeria plus a website-factory builder that
 
 ---
 Co-Authored-By: Claude Code <noreply@anthropic.com>
+
+## Session notes (2026-12-23) - PageSpeed perf + stale catalog fix
+- Shipped commit `66c6362` to `main` (Vercel production deployed; live assets `index-CoqfEHuL.js`, `vendor-DhrfNwJG.js`, `index-D-MzjJIM.css`).
+- Stale products root cause: production `/api/products` returns `{"products":[]}` (catalogue hidden), but `loadProductsFromServer` / `Products.tsx` / Admin / AdminDashboard / AIAssistant / Wishlist fell back to bundled `defaultProducts` on an empty server list. The server list is now the source of truth including `[]`; bundled fallback is disabled on storefront/admin/assistant and the empty catalogue shows "المنتجات ستتوفر قريباً".
+- PageSpeed work: WebP variants + resized JPG fallbacks for product/service images, removed render-blocking Google Fonts and preloaded self-hosted fonts, `NearViewport` lazy sections with reserved min-height and anchor-hash eager mounting, Turnstile script deferred until checkout nears viewport (login keeps immediate preload), WABubble/AIAssistant load after first intent, lazy Products/Wishlist, removal of lucide manual chunk, immediate maintenance render (no splash wait), `/assets/*` immutable + `/fonts/*` long cache in `vercel.json`.
+- Local Lighthouse final: mobile Performance 0.88 (baseline 0.47), FCP 3.0s / LCP 3.0s simulated (observed LCP 252ms), TBT 100ms (baseline 1190ms), CLS 0.003, total 503 KiB (baseline 2622 KiB); desktop 0.97 (baseline 0.84), LCP 1.0s, TBT 0ms.
+- Production Lighthouse (`https://aos-tech.store/`): mobile Performance 0.92 (FCP/LCP 2.3s, TBT 180ms, CLS 0), desktop 0.98 (FCP/LCP 0.5s, TBT 10ms, CLS 0.014).
+- Verified locally and live on `https://aos-tech.store`: H1 immediate, products empty-state panel, zero stale product image requests, Services WebP images with width/height, no empty `src`, hash anchors land on lazy sections, no Turnstile requests on initial homepage, `/login` Turnstile loads immediately, no horizontal overflow.
+- Remaining minor issue: pre-existing production console 403 from `/api/visits/track` first CSRF-priming request (retry logic); optional follow-up.
+- Operational follow-ups unchanged: real 100+ DZD SlickPay live test; merge old Neon data after 2027-01-01; decide Render Postgres `aos-db` before it expires 2027-01-21.

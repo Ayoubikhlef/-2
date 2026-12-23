@@ -110,3 +110,18 @@
 - [x] Fix stuck loader after a failed script load (remove failed tag, timeout, retry), clear stale tokens on reset/mode switch, show loading/error/retry states instead of a blank widget.
 - [x] After production deploy (commits `b030898`, `aebb69e`), verified `/login`: Turnstile script and widget start immediately on mount without focusing the email field, token input is created, and the widget shows the green success state on desktop. Verified with browser console/network; no CSP errors.
 
+
+## P1 - Security hardening (2026-12-23)
+- [x] Branch security/hardening-prelaunch: Turnstile verification added to public order creation (when configured), CSRF double-submit protection added for unsafe browser API requests, AI image upload hardened (PNG/JPG/WEBP magic-bytes + 5MB). Commit d508833 pushed to main (Vercel+Render deploy).
+- [ ] Post-deploy smoke test: customer login/refresh, place COD order (captcha shows), admin actions, site-factory flows, AI image upload.
+- [ ] Optional: add Turnstile to contact/newsletter/reviews; deeper secret-history scan (gitleaks/trufflehog); tighten AIAssistant markdown allowlist.
+
+## 2026-12-23 - PageSpeed performance + stale catalog
+- [x] Stop stale bundled products when live `/api/products` is empty (`{"products":[]}`): server list is source of truth including `[]`; storefront/admin/assistant show the empty state ("المنتجات ستتوفر قريباً") instead of bundled defaults.
+- [x] PageSpeed optimization shipped in commit `66c6362` (deployed to production): optimized product/service WebP + resized JPG fallbacks, self-hosted font preloads (removed Google Fonts), lazy below-fold sections via `NearViewport` with anchor-hash eager mounting, Turnstile deferred until checkout nears viewport, WABubble/AIAssistant after first intent, lazy Products/Wishlist, immediate maintenance render, immutable `/assets` + long-cache `/fonts`.
+- [x] Local Lighthouse final: mobile Performance 0.88 (baseline 0.47), FCP/LCP 3.0s simulated (observed 0.25s), TBT 100ms (baseline 1190ms), CLS 0.003, 503 KiB (baseline 2622 KiB); desktop 0.97 (baseline 0.84), LCP 1.0s, TBT 0ms.
+- [x] Production smoke test passed: new assets live, H1 immediate, products empty state with zero stale product requests, Services WebP images, anchor links work, lazy Turnstile on homepage, `/login` Turnstile immediate.
+- [x] Production Lighthouse on live `https://aos-tech.store/`: mobile Performance 0.92 (FCP/LCP 2.3s, TBT 180ms, CLS 0), desktop 0.98 (FCP/LCP 0.5s, TBT 10ms, CLS 0.014).
+- [ ] Optional follow-up: remove first-request 403 console noise on `/api/visits/track` CSRF priming (retry succeeds with 200).
+- [ ] Complete the P1 security post-deploy smoke list above.
+- [ ] Operational: real 100+ DZD SlickPay live test; merge old Neon data after 2027-01-01; decide Render Postgres `aos-db` upgrade/migration before 2027-01-21.
