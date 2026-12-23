@@ -131,8 +131,8 @@
 - [x] Make 3D template preview/build/ZIP use the real 3D demo HTML (`renderStaticSite` + `renderSite` static-demo branch) instead of generic landing fallback.
 - [x] Inject customer data into 3D HTML (`window.__AOS_SITE__`, title/description/robots) and include `site-data.json` + `README.txt` in ZIP; regenerate 3D ZIP from current config.
 - [x] Enable product entry for 3D templates in wizard (`usesProducts` + 3D note).
-- [x] Auto-map customer products (name/price/category where supported) for: `maison-verrel-rail`, `orvel-fragrance-store`, `aperture-row-camera`, `kerbside-streetwear`, `perle-dress-rail`, `ember-wick-scents`, `oat-ember`, `vestra`, `virtualfit-tryon` (Playwright smoke passed).
+- [x] Auto-map customer products/brand (name/price/category where supported) for: `maison-verrel-rail`, `orvel-fragrance-store`, `aperture-row-camera`, `kerbside-streetwear`, `perle-dress-rail`, `ember-wick-scents`, `oat-ember`, `vestra`, `virtualfit-tryon`, `aero-drift-sneaker`, `lumen-wick-candle`, `seoul-street-menu` (Playwright smoke passed).
 - [x] Add safe branding/data hook to remaining 3D demos.
 - [ ] Continue per-template product mapping for remaining 3D shop/menu templates (keep motion intact, test each template). Data is already injected; remaining work is in-design product array binding.
 - [ ] After deploy: test 3D request -> admin ZIP -> edit/upload flow on a real template; confirm preview and regenerate use new 3D renderer.
-- Exact next step: continue product-array mapping for next 3D shop templates (`aero-drift-sneaker`, `lumen-wick-candle`, `seoul-street-menu`, `ember-bun-burger`, `maison-levain-bakery`, `cave-ostara-cheese`) one by one with Playwright smoke.
+- Exact next step: continue product-array mapping for remaining 3D templates that have product/menu UI (inspect each: `ember-bun-burger`, `maison-levain-bakery`, `cave-ostara-cheese`, `halden-peaks-alpine`, `haven-smart-home`, etc.) one by one with Playwright smoke; keep data-injection fallback for story-only templates.

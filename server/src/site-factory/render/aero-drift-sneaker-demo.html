@@ -258,9 +258,13 @@ const softOut = 'cubic-bezier(.22,1,.36,1)';
 /* giant name: per-letter masked spans */
 const giant = $('giant');
 /* every colourway is its own model */
-const MODELS = { glacier: 'Polar Glide', aqua: 'Wave Shift', olive: 'Moss Trail', volt: 'Volt Surge', sandstone: 'Dune Pacer', ember: 'Aero Drift',
+const AOS=window.__AOS_SITE__||{};
+const AOS_PRODUCTS=(Array.isArray(AOS.products)&&AOS.products.length?AOS.products:null);
+const _DEF_MODELS = { glacier: 'Polar Glide', aqua: 'Wave Shift', olive: 'Moss Trail', volt: 'Volt Surge', sandstone: 'Dune Pacer', ember: 'Aero Drift',
   coral: 'Reef Dash', rose: 'Bloom Rise', burgundy: 'Ruby Pulse', lavender: 'Lilac Float', navy: 'Dusk Racer', panda: 'Mono Flux' };
-const modelOf = i => MODELS[SHOES[i].key] || 'Aero Drift';
+const MODELS = AOS_PRODUCTS ? Object.fromEntries(Object.keys(_DEF_MODELS).map((k,i)=>[k, String(AOS_PRODUCTS[i % AOS_PRODUCTS.length].name||_DEF_MODELS[k])])) : _DEF_MODELS;
+const modelOf = i => MODELS[SHOES[i].key] || (AOS_PRODUCTS?String(AOS_PRODUCTS[0].name||'Product'):'Aero Drift');
+if(AOS.siteName){ document.title = AOS.tagline ? (AOS.siteName+' - '+AOS.tagline) : AOS.siteName; const brand=document.querySelector('.brand'); if(brand){ const bs=brand.querySelectorAll('b'); if(bs[0]) bs[0].textContent=String(AOS.siteName).toUpperCase(); if(bs[1] && AOS.tagline) bs[1].textContent=String(AOS.tagline).toUpperCase(); } }
 let chars = [];
 function buildGiant(name) {
   giant.textContent = ''; giant.setAttribute('aria-label', name);

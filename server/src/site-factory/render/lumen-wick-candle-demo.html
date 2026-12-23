@@ -167,7 +167,7 @@ nav .hair{position:absolute;left:calc(var(--u)*32);right:calc(var(--u)*30);top:c
   </div>
 
   <nav id="nav">
-    <a class="logo" href="/">LUMEN &amp; WICK</a>
+    <a class="logo" href="/" id="siteLogo">LUMEN &amp; WICK</a>
     <div class="links"><a href="/">OUR STORY</a><a href="/">PRODUCTS</a><a href="/">SUSTAINABILITY</a></div>
     <a class="menu" href="/" aria-label="Menu"><i></i><i></i></a>
     <div class="hair"></div>
@@ -228,6 +228,13 @@ nav .hair{position:absolute;left:calc(var(--u)*32);right:calc(var(--u)*30);top:c
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
+const AOS=window.__AOS_SITE__||{};
+if(AOS.siteName){
+  const nm=String(AOS.siteName);
+  const logo=document.getElementById('siteLogo'); if(logo) logo.textContent=nm.toUpperCase();
+  document.title=AOS.tagline?(nm+' - '+AOS.tagline):nm;
+  document.querySelectorAll('h1').forEach(h=>{ if(h.textContent.trim()==='LUMEN') h.textContent=nm.split(/\s+/)[0].toUpperCase(); });
+}
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t;
 function bez(x1,y1,x2,y2){const cx=3*x1,bx=3*(x2-x1)-cx,ax=1-cx-bx,cy=3*y1,by=3*(y2-y1)-cy,ay=1-cy-by;return t=>{if(t<=0)return 0;if(t>=1)return 1;let s=t;for(let i=0;i<12;i++){const x=((ax*s+bx)*s+cx)*s-t,d=(3*ax*s+2*bx)*s+cx;if(Math.abs(d)<1e-6)break;s=clamp(s-x/d);}return((ay*s+by)*s+cy)*s;}}

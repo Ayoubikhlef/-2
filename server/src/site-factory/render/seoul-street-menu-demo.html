@@ -188,6 +188,23 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <script>
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const AOS_SITE=window.__AOS_SITE__||{};
+const AOS_PRODUCTS=(Array.isArray(AOS_SITE.products)&&AOS_SITE.products.length?AOS_SITE.products:null);
+const CUR=AOS_SITE.currency||'$';
+if(AOS_SITE.siteName){ document.title=AOS_SITE.tagline?(AOS_SITE.siteName+' - '+AOS_SITE.tagline):AOS_SITE.siteName; const brand=document.querySelector('.brand'); if(brand) brand.innerHTML = String(AOS_SITE.siteName).toUpperCase().replace(/\s+/g,'<br>'); }
+if(AOS_PRODUCTS && AOS_PRODUCTS.length){
+  const secsEls=[...document.querySelectorAll('.sec')];
+  secsEls.forEach((sec,i)=>{
+    const ap=AOS_PRODUCTS[i % AOS_PRODUCTS.length];
+    const name=String(ap.name||'').trim(); const desc=String(ap.description||'').trim(); const cat=String(ap.category||'').trim();
+    const price=Math.round(Number(ap.price)||0);
+    const t=sec.querySelector('.title'); if(t && name) t.innerHTML=name.toUpperCase().replace(/\n/g,'<br>');
+    const d=sec.querySelector('.desc'); if(d && (desc||cat)) d.textContent = desc || cat;
+    const pr=sec.querySelector('.price'); if(pr) pr.textContent = CUR+price;
+  });
+  const tabs=[...document.querySelectorAll('#tabs button[data-go]')];
+  tabs.forEach((b,i)=>{ const ap=AOS_PRODUCTS[i % AOS_PRODUCTS.length]; if(ap && ap.name) b.textContent=String(ap.name).toUpperCase().slice(0,14); });
+}
 const secs = [...document.querySelectorAll('.sec')];
 const track = document.getElementById('track'), nav = document.getElementById('nav');
 const tabBtns = [...document.querySelectorAll('#tabs button')], line = document.getElementById('line');
