@@ -127,6 +127,7 @@ export const THREE_D_SLUGS = new Set([
   'bloom-ai-hero',
   'nexova-404-planet',
   'atelia-spatial-closet',
+  'n07-parka-3d-dashboard',
   'aos-devices-orbit',
   'aos-circuit-city',
   'aos-delivery-globe',

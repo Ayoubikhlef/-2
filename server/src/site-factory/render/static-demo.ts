@@ -34,6 +34,7 @@ const SLUG_TO_FILE: Record<string, string> = {
   'bloom-ai-hero': 'bloom-ai-hero-demo.html',
   'nexova-404-planet': 'nexova-404-planet-demo.html',
   'atelia-spatial-closet': 'atelia-spatial-closet-demo.html',
+  'n07-parka-3d-dashboard': 'n07-parka-3d-dashboard-demo.html',
   ascend: 'ascend-demo.html',
   nova: 'nova-demo.html',
   mercury: 'mercury-demo.html',

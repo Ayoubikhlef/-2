@@ -495,6 +495,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'n07-parka-3d-dashboard',
+    category: 'ecommerce',
+    accent: '#36607F',
+    sortOrder: -15,
+    name: { ar: 'N07 - متجر ملابس خارجية 3D', fr: 'N07 - Boutique outdoor 3D', en: 'N07 - 3D Outdoor Store Dashboard' },
+    description: {
+      ar: 'لوحة متجر ألباين بتصميم 3D: سترة باركا ثلاثية الأبعاد قابلة للتدوير مع حركة سلسة وواجهة متجر فاخرة.',
+      fr: "Dashboard e-commerce outdoor en 3D : parka 3D interactive sur plateau tournant avec motion fluide.",
+      en: 'Outdoor e-commerce dashboard with a live 3D parka turntable, smooth motion, and premium product UI.',
+    },
+  },
+  {
     slug: 'atelia-spatial-closet',
     category: 'fashion',
     accent: '#8A7D70',

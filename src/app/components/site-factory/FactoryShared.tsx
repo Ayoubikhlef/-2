@@ -230,6 +230,7 @@ const TEMPLATE_ICONS: Record<string, typeof CreditCard> = {
   'bloom-ai-hero': Sparkles,
   'nexova-404-planet': Globe,
   'atelia-spatial-closet': ShoppingBag,
+  'n07-parka-3d-dashboard': Box,
   'aos-devices-orbit': Box,
   'aos-circuit-city': Box,
   'aos-delivery-globe': Box,
