@@ -144,3 +144,9 @@
 - [x] Verify: server tsc, root Vite build, mocked service/scheduler tests, Playwright UI (desktop AR, mobile 390px, FR) all pass; commit `5d53364` pushed and live Render/Vercel checks passed.
 - [ ] Owner: open Admin on production, confirm the "التأكيد التلقائي" tab displays and toggle settings persist.
 - [ ] Optional: test a real new order/service/site request end-to-end and confirm the customer receives the WhatsApp auto-confirmation; if actual phone calls are required, choose and configure a voice provider.
+
+## 2026-12-24 - Final decision: WhatsApp auto-confirm only
+- [x] Removed automated voice-call feature (reverted `7e23f8b` in `6bfe23d`): Twilio service/webhook, admin test-call route, voice settings/UI and scheduler voice channel all removed. iPhone 16 Pro Max cannot serve as a GSM/DTMF gateway; free-forever calls to arbitrary Algerian mobiles are not feasible.
+- [x] Admin `AutoConfirmTab` is WhatsApp-only again (master switch, product orders, service bookings, website requests, delay, pending counts); no Twilio credentials required.
+- [x] Re-verified server tsc/build, root vite build, mocked scheduler tests, Playwright AR desktop/mobile 390px + FR UI: all pass, 0 console errors, no overflow.
+- [ ] Owner: sign in on production Admin -> Auto Confirmation to confirm the WhatsApp-only tab; optionally run one real test order to see the auto-confirmation.
