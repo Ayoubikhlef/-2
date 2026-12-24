@@ -266,7 +266,7 @@ function encodeWebm(input, output) {
   ], 'ffmpeg webm');
 }
 
-const is3d = (slug) => /3d|orbit|diorama|globe|neural|aos-/.test(slug) || ['ascend', 'nova', 'mercury', 'voltrix', 'aeris', 'prism', 'portale', 'slhtte', 'oat-ember', 'vestra', 'harlow-barbershop', 'copperline-gym', 'krung-travel', 'aero-drift-sneaker', 'lumen-wick-candle', 'maison-verrel-rail', 'perle-dress-rail', 'virtualfit-tryon', 'velia-creative-ai', 'rovin-chrome-footer', 'harborlux-summit', 'cave-ostara-cheese', 'maison-levain-bakery', 'halden-peaks-alpine', 'ember-bun-burger', 'seoul-street-menu', 'ember-wick-scents', 'haven-smart-home', 'kerbside-streetwear', 'aperture-row-camera', 'orvel-fragrance-store', 'bloom-ai-hero', 'nexova-404-planet', 'n07-parka-3d-dashboard', 'atelia-spatial-closet'].includes(slug);
+const is3d = (slug) => /3d|orbit|diorama|globe|neural|aos-/.test(slug) || ['ascend', 'nova', 'mercury', 'voltrix', 'aeris', 'prism', 'portale', 'slhtte', 'oat-ember', 'vestra', 'harlow-barbershop', 'copperline-gym', 'krung-travel', 'aero-drift-sneaker', 'lumen-wick-candle', 'maison-verrel-rail', 'perle-dress-rail', 'virtualfit-tryon', 'velia-creative-ai', 'rovin-chrome-footer', 'harborlux-summit', 'cave-ostara-cheese', 'maison-levain-bakery', 'halden-peaks-alpine', 'ember-bun-burger', 'seoul-street-menu', 'ember-wick-scents', 'haven-smart-home', 'kerbside-streetwear', 'aperture-row-camera', 'orvel-fragrance-store', 'bloom-ai-hero', 'nexova-404-planet', 'n07-parka-3d-dashboard', 'atelia-spatial-closet', 'volta-haus'].includes(slug);
 
 const rows = [];
 let browser;
@@ -318,6 +318,7 @@ try {
         await fullPage.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
         await preparePage(fullPage);
         if (slug === 'portale') await waitForIntro(fullPage);
+        if (slug === 'volta-haus') await fullPage.waitForFunction(() => document.querySelector('#veil')?.classList.contains('go'), null, { timeout: 30000 }).catch(() => {});
         if (is3d(slug)) await waitForCanvas(fullPage);
         try {
           await captureFullPage(fullPage, full);
@@ -349,6 +350,7 @@ try {
       await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
       await preparePage(page);
       if (slug === 'portale') await waitForIntro(page);
+      if (slug === 'volta-haus') await page.waitForFunction(() => document.querySelector('#veil')?.classList.contains('go'), null, { timeout: 30000 }).catch(() => {});
       if (is3d(slug)) await waitForCanvas(page);
 
       const { durationMs } = await autoScroll(page);

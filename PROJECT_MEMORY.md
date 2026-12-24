@@ -162,3 +162,9 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - Owner decision: keep **WhatsApp auto-confirm only** and drop automated phone calls (free forever voice calls to arbitrary Algerian mobiles are not feasible; iPhone 16 Pro Max cannot act as a GSM/DTMF gateway).
 - Reverted commit `7e23f8b` in `6bfe23d` (Twilio voice service/webhook/admin test-call/UI/voice settings). Admin `AutoConfirmTab` is back to WhatsApp-only (master + 3 order-type switches + delay + pending counts); no Twilio env vars needed. Existing extra `WhatAppConfirmation.callSid/callStatus` columns (if created during the brief deploy) are harmless and no longer written/read.
 - Re-verified: server `tsc` pass, root `vite build` pass, `auto-confirm-test.cjs` -> `ALL AUTO-CONFIRM TESTS PASSED`, Playwright `auto-confirm-ui-test.cjs` desktop AR/mobile 390px/FR -> `UI TEST PASSED` with 0 console errors and no overflow.
+
+## Session notes (2026-12-24) - Volta Haus 3D showroom template
+- Added `volta-haus` 3D template (provided `bakery-tour.html`) as a sellable Site Factory template: static demo `server/src/site-factory/render/volta-haus-demo.html`, slug registered in static-demo/demo/defaults/categories/icons, preview/thumb generation scripts, and CSP allows `images.higgs.ai`.
+- Kept original design and motion; added branding hook that applies `window.__AOS_SITE__` site name to logo/loader/title for customer builds.
+- Verification: server `tsc --noEmit` pass, root `vite build` pass (135 templates / 1147 files), thumb + preview assets generated for `volta-haus`.
+- Follow-up: live gallery/card check after deploy; review customer branding replacement.

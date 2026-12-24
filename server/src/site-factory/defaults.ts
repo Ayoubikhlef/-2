@@ -495,6 +495,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'volta-haus',
+    category: 'showroom',
+    accent: '#1463FF',
+    sortOrder: -16,
+    name: { ar: 'Volta Haus - جولة صالة سيارات كهربائية 3D', fr: 'Volta Haus - Visite showroom auto 3D', en: 'Volta Haus - 3D Electric Car Showroom Tour' },
+    description: {
+      ar: 'جولة تفاعلية كاملة لصالة سيارات كهربائية: مجسم 3D، مفاتيح إضاءة وباب وغطاء، ثم مشي سينمائي داخل القاعات مع نقاط منتجات ولوحة مواصفات. تصميم عالي الدقة بنفس الحركة الأصلية.',
+      fr: "Visite interactive complète d'un showroom automobile électrique : maquette 3D, interrupteurs en direct, puis parcours cinématique dans les espaces avec points produits et panneau de configuration. Fidèle au motion original.",
+      en: 'A full interactive electric car showroom tour: 3D dollhouse, live switches, cinematic walk-through rooms, product hotspots, and a spec builder. High-fidelity motion preserved.',
+    },
+  },
+  {
     slug: 'n07-parka-3d-dashboard',
     category: 'ecommerce',
     accent: '#36607F',

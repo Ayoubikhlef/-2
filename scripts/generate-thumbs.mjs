@@ -141,6 +141,14 @@ try {
           { timeout: 15000 },
         ).catch(() => null);
       }
+      if (slug === 'volta-haus') {
+        await page.waitForFunction(
+          () => document.querySelector('#veil')?.classList.contains('go'),
+          null,
+          { timeout: 30000 },
+        ).catch(() => null);
+        await page.waitForTimeout(800);
+      }
       await page.waitForTimeout(200);
       const png = await page.screenshot({ type: 'png' });
       const dataUrl = `data:image/png;base64,${png.toString('base64')}`;
