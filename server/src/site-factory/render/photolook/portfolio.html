@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Portfolio - PhotoLook Bootstrap Template</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Fira+Sans+Extra+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: PhotoLook
+  * Template URL: https://bootstrapmade.com/photolook-bootstrap-photography-template/
+  * Updated: Dec 23 2026 with Bootstrap v5.3.9
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+<body class="portfolio-page">
+
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
+        <!-- Uncomment the line below if you also wish to use an image logo -->
+        <!-- <img src="assets/img/logo.webp" alt=""> -->
+        <h1 class="sitename">PhotoLook</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="portfolio.html" class="active">Portfolio</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="#">Dropdown 1</a></li>
+              <li class="dropdown"><a href="#"><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                <ul>
+                  <li><a href="#">Deep Dropdown 1</a></li>
+                  <li><a href="#">Deep Dropdown 2</a></li>
+                  <li><a href="#">Deep Dropdown 3</a></li>
+                  <li><a href="#">Deep Dropdown 4</a></li>
+                  <li><a href="#">Deep Dropdown 5</a></li>
+                </ul>
+              </li>
+              <li><a href="#">Dropdown 2</a></li>
+              <li><a href="#">Dropdown 3</a></li>
+              <li><a href="#">Dropdown 4</a></li>
+            </ul>
+          </li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <a class="btn-getstarted" href="index.html#open-dates">Check a date</a>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title">
+      <div class="heading">
+        <div class="container">
+          <div class="heading-grid" data-aos="fade">
+            <div>
+              <span class="subtitle">The full sheet</span>
+              <h1 class="heading-title">Portfolio</h1>
+            </div>
+            <p class="mb-0">Weddings, portraits and brand stories from 2024 to now. Every picture names its client, its year and what I was hired to do.</p>
+          </div>
+        </div>
+      </div>
+      <nav class="breadcrumbs">
+        <div class="container">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li class="current">Portfolio</li>
+          </ol>
+        </div>
+      </nav>
+    </div><!-- End Page Title -->
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade">
+        <span class="subtitle">Gallery</span>
+        <div class="title-grid">
+          <h2>Eighteen frames, three kinds of work</h2>
+          <p>Filter by the job you have in mind, or open any frame at full size.</p>
+        </div>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+        <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
+
+          <ul class="gallery-filters isotope-filters" data-aos="fade">
+            <li data-filter="*" class="filter-active">Everything</li>
+            <li data-filter=".filter-weddings">Weddings</li>
+            <li data-filter=".filter-portraits">Portraits</li>
+            <li data-filter=".filter-brands">Brand stories</li>
+          </ul>
+
+          <div class="row gx-3 gx-md-4 gy-4 isotope-container" data-aos="fade" data-aos-delay="100">
+            <div class="col-lg-4 col-6 isotope-item filter-weddings">
+              <figure class="print">
+                <a href="assets/img/portfolio/wedding-portrait-2.webp" class="glightbox" data-gallery="photolook" data-title="Soraya &amp; Amir, Wedding, 2026" aria-label="Enlarge Soraya &amp; Amir"><img src="assets/img/portfolio/wedding-portrait-2.webp" class="img-fluid" alt="Bride in lace crossed by bars of sunlight"></a>
+                <figcaption><strong>Soraya &amp; Amir</strong><span>Wedding, 2026</span></figcaption>
+              </figure>
+            </div>
+            <div class="col-lg-4 col-6 isotope-item filter-weddings">
+              <figure class="print">
+                <a href="assets/img/portfolio/wedding-5.webp" class="glightbox" data-gallery="photolook" data-title="Priya &amp; Marcus, Wedding, 2026" aria-label="Enlarge Priya &amp; Marcus"><img src="assets/img/portfolio/wedding-5.webp" class="img-fluid" alt="Wedding guests holding sparklers around a couple at night"></a>
+                <figcaption><strong>Priya &amp; Marcus</strong><span>Wedding, 2026</span></figcaption>
+              </figure>
+            </div>
+            <div class="col-lg-4 col-6 isotope-item filter-portraits">
+              <figure class="print">
+                <a href="assets/img/portfolio/studio-portrait-5.webp" class="glightbox" data-gallery="photolook" data-title="Omar Whitlock, cellist, Portrait, 2026" aria-label="Enlarge Omar Whitlock, cellist"><img src="assets/img/portfolio/studio-portrait-5.webp" class="img-fluid" alt="Young man with curly hair looking away against black"></a>
+                <figcaption><strong>Omar Whitlock, cellist</strong><span>Portrait, 2026</span></figcaption>
+              </figure>
+            </div>
+            <div class="col-lg-4 col-6 isotope-item filter-brands">
+              <figure class="print">
+                <a href="assets/img/portfolio/craft-2.webp" class="glightbox" data-gallery="photolook" data-title="Brandt &amp; Daughter Violins, Brand story, 2026" aria-label="Enlarge Brandt &amp; Daughter Violins"><img src="assets/img/portfolio/craft-2.webp" class="img-fluid" alt="Violin maker working at a bench under a lamp"></a>
+                <figcaption><strong>Brandt &amp; Daughter Violins</strong><span>Brand story, 2026</span></figcaption>
+              </figure>
+            </div>
+            <div class="col-lg-4 col-6 isotope-item filter-portraits">
+              <figure class="print">
+                <a href="assets/img/portfolio/studio-portrait-3.webp" class="glightbox" data-gallery="photolook" data-title="Talia Reed, playwright, Portrait, 2026" aria-label="Enlarge Talia Reed, playwright"><img src="assets/img/portfolio/studio-portrait-3.webp" class="img-fluid" alt="Woman in profile emerging from darkness"></a>
+                <figcaption><strong>Talia Reed, playwright</strong><span>Portrait, 2026</span></figcaption>
+              </figure>
+            </div>
+            <div class="col-lg-4 col-6 isotope-item filter-weddings">
+              <figure class="print">
+                <a href="assets/img/portfolio/wedding-3.webp" class="glightbox" data-gallery="photolook" data-title="June &amp; Patrick, Wedding, 2026" aria-label="Enlarge June &amp; Patrick"><img src="assets/img/portfolio/wedding-3.webp" class="img-fluid" alt="Bride and groom standing in the open doors of a dark barn"></a>
+                <figcaption><strong>June &amp; Patrick</strong><span>Wedding, 2026</span></figcaption>
+              </figure>
+            </div>
+            <div class="col-lg-4 col-6 isotope-item filter-brands">
+              <figure class="print">
+                <a href="assets/img/portfolio/craft-6.webp" class="glightbox" data-gallery="photolook" data-title="Penn Clasp Company, Brand story, 2025" aria-label="Enlarge Penn Clasp Company"><img src="assets/img/portfolio/craft-6.webp" class="img-fluid" alt="Hands sorting small metal parts over a box"></a>
+                <figcaption><strong>Penn Clasp Company</strong><span>Brand story, 2025</span></figcaption>
+              </figure>
+            </div>
+            <div class="col-lg-4 col-6 isotope-item filter-weddings">
+              <figure class="print">
+                <a href="assets/img/portfolio/wedding-portrait-3.webp" class="glightbox" data-gallery="photolook" data-title="Nadia &amp; Theo, Wedding, 2025" aria-label="Enlarge Nadia &amp; Theo"><img src="assets/img/portfolio/wedding-portrait-3.webp" class="img-fluid" alt="Bride seated under a beam of light on a dark staircase"></a>
+                <figcaption><strong>Nadia &amp; Theo</strong><span>Wedding, 2025</span></figcaption>
+              </figure>
+            </div>
+            <div class="col-lg-4 col-6 isotope-item filter-portraits">
+              <figure class="print">
+                <a href="assets/img/portfolio/studio-portrait-2.webp" class="glightbox" data-gallery="photolook" data-title="Lena Marsh, dancer, Portrait, 2025" aria-label="Enlarge Lena Marsh, dancer"><img src="assets/img/portfolio/studio-portrait-2.webp" class="img-fluid" alt="Woman in a white blouse seen from behind, looking over her shoulder"></a>
+                <figcaption><strong>Lena Marsh, dancer</strong><span>Portrait, 2025</span></figcaption>
+              </figure>
+            </div>
+            <div class="col-lg-4 col-6 isotope-item filter-weddings">
+              <figure class="print">
+                <a href="assets/img/portfolio/wedding-6.webp" class="glightbox" data-gallery="photolook" data-title="Tess &amp; Andre, Wedding, 2026" aria-label="Enlarge Tess &amp; Andre"><img src="assets/img/portfolio/wedding-6.webp" class="img-fluid" alt="Wedding guests dancing with raised hands under string lights"></a>
+                <figcaption><strong>Tess &amp; Andre</strong><span>Wedding, 2026</span></figcaption>
+              </figure>
+            </div>
+            <div class="col-lg-4 col-6 isotope-item filter-brands">
+              <figure class="print">
+                <a href="assets/img/portfolio/craft-5.webp" class="glightbox" data-gallery="photolook" data-title="Kiln Street Metalworks, Brand story, 2025" aria-label="Enlarge Kiln Street Metalworks"><img src="assets/img/portfolio/craft-5.webp" class="img-fluid" alt="Silhouette of a metalworker holding up a piece in the workshop"></a>
+                <figcaption><strong>Kiln Street Metalworks</strong><span>Brand story, 2025</span></figcaption>
+              </figure>
+            </div>
+            <div class="col-lg-4 col-6 isotope-item filter-portraits">
+              <figure class="print">
+                <a href="assets/img/portfolio/studio-portrait-4.webp" class="glightbox" data-gallery="photolook" data-title="Vera Lindqvist, novelist, Portrait, 2025" aria-label="Enlarge Vera Lindqvist, novelist"><img src="assets/img/portfolio/studio-portrait-4.webp" class="img-fluid" alt="Woman in a black turtleneck in front of a grey wall"></a>
+                <figcaption><strong>Vera Lindqvist, novelist</strong><span>Portrait, 2025</span></figcaption>
+              </figure>
+            </div>
+            <div class="col-lg-4 col-6 isotope-item filter-weddings">
+              <figure class="print">
+                <a href="assets/img/portfolio/wedding-2.webp" class="glightbox" data-gallery="photolook" data-title="Imani &amp; Cole, Wedding, 2025" aria-label="Enlarge Imani &amp; Cole"><img src="assets/img/portfolio/wedding-2.webp" class="img-fluid" alt="Couple lit by a lamp against an old mill building at night"></a>
+                <figcaption><strong>Imani &amp; Cole</strong><span>Wedding, 2025</span></figcaption>
+              </figure>
+            </div>
+            <div class="col-lg-4 col-6 isotope-item filter-weddings">
+              <figure class="print">
+                <a href="assets/img/portfolio/wedding-portrait-1.webp" class="glightbox" data-gallery="photolook" data-title="Helena &amp; Tom, Wedding, 2026" aria-label="Enlarge Helena &amp; Tom"><img src="assets/img/portfolio/wedding-portrait-1.webp" class="img-fluid" alt="Bride in a dark doorway holding a white bouquet"></a>
+                <figcaption><strong>Helena &amp; Tom</strong><span>Wedding, 2026</span></figcaption>
+              </figure>
+            </div>
+            <div class="col-lg-4 col-6 isotope-item filter-weddings">
+              <figure class="print">
+                <a href="assets/img/portfolio/wedding-8.webp" class="glightbox" data-gallery="photolook" data-title="Dana &amp; Will, Wedding, 2025" aria-label="Enlarge Dana &amp; Will"><img src="assets/img/portfolio/wedding-8.webp" class="img-fluid" alt="Black and white photo of a couple dancing in a hall"></a>
+                <figcaption><strong>Dana &amp; Will</strong><span>Wedding, 2025</span></figcaption>
+              </figure>
+            </div>
+            <div class="col-lg-4 col-6 isotope-item filter-brands">
+              <figure class="print">
+                <a href="assets/img/portfolio/craft-4.webp" class="glightbox" data-gallery="photolook" data-title="Fairmount Boat Works, Brand story, 2024" aria-label="Enlarge Fairmount Boat Works"><img src="assets/img/portfolio/craft-4.webp" class="img-fluid" alt="Hand sanding the edge of a wooden boat hull"></a>
+                <figcaption><strong>Fairmount Boat Works</strong><span>Brand story, 2024</span></figcaption>
+              </figure>
+            </div>
+            <div class="col-lg-4 col-6 isotope-item filter-portraits">
+              <figure class="print">
+                <a href="assets/img/portfolio/studio-portrait-6.webp" class="glightbox" data-gallery="photolook" data-title="Rafe Costa, chef, Portrait, 2026" aria-label="Enlarge Rafe Costa, chef"><img src="assets/img/portfolio/studio-portrait-6.webp" class="img-fluid" alt="Man with a moustache in a black shirt against a dark backdrop"></a>
+                <figcaption><strong>Rafe Costa, chef</strong><span>Portrait, 2026</span></figcaption>
+              </figure>
+            </div>
+            <div class="col-lg-4 col-6 isotope-item filter-weddings">
+              <figure class="print">
+                <a href="assets/img/portfolio/wedding-4.webp" class="glightbox" data-gallery="photolook" data-title="Astrid &amp; Ben, Wedding, 2025" aria-label="Enlarge Astrid &amp; Ben"><img src="assets/img/portfolio/wedding-4.webp" class="img-fluid" alt="Couple holding hands in silhouette against a sunset sky"></a>
+                <figcaption><strong>Astrid &amp; Ben</strong><span>Wedding, 2025</span></figcaption>
+              </figure>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section><!-- /Gallery Section -->
+
+    <!-- Assignments Section -->
+    <section id="assignments" class="assignments section light-background">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade">
+        <span class="subtitle">Assignments</span>
+        <div class="title-grid">
+          <h2>Who hired me, and for what</h2>
+          <p>Commissions from the last three years, with my role and where the pictures ended up.</p>
+        </div>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+        <div class="jobs" role="list" data-aos="fade">
+          <a href="portfolio-details.html" class="job" role="listitem">
+            <span class="job-year">2026</span>
+            <h3>Brandt &amp; Daughter Violins</h3>
+            <span class="job-kind">Brand story, two days</span>
+            <span class="job-role">Photographer, printer</span>
+            <span class="job-use">Website, 14 large prints</span>
+          </a>
+          <a href="portfolio-details.html" class="job" role="listitem">
+            <span class="job-year">2026</span>
+            <h3>Rafe Costa</h3>
+            <span class="job-kind">Press portrait, 90 minutes</span>
+            <span class="job-role">Photographer</span>
+            <span class="job-use">Restaurant opening, magazine cover</span>
+          </a>
+          <a href="portfolio-details.html" class="job" role="listitem">
+            <span class="job-year">2026</span>
+            <h3>Liberty Street Quartet</h3>
+            <span class="job-kind">Four portraits, half day</span>
+            <span class="job-role">Photographer</span>
+            <span class="job-use">Concert season program</span>
+          </a>
+          <a href="portfolio-details.html" class="job" role="listitem">
+            <span class="job-year">2025</span>
+            <h3>Ridgeway Guitars</h3>
+            <span class="job-kind">Brand story, full day</span>
+            <span class="job-role">Photographer, editor</span>
+            <span class="job-use">Spring catalog, 90 frames</span>
+          </a>
+          <a href="portfolio-details.html" class="job" role="listitem">
+            <span class="job-year">2025</span>
+            <h3>Kiln Street Metalworks</h3>
+            <span class="job-kind">Brand story, half day</span>
+            <span class="job-role">Photographer</span>
+            <span class="job-use">Grant application, website</span>
+          </a>
+          <a href="portfolio-details.html" class="job" role="listitem">
+            <span class="job-year">2025</span>
+            <h3>Harbor Lane Books</h3>
+            <span class="job-kind">Author portraits, six sessions</span>
+            <span class="job-role">Photographer</span>
+            <span class="job-use">Book jackets and press</span>
+          </a>
+          <a href="portfolio-details.html" class="job" role="listitem">
+            <span class="job-year">2024</span>
+            <h3>Fairmount Boat Works</h3>
+            <span class="job-kind">Brand story, three visits</span>
+            <span class="job-role">Photographer, printer</span>
+            <span class="job-use">Workshop exhibition, 22 prints</span>
+          </a>
+        </div>
+      </div>
+
+    </section><!-- /Assignments Section -->
+
+    <!-- Sheet Guide Section -->
+    <section id="sheet-guide" class="sheet-guide section dark-background">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade">
+        <span class="subtitle">The contact sheet</span>
+        <div class="title-grid">
+          <h2>How to read a contact sheet</h2>
+          <p>Every client gets one, printed at 11 by 14 inches. Three marks tell you everything.</p>
+        </div>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+        <div class="row gy-5 gx-lg-5 align-items-center">
+          <div class="col-lg-7" data-aos="fade">
+            <img src="assets/img/services/film-lab-2.webp" class="guide-photo" alt="Loupe standing on strips of film on a lit table" loading="lazy">
+          </div>
+          <div class="col-lg-5" data-aos="fade" data-aos-delay="100">
+            <ul class="marks">
+              <li>
+                <span class="pencil-mark">17<svg class="wax-ring" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M118 21 C 214 6 284 38 289 95 C 293 148 238 187 158 189 C 80 192 13 160 12 103 C 11 47 72 8 154 13 C 196 15 232 25 252 40"></path>
+                  </svg></span>
+                <div>
+                  <h3>A circle is a yes</h3>
+                  <p>I would print it. It is in your gallery, fully edited, and it is the first one to look at.</p>
+                </div>
+              </li>
+              <li>
+                <span class="pencil-mark pencil-crop">18</span>
+                <div>
+                  <h3>A box is a crop</h3>
+                  <p>There is a better picture inside the frame. The box shows where I would cut it.</p>
+                </div>
+              </li>
+              <li>
+                <span class="pencil-mark pencil-cross">19</span>
+                <div>
+                  <h3>A line is a no</h3>
+                  <p>Somebody blinked. You still get to see it, and you can overrule me on any of them.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /Sheet Guide Section -->
+
+    <!-- Portfolio Cta Section -->
+    <section id="portfolio-cta" class="portfolio-cta section">
+
+      <div class="container" data-aos="fade">
+        <div class="band">
+          <h2>Seen something close to what you want?</h2>
+          <div class="band-side">
+            <p>Send me the frame and tell me why you stopped at it. That one sentence tells me more than a mood board.</p>
+            <div class="band-actions">
+              <a href="contact.html" class="btn-wax">Write to me</a>
+              <a href="services.html" class="btn-line">Compare services</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /Portfolio Cta Section -->
+
+  </main>
+
+  <footer id="footer" class="footer">
+
+    <div class="container">
+
+      <div class="footer-main">
+        <div class="row align-items-start gy-5">
+
+          <div class="col-lg-5">
+            <div class="brand-section">
+              <a href="index.html" class="logo d-flex align-items-center">
+                <span class="sitename">PhotoLook</span>
+              </a>
+              <p class="brand-description">Weddings, portraits and brand stories by Dane Holloway. Shot in low light and printed by hand in Philadelphia since 2014.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="footer-nav-wrapper">
+              <div class="row gy-4">
+                <div class="col-6 col-md-4">
+                  <div class="nav-column">
+                    <h6>Pages</h6>
+                    <nav class="footer-nav">
+                      <a href="portfolio.html">Portfolio</a>
+                      <a href="about.html">About</a>
+                      <a href="services.html">Services</a>
+                      <a href="contact.html">Contact</a>
+                    </nav>
+                  </div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div class="nav-column">
+                    <h6>Hire me for</h6>
+                    <nav class="footer-nav">
+                      <a href="service-details.html">Weddings</a>
+                      <a href="services.html">Portraits</a>
+                      <a href="services.html">Brand stories</a>
+                      <a href="index.html#open-dates">Open dates</a>
+                    </nav>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                  <div class="nav-column contact-info">
+                    <h6>Studio</h6>
+                    <p>1846 Coral Mill Street, Suite 3<br>Philadelphia, PA 19125</p>
+                    <p><a href="tel:+12155550148">(215) 555-0148</a><br><a href="mailto:dane@example.com">dane@example.com</a></p>
+                    <p>Open door Thursday, 1 pm to 6 pm</p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="footer-social">
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="bi bi-instagram"></i><span>Instagram</span></a>
+          <a href="#" class="social-link"><i class="bi bi-behance"></i><span>Behance</span></a>
+          <a href="#" class="social-link"><i class="bi bi-pinterest"></i><span>Pinterest</span></a>
+          <a href="#" class="social-link"><i class="bi bi-vimeo"></i><span>Vimeo</span></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="bottom-content">
+          <div class="copyright">
+            <p>© <span>Copyright</span> <strong class="px-1 sitename">PhotoLook</strong> <span>All Rights Reserved</span></p>
+          </div>
+          <div class="credits">
+            <!-- All the links in the footer should remain intact. -->
+            <!-- You can delete the links only if you've purchased the pro version. -->
+            <!-- Licensing information: https://bootstrapmade.com/license/ -->
+            <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
+            Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> & <a href="https://inboxforms.com">Inbox Forms</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="line"></div>
+  </div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+<script>
+(()=>{try{
+  const A=window.__AOS_SITE__; if(!A||!A.siteName) return;
+  const name=String(A.siteName).trim(); if(!name) return;
+  const logo=document.getElementById('siteLogo'); if(logo){ const a=logo.querySelector('a'); if(a) a.textContent=name; else logo.textContent=name; }
+  document.title = A.tagline ? name+' - '+String(A.tagline) : name;
+}}catch(e){}})();
+</script>
+</body>
+
+</html>

@@ -1,0 +1,110 @@
+/*!
+ * Colorlib kit: reveal.css (pairs with js/reveal.js)
+ * Scroll reveal for AOS (data-aos), WOW.js (.wow fadeInUp), .ftco-animate and .animate-box markup.
+ *
+ * Content is visible without JavaScript: nothing is hidden until reveal.js (or the one-line head
+ * snippet in the README) puts .kit-reveal-on on <html>. If that snippet runs but reveal.js never
+ * loads, a fail-safe animation shows everything after 2.5 s.
+ */
+:root {
+  --kit-reveal-duration: 700ms;
+  --kit-reveal-easing: cubic-bezier(.25, .1, .25, 1); /* AOS "ease" */
+  --kit-reveal-distance: 50px;
+}
+
+/* Keeps fade-left/right from widening the page. `clip` (unlike `hidden`) does not create a
+   scroll container, so position: sticky keeps working. */
+html.kit-reveal-on body { overflow-x: clip; }
+
+/* 1. Before reveal.js has run (head snippet only): hide, and un-hide on a timer as a fail-safe. */
+html.kit-reveal-on :is([data-aos], [data-reveal], .wow, .ftco-animate, .animate-box):not([data-kit-reveal]):not(.is-revealed) {
+  opacity: 0;
+  animation: kit-reveal-failsafe 0s linear 2.5s forwards;
+}
+@keyframes kit-reveal-failsafe { to { opacity: 1; visibility: visible; } }
+
+/* 2. Armed by reveal.js: hidden state. No transition here, so hiding is instant. */
+html.kit-reveal-on [data-kit-reveal]:not(.is-revealed) {
+  opacity: 0;
+  transform: var(--kit-reveal-from, none);
+}
+
+/* 3. Revealed: the transition lives on the target state. reveal.js removes data-kit-reveal
+   once the transition has finished, so the theme's own transform/transition rules
+   (hover effects) take over again. */
+html.kit-reveal-on [data-kit-reveal].is-revealed {
+  opacity: 1;
+  transition-property: opacity, transform;
+  transition-duration: var(--kit-reveal-el-duration, var(--kit-reveal-duration));
+  transition-timing-function: var(--kit-reveal-el-easing, var(--kit-reveal-easing));
+  transition-delay: var(--kit-reveal-el-delay, 0ms);
+}
+
+/* Old themes hide these unconditionally (.ftco-animate { opacity: 0; visibility: hidden }).
+   Undo that so content shows with JS off, under reduced motion, and after reveal. */
+html:not(.kit-reveal-on) :is(.ftco-animate, .animate-box),
+html.kit-reveal-on :is(.ftco-animate, .animate-box).is-revealed,
+html.kit-reveal-on :is(.ftco-animate, .animate-box)[data-kit-reveal] {
+  visibility: visible;
+}
+html:not(.kit-reveal-on) :is(.ftco-animate, .animate-box),
+html.kit-reveal-on :is(.ftco-animate, .animate-box).is-revealed { opacity: 1; }
+
+/* Effect vocabulary (AOS names). WOW/animate.css and ftco names are mapped onto these in JS. */
+[data-kit-reveal="fade"]            { --kit-reveal-from: none; }
+[data-kit-reveal="fade-up"]         { --kit-reveal-from: translate3d(0, var(--kit-reveal-distance), 0); }
+[data-kit-reveal="fade-down"]       { --kit-reveal-from: translate3d(0, calc(-1 * var(--kit-reveal-distance)), 0); }
+[data-kit-reveal="fade-left"]       { --kit-reveal-from: translate3d(var(--kit-reveal-distance), 0, 0); }
+[data-kit-reveal="fade-right"]      { --kit-reveal-from: translate3d(calc(-1 * var(--kit-reveal-distance)), 0, 0); }
+[data-kit-reveal="fade-up-right"]   { --kit-reveal-from: translate3d(calc(-1 * var(--kit-reveal-distance)), var(--kit-reveal-distance), 0); }
+[data-kit-reveal="fade-up-left"]    { --kit-reveal-from: translate3d(var(--kit-reveal-distance), var(--kit-reveal-distance), 0); }
+[data-kit-reveal="fade-down-right"] { --kit-reveal-from: translate3d(calc(-1 * var(--kit-reveal-distance)), calc(-1 * var(--kit-reveal-distance)), 0); }
+[data-kit-reveal="fade-down-left"]  { --kit-reveal-from: translate3d(var(--kit-reveal-distance), calc(-1 * var(--kit-reveal-distance)), 0); }
+[data-kit-reveal="zoom-in"]         { --kit-reveal-from: scale(.6); }
+[data-kit-reveal="zoom-in-up"]      { --kit-reveal-from: translate3d(0, var(--kit-reveal-distance), 0) scale(.6); }
+[data-kit-reveal="zoom-in-down"]    { --kit-reveal-from: translate3d(0, calc(-1 * var(--kit-reveal-distance)), 0) scale(.6); }
+[data-kit-reveal="zoom-in-left"]    { --kit-reveal-from: translate3d(var(--kit-reveal-distance), 0, 0) scale(.6); }
+[data-kit-reveal="zoom-in-right"]   { --kit-reveal-from: translate3d(calc(-1 * var(--kit-reveal-distance)), 0, 0) scale(.6); }
+[data-kit-reveal="zoom-out"]        { --kit-reveal-from: scale(1.2); }
+[data-kit-reveal="zoom-out-up"]     { --kit-reveal-from: translate3d(0, var(--kit-reveal-distance), 0) scale(1.2); }
+[data-kit-reveal="zoom-out-down"]   { --kit-reveal-from: translate3d(0, calc(-1 * var(--kit-reveal-distance)), 0) scale(1.2); }
+[data-kit-reveal="zoom-out-left"]   { --kit-reveal-from: translate3d(var(--kit-reveal-distance), 0, 0) scale(1.2); }
+[data-kit-reveal="zoom-out-right"]  { --kit-reveal-from: translate3d(calc(-1 * var(--kit-reveal-distance)), 0, 0) scale(1.2); }
+[data-kit-reveal="slide-up"]        { --kit-reveal-from: translate3d(0, 100%, 0); }
+[data-kit-reveal="slide-down"]      { --kit-reveal-from: translate3d(0, -100%, 0); }
+[data-kit-reveal="slide-left"]      { --kit-reveal-from: translate3d(100%, 0, 0); }
+[data-kit-reveal="slide-right"]     { --kit-reveal-from: translate3d(-100%, 0, 0); }
+[data-kit-reveal="flip-up"]         { --kit-reveal-from: perspective(2500px) rotateX(-100deg); }
+[data-kit-reveal="flip-down"]       { --kit-reveal-from: perspective(2500px) rotateX(100deg); }
+[data-kit-reveal="flip-left"]       { --kit-reveal-from: perspective(2500px) rotateY(-100deg); }
+[data-kit-reveal="flip-right"]      { --kit-reveal-from: perspective(2500px) rotateY(100deg); }
+/* slide-* keep full opacity like AOS */
+html.kit-reveal-on [data-kit-reveal^="slide-"]:not(.is-revealed) { opacity: 1; }
+html.kit-reveal-on [data-kit-reveal^="flip-"] { backface-visibility: hidden; }
+
+/* AOS easing names (values from AOS's _easing.scss) */
+[data-aos-easing="linear"]           { --kit-reveal-el-easing: cubic-bezier(.25, .25, .75, .75); }
+[data-aos-easing="ease"]             { --kit-reveal-el-easing: cubic-bezier(.25, .1, .25, 1); }
+[data-aos-easing="ease-in"]          { --kit-reveal-el-easing: cubic-bezier(.42, 0, 1, 1); }
+[data-aos-easing="ease-out"]         { --kit-reveal-el-easing: cubic-bezier(0, 0, .58, 1); }
+[data-aos-easing="ease-in-out"]      { --kit-reveal-el-easing: cubic-bezier(.42, 0, .58, 1); }
+[data-aos-easing="ease-in-back"]     { --kit-reveal-el-easing: cubic-bezier(.6, -.28, .735, .045); }
+[data-aos-easing="ease-out-back"]    { --kit-reveal-el-easing: cubic-bezier(.175, .885, .32, 1.275); }
+[data-aos-easing="ease-in-out-back"] { --kit-reveal-el-easing: cubic-bezier(.68, -.55, .265, 1.55); }
+[data-aos-easing="ease-in-sine"]     { --kit-reveal-el-easing: cubic-bezier(.47, 0, .745, .715); }
+[data-aos-easing="ease-out-sine"]    { --kit-reveal-el-easing: cubic-bezier(.39, .575, .565, 1); }
+[data-aos-easing="ease-in-out-sine"] { --kit-reveal-el-easing: cubic-bezier(.445, .05, .55, .95); }
+[data-aos-easing="ease-in-quad"],  [data-aos-easing="ease-in-cubic"],  [data-aos-easing="ease-in-quart"]  { --kit-reveal-el-easing: cubic-bezier(.55, .085, .68, .53); }
+[data-aos-easing="ease-out-quad"], [data-aos-easing="ease-out-cubic"], [data-aos-easing="ease-out-quart"] { --kit-reveal-el-easing: cubic-bezier(.25, .46, .45, .94); }
+[data-aos-easing="ease-in-out-quad"], [data-aos-easing="ease-in-out-cubic"], [data-aos-easing="ease-in-out-quart"] { --kit-reveal-el-easing: cubic-bezier(.455, .03, .515, .955); }
+
+/* Reduced motion: never hide, never move. */
+@media (prefers-reduced-motion: reduce) {
+  /* reveal.js never arms elements under reduced motion; this covers the head-snippet state. */
+  html.kit-reveal-on :is([data-aos], [data-reveal], .wow, .ftco-animate, .animate-box) {
+    opacity: 1 !important;
+    visibility: visible !important;
+    animation: none !important;
+  }
+  html.kit-reveal-on [data-kit-reveal] { transform: none !important; transition: none !important; }
+}

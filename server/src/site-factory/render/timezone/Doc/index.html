@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="TimeZone 3.0.1">
+<title>TimeZone documentation</title>
+<meta name="description" content="How to use, build and customise the TimeZone HTML template.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/img/favicon.ico" sizes="any">
+<style>
+:root { --text: #191d34; --muted: #5f6571; --accent: #d40d0d; --line: #ececec; --code: #f7f7f7; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: #fff; }
+a { color: var(--accent); }
+a:focus-visible, pre:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.skip { position: absolute; left: 8px; top: 8px; padding: 8px 14px; background: var(--text); color: #fff; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+header { background: #f7f7fa; border-bottom: 1px solid var(--line); padding: 28px 20px; }
+header p { margin: 4px 0 0; color: var(--muted); }
+.wrap { max-width: 1100px; margin: 0 auto; }
+.layout { display: grid; grid-template-columns: 220px 1fr; gap: 40px; padding: 32px 20px 64px; }
+nav ul { list-style: none; margin: 0; padding: 0; position: sticky; top: 20px; }
+nav li { margin: 0 0 6px; }
+nav a { color: var(--text); text-decoration: none; }
+nav a:hover { color: var(--accent); }
+main { min-width: 0; overflow-wrap: anywhere; }
+h1 { margin: 0 0 12px; font-size: 30px; }
+h2 { margin: 40px 0 12px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 24px; }
+h3 { margin: 28px 0 8px; font-size: 19px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 3px; font-size: .92em; }
+pre { background: var(--code); padding: 14px 16px; overflow-x: auto; border-radius: 4px; }
+pre code { background: none; padding: 0; }
+@media (max-width: 800px) { .layout { grid-template-columns: 1fr; } nav ul { position: static; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><strong>TimeZone 3.0.1</strong><p>HTML template by Colorlib. This page is <code>README.md</code> as a web page.</p></div></header>
+<div class="wrap layout">
+<nav aria-label="Contents"><ul>
+<li><a href="#what-is-included">What is included</a></li>
+<li><a href="#edit-and-build">Edit and build</a></li>
+<li><a href="#shop-behaviour">Shop behaviour</a></li>
+<li><a href="#forms">Forms</a></li>
+<li><a href="#maps-analytics-and-seo">Maps, analytics and SEO</a></li>
+<li><a href="#sample-content">Sample content</a></li>
+<li><a href="#credits">Credits</a></li>
+<li><a href="#licence">Licence</a></li>
+<li><a href="#support">Support</a></li>
+</ul></nav>
+<main id="main">
+<h1 id="timezone-documentation">TimeZone documentation</h1>
+<p>TimeZone is an online watch shop template: a home page with a hero watch, new arrivals, a photo gallery, popular items, a video band and two featured watches, plus a shop page with sorted tabs, a product page with a photo slider, cart, checkout, order confirmation, sign-in, about, blog, blog post and contact pages, and an Elements page with every UI component. Version 3.0.0 is built on Bootstrap 5.3.9 and vanilla JavaScript (no jQuery).</p>
+<h2 id="what-is-included">What is included</h2>
+<ul><li>12 pages: <code>index.html</code>, <code>shop.html</code>, <code>product_details.html</code>, <code>cart.html</code>, <code>checkout.html</code>, <code>confirmation.html</code>, <code>login.html</code>, <code>about.html</code>, <code>blog.html</code>, <code>blog-details.html</code>, <code>contact.html</code>, <code>elements.html</code> (+ <code>main.html</code>, a thank-you page).</li><li><code>assets/scss/</code>: the theme Sass. <code>assets/scss/style.scss</code> compiles Bootstrap 5.3.9 (from <code>vendor/bootstrap/5.3.9/scss</code>, only the parts the pages use), the kit CSS, the self-hosted fonts and the theme into <code>assets/css/style.css</code> and <code>assets/css/style.min.css</code>.</li><li><code>assets/js/main.js</code>: the template's own scripts (header search, back-to-top link, product slider, the shop, cart and checkout). <code>assets/js/index.js</code> bundles it with the kit modules in <code>assets/js/kit/</code> into <code>assets/js/main.min.js</code>.</li><li><code>php/send-email.php</code>: the mail handler the contact and checkout forms post to.</li><li><code>Doc/index.html</code>: this README as a page.</li></ul>
+<h2 id="edit-and-build">Edit and build</h2>
+<p>The pages load the built files, so you can edit HTML and open the pages straight from disk. To change styles or scripts, install <a href="https://nodejs.org">Node.js</a> 20.19 or newer, then:</p>
+<pre tabindex="0"><code>npm install
+npm run css      # assets/scss/style.scss -&gt; assets/css/style.css + style.min.css
+npm run js       # assets/js/index.js -&gt; assets/js/main.min.js
+npm run icons    # rebuild the inline Lucide icon sprite in every page after adding an icon
+npm run images   # AVIF copies, &lt;picture&gt; fallbacks and width/height for new images
+npm run build    # all of the above + version stamp</code></pre>
+<p>Edit the Sass partials, never <code>assets/css/style.css</code>. Colours live in <code>assets/scss/_color.scss</code> and <code>_variables.scss</code> (brand red <code>$theme-color</code> <code>#d40d0d</code>, text grey <code>$font_color1</code> <code>#6b6b6b</code>); Bootstrap settings in <code>assets/scss/_bootstrap-settings.scss</code>. Fonts: Josefin Sans (headings), Roboto (text) and Playfair Display (cart and checkout table headings, product titles), self-hosted in <code>assets/fonts/</code>.</p>
+<p>Icons are <a href="https://lucide.dev/icons">Lucide</a>: write <code>&lt;svg class="lucide" aria-hidden="true"&gt;&lt;use href="#i-NAME"/&gt;&lt;/svg&gt;</code> and run <code>npm run icons</code>. Social logos use the Font Awesome Brands subset in <code>vendor/fontawesome/7.3.1/</code> (<code>npm run icons:fa</code> rebuilds it).</p>
+<h2 id="shop-behaviour">Shop behaviour</h2>
+<p>The shop runs in the browser without a server, so you can demo it and then connect your own store backend:</p>
+<ul><li><strong>Shop page</strong>: three tabs (newest, price high to low, most popular). The header search opens <code>shop.html?q=…</code> and shows the watches whose name matches. Each card carries <code>data-name</code> and <code>data-tags</code>.</li><li><strong>Add to cart / wishlist</strong>: "Add to cart" counts items for the visitor (stored in <code>localStorage</code>, read out to screen readers on the header cart link); hearts are wishlist toggles. On the product page the quantity stepper updates the price.</li><li><strong>Cart</strong>: quantities, line totals, remove, shipping options, a shipping estimate and a demo coupon (<code>TIMEZONE10</code>, 10% off). The cart rows are static sample rows: replace them from your store.</li><li><strong>Checkout</strong>: sends an order request by email (the order lines go in a hidden <code>order</code> field). Payment is "bank transfer" or "card payment link": connect your payment provider there.</li><li><strong>Sign in, newsletter and blog comments</strong>: front-end demos that check the fields and show a status message.</li></ul>
+<h2 id="forms">Forms</h2>
+<p>The contact and checkout forms post to <code>php/send-email.php</code> with <code>fetch</code> (kit <code>assets/js/kit/form.js</code>) and show a status message; without JavaScript they post normally. Open <code>php/send-email.php</code> and set <code>to</code> (your inbox) and <code>from</code> (an address on your own domain). The handler needs PHP's <code>mail()</code> on your host; field names are listed in its <code>$config['fields']</code>. A hidden <code>cl_hp_url</code> field traps spam bots. Connect the newsletter forms to your mailing-list service.</p>
+<h2 id="maps-analytics-and-seo">Maps, analytics and SEO</h2>
+<ul><li><strong>Map</strong>: the contact page shows a placeholder; the OpenStreetMap embed loads only when the visitor clicks "Show map". Change <code>data-map-src</code> and the address in <code>contact.html</code>. No API key is needed.</li><li><strong>Analytics</strong>: each page has a commented Google Analytics 4 block in <code>&lt;head&gt;</code>; replace <code>G-XXXXXXXXXX</code> with your measurement ID and uncomment it.</li><li><strong>SEO</strong>: every page has its own title, description, Open Graph tags (<code>assets/img/og-image.jpg</code>) and, where it fits, JSON-LD (Store, Product). Uncomment the canonical link with your own domain. Cart, checkout, confirmation and sign-in are <code>noindex</code>.</li></ul>
+<h2 id="sample-content">Sample content</h2>
+<p>Watch names, prices, people, the address (27 Clockmaker Lane, Fairview, CA 91000), phone (+1 555 014 2365) and email (hello@example.com) are fictional. Replace them with your own.</p>
+<h2 id="credits">Credits</h2>
+<ul><li><a href="https://getbootstrap.com">Bootstrap</a> 5.3.9: MIT</li><li><a href="https://swiperjs.com">Swiper</a> 14.3.0: MIT (product photo slider)</li><li><a href="https://photoswipe.com">PhotoSwipe</a> 5.4.4: MIT (Elements gallery)</li><li><a href="https://lucide.dev">Lucide</a> icons (lucide-static 1.49.0, inline SVG): ISC</li><li><a href="https://fontawesome.com">Font Awesome Free</a> 7.3.1 Brands (social logos): icons CC BY 4.0, font SIL OFL 1.1, code MIT (<code>vendor/fontawesome/7.3.1/LICENSE.txt</code>)</li><li>Josefin Sans, Roboto and Playfair Display via <a href="https://fontsource.org">Fontsource</a> 5.3.0: SIL Open Font License 1.1 (<code>assets/fonts/*/OFL.txt</code>)</li><li>Kit modules (<code>assets/js/kit/</code>, <code>assets/css/kit/</code>) and <code>php/send-email.php</code>: Colorlib</li><li>Photos from <a href="https://unsplash.com">Unsplash</a> (Unsplash License):<ul><li><code>assets/img/elements/d.jpg</code>: Craig Manners, https://unsplash.com/photos/IzXz9B_gUfs</li><li><code>assets/img/elements/g1.jpg</code>: Jake Willett, https://unsplash.com/photos/H2idXYemvik</li><li><code>assets/img/elements/g3.jpg</code>: Johannes Plenio, https://unsplash.com/photos/EOIToTneyZ4</li><li><code>assets/img/elements/g4.jpg</code>: Henry Lai, https://unsplash.com/photos/klMk70RskNc</li><li><code>assets/img/elements/g5.jpg</code>: MeadowZ, https://unsplash.com/photos/wKxeTomwnto</li><li><code>assets/img/elements/g6.jpg</code>: Karo K., https://unsplash.com/photos/CBZRLDR-E2Q</li><li><code>assets/img/elements/g7.jpg</code>: Craig Manners, https://unsplash.com/photos/IzXz9B_gUfs</li><li><code>assets/img/hero/watch.png</code>: Clément ROY, https://unsplash.com/photos/1MIgXQyYZWM</li><li><code>assets/img/gallery/popular1.jpg</code>: Tyler Clemmensen, https://unsplash.com/photos/WCbHuYngg44</li><li><code>assets/img/gallery/popular2.jpg</code>: Faraz Fayaz, https://unsplash.com/photos/3weffxf3mdk</li><li><code>assets/img/gallery/popular3.jpg</code>: Clarissa Carbungco, https://unsplash.com/photos/sW_n1a4eS7U</li><li><code>assets/img/gallery/popular4.jpg</code>: Puru Raj, https://unsplash.com/photos/jmhVnGRB834</li><li><code>assets/img/gallery/popular5.jpg</code>: Jozsef Hocza, https://unsplash.com/photos/sxoNM96axSY</li><li><code>assets/img/gallery/popular6.jpg</code>: Fabian Heimann, https://unsplash.com/photos/4R_WEmhx8og</li><li><code>assets/img/gallery/choce_watch1.jpg</code>: Fabian Heimann, https://unsplash.com/photos/4R_WEmhx8og</li><li><code>assets/img/gallery/choce_watch2.jpg</code>: Jozsef Hocza, https://unsplash.com/photos/sxoNM96axSY</li><li><code>assets/img/gallery/card1.jpg</code>: Fabian Heimann, https://unsplash.com/photos/4R_WEmhx8og</li><li><code>assets/img/gallery/card2.jpg</code>: Puru Raj, https://unsplash.com/photos/jmhVnGRB834</li><li><code>assets/img/gallery/new_product1.jpg</code>: Dextar Studio, https://unsplash.com/photos/PliIzOHcBLo</li><li><code>assets/img/gallery/new_product2.jpg</code>: Dextar Studio, https://unsplash.com/photos/443sENz0HxQ</li><li><code>assets/img/gallery/new_product3.jpg</code>: Wandering Tales, https://unsplash.com/photos/RUEIRoACu6A</li><li><code>assets/img/gallery/gallery1.jpg</code>: Suhas Hanjar, https://unsplash.com/photos/tn25MOv-_tk</li><li><code>assets/img/gallery/gallery2.jpg</code>: Suhas Hanjar, https://unsplash.com/photos/djZqlWZWt7Y</li><li><code>assets/img/gallery/gallery3.jpg</code>: Suhas Hanjar, https://unsplash.com/photos/TIj2AYIzSHA</li><li><code>assets/img/gallery/gallery4.jpg</code>: Jenn Lopez, https://unsplash.com/photos/XDnXJqC3_hk</li><li><code>assets/img/product/slide1.jpg</code>: Clarissa Carbungco, https://unsplash.com/photos/sW_n1a4eS7U</li><li><code>assets/img/product/slide2.jpg</code>: Clarissa Carbungco, https://unsplash.com/photos/sW_n1a4eS7U</li><li><code>assets/img/product/slide3.jpg</code>: Magnus Jonasson, https://unsplash.com/photos/zKvMYhhg45M</li><li><code>assets/img/blog/single_blog_1.jpg</code>: Wandering Tales, https://unsplash.com/photos/RUEIRoACu6A</li><li><code>assets/img/blog/single_blog_2.jpg</code>: Magnus Jonasson, https://unsplash.com/photos/zKvMYhhg45M</li><li><code>assets/img/blog/single_blog_3.jpg</code>: Suhas Hanjar, https://unsplash.com/photos/DKA1rCpcC0Q</li><li><code>assets/img/blog/single_blog_4.jpg</code>: Fabian Heimann, https://unsplash.com/photos/4R_WEmhx8og</li><li><code>assets/img/blog/single_blog_5.jpg</code>: Suhas Hanjar, https://unsplash.com/photos/4V98PZx0VO0</li><li>The blog sidebar and post-navigation thumbnails in <code>assets/img/post/</code> are crops of the photos above.</li><li>Product shots were cut out of the photos above, their dial logos retouched, and set on the original template's topographic background (<code>assets/img/hero/about_hero.png</code>, carried over from 1.0 with the red <code>video_more.png</code> texture and the <code>section_bg1.png</code> video backdrop).</li></ul></li><li>Demo videos: "Fashion Stock Videos 2" by Video For Need-Royalty Free Videos and "City Lights in Night Urban View" by Finding Footage (YouTube), opened on click.</li><li>Build tools (not part of the pages): Dart Sass, esbuild, sharp</li></ul>
+<h2 id="licence">Licence</h2>
+<p>TimeZone (free edition) is a free template by <a href="https://colorlib.com" rel="nofollow">Colorlib</a>. Keep the visible Colorlib credit link; <a href="../LICENSE.md">LICENSE.md</a> has the full terms. To remove the credit, <a href="https://colorlib.com/wp/template/timezone/" rel="nofollow">buy a licence</a>. Third-party libraries, fonts, icons and photos keep their own licences.</p>
+<h2 id="support">Support</h2>
+<p>Questions and bug reports: https://colorlib.com/wp/support/</p>
+</main>
+</div>
+<script>
+(()=>{try{
+  const A=window.__AOS_SITE__; if(!A||!A.siteName) return;
+  const name=String(A.siteName).trim(); if(!name) return;
+  const logo=document.getElementById('siteLogo'); if(logo){ const a=logo.querySelector('a'); if(a) a.textContent=name; else logo.textContent=name; }
+  document.title = A.tagline ? name+' - '+String(A.tagline) : name;
+}}catch(e){}})();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+// 1.0 loaded animated-headline.css on every page for nothing but these global rules, and the design
+// depends on them: the root font size of 10px (every rem in Bootstrap: heading sizes, form controls,
+// spacing utilities) and the font smoothing. The plugin is gone; its global rules stay here.
+html {
+	font-size: 62.5%;
+}
+html * {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}

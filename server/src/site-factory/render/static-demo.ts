@@ -53,6 +53,20 @@ const SLUG_TO_FILE: Record<string, string> = {
 // Multi-file static templates (folder with index.html + assets).
 const SLUG_TO_DIR: Record<string, string> = {
   landed: 'landed',
+  callie: 'callie',
+  gymlife: 'gymlife',
+  'html5up-dimension': 'html5up-dimension',
+  'html5up-editorial': 'html5up-editorial',
+  'html5up-eventually': 'html5up-eventually',
+  'html5up-phantom': 'html5up-phantom',
+  'html5up-spectral': 'html5up-spectral',
+  photolook: 'photolook',
+  shionhouse: 'shionhouse',
+  'startbootstrap-agency': 'startbootstrap-agency',
+  'startbootstrap-grayscale': 'startbootstrap-grayscale',
+  'templatemo-572': 'templatemo-572',
+  'templatemo-631': 'templatemo-631',
+  timezone: 'timezone',
 };
 
 function resolveCandidates(rel: string): string[] {

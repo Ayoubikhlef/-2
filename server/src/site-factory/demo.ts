@@ -2860,6 +2860,20 @@ const ACCENTS: Record<string, [string, string]> = {
   'oat-ember': ['#8B5E3C', '#F2ECE4'],
   'volta-haus': ['#1463FF', '#0E1014'],
   landed: ['#e44c65', '#1c1d26'],
+  callie: ['#4f7cff', '#1e2a5a'],
+  gymlife: ['#f97316', '#7c2d12'],
+  'html5up-dimension': ['#0ea5e9', '#0c4a6e'],
+  'html5up-editorial': ['#8b5cf6', '#312e81'],
+  'html5up-eventually': ['#ec4899', '#831843'],
+  'html5up-phantom': ['#14b8a6', '#134e4a'],
+  'html5up-spectral': ['#eab308', '#713f12'],
+  photolook: ['#64748b', '#1e293b'],
+  shionhouse: ['#ef4444', '#7f1d1d'],
+  'startbootstrap-agency': ['#0f172a', '#1e293b'],
+  'startbootstrap-grayscale': ['#6b7280', '#111827'],
+  'templatemo-572': ['#2563eb', '#1e3a8a'],
+  'templatemo-631': ['#db2777', '#9d174d'],
+  timezone: ['#059669', '#065f46'],
   vestra: ['#18222D', '#56616A'],
   'harlow-barbershop': ['#B8893A', '#141821'],
   'copperline-gym': ['#C06B35', '#150B04'],
@@ -2895,7 +2909,7 @@ const ACCENTS: Record<string, [string, string]> = {
 
 const cache = new Map<string, RenderedSite>();
 
-const CUSTOM_DEMO_SLUGS = new Set(['ascend','nova','mercury','voltrix','aeris','prism','portale','slhtte','oat-ember','volta-haus','landed','vestra','harlow-barbershop','copperline-gym','krung-travel','jack-3d-portfolio','aero-drift-sneaker','lumen-wick-candle','maison-verrel-rail','perle-dress-rail','virtualfit-tryon','velia-creative-ai','rovin-chrome-footer','harborlux-summit','cave-ostara-cheese','maison-levain-bakery','halden-peaks-alpine','ember-bun-burger','seoul-street-menu','ember-wick-scents','haven-smart-home','kerbside-streetwear','aperture-row-camera','orvel-fragrance-store','bloom-ai-hero','nexova-404-planet','n07-parka-3d-dashboard','atelia-spatial-closet','aos-devices-orbit','aos-circuit-city','aos-delivery-globe','aos-neural','aos-paper-to-pixels','aos-workshop-diorama']);
+const CUSTOM_DEMO_SLUGS = new Set(['ascend','nova','mercury','voltrix','aeris','prism','portale','slhtte','oat-ember','volta-haus','landed','callie','gymlife','html5up-dimension','html5up-editorial','html5up-eventually','html5up-phantom','html5up-spectral','photolook','shionhouse','startbootstrap-agency','startbootstrap-grayscale','templatemo-572','templatemo-631','timezone','vestra','harlow-barbershop','copperline-gym','krung-travel','jack-3d-portfolio','aero-drift-sneaker','lumen-wick-candle','maison-verrel-rail','perle-dress-rail','virtualfit-tryon','velia-creative-ai','rovin-chrome-footer','harborlux-summit','cave-ostara-cheese','maison-levain-bakery','halden-peaks-alpine','ember-bun-burger','seoul-street-menu','ember-wick-scents','haven-smart-home','kerbside-streetwear','aperture-row-camera','orvel-fragrance-store','bloom-ai-hero','nexova-404-planet','n07-parka-3d-dashboard','atelia-spatial-closet','aos-devices-orbit','aos-circuit-city','aos-delivery-globe','aos-neural','aos-paper-to-pixels','aos-workshop-diorama']);
 
 export const DEMO_SLUGS = Array.from(
   new Set([

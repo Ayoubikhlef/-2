@@ -1,0 +1,42 @@
+// Bootstrap 5.3.9 for TimeZone (imported first by style.scss), compiled from the vendored Sass
+// (vendor/bootstrap/5.3.9/scss, unchanged) with only the parts the pages use. The full list is in
+// vendor/bootstrap/5.3.9/scss/bootstrap.scss. Not compiled: placeholders (its `.placeholder` rule
+// would paint over the theme class of the same name on checkout.html) and the components no page uses.
+@import "bootstrap-settings";
+@import "../../vendor/bootstrap/5.3.9/scss/mixins/banner";
+@include bsBanner("");
+@import "../../vendor/bootstrap/5.3.9/scss/functions";
+@import "../../vendor/bootstrap/5.3.9/scss/variables";
+@import "../../vendor/bootstrap/5.3.9/scss/variables-dark";
+@import "../../vendor/bootstrap/5.3.9/scss/maps";
+@import "../../vendor/bootstrap/5.3.9/scss/mixins";
+@import "../../vendor/bootstrap/5.3.9/scss/utilities";
+
+// Only the utility groups the pages use (Bootstrap's full utility API is about 68 KB minified). To use
+// another utility class, add its group's key from vendor/bootstrap/5.3.9/scss/_utilities.scss here.
+$timezone-utilities: (
+  "align", "float", "display", "width", "height", "flex-direction", "flex-wrap", "justify-content",
+  "align-items", "margin-y", "margin-top", "margin-bottom", "padding", "padding-top", "padding-bottom",
+  "text-align", "text-transform", "color", "rounded"
+);
+$_kept-utilities: ();
+@each $key in $timezone-utilities {
+  $_kept-utilities: map-merge($_kept-utilities, ($key: map-get($utilities, $key)));
+}
+$utilities: $_kept-utilities;
+@import "../../vendor/bootstrap/5.3.9/scss/root";
+@import "../../vendor/bootstrap/5.3.9/scss/reboot";
+@import "../../vendor/bootstrap/5.3.9/scss/type";
+@import "../../vendor/bootstrap/5.3.9/scss/images";
+@import "../../vendor/bootstrap/5.3.9/scss/containers";
+@import "../../vendor/bootstrap/5.3.9/scss/grid";
+@import "../../vendor/bootstrap/5.3.9/scss/tables";
+@import "../../vendor/bootstrap/5.3.9/scss/forms";
+@import "../../vendor/bootstrap/5.3.9/scss/buttons";
+@import "../../vendor/bootstrap/5.3.9/scss/transitions";
+@import "../../vendor/bootstrap/5.3.9/scss/nav";
+@import "../../vendor/bootstrap/5.3.9/scss/card";
+@import "../../vendor/bootstrap/5.3.9/scss/pagination";
+@import "../../vendor/bootstrap/5.3.9/scss/progress";
+@import "../../vendor/bootstrap/5.3.9/scss/helpers";
+@import "../../vendor/bootstrap/5.3.9/scss/utilities/api";

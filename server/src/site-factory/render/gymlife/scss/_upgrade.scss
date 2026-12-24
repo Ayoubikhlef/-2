@@ -1,0 +1,415 @@
+/*---------------------
+  3.0 additions: real buttons for the old <div> controls, the off-canvas menu without SlickNav,
+  skill bars without Barfiller, keyboard access to hover-only content, the BMI result
+-----------------------*/
+
+// Controls that were <div>s or <li>s in 1.0: drop the UA button look (zero specificity: theme rules win)
+:where(.canvas-open, .canvas-close, .canvas-search, .to-search, .search-close-switch, .canvas-menu .sub-toggle, .table-controls button) {
+	font: inherit;
+	color: inherit;
+	background: none;
+	border: 0;
+	padding: 0;
+	text-align: inherit;
+}
+
+.canvas-open,
+.canvas-close {
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.to-search {
+	line-height: inherit;
+}
+
+.canvas-search {
+	display: block;
+	width: 100%;
+	text-align: center;
+}
+
+// Search overlay: shown by main.js (was jQuery fadeIn/fadeOut)
+.search-model.is-open {
+	display: block;
+	animation: gl-fade-in .4s ease;
+}
+
+@keyframes gl-fade-in {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+.search-model-form input {
+	-webkit-appearance: none;
+	appearance: none;
+	border-radius: 0;
+}
+
+// Desktop dropdown opens for keyboard users too
+.nav-menu ul li:focus-within {
+	& > a {
+		color: $primary-color;
+		&:after {
+			opacity: 1;
+		}
+	}
+	.dropdown {
+		opacity: 1;
+		visibility: visible;
+	}
+}
+
+// Off-canvas menu: the list itself (was SlickNav's clone, styled by .slicknav_nav rules)
+@media only screen and (max-width: 991px) {
+	.offcanvas-menu-wrapper .canvas-menu {
+		display: block;
+		margin-bottom: 0;
+		ul {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+		}
+		li {
+			display: block;
+		}
+		a {
+			display: block;
+			padding: 10px 0;
+			color: $heading-color;
+			border-bottom: 1px solid #151515;
+			font-weight: 500;
+			font-family: 'Oswald', sans-serif;
+			font-size: 15px;
+			&:hover {
+				color: $primary-color;
+				text-decoration: none;
+			}
+		}
+		.has-sub {
+			position: relative;
+			& > a {
+				padding-right: 44px;
+			}
+		}
+		.sub-toggle {
+			position: absolute;
+			right: 0;
+			top: 0;
+			width: 44px;
+			height: 44px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: $heading-color;
+			cursor: pointer;
+			.lucide {
+				transition: transform .3s;
+			}
+			&[aria-expanded="true"] .lucide {
+				transform: rotate(180deg);
+			}
+		}
+		.dropdown {
+			margin-left: 20px;
+		}
+	}
+}
+
+// Skill bars (about page): the width and label are in the markup, filled on scroll
+.barfiller {
+	width: 100%;
+	height: 12px;
+	position: relative;
+	.fill {
+		display: block;
+		position: relative;
+		width: 0;
+		height: 100%;
+		background: $white-color;
+		z-index: 1;
+		transition: width 2s ease;
+	}
+	&.is-filled .fill {
+		width: var(--fill);
+	}
+	.tipWrap {
+		display: inline;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.barfiller .fill {
+		transition: none;
+	}
+}
+
+// Hover-only overlays: also on keyboard focus (and focusable, so no visibility:hidden on links)
+.gallery .gs-item {
+	.thumb-icon {
+		visibility: visible;
+	}
+	&:focus-within .thumb-icon {
+		opacity: 1;
+	}
+}
+
+// Timetable filter buttons
+.table-controls button {
+	cursor: pointer;
+	color: #aaaaaa;
+	&.active {
+		color: $white-color;
+	}
+}
+
+// BMI calculator: a native select styled like the inputs, the result line, the matching chart row
+.chart-calculate-form form select {
+	font-size: 14px;
+	color: #c4c4c4;
+	width: 100%;
+	height: 50px;
+	border: 1px solid #363636;
+	border-radius: 0;
+	padding-left: 20px;
+	padding-right: 40px;
+	background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23c4c4c4' stroke-width='1.5' d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 20px center;
+	margin-bottom: 20px;
+	-webkit-appearance: none;
+	appearance: none;
+	option {
+		color: $heading-color;
+	}
+}
+
+.bmi-result {
+	margin: 20px 0 0;
+	color: $white-color;
+	font-size: 16px;
+}
+
+.chart-table table tbody tr.is-current td {
+	color: $white-color;
+	background: #252525;
+}
+
+// blog.html?q=… result line
+.blog-search-note {
+	color: #c4c4c4;
+	margin: 0 0 30px 15px;
+}
+
+// Icon wrappers: the old <i>/<span> stays around each Lucide SVG (theme rules target it); give it
+// Font Awesome's box so line heights stay as in 1.0
+.ico {
+	display: inline-block;
+	line-height: 1;
+	font-style: normal;
+}
+
+.ico.ico-lh-inherit {
+	line-height: inherit;
+}
+
+// 404: the header and its menus sit above the full-screen 404 overlay, so the navigation stays reachable
+body:has(.section-404) .header-section {
+	z-index: 1000;
+}
+
+body:has(.section-404) .offcanvas-menu-overlay,
+body:has(.section-404) .offcanvas-menu-wrapper {
+	z-index: 1001;
+}
+
+// 404 backdrop: the hero photo keeps the 1.0 hero height without the slide text
+.hs-slider .hs-item.hs-backdrop {
+	height: 1040px;
+	padding: 0;
+}
+
+@media only screen and (max-width: 767px) {
+	.hs-slider .hs-item.hs-backdrop {
+		height: 650px;
+	}
+}
+
+.search-404 input {
+	color: $white-color !important;
+	&::placeholder {
+		color: $white-color;
+		opacity: .9;
+	}
+}
+
+// Contrast: scrims behind white text on photos (hero slides, page banners)
+.hs-slider .hs-item,
+.breadcrumb-section {
+	position: relative;
+}
+
+.hs-slider .hs-item > .container,
+.breadcrumb-section > .container {
+	position: relative;
+	z-index: 1;
+}
+
+.hs-slider .hs-item:has(.hi-text)::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(90deg, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .7) 65%);
+	pointer-events: none;
+}
+
+@media only screen and (max-width: 991px) {
+	.hs-slider .hs-item:has(.hi-text)::before {
+		background: rgba(0, 0, 0, .6);
+	}
+}
+
+.breadcrumb-section::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, .5);
+	pointer-events: none;
+}
+
+// The current page in the banner trail: a lighter orange, readable on the photo
+.breadcrumb-text .bt-option span {
+	color: #ff9a5c;
+}
+
+// Sidebar photo cards: a scrim under their white captions
+.latest-large,
+.so-banner {
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(180deg, rgba(0, 0, 0, .25), rgba(0, 0, 0, .7));
+		pointer-events: none;
+	}
+	> * {
+		position: relative;
+		z-index: 1;
+	}
+}
+
+.latest-large .ll-text {
+	position: absolute;
+}
+
+// Timetable: white labels on the darker orange hover fill
+.class-timetable table tbody tr td.hover-bg:hover span {
+	color: $white-color;
+}
+
+// Footer credit: the link is told apart from the grey text by more than colour
+.copyright-text a {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+// Skip link (first Tab stop on every page)
+.skip-link:focus {
+	position: fixed !important;
+	top: 10px;
+	left: 10px;
+	z-index: 100000;
+	padding: 10px 18px;
+	background: $white-color;
+	color: $heading-color;
+	font-weight: 700;
+}
+
+main:focus {
+	outline: none;
+}
+
+.bmi-result.is-error {
+	color: #ff8a65;
+}
+
+.chart-calculate-form form [aria-invalid="true"] {
+	border-color: #ff8a65;
+}
+
+// Gallery: Masonry laid the equal-height tiles out in rows; a wrapping flex row does the same
+.gallery {
+	display: flex;
+	flex-wrap: wrap;
+	.grid-sizer {
+		display: none;
+	}
+}
+
+// main.html (thank-you page)
+.template-info-page {
+	background: $heading-color;
+}
+
+.template-info {
+	max-width: 640px;
+	margin: 0 auto;
+	padding: 80px 20px;
+	text-align: center;
+	color: #c4c4c4;
+	h1 {
+		font-size: 36px;
+		color: $white-color;
+		font-weight: 600;
+		margin: 40px 0 20px;
+	}
+	p {
+		color: #c4c4c4;
+	}
+	a {
+		color: $primary-color;
+		text-decoration: underline;
+	}
+	a:has(img) {
+		text-decoration: none;
+	}
+}
+
+// "Why choose us" icons: the 40 px Flaticon glyph size, centred in the 90 px circle
+.cs-item span.ico {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 40px;
+	--icon-stroke: 1.5;
+}
+
+// The timetable scrolls sideways on phones: it is focusable, so show the ring
+.class-timetable:focus-visible {
+	outline: 2px solid $primary-color;
+	outline-offset: 2px;
+}
+
+// Contact map placeholder on the dark theme
+.map.kit-map {
+	--kit-map-bg: #0a0a0a;
+	--kit-map-color: #c4c4c4;
+	.kit-map__address {
+		color: #c4c4c4;
+	}
+	.kit-map__actions a {
+		color: $primary-color;
+	}
+}
+
+// Trainer slider: Bootstrap 4 padded every column; here the cards sit outside a .row
+.ts-slider .col-lg-4 {
+	padding-right: 15px;
+	padding-left: 15px;
+}
+
+// Play buttons: a solid triangle like the 1.0 caret, a little smaller than the circle's text size
+.play-btn .lucide {
+	font-size: .8em;
+	margin-left: 3px;
+	vertical-align: -.1em;
+}

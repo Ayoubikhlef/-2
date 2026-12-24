@@ -1,0 +1,25 @@
+// Accessibility additions (3.0)
+
+// Skip link: first Tab stop on every page, visible only while focused.
+.skip-link {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 100000;
+    padding: 10px 18px;
+    background: #191d34;
+    color: #fff;
+    font-weight: 500;
+    text-decoration: none;
+    transform: translateY(-200%);
+    &:focus {
+        transform: none;
+        color: #fff;
+    }
+}
+main:focus { outline: none; }
+
+// The footer credit link is told apart by more than its colour.
+.footer-copy-right a {
+    text-decoration: underline;
+}

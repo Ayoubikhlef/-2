@@ -1,0 +1,105 @@
+/*!
+ * Colorlib kit: select.css (no JS)
+ *
+ * Replaces jQuery Nice Select with the native <select>, styled to Nice Select's closed look
+ * (42px box, 1px #e8e8e8 border, 5px radius, small chevron at 12px from the right). Phones keep
+ * their own picker. On desktop Chromium (customizable select, `appearance: base-select`) the open
+ * list is styled like Nice Select's dropdown too; other browsers show their native list.
+ *
+ * Use it:
+ *   1. Remove jquery.nice-select(.min).js, nice-select.css and the `$('select').niceSelect()` call.
+ *   2. Add class="nice-select" to each <select> the plugin used to replace (keeps the theme's own
+ *      `.nice-select` rules: height, border, width), or class="kit-select" for the look without
+ *      Nice Select's float. `wide`, `small`, `right` modifiers work as before.
+ *   3. Delete theme rules that targeted the generated markup, which no longer exists:
+ *      `.nice-select .current`, `.nice-select .list`, `.nice-select .option`, `.nice-select:after`.
+ *   4. If the HTML was saved from a live page, delete any leftover <div class="nice-select">…</div>
+ *      right after a <select>, and any inline style="display:none" on the select.
+ * Recolour the chevron with --kit-select-arrow (a url()).
+ */
+select:where(.nice-select, .kit-select) {
+  --kit-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath d='M1 1.2l4 4 4-4' fill='none' stroke='%23999' stroke-width='2'/%3E%3C/svg%3E");
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 42px;
+  margin: 0;
+  padding: 0 30px 0 18px;
+  border: 1px solid #e8e8e8;
+  border-radius: 5px;
+  background: #fff var(--kit-select-arrow) no-repeat right 12px center / 10px 7px;
+  color: inherit;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: normal;
+  line-height: 40px;
+  text-align: left;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  outline: none;
+  transition: border-color .2s ease-in-out;
+}
+/* Nice Select floated its box; keep that for .nice-select so theme layouts built around it hold. */
+select:where(.nice-select) { float: left; clear: both; }
+select:where(.nice-select, .kit-select):hover { border-color: #dbdbdb; }
+select:where(.nice-select, .kit-select):focus,
+select:where(.nice-select, .kit-select):active { border-color: #999; }
+select:where(.nice-select, .kit-select):focus-visible { outline: 2px solid #999; outline-offset: 1px; }
+select:where(.nice-select, .kit-select):disabled { border-color: #ededed; color: #999; cursor: default; opacity: 1; }
+select:where(.nice-select, .kit-select).wide { width: 100%; }
+select:where(.nice-select, .kit-select).right { float: right; }
+select:where(.nice-select, .kit-select).small { height: 36px; font-size: 12px; line-height: 34px; }
+select:where(.nice-select, .kit-select)[multiple],
+select:where(.nice-select, .kit-select)[size]:not([size="1"]) { height: auto; padding-right: 18px; background-image: none; line-height: 1.5; }
+/* Specificity is (0,0,1): above Bootstrap's reboot `select {…}`, below any theme class rule, so
+   theme `.nice-select {…}` overrides still win, as they did over nice-select.css. */
+
+/* Desktop Chromium: style the open list like Nice Select's dropdown. */
+@supports (appearance: base-select) {
+  @media (hover: hover) and (pointer: fine) {
+    select:where(.nice-select, .kit-select):not([multiple]):not([size]),
+    select:where(.nice-select, .kit-select):not([multiple]):not([size])::picker(select) {
+      appearance: base-select;
+    }
+    select:where(.nice-select, .kit-select):not([multiple]):not([size]) { display: flex; align-items: center; line-height: normal; }
+    select:where(.nice-select, .kit-select):not([multiple]):not([size])::picker-icon { display: none; }
+    select:where(.nice-select, .kit-select)::picker(select) {
+      margin-top: 4px;
+      padding: 0;
+      border: 0;
+      border-radius: 5px;
+      background: #fff;
+      box-shadow: 0 0 0 1px rgba(68, 68, 68, .11), 0 6px 18px rgba(0, 0, 0, .06);
+      min-width: anchor-size(width);
+      max-height: 60vh;
+      opacity: 1;
+      transform: none;
+      transition: opacity .15s ease-out, transform .2s cubic-bezier(.5, 0, 0, 1.25), display .2s allow-discrete, overlay .2s allow-discrete;
+    }
+    @starting-style {
+      select:where(.nice-select, .kit-select)::picker(select):popover-open { opacity: 0; transform: scale(.75) translateY(-21px); }
+    }
+    select:where(.nice-select, .kit-select) option {
+      min-height: 40px;
+      padding: 0 29px 0 18px;
+      font-weight: 400;
+      line-height: 40px;
+      color: inherit;
+      cursor: pointer;
+    }
+    select:where(.nice-select, .kit-select) option::checkmark { display: none; }
+    select:where(.nice-select, .kit-select) option:hover,
+    select:where(.nice-select, .kit-select) option:focus-visible { background: #f6f6f6; outline: none; }
+    select:where(.nice-select, .kit-select) option:checked { font-weight: 700; background: transparent; }
+    select:where(.nice-select, .kit-select) option:checked:hover { background: #f6f6f6; }
+    select:where(.nice-select, .kit-select) option:disabled { color: #999; cursor: default; background: transparent; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  select:where(.nice-select, .kit-select)::picker(select) { transition: none; }
+}

@@ -1,0 +1,61 @@
+// Mobile menu (was SlickNav; now assets/js/kit/mobile-nav.js + assets/css/kit/mobile-nav.css).
+// The kit adds the hamburger to .mobile_menu with SlickNav's class names; these rules put it where
+// SlickNav drew it (three 33x3 px bars in the theme colour at the right of the header bar) and give
+// the menu panel the theme's font and accent.
+.mobile_menu {
+    position: absolute;
+    right: 0px;
+    width: 100%;
+    z-index: 99;
+    .slicknav_menu {
+        position: relative;
+        margin: 0;
+        padding: 0;
+        background: transparent;
+    }
+    .slicknav_menu .slicknav_btn {
+        position: absolute;
+        top: -33px;
+        right: 0;
+        display: block;
+        width: 53px;
+        min-height: 27px;
+        margin: 0;
+        padding: 0 10px;
+        border: 0;
+        background: transparent;
+        line-height: 1;
+        cursor: pointer;
+        @media #{$sm} {
+            top: -25px;
+        }
+        @media #{$xs} {
+            top: -25px;
+        }
+    }
+    .slicknav_icon {
+        display: block;
+        width: 33px;
+    }
+    .slicknav_menu .slicknav_icon-bar {
+        display: block;
+        width: 33px;
+        height: 3px;
+        margin: 6px 0;
+        border-radius: 0;
+        background-color: $theme-color;
+    }
+}
+
+.kit-mobile-nav {
+    --kit-nav-accent: #{$theme-color2};
+    --kit-nav-color: #{$font_color2};
+    --kit-nav-font-size: 15px;
+    font-family: $font_2;
+    // The desktop list hides its submenu until hover; the panel shows it as a disclosure.
+    .submenu {
+        position: static;
+        visibility: visible;
+        opacity: 1;
+    }
+}

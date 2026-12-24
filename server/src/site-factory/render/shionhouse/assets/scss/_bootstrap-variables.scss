@@ -1,0 +1,27 @@
+// Bootstrap 5 settings that keep the Bootstrap 4.1 proportions Shionhouse was drawn with.
+$primary: #007bff;             // Bootstrap 4 blue (links and controls the theme does not colour)
+$link-hover-color: #0056b3;
+$link-decoration: none;        // Bootstrap 4 links were not underlined
+$link-hover-decoration: underline;
+$grid-gutter-width: 30px;
+$container-max-widths: (       // the shipped Bootstrap 4.1.3 build capped .container at 1200 px, with no 1320 px step
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1200px
+);
+$enable-rfs: false;            // fixed heading sizes, as in Bootstrap 4
+$enable-smooth-scroll: false;  // Bootstrap 4 had no smooth scroll
+$small-font-size: 80%;
+$border-radius: .25rem;
+$border-radius-sm: .2rem;
+$border-radius-lg: .3rem;
+$input-btn-padding-y: .375rem;
+$input-btn-padding-x: .75rem;
+$btn-white-space: nowrap;      // Bootstrap 4 buttons never wrapped
+$breadcrumb-divider: quote("/");
+$breadcrumb-margin-bottom: 1rem;
+$breadcrumb-padding-y: .75rem;
+$breadcrumb-padding-x: 1rem;
+$breadcrumb-bg: #e9ecef;
+$breadcrumb-border-radius: .25rem;

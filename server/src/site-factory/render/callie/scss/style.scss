@@ -1,0 +1,20 @@
+/*! Callie 3.0.1 | https://colorlib.com */
+// Callie theme styles (extracted from css/style.css by tools/codemod.mjs). Edit Sass from now on;
+// `npm run css` builds css/style.css.
+
+// Upgrade kit styles (byte-identical copies in css/kit/) and the CSS icon masks (npm run icons)
+@import '../css/kit/avif-fallback';
+@import '../css/kit/icons';
+@import '../css/kit/form';
+@import '../css/icon-masks';
+
+// Self-hosted Montserrat and Muli (Mulish)
+@import 'fonts';
+
+// Bootstrap 5.3.8 (vendored Sass) with the Bootstrap 3 proportions and compatibility rules
+@import 'bootstrap';
+
+// Theme
+@import 'theme';
+@import 'compat';
+@import 'a11y';

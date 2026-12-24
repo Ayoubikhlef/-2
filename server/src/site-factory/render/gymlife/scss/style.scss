@@ -1,0 +1,63 @@
+// GymLife: gym and fitness website template by Colorlib.
+// Compile with Dart Sass into css/style.css (npm run css). Edit these partials, never the css/ output.
+
+// Bootstrap 5.3.8 (vendored, unchanged)
+@import "../vendor/bootstrap/5.3.8/scss/functions";
+
+// Bootstrap 4.4 defaults the 1.0 design was drawn with (it loaded the stock Bootstrap 4 stylesheet)
+$blue:   #007bff;
+$primary: $blue;
+$font-family-sans-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+$enable-rfs: false;
+$enable-smooth-scroll: false;
+$small-font-size: 80%;
+$link-decoration: none;
+$link-hover-decoration: underline;
+
+// Bootstrap 4 grid: 30 px gutters, 1140 px widest container (no xxl key: the xl width stays)
+$grid-gutter-width: 30px;
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px
+);
+
+@import "../vendor/bootstrap/5.3.8/scss/variables";
+@import "../vendor/bootstrap/5.3.8/scss/variables-dark";
+@import "../vendor/bootstrap/5.3.8/scss/maps";
+@import "../vendor/bootstrap/5.3.8/scss/mixins";
+@import "../vendor/bootstrap/5.3.8/scss/mixins/banner";
+@include bsBanner("");
+@import "../vendor/bootstrap/5.3.8/scss/utilities";
+@import "../vendor/bootstrap/5.3.8/scss/root";
+@import "../vendor/bootstrap/5.3.8/scss/reboot";
+@import "../vendor/bootstrap/5.3.8/scss/type";
+@import "../vendor/bootstrap/5.3.8/scss/images";
+@import "../vendor/bootstrap/5.3.8/scss/containers";
+@import "../vendor/bootstrap/5.3.8/scss/grid";
+@import "../vendor/bootstrap/5.3.8/scss/helpers";
+@import "../vendor/bootstrap/5.3.8/scss/utilities/api";
+
+// Self-hosted fonts
+@import "fonts";
+
+// Lucide icon styles (css/kit/icons.css, a byte-identical kit copy)
+@import "../css/kit/icons";
+
+// Kit modules (byte-identical copies of the upgrade kit in css/kit/)
+@import "../css/kit/avif-fallback";
+@import "../css/kit/sliders";
+@import "../css/kit/gallery";
+@import "../css/kit/video-dialog";
+@import "../css/kit/form";
+@import "../css/kit/map";
+
+// Theme (the 1.0 sass/style.scss)
+@import "theme";
+
+// 3.0 additions (buttons, off-canvas menu, skill bars, BMI result)
+@import "upgrade";
+
+// Bootstrap 4 behaviour and fixes for the Bootstrap 5 upgrade
+@import "compat";

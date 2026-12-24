@@ -1,0 +1,1020 @@
+
+@media #{$tab}{
+  .product_top_bar{
+    margin-top: 70px;
+    h2{
+      font-size: 25px;
+    }
+  }
+  .product_bar_single {
+    margin-left: 0;
+    margin-right: 5px;
+  }
+  .product_bar_single .nice-select {
+    padding-left: 15px;
+    padding-right: 35px;
+  }
+}
+.cart_area {
+  .product_count {
+    display: inline-block;
+    position: relative;
+    margin-bottom: 24px;
+    overflow: hidden;
+  
+    input {
+      width: 76px;
+      border: 1px solid #eeeeee;
+      border-radius: 3px;
+      padding-left: 10px;
+    }
+  
+    .input-number-increment {
+      position: absolute;
+      right: 0;
+      top: -7px;
+      padding: 10px;
+      border-left: 1px solid $font_d;
+      display: inline-block;
+  
+      &:after {
+        position: absolute;
+        content: "";
+        left: 0;
+        bottom: 7px;
+        width: 100%;
+        height: 1px;
+        background-color: $font_d;
+      }
+  
+    }
+  
+    .input-number-decrement {
+      position: absolute;
+      right: 0;
+      bottom: -9px;
+      padding: 10px;
+      border-left: 1px solid $font_d;
+      display: inline-block;
+    }
+  }
+  @media #{$small_mobile}{
+    .media{
+      display: block;
+    }
+  }  
+  @media #{$large_mobile}{
+    .media{
+      display: block;
+    }
+  }  
+}
+
+/* End Single Product Area css
+============================================================================================ */
+
+/* Cart Area css
+============================================================================================ */
+
+.cart_inner {
+  .table {
+    margin-bottom: 30px;
+    border-bottom: 1px solid $font_d;
+
+    thead {
+      tr {
+        th {
+          border-top: 0px;
+          font-size: 14px;
+          font-weight: 500;
+          font-family: $font_stack_1;
+          color: $text-color;
+          border-bottom: 0px !important;
+        }
+      }
+    }
+
+    tbody {
+      tr {
+        td {
+          padding-top: 30px;
+          padding-bottom: 30px;
+          vertical-align: middle;
+          align-self: center;
+
+          .media {
+            .d-flex {
+              padding-right: 30px;
+
+              img {
+                border: 1px solid #eeeeee;
+                border-radius: 3px;
+                max-width: 150px;
+              }
+            }
+
+            .media-body {
+              vertical-align: middle;
+              align-self: center;
+
+              p {
+                margin-bottom: 0px;
+              }
+            }
+          }
+
+          h5 {
+            font-size: 14px;
+            color: $title-color;
+            font-family: $font_stack_1;
+            margin-bottom: 0px;
+          }
+
+          .product_count {
+            margin-bottom: 0px;
+
+            input {
+              width: 100px;
+              padding-left: 30px;
+              height: 50px;
+              outline: none;
+              box-shadow: none;
+            }
+
+            .increase {
+              top: -2px;
+
+              &:before {
+                content: "";
+                height: 40px;
+                width: 1px;
+                position: absolute;
+                left: -3px;
+                top: 0px;
+                background: #eeeeee;
+              }
+
+              &:after {
+                content: "";
+                height: 1px;
+                width: 30px;
+                position: absolute;
+                left: -3px;
+                top: 22px;
+                background: #eeeeee;
+              }
+            }
+
+            .reduced {
+              bottom: -6px;
+            }
+          }
+        }
+
+        &.bottom_button {
+          .gray_btn {
+            line-height: 38px;
+            background: $offwhite;
+            border: 1px solid #eeeeee;
+            border-radius: 3px;
+            padding: 0px 40px;
+            display: inline-block;
+            color: $title-color;
+            text-transform: uppercase;
+            font-weight: 500;
+          }
+
+          td {
+            &:last-child {
+              width: 60px;
+            }
+
+            .cupon_text {
+              margin-left: -446px;
+
+              input {
+                width: 200px;
+                padding: 0px 15px;
+                border-radius: 3px;
+                border: 1px solid #eeeeee;
+                height: 40px;
+                font-size: 14px;
+                color: #6b6b6b;
+                font-family: $font_stack_1;
+                font-weight: normal;
+                margin-right: -3px;
+                outline: none;
+                box-shadow: none;
+
+                @include placeholder {
+                  font-size: 14px;
+                  color: #6b6b6b;
+                  font-family: $font_stack_1;
+                  font-weight: normal;
+                }
+              }
+
+              .main_btn {
+                height: 40px;
+                line-height: 38px;
+                text-transform: uppercase;
+                padding: 0px 38px;
+                margin-right: -3px;
+              }
+
+              .gray_btn {
+                padding: 0px 40px;
+              }
+            }
+          }
+        }
+
+        &.shipping_area {
+          td {
+            &:nth-child(3) {
+              vertical-align: top;
+            }
+          }
+
+          .shipping_box {
+            margin-left: -250px;
+            text-align: right;
+
+            .list {
+              li {
+                margin-bottom: 12px;
+                color: $text-color;
+                input{
+                  margin-left: 10px;
+                }
+                &:last-child {
+                  margin-bottom: 0px;
+                }
+
+                a {
+                  padding-right: 30px;
+                  font-size: 14px;
+                  color: $text-color;
+                  position: relative;
+
+                  &:before {
+                    content: "";
+                    height: 16px;
+                    width: 16px;
+                    border: 1px solid #cdcdcd;
+                    display: inline-block;
+                    border-radius: 50%;
+                    position: absolute;
+                    right: 0px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                  }
+
+                  &:after {
+                    content: "";
+                    height: 10px;
+                    width: 10px;
+                    border-radius: 50%;
+                    background: $primary-color;
+                    display: inline-block;
+                    position: absolute;
+                    right: 3px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    opacity: 0;
+                  }
+                }
+
+                &.active {
+                  a {
+                    &:after {
+                      opacity: 1;
+                    }
+                  }
+                }
+              }
+            }
+
+            h6 {
+              font-size: 14px;
+              font-weight: normal;
+              color: $title-color;
+              font-family: $font_stack_1;
+              margin-top: 20px;
+              margin-bottom: 20px;
+
+              i {
+                color: $text-color;
+                padding-left: 5px;
+              }
+            }
+
+            .shipping_select {
+              display: block;
+              width: 100%;
+              background: $section_bg;
+              ;
+              border: 1px solid $section_bg;
+              height: 40px;
+              margin-bottom: 20px;
+
+              .list {
+                width: 100%;
+                border-radius: 0px;
+
+                li {
+                  font-size: 14px;
+                  font-weight: normal;
+                  color: $text-color;
+                }
+              }
+            }
+          }
+        }
+
+        &.out_button_area {
+          .checkout_btn_inner {
+            margin-left: -388px;
+
+            .main_btn {
+              height: 40px;
+              padding: 0px 30px;
+              line-height: 38px;
+              text-transform: uppercase;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* End Cart Area css
+============================================================================================ */
+
+/* End Cart Area css
+============================================================================================ */
+
+.checkout_area {
+  p {
+    font-size: 14px;
+  }
+
+  .form-control {
+    font-size: 14px;
+    height: 40px;
+  }
+
+  .form-control {
+    border: 1px solid #eee;
+
+    :focus {
+      color: #495057;
+      background-color: #fff;
+      border: 1px solid #ced4da;
+      box-shadow: none;
+    }
+
+    .form-control {
+      input {
+        height: 50px;
+      }
+
+    }
+  }
+
+}
+.post_code{
+  display: block;
+  width: 100%;
+  background: #f4f4f4;
+  border: 1px solid #f4f4f4;
+  height: 40px;
+  margin-bottom: 20px;
+  padding: 8px 15px;
+}
+.check_title {
+  h2 {
+    font-size: 14px;
+    font-weight: normal;
+    font-family: $font_2;
+    background: $section_bg;
+    line-height: 40px;
+    padding-left: 30px;
+    margin-bottom: 0px;
+    @media #{$tab}{
+      line-height: 17px;
+      padding: 12px;
+    }
+    
+    a {
+      color: $primary-color;
+      text-decoration: underline;
+    }
+  }
+}
+
+.returning_customer {
+  p {
+    margin-top: 15px;
+    padding-left: 30px;
+    margin-bottom: 25px;
+    @media #{$tab}{
+      padding-left: 0;
+    }
+    
+  }
+
+  .contact_form {
+    max-width: 710px;
+    margin-left: 15px;
+    @media #{$tab}{
+      margin-left: -15px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+
+      input {
+        border: 1px solid #eeeeee;
+        height: 40px;
+        border-radius: 3px;
+        font-size: 14px;
+        font-family: $font_2;
+        color: $text-color;
+        font-weight: normal;
+
+        @include placeholder {
+          font-size: 14px;
+          font-family: $font_2;
+          color: $text-color;
+          font-weight: normal;
+        }
+      }
+
+      .submit_btn {
+        margin-top: 0px;
+      }
+
+      .creat_account {
+        display: inline-block;
+        margin-left: 15px;
+
+        input {
+          height: auto;
+          margin-right: 10px;
+        }
+      }
+
+      .lost_pass {
+        display: block;
+        margin-top: 20px;
+        font-size: 14px;
+        font-family: $font_2;
+        color: $text-color;
+        font-weight: normal;
+      }
+    }
+  }
+}
+
+.p_star {
+  display: inline-block;
+  position: relative;
+}
+
+.p_star input {
+  background: #fff;
+}
+
+//.p_star input:valid + .placeholder {
+//    display: none;
+//}
+.p_star input:focus+.placeholder {
+  display: none;
+}
+
+.p_star .placeholder {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 30px;
+  z-index: 1;
+}
+
+.p_star .placeholder::before {
+  content: attr(data-placeholder);
+  color: #6b6b6b;
+}
+
+.p_star .placeholder::after {
+  content: " *";
+  color: tomato;
+}
+
+.cupon_area {
+  margin-bottom: 40px;
+
+  input {
+    margin-left: 30px;
+    max-width: 730px;
+    width: 100%;
+    display: block;
+    height: 40px;
+    border-radius: 3px;
+    padding: 0px 15px;
+    border: 1px solid #eeeeee;
+    outline: none;
+    box-shadow: none;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    @media #{$tab}{
+      margin-left: 0;
+    }
+    
+  }
+
+  .tp_btn {
+    margin-left: 30px;
+    @media #{$tab}{
+      margin-left: 0;
+    }
+  }
+}
+
+.tp_btn {
+  border: 1px solid #eeeeee;
+  display: inline-block;
+  line-height: 38px;
+  padding: 0px 40px;
+  color: $title-color;
+  text-transform: capitalize;
+  font-family: $font_stack_1;
+  font-weight: 500;
+  border-radius: 50px;
+
+  &:hover {
+    background: $primary-color;
+    color: #fff;
+    border-color: $primary-color;
+  }
+}
+
+.billing_details {
+  h3 {
+    font-size: 18px;
+    color: $title-color;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+  }
+
+  .contact_form {
+    .form-group {
+      margin-bottom: 20px;
+
+      input {
+        border-radius: 3px;
+        color: $text-color;
+
+        @include placeholder {
+          color: $text-color;
+        }
+      }
+
+      textarea {
+        height: 150px;
+        border-radius: 3px;
+        margin-top: 15px;
+      }
+
+      .country_select {
+        width: 100%;
+
+        span {
+          color: $text-color;
+        }
+
+        .list {
+          width: 100%;
+          border-radius: 0px;
+
+          li {
+            font-size: 14px;
+            font-family: $font_stack_1;
+            font-weight: normal;
+          }
+        }
+      }
+
+      .creat_account {
+        #f-option2 {
+          margin-right: 5px;
+        }
+
+        #f-option3 {
+          margin-right: 5px;
+        }
+
+        a {
+          color: $primary-color;
+        }
+      }
+    }
+  }
+}
+
+.order_box {
+  background: $section_bg;
+  padding: 30px;
+
+  h2 {
+    border-bottom: 1px solid #dddddd;
+    font-size: 18px;
+    font-weight: 500;
+    color: $title-color;
+    padding-bottom: 15px;
+  }
+
+  .list {
+    li {
+      a, .order_line {
+        font-size: 14px;
+        color: $text-color;
+        font-weight: normal;
+        border-bottom: 1px solid #eeeeee;
+        display: block;
+        line-height: 42px;
+
+        span {
+          float: right;
+        }
+
+        .middle {
+          float: none;
+          width: 50px;
+          text-align: right;
+          display: inline-block;
+          margin-left: 30px;
+          color: $title-color;
+        }
+      }
+
+      &:nth-child(4) {
+        a, .order_line {
+          .middle {
+            margin-left: 48px;
+          }
+        }
+      }
+    }
+  }
+
+  .list_2 {
+    li {
+      a, .order_line {
+        text-transform: uppercase;
+        color: $title-color;
+        font-weight: 500;
+
+        span {
+          color: $text-color;
+          text-transform: capitalize;
+        }
+      }
+
+      &:last-child {
+        a, .order_line {
+          span {
+            color: $title-color;
+          }
+        }
+      }
+    }
+  }
+
+  .payment_item {
+    h4 {
+      font-size: 14px;
+      text-transform: uppercase;
+      color: $title-color;
+      font-weight: 500;
+      padding-left: 22px;
+      position: relative;
+      margin-bottom: 15px;
+      margin-top: 15px;
+
+      &:before {
+        content: "";
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        border: 1px solid #cdcdcd;
+        background: #fff;
+        display: block;
+        position: absolute;
+        left: 0px;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+
+      &:after {
+        content: "";
+        height: 4px;
+        width: 4px;
+        background: #fff;
+        border-radius: 50%;
+        display: block;
+        position: absolute;
+        left: 5px;
+        top: 8px;
+      }
+
+      img {
+        padding-left: 60px;
+      }
+    }
+
+    p {
+      background: #fff;
+      padding: 20px;
+    }
+
+    &.active {
+      h4 {
+        &:before {
+          background: $primary-color;
+          border-color: $primary-color;
+        }
+      }
+    }
+  }
+
+  .creat_account {
+    margin: 15px 0;
+
+    label {
+      padding-left: 10px;
+      font-size: 12px;
+      color: $title-color;
+    }
+
+    a {
+      color: $primary-color;
+    }
+  }
+
+  .btn_3 {
+    display: block;
+    line-height: 38px;
+    text-transform: uppercase;
+    text-align: center;
+    @media #{$tab}{
+      padding: 9px 34px;
+    }
+    @media #{$medium_device}{
+      padding: 9px 34px;
+    }
+  }
+}
+
+/* End Tracking Form Area css
+============================================================================================ */
+
+.radion_btn input[type="radio"] {
+  position: absolute;
+  visibility: hidden;
+}
+
+.radion_btn {
+  position: relative;
+  margin-top: 10px;
+  margin-bottom: 15px;
+
+  img {
+    position: absolute;
+    right: 40px;
+    top: 0px;
+  }
+}
+
+.radion_btn label {
+  display: block;
+  position: relative;
+  font-weight: 300;
+  font-size: 1.35em;
+  padding: 0px 25px 21px 25px;
+  height: 14px;
+  z-index: 9;
+  cursor: pointer;
+  transition: all 0.25s linear;
+  font-family: $font_2;
+  font-weight: 500;
+  color: $title-color;
+  font-size: 13px;
+  letter-spacing: 0.25px;
+  text-transform: uppercase;
+}
+
+.radion_btn .check {
+  display: block;
+  position: absolute;
+  border: 1px solid #cdcdcd;
+  border-radius: 100%;
+  height: 14px;
+  width: 14px;
+  top: 5px;
+  left: 0px;
+  background: #fff;
+  z-index: 5;
+  transition: border 0.25s linear;
+}
+
+.radion_btn .check::before {
+  display: block;
+  position: absolute;
+  content: "";
+  border-radius: 100%;
+  height: 4px;
+  width: 4px;
+  top: 4px;
+  left: 4px;
+  margin: auto;
+  transition: background 0.25s linear;
+}
+
+.radion_btn input[type="radio"]:checked~.check {
+  border: 1px solid $primary-color;
+  background: $primary-color;
+}
+
+.radion_btn input[type="radio"]:checked~.check::before {
+  background: #fff;
+}
+
+.radion_btn input[type="radio"]:checked~label {
+  color: #000;
+}
+.login_part{
+  .login_part_text, .login_part_form{
+    padding: 80px 70px;
+    height: 600px;
+    display: table;
+    @media #{$tab}{
+      padding: 30px;
+      height: 400px;
+    }
+    @media #{$medium_device}{
+      padding: 20px;
+      height: 400px;
+    }
+    .login_part_text_iner, .login_part_form_iner{
+      display: table-cell;
+      vertical-align: middle; 
+    }
+  }
+  .login_part_text{
+            background-image: linear-gradient( 90deg, #7d5c7a 0%, #4B3049 64%, #7d5c7a 100%); // 1.0: #B08EAD ends (white text 3.4:1)
+    background-size: 200% auto;
+    h2{
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 35px;
+      color: $white_color;
+      margin-bottom: 17px;
+    }
+    p{
+      color: $white_color;
+      line-height: 25px;
+    }
+    .btn_3{
+      border: 1px solid $white;
+      background-color: transparent;
+      font-size: 14px;
+      margin-top: 28px;
+      color: $white !important;
+      &:hover{
+        background-color: $white_color;
+        color: $btn_bg !important;
+      }
+    }
+  }
+  .login_part_form{
+    @media #{$tab}{
+      padding: 0
+    }
+    h3{
+      font-size: 26px;
+      line-height: 36px;
+      font-weight: 700;
+      margin-bottom: 80px;
+      @media #{$tab}{
+        margin-bottom: 20px;
+      }
+      @media #{$medium_device}{
+        margin-bottom: 20px;
+      }
+    }
+    .form-control{
+      border: 0px solid transparent;
+      border-bottom: 1px solid $font_d;
+      border-radius: 0;
+      ::placeholder{
+        color: #c3c3c3;
+      }
+      
+    }
+  }
+  .creat_account{
+    margin-top: 11px;
+    label{
+      color: $font_7;
+      font-size: 14px;
+      margin-bottom: 0;
+      margin-left: 10px;
+    }
+  }
+  .form-group{
+    .btn_3{
+      display: block;
+      width: 100%;
+      margin: 30px 0 17px;
+    }
+  }
+  .lost_pass{
+    color: $font_7;
+    text-align: right;
+    float: right;
+    text-transform: capitalize;
+  }
+}
+.card_area{
+  .social_icon{
+    margin-top: 40px;
+    a{
+        display: inline-block;
+        border-radius: 50%;
+        background-color: #3b5998;
+        width: 45px;
+        height: 45px;
+        line-height: 45px;
+        text-align: center;
+        color: $white_color;
+        margin-right: 15px;
+        &:hover{
+          background-color: $primary-color;
+          
+        }
+    }
+    .tw{
+      background-color: #55acee;
+    }
+    .li{
+      background-color: #0077b5;
+    }
+  }
+}
+.cart_area{
+  .btn_1{
+    border: 1px solid transparent;
+
+    &:hover{
+      border: 1px solid $primary-color !important;
+    }
+  }
+}
+
+// Phone cart: stack rows instead of letting the table clip
+@media (max-width: 767.98px) {
+  .cart_inner {
+    .table-responsive { overflow-x: visible; }
+    .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
+    .table thead { display: none; }
+    .table tbody tr { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 18px 0; border-bottom: 1px solid #ececec; }
+    .table tbody tr td { padding: 0; border: 0; width: auto; flex: 0 1 auto; }
+    .table tbody tr td:first-child { flex: 1 0 100%; }
+    .table tbody tr[data-cart-row] td:nth-child(2)::before { content: "Price"; display: block; font: 12px/1.4 $font_stack_1; color: #5f6571; }
+    .table tbody tr[data-cart-row] td:nth-child(3)::before { content: "Quantity"; display: block; font: 12px/1.4 $font_stack_1; color: #5f6571; margin-bottom: 4px; }
+    .table tbody tr[data-cart-row] td:nth-child(4)::before { content: "Total"; display: block; font: 12px/1.4 $font_stack_1; color: #5f6571; }
+    .table tbody tr td:empty { display: none; }
+    .table tbody tr.bottom_button td { flex: 1 0 100%; }
+    .table tbody tr.bottom_button .btn_1 { width: 100%; }
+    .table .cupon_text { float: none !important; display: flex; flex-wrap: wrap; gap: 10px; width: 100%; }
+    .table .cupon_text input { flex: 1 1 100%; width: 100%; }
+    .table .cupon_text .btn_1 { flex: 1 1 100%; }
+    .table .cupon_text .form_note { flex: 1 0 100%; margin: 0; }
+    .table tbody tr:not([data-cart-row]):not(.bottom_button):not(.shipping_area) td { flex: 0 1 auto; }
+    .table tbody tr.shipping_area td { flex: 1 0 100%; }
+    .table .shipping_box { width: 100%; padding: 0; margin-left: 0 !important; text-align: left !important; }
+    .table .shipping_box ul.list li input { margin-left: 0; }
+    .table .shipping_box ul.list li { display: flex; justify-content: space-between; gap: 12px; text-align: left; }
+    .table .shipping_box .btn_1, .table .shipping_box .post_code, .table .shipping_box .shipping_select { width: 100%; }
+    .checkout_btn_inner { float: none !important; display: flex; flex-direction: column; gap: 10px; }
+    .checkout_btn_inner .btn_1 { margin: 0; }
+  }
+}
+.cart_inner select.shipping_select { padding: 0 12px; line-height: 38px; height: 40px; }
+
+
+/* Checkout: one placeholder colour, one button style */
+.checkout_area .form-control::placeholder,
+.cupon_area input::placeholder { color: #6b6b6b; opacity: 1; }
+.checkout_area button.btn_1 { cursor: pointer; }

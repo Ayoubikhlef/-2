@@ -1,0 +1,50 @@
+// Bootstrap 4 behaviour the 2020 design relies on and Bootstrap 5 dropped.
+
+// Every grid column was `position: relative`.
+.col,
+[class*="col-"] {
+	position: relative;
+}
+
+// The media body fills the row next to the image, as in Bootstrap 4.
+.media-body {
+	flex: 1;
+}
+
+// Bootstrap 4 labels had a bottom margin.
+label {
+	margin-bottom: .5rem;
+}
+
+// Bootstrap 4 page links had a tighter line height.
+.page-link {
+	line-height: 1.25;
+}
+
+// Bootstrap 5 has no form groups; keep Bootstrap 4's spacing at zero specificity,
+// so the theme's own .form-group rules still win.
+:where(.form-group) {
+	margin-bottom: 1rem;
+}
+
+// Bootstrap 4's media object (cart rows, contact details, sidebar posts).
+.media {
+	display: flex;
+	align-items: flex-start;
+}
+
+// Bootstrap 4's input-group add-ons (blog search, newsletter, price filter).
+.input-group-append,
+.input-group-prepend {
+	display: flex;
+}
+.input-group-append {
+	margin-left: -1px;
+}
+
+// Bootstrap 5's reboot indents lists by 2rem; Bootstrap 4 kept the browser's 40px.
+ol,
+ul {
+	padding-left: 40px;
+}
+

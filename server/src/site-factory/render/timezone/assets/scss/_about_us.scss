@@ -1,0 +1,35 @@
+/************ about_us css start ***************/
+// About Details Page
+
+// About details
+.about-details{
+  .about-details-cap{
+      h4{
+          font-size: 30px;
+          font-family: $font_1;
+          font-weight: 700;
+          margin-bottom:30px;
+          color:#000a2d;
+          display: inline-block;
+          position: relative;
+          padding-left: 68px;
+
+          &::before{
+              position: absolute;
+              content: "";
+              width: 54px;
+              height: 2px;
+              background: #eb566c;
+              top: 0;
+              left:0px;
+              top: 50%;
+              transform: translateY(-50%);
+          }
+      }
+      p{
+          color: #464d65;
+          font-size: 14px;
+      }
+  }
+}
+/************ about_us css end ***************/

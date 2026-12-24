@@ -1,0 +1,30 @@
+{
+  "name": "timezone",
+  "displayName": "TimeZone",
+  "version": "3.0.1",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "private": true,
+  "description": "TimeZone: HTML template by Colorlib (Bootstrap 5.3.9, vanilla JavaScript, Sass source assets/scss/style.scss)",
+  "homepage": "https://colorlib.com",
+  "scripts": {
+    "build": "npm run css && npm run js && npm run icons && npm run doc && npm run stamp",
+    "css": "node -e \"const f=require('fs'),o='assets/css/style.css';f.existsSync(o)?f.copyFileSync(o,o+'.bak'):0\" && sass --no-source-map --no-charset --no-error-css --silence-deprecation=import,global-builtin,color-functions,if-function,slash-div assets/scss/style.scss assets/css/style.css || node -e \"const f=require('fs'),o='assets/css/style.css';f.existsSync(o+'.bak')?f.renameSync(o+'.bak',o):0,process.exit(1)\" && node -e \"require('fs').rmSync('assets/css/style.css.bak',{force:true})\" && esbuild assets/css/style.css --minify --target=chrome109,edge109,firefox115,safari15.6 --legal-comments=inline --log-level=warning --outfile=assets/css/style.min.css",
+    "js": "esbuild assets/js/index.js --bundle --minify --format=iife --target=es2020 --legal-comments=inline --log-level=warning --outfile=assets/js/main.min.js",
+    "images": "node tools/images.mjs --css assets/scss/_h1-hero.scss --css assets/scss/_video_area.scss",
+    "icons": "node tools/icons.mjs",
+    "watch": "sass --no-source-map --no-charset --no-error-css --silence-deprecation=import,global-builtin,color-functions,if-function,slash-div --watch assets/scss/style.scss:assets/css/style.css",
+    "stamp": "node tools/version.mjs",
+    "icons:fa": "node tools/fontawesome.mjs",
+    "doc": "node tools/doc.mjs --accent '#d40d0d' --text '#191d34' --muted '#5f6571' --line '#ececec' --code '#f7f7f7' --h1 'TimeZone documentation' --no-images"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "lucide-static": "1.49.0",
+    "sass": "1.105.0",
+    "sharp": "0.35.5",
+    "@fortawesome/fontawesome-free": "7.3.1"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

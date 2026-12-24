@@ -1,0 +1,23 @@
+// Lucide line icons (inline SVG sprite, npm run icons) standing in for the Flaticon, Themify and Font
+// Awesome glyphs. The <i class="ico"> / <span class="ico"> wrapper keeps the box the icon fonts drew
+// around each glyph, so the theme's `i` / `span` rules (margins, colours, sizes) still reach it.
+.ico {
+	display: inline-block;
+	font-style: normal;
+	line-height: 1;
+}
+
+// Flaticon and Themify set line-height 1 only on ::before: icons in a text line keep that line's height
+.ico.ico-lh-inherit {
+	line-height: inherit;
+}
+
+// the Themify angle glyphs were narrow
+.lucide-chevron {
+	margin-inline: -.2em;
+}
+
+// Header icons: the Flaticon <span>s were inline, so their 31px/21px padding never grew the header
+.header-area .header-right .ico {
+	display: inline;
+}

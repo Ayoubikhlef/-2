@@ -1,0 +1,58 @@
+// Callie: Bootstrap 5.3.8, compiled from the vendored Sass with the Bootstrap 3.3.7 proportions
+// the 1.0 design was drawn with (14 px base, 30 px gutters, 750/970/1170 containers).
+
+@import "../vendor/bootstrap/5.3.8/scss/functions";
+
+$font-family-sans-serif: "Helvetica Neue", Helvetica, Arial, sans-serif;
+$font-size-base: .875rem;           // 14px
+$line-height-base: 1.428571429;     // 20/14
+$body-color: #333;
+$enable-rfs: false;
+$enable-smooth-scroll: false;
+$h1-font-size: 36px;
+$h2-font-size: 30px;
+$h3-font-size: 24px;
+$h4-font-size: 18px;
+$h5-font-size: 14px;
+$h6-font-size: 12px;
+$headings-font-weight: 500;
+$headings-line-height: 1.1;
+$headings-margin-bottom: 10px;
+$paragraph-margin-bottom: 10px;
+$small-font-size: 85%;
+$link-color: #337ab7;
+$link-hover-color: #23527c;
+$link-decoration: none;
+$link-hover-decoration: underline;
+$hr-margin-y: 20px;
+$hr-border-color: #eee;
+$hr-opacity: 1;
+$label-margin-bottom: 5px;
+
+// Bootstrap 3 grid: 30 px gutters; its tiers map one step up (BS3 md 992 = BS5 lg).
+$grid-gutter-width: 30px;
+$container-max-widths: (
+  md: 750px,
+  lg: 970px,
+  xl: 1170px
+);
+
+@import "../vendor/bootstrap/5.3.8/scss/variables";
+@import "../vendor/bootstrap/5.3.8/scss/variables-dark";
+@import "../vendor/bootstrap/5.3.8/scss/maps";
+@import "../vendor/bootstrap/5.3.8/scss/mixins";
+@import "../vendor/bootstrap/5.3.8/scss/utilities";
+// Only the utility families the pages use.
+$utilities: map-get-multiple($utilities, ("display", "float", "text-align", "text-transform", "order", "margin-x"));
+@import "../vendor/bootstrap/5.3.8/scss/mixins/banner";
+@include bsBanner("");
+@import "../vendor/bootstrap/5.3.8/scss/root";
+@import "../vendor/bootstrap/5.3.8/scss/reboot";
+@import "../vendor/bootstrap/5.3.8/scss/images";
+@import "../vendor/bootstrap/5.3.8/scss/containers";
+@import "../vendor/bootstrap/5.3.8/scss/grid";
+@import "../vendor/bootstrap/5.3.8/scss/transitions";
+@import "../vendor/bootstrap/5.3.8/scss/helpers";
+@import "../vendor/bootstrap/5.3.8/scss/utilities/api";
+
+@import "bs3-compat";

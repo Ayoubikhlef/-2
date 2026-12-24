@@ -1,0 +1,257 @@
+// Replacements for the jQuery plugins and new shop behaviour (3.0).
+
+// Header search toggle is a <button> now (was a <div>): no browser button box.
+.header-area .header-right .nav-search {
+    display: inline-block;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+}
+
+// Full-screen search box (was jQuery fadeIn/fadeOut).
+.search-model-box.is-open {
+    display: block;
+    animation: tz-fade-in .4s ease;
+}
+.search-model-box .search-close-btn {
+    padding: 0;
+    border: 0;
+}
+@keyframes tz-fade-in {
+    from { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .search-model-box.is-open { animation: none; }
+}
+
+// Back-to-top link (was the scrollUp plugin, which positioned it inline and faded it in).
+#scrollUp {
+    position: fixed;
+    z-index: 2147483647;
+    display: block;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .2s, visibility .2s;
+    &.is-visible {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+// Shop messages (coupon, shipping estimate, login, newsletter): take no space until filled.
+.form_note {
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    &:empty { display: none; }
+    &.is-success { color: #1e7b34; }
+    &.is-error { color: #c4161c; }
+}
+
+// Product cards: "Add to cart" and the wishlist heart are <button>s now (were <span>s), and they
+// show on keyboard focus as well as on hover.
+.popular-items .single-popular-items .popular-img {
+    .img-cap button {
+        display: block;
+        width: 100%;
+        padding: 20px 0;
+        border: 0;
+        background: #d40d0d;
+        color: #fff;
+        font: inherit;
+        cursor: pointer;
+        &.is-added { background: #191d34; }
+    }
+    .favorit-items button {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: #333333;
+        line-height: 1;
+        cursor: pointer;
+        &[aria-pressed="true"] { color: #d40d0d; }
+    }
+}
+// Hidden with opacity only (visibility:hidden made the buttons unreachable by keyboard)
+.popular-items .single-popular-items .popular-img .img-cap,
+.popular-items .single-popular-items .popular-img .favorit-items {
+    visibility: visible;
+}
+.single-popular-items:focus-within .popular-img .img-cap {
+    bottom: 0;
+    opacity: 1;
+}
+.single-popular-items:focus-within .popular-img .favorit-items,
+.single-popular-items .popular-img .favorit-items:has([aria-pressed="true"]) {
+    opacity: 1;
+}
+
+// Shop search result line (?q= from the header search).
+.search-note {
+    margin: -10px 0 30px;
+    a { color: #c4161c; text-decoration: underline; }
+}
+
+// Quantity steppers: the − / + are <button>s now (were <span>s), the field is type="number".
+.product_count {
+    button.product_count_item,
+    button.input-number-decrement,
+    button.input-number-increment {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        vertical-align: top;
+        cursor: pointer;
+    }
+    input[type="number"] {
+        appearance: textfield;
+        &::-webkit-outer-spin-button,
+        &::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    }
+}
+
+// Cart: remove links and empty state; coupon/estimate forms.
+.cart_inner .media-body {
+    p a { color: inherit; }
+    .cart_remove {
+        margin-top: 6px;
+        padding: 0;
+        border: 0;
+        background: none;
+        font: inherit;
+        font-size: 13px;
+        color: #5c5c5c;
+        text-decoration: underline;
+        cursor: pointer;
+    }
+}
+.cart_empty {
+    padding: 30px 0 !important;
+    text-align: center;
+    a { color: #c4161c; text-decoration: underline; }
+}
+button.btn_1,
+button.btn_3,
+button.tp_btn {
+    font-family: inherit;
+    cursor: pointer;
+}
+.shipping_box fieldset,
+.order_box fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+.order_box .order_line { display: block; }
+.p_star input:not(:placeholder-shown) + .placeholder { display: none; }
+.cupon_area .check_title label { margin: 0; }
+
+// Blog: comment and author avatars are initials now (were photos of real-looking people).
+.avatar_initials {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #f4f4f4;
+    color: #191d34;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    &--lg {
+        width: 90px;
+        height: 90px;
+        font-size: 26px;
+        margin-right: 30px;
+    }
+}
+
+// Contact details: the phone number and email address are links now.
+.contact-info .media-body h3 a {
+    color: inherit;
+}
+
+// Native selects in place of Nice Select (css/kit/select.css): theme rules that set `background`
+// or `line-height: normal` on them dropped the kit chevron and lifted the text; restore both.
+select.nice-select {
+    line-height: 38px;
+    background-image: var(--kit-select-arrow);
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 10px 7px;
+}
+
+// Phones and tablets have no hover: show "Add to cart" and the wishlist heart all the time there.
+@media (hover: none) {
+    .popular-items .single-popular-items .popular-img .img-cap {
+        bottom: 0;
+        opacity: 1;
+    }
+    .popular-items .single-popular-items .popular-img .favorit-items {
+        opacity: 1;
+    }
+}
+
+// Click-to-load map placeholder (kit/map.js) in the theme's colours.
+.kit-map {
+    --kit-map-bg: #f4f4f4;
+    --kit-map-color: #191d34;
+    .kit-map__actions a {
+        color: #c81010;
+        text-decoration: underline;
+    }
+}
+
+// Cart coupon: the "Close Coupon" button became a coupon form (field + "Apply Coupon"). It spans the
+// three right-hand cells instead of pulling itself 446px to the left, and wraps on phones.
+.cart_inner .table tbody tr.bottom_button td .cupon_text {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-left: 0;
+    input {
+        height: 58px;
+        margin-right: 0;
+    }
+    .form_note {
+        flex-basis: 100%;
+        text-align: right;
+    }
+}
+@media (max-width: 575px) {
+    .cart_inner .table tbody tr.bottom_button td .cupon_text input {
+        width: 100%;
+    }
+}
+
+// Blog post navigation: the thumbnail and arrow links fill their boxes (they were 19px-high
+// inline boxes around the image and icon).
+.navigation-area .thumb a,
+.navigation-area .arrow a {
+    display: block;
+}
+.navigation-area .arrow a {
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+// Visually hidden labels in the scrolling cart table are absolutely positioned: keep their
+// containing block inside the scroll box, or they widen the page on phones.
+.cart_inner .table-responsive {
+    position: relative;
+}

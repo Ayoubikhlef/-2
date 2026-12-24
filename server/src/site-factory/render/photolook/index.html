@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Index - PhotoLook Bootstrap Template</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Fira+Sans+Extra+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: PhotoLook
+  * Template URL: https://bootstrapmade.com/photolook-bootstrap-photography-template/
+  * Updated: Dec 23 2026 with Bootstrap v5.3.9
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
+        <!-- Uncomment the line below if you also wish to use an image logo -->
+        <!-- <img src="assets/img/logo.webp" alt=""> -->
+        <h1 class="sitename">PhotoLook</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="#">Dropdown 1</a></li>
+              <li class="dropdown"><a href="#"><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                <ul>
+                  <li><a href="#">Deep Dropdown 1</a></li>
+                  <li><a href="#">Deep Dropdown 2</a></li>
+                  <li><a href="#">Deep Dropdown 3</a></li>
+                  <li><a href="#">Deep Dropdown 4</a></li>
+                  <li><a href="#">Deep Dropdown 5</a></li>
+                </ul>
+              </li>
+              <li><a href="#">Dropdown 2</a></li>
+              <li><a href="#">Dropdown 3</a></li>
+              <li><a href="#">Dropdown 4</a></li>
+            </ul>
+          </li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <a class="btn-getstarted" href="index.html#open-dates">Check a date</a>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section">
+
+      <div class="container">
+        <div class="hero-grid" data-aos="fade">
+          <h1>Weddings and portraits, shot when the light gets low.</h1>
+          <div class="hero-side">
+            <p>I'm Dane Holloway, a photographer in Philadelphia. I take twenty weddings a year and hand every couple a printed contact sheet with the best frames circled.</p>
+            <div class="hero-actions">
+              <a href="#open-dates" class="btn-wax">See open dates</a>
+              <a href="portfolio.html" class="btn-line">View the portfolio</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="film-strip" data-aos="fade" data-aos-delay="150">
+        <div class="swiper init-swiper">
+          <script type="application/json" class="swiper-config">
+            {
+              "loop": true,
+              "speed": 1100,
+              "autoplay": {
+                "delay": 3600,
+                "disableOnInteraction": false
+              },
+              "slidesPerView": "auto",
+              "centeredSlides": true,
+              "spaceBetween": 16,
+              "grabCursor": true
+            }
+          </script>
+          <div class="swiper-wrapper">
+
+            <div class="swiper-slide">
+              <figure class="frame">
+                <div class="frame-edge"><span>PhotoLook 400</span><span>21</span><span class="edge-a">21A</span></div>
+                <div class="frame-image">
+                  <img src="assets/img/portfolio/wedding-5.webp" alt="Wedding guests holding sparklers around a couple at night">
+                  <svg class="wax-ring" viewBox="0 0 300 200" aria-hidden="true">
+                    <path d="M118 21 C 214 6 284 38 289 95 C 293 148 238 187 158 189 C 80 192 13 160 12 103 C 11 47 72 8 154 13 C 196 15 232 25 252 40"></path>
+                  </svg>
+                </div>
+                <figcaption><strong>Priya &amp; Marcus</strong><span>Sparkler send-off, June 2026</span></figcaption>
+              </figure>
+            </div>
+            <div class="swiper-slide">
+              <figure class="frame">
+                <div class="frame-edge"><span>PhotoLook 400</span><span>22</span><span class="edge-a">22A</span></div>
+                <div class="frame-image">
+                  <img src="assets/img/portfolio/wedding-1.webp" alt="Couple holding a bouquet in low evening sun">
+                  <svg class="wax-ring" viewBox="0 0 300 200" aria-hidden="true">
+                    <path d="M118 21 C 214 6 284 38 289 95 C 293 148 238 187 158 189 C 80 192 13 160 12 103 C 11 47 72 8 154 13 C 196 15 232 25 252 40"></path>
+                  </svg>
+                </div>
+                <figcaption><strong>Noor &amp; Elliot</strong><span>Garden wedding, October 2026</span></figcaption>
+              </figure>
+            </div>
+            <div class="swiper-slide">
+              <figure class="frame">
+                <div class="frame-edge"><span>PhotoLook 400</span><span>23</span><span class="edge-a">23A</span></div>
+                <div class="frame-image">
+                  <img src="assets/img/portfolio/craft-2.webp" alt="Violin maker working at a bench under a lamp">
+                  <svg class="wax-ring" viewBox="0 0 300 200" aria-hidden="true">
+                    <path d="M118 21 C 214 6 284 38 289 95 C 293 148 238 187 158 189 C 80 192 13 160 12 103 C 11 47 72 8 154 13 C 196 15 232 25 252 40"></path>
+                  </svg>
+                </div>
+                <figcaption><strong>Brandt &amp; Daughter Violins</strong><span>Brand story, March 2026</span></figcaption>
+              </figure>
+            </div>
+            <div class="swiper-slide">
+              <figure class="frame">
+                <div class="frame-edge"><span>PhotoLook 400</span><span>24</span><span class="edge-a">24A</span></div>
+                <div class="frame-image">
+                  <img src="assets/img/portfolio/wedding-3.webp" alt="Bride and groom standing in the open doors of a dark barn">
+                  <svg class="wax-ring" viewBox="0 0 300 200" aria-hidden="true">
+                    <path d="M118 21 C 214 6 284 38 289 95 C 293 148 238 187 158 189 C 80 192 13 160 12 103 C 11 47 72 8 154 13 C 196 15 232 25 252 40"></path>
+                  </svg>
+                </div>
+                <figcaption><strong>June &amp; Patrick</strong><span>Barn wedding, September 2026</span></figcaption>
+              </figure>
+            </div>
+            <div class="swiper-slide">
+              <figure class="frame">
+                <div class="frame-edge"><span>PhotoLook 400</span><span>25</span><span class="edge-a">25A</span></div>
+                <div class="frame-image">
+                  <img src="assets/img/portfolio/wedding-6.webp" alt="Wedding guests dancing with raised hands under string lights">
+                  <svg class="wax-ring" viewBox="0 0 300 200" aria-hidden="true">
+                    <path d="M118 21 C 214 6 284 38 289 95 C 293 148 238 187 158 189 C 80 192 13 160 12 103 C 11 47 72 8 154 13 C 196 15 232 25 252 40"></path>
+                  </svg>
+                </div>
+                <figcaption><strong>Tess &amp; Andre</strong><span>Reception, May 2026</span></figcaption>
+              </figure>
+            </div>
+            <div class="swiper-slide">
+              <figure class="frame">
+                <div class="frame-edge"><span>PhotoLook 400</span><span>26</span><span class="edge-a">26A</span></div>
+                <div class="frame-image">
+                  <img src="assets/img/portfolio/craft-5.webp" alt="Silhouette of a metalworker holding up a piece in the workshop">
+                  <svg class="wax-ring" viewBox="0 0 300 200" aria-hidden="true">
+                    <path d="M118 21 C 214 6 284 38 289 95 C 293 148 238 187 158 189 C 80 192 13 160 12 103 C 11 47 72 8 154 13 C 196 15 232 25 252 40"></path>
+                  </svg>
+                </div>
+                <figcaption><strong>Kiln Street Metalworks</strong><span>Brand story, November 2025</span></figcaption>
+              </figure>
+            </div>
+            <div class="swiper-slide">
+              <figure class="frame">
+                <div class="frame-edge"><span>PhotoLook 400</span><span>27</span><span class="edge-a">27A</span></div>
+                <div class="frame-image">
+                  <img src="assets/img/portfolio/wedding-4.webp" alt="Couple holding hands in silhouette against a sunset sky">
+                  <svg class="wax-ring" viewBox="0 0 300 200" aria-hidden="true">
+                    <path d="M118 21 C 214 6 284 38 289 95 C 293 148 238 187 158 189 C 80 192 13 160 12 103 C 11 47 72 8 154 13 C 196 15 232 25 252 40"></path>
+                  </svg>
+                </div>
+                <figcaption><strong>Astrid &amp; Ben</strong><span>Ridge ceremony, August 2025</span></figcaption>
+              </figure>
+            </div>
+            <div class="swiper-slide">
+              <figure class="frame">
+                <div class="frame-edge"><span>PhotoLook 400</span><span>28</span><span class="edge-a">28A</span></div>
+                <div class="frame-image">
+                  <img src="assets/img/portfolio/wedding-8.webp" alt="Black and white photo of a couple dancing in a hall">
+                  <svg class="wax-ring" viewBox="0 0 300 200" aria-hidden="true">
+                    <path d="M118 21 C 214 6 284 38 289 95 C 293 148 238 187 158 189 C 80 192 13 160 12 103 C 11 47 72 8 154 13 C 196 15 232 25 252 40"></path>
+                  </svg>
+                </div>
+                <figcaption><strong>Dana &amp; Will</strong><span>First dance, February 2025</span></figcaption>
+              </figure>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /Hero Section -->
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio section light-background">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade">
+        <span class="subtitle">Selected work</span>
+        <div class="title-grid">
+          <h2>Eight frames I would print again</h2>
+          <p>Recent weddings, portraits and brand work. The one in yellow pencil is on the studio wall.</p>
+        </div>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+        <div class="work-grid" data-aos="fade">
+          <a href="portfolio-details.html" class="work-frame area-a">
+            <span class="work-image"><img src="assets/img/portfolio/wedding-portrait-1.webp" alt="Bride in a dark doorway holding a white bouquet" loading="lazy"></span>
+            <span class="work-caption"><strong>Helena &amp; Tom</strong><span>Bridal portrait, 2026</span></span>
+          </a>
+          <a href="portfolio-details.html" class="work-frame area-b">
+            <span class="work-image"><img src="assets/img/portfolio/wedding-2.webp" alt="Couple lit by a lamp against an old mill building at night" loading="lazy"></span>
+            <span class="work-caption"><strong>Imani &amp; Cole</strong><span>Mill wedding, 2025</span></span>
+          </a>
+          <a href="portfolio-details.html" class="work-frame area-c">
+            <span class="work-image"><img src="assets/img/portfolio/studio-portrait-6.webp" alt="Man with a moustache in a black shirt against a dark backdrop" loading="lazy"><svg class="wax-ring" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M118 21 C 214 6 284 38 289 95 C 293 148 238 187 158 189 C 80 192 13 160 12 103 C 11 47 72 8 154 13 C 196 15 232 25 252 40"></path>
+              </svg></span>
+            <span class="work-caption"><strong>Rafe Costa, chef</strong><span>Press portrait, 2026</span></span>
+          </a>
+          <a href="portfolio-details.html" class="work-frame area-d">
+            <span class="work-image"><img src="assets/img/portfolio/wedding-7.webp" alt="Couple holding hands as they dance outdoors at night" loading="lazy"></span>
+            <span class="work-caption"><strong>Tess &amp; Andre</strong><span>First dance, 2026</span></span>
+          </a>
+          <a href="portfolio-details.html" class="work-frame area-e">
+            <span class="work-image"><img src="assets/img/portfolio/craft-3.webp" alt="Guitar maker carving the body of an instrument" loading="lazy"></span>
+            <span class="work-caption"><strong>Ridgeway Guitars</strong><span>Catalog story, 2025</span></span>
+          </a>
+          <a href="portfolio-details.html" class="work-frame area-f">
+            <span class="work-image"><img src="assets/img/portfolio/studio-portrait-1.webp" alt="Woman in profile smelling a rose against black" loading="lazy"></span>
+            <span class="work-caption"><strong>Ines Calloway, florist</strong><span>Studio portrait, 2025</span></span>
+          </a>
+          <a href="portfolio-details.html" class="work-frame area-g">
+            <span class="work-image"><img src="assets/img/portfolio/wedding-portrait-4.webp" alt="Bride leaning back in a shaft of window light" loading="lazy"></span>
+            <span class="work-caption"><strong>Maeve &amp; Luis</strong><span>Bridal portrait, 2025</span></span>
+          </a>
+          <a href="portfolio-details.html" class="work-frame area-h">
+            <span class="work-image"><img src="assets/img/portfolio/showcase-3.webp" alt="Couple dancing under string lights surrounded by guests" loading="lazy"></span>
+            <span class="work-caption"><strong>Carol &amp; James</strong><span>First dance, 2024</span></span>
+          </a>
+        </div>
+
+        <div class="work-more" data-aos="fade">
+          <a href="portfolio.html" class="btn-line">Open the full portfolio</a>
+        </div>
+      </div>
+
+    </section><!-- /Portfolio Section -->
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade">
+        <span class="subtitle">Behind the camera</span>
+        <div class="title-grid">
+          <h2>I look for the quiet frame</h2>
+          <p>Most of my job is standing still in the right corner of the room.</p>
+        </div>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+        <div class="row gy-5 gx-lg-5">
+
+          <div class="col-lg-5" data-aos="fade">
+            <figure class="about-photo">
+              <img src="assets/img/about/photographer-portrait-1.webp" alt="Dane Holloway holding a twin-lens film camera" loading="lazy">
+              <figcaption>Dane Holloway in the Kensington studio, with the twin-lens camera from 1961 that still comes to every wedding.</figcaption>
+            </figure>
+          </div>
+
+          <div class="col-lg-7" data-aos="fade" data-aos-delay="100">
+            <div class="about-text">
+              <p class="lead-line">I learned to print before I learned to shoot. Two years in a darkroom teaches you what a good negative looks like, and how rarely one turns up.</p>
+              <p>I opened PhotoLook in 2014, after three years as a staff photographer at a daily paper. The newspaper habits stayed: arrive early, use the light that is there, and never ask anyone to do it again for the camera.</p>
+              <p>I work alone and in person. The name on your contract is the person who shows up, edits the pictures and drives the prints to your door.</p>
+
+              <dl class="about-facts">
+                <div>
+                  <dt>214</dt>
+                  <dd>weddings photographed since 2014</dd>
+                </div>
+                <div>
+                  <dt>20</dt>
+                  <dd>weddings a year, and never two in a weekend</dd>
+                </div>
+                <div>
+                  <dt>48 hours</dt>
+                  <dd>until your first ten frames arrive</dd>
+                </div>
+              </dl>
+
+              <a href="about.html" class="btn-line">Read my full story</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section><!-- /About Section -->
+
+    <!-- Services Section -->
+    <section id="services" class="services section dark-background">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade">
+        <span class="subtitle">Services</span>
+        <div class="title-grid">
+          <h2>Four ways to hire me</h2>
+          <p>Every price here is what you pay. Travel inside fifty miles of Philadelphia is included.</p>
+        </div>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+        <div class="service-rows" data-aos="fade">
+          <a href="service-details.html" class="service-row">
+            <h3>Weddings</h3>
+            <p>Ceremony to last song, on film and digital, with a printed contact sheet at the end.</p>
+            <span class="service-terms"><strong>From $4,200</strong><span>4 to 10 hours</span></span>
+            <span class="service-image"><img src="assets/img/portfolio/wedding-portrait-3.webp" alt="Bride seated under a beam of light on a dark staircase" loading="lazy"></span>
+          </a>
+          <a href="services.html" class="service-row">
+            <h3>Portraits</h3>
+            <p>Actors, authors, musicians and anyone who dislikes having a picture taken.</p>
+            <span class="service-terms"><strong>$480</strong><span>90 minutes</span></span>
+            <span class="service-image"><img src="assets/img/portfolio/studio-portrait-5.webp" alt="Young man with curly hair looking away against black" loading="lazy"></span>
+          </a>
+          <a href="services.html" class="service-row">
+            <h3>Brand stories</h3>
+            <p>A day with the people who make the thing, for a website, a catalog or a wall.</p>
+            <span class="service-terms"><strong>From $1,650</strong><span>Half or full day</span></span>
+            <span class="service-image"><img src="assets/img/portfolio/craft-4.webp" alt="Hand sanding the edge of a wooden boat hull" loading="lazy"></span>
+          </a>
+          <a href="services.html" class="service-row">
+            <h3>Prints and albums</h3>
+            <p>Silver gelatin prints made by hand, and linen albums bound two streets away.</p>
+            <span class="service-terms"><strong>From $65</strong><span>2 to 3 weeks</span></span>
+            <span class="service-image"><img src="assets/img/services/film-lab-4.webp" alt="Black and white print lying in a developing tray" loading="lazy"></span>
+          </a>
+        </div>
+      </div>
+
+    </section><!-- /Services Section -->
+
+    <!-- Viewfinder Section -->
+    <section id="viewfinder" class="viewfinder section">
+
+      <div class="finder-frame">
+        <img src="assets/img/portfolio/showcase-1.webp" alt="Couple leaning together in silhouette under a streaked evening sky" loading="lazy">
+        <div class="finder-marks" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div class="container">
+          <div class="finder-text" data-aos="fade">
+            <h2>The best twenty minutes start when everyone else packs up.</h2>
+            <p>Leah and Jonah, Cape May Point, October 2025. The guests were at the bar. We walked up the dune for one more roll.</p>
+          </div>
+          <ul class="finder-data" aria-label="Exposure settings">
+            <li>f/2</li>
+            <li>1/60 s</li>
+            <li>ISO 1600</li>
+            <li>6:41 pm</li>
+          </ul>
+        </div>
+      </div>
+
+    </section><!-- /Viewfinder Section -->
+
+    <!-- Process Section -->
+    <section id="process" class="process section light-background">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade">
+        <span class="subtitle">How it works</span>
+        <div class="title-grid">
+          <h2>From first email to contact sheet</h2>
+          <p>Five steps, about four weeks from the day itself, and one person to talk to throughout.</p>
+        </div>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+        <div class="row gy-5 gx-lg-5">
+          <div class="col-lg-7" data-aos="fade">
+            <ol class="steps">
+              <li>
+                <span class="step-when">Day 1</span>
+                <div>
+                  <h3>You write, I answer</h3>
+                  <p>Send the date and the place. If I am free you get a quote the same day, with nothing hidden in it.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-when">Week 1</span>
+                <div>
+                  <h3>We talk for half an hour</h3>
+                  <p>By phone or at the studio. You tell me who matters, who should not stand together and what you hate in photos.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-when">The day</span>
+                <div>
+                  <h3>I arrive before you need me</h3>
+                  <p>One camera on each shoulder, no assistant, no lighting stands in the aisle and no list shouted across the room.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-when">48 hours later</span>
+                <div>
+                  <h3>Ten frames in your inbox</h3>
+                  <p>Enough to send to your mother while I develop the film and start on the edit.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-when">Four weeks later</span>
+                <div>
+                  <h3>The gallery and the contact sheet</h3>
+                  <p>Your full gallery online, and an 11 by 14 printed sheet with my picks circled in yellow pencil. Yours to argue with.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div class="col-lg-5" data-aos="fade" data-aos-delay="100">
+            <figure class="process-photo">
+              <img src="assets/img/services/film-lab-1.webp" alt="Strips of negatives and a loupe on a light table" loading="lazy">
+              <figcaption>Choosing frames on the light table. A ten-hour wedding runs to about forty strips.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /Process Section -->
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade">
+        <span class="subtitle">Pricing</span>
+        <div class="title-grid">
+          <h2>Weddings, priced by the roll</h2>
+          <p>A 30 percent deposit holds your date. The balance is due two weeks before the day.</p>
+        </div>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+        <div class="rolls" data-aos="fade">
+          <div class="roll ">
+            <div class="roll-head"><span class="roll-number">12</span><span class="roll-name">Short roll</span></div>
+            <div class="roll-price">$4,200</div>
+            <p>Four hours, for city hall, a back garden or a long lunch.</p>
+            <ul>
+              <li>250 edited photographs</li>
+              <li>Two rolls of medium format film</li>
+              <li>Ten frames within 48 hours</li>
+              <li>Printed 11 by 14 contact sheet</li>
+            </ul>
+            <a href="contact.html" class="btn-line">Ask about the short roll</a>
+          </div>
+          <div class="roll pick">
+            <div class="roll-head"><span class="roll-number">24<svg class="wax-ring" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M118 21 C 214 6 284 38 289 95 C 293 148 238 187 158 189 C 80 192 13 160 12 103 C 11 47 72 8 154 13 C 196 15 232 25 252 40"></path>
+                </svg></span><span class="roll-name">Full roll</span></div>
+            <div class="roll-price">$5,600</div>
+            <p>Eight hours, from getting ready to a packed dance floor.</p>
+            <ul>
+              <li>500 edited photographs</li>
+              <li>Six rolls of medium format film</li>
+              <li>Ten frames within 48 hours</li>
+              <li>Printed 11 by 14 contact sheet</li>
+              <li>Engagement session, 60 minutes</li>
+            </ul>
+            <a href="contact.html" class="btn-wax">Ask about the full roll</a>
+          </div>
+          <div class="roll ">
+            <div class="roll-head"><span class="roll-number">36</span><span class="roll-name">The whole weekend</span></div>
+            <div class="roll-price">$7,900</div>
+            <p>Ten hours on the day, plus the rehearsal dinner the night before.</p>
+            <ul>
+              <li>900 edited photographs</li>
+              <li>Ten rolls of medium format film</li>
+              <li>Ten frames within 48 hours</li>
+              <li>Two printed contact sheets</li>
+              <li>Engagement session, 60 minutes</li>
+              <li>Linen album, 40 pages</li>
+            </ul>
+            <a href="contact.html" class="btn-line">Ask about the weekend</a>
+          </div>
+        </div>
+
+        <div class="rates" data-aos="fade">
+          <div><span>Portrait session</span><strong>$480</strong><span>90 minutes, 12 edited frames</span></div>
+          <div><span>Brand story, half day</span><strong>$1,650</strong><span>4 hours, 40 edited frames</span></div>
+          <div><span>Brand story, full day</span><strong>$2,900</strong><span>8 hours, 90 edited frames</span></div>
+        </div>
+      </div>
+
+    </section><!-- /Pricing Section -->
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials section dark-background">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade">
+        <span class="subtitle">Client words</span>
+        <div class="title-grid">
+          <h2>What people say once they see the sheet</h2>
+          <p>A bride, a novelist and a violin maker, each beside a frame from their own job.</p>
+        </div>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade">
+        <div class="swiper init-swiper">
+          <script type="application/json" class="swiper-config">
+            {
+              "loop": true,
+              "speed": 800,
+              "autoplay": {
+                "delay": 8000
+              },
+              "slidesPerView": 1,
+              "spaceBetween": 32,
+              "navigation": {
+                "nextEl": ".review-next",
+                "prevEl": ".review-prev"
+              }
+            }
+          </script>
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <figure class="review">
+                <img src="assets/img/portfolio/wedding-portrait-2.webp" alt="Bride in lace crossed by bars of sunlight" loading="lazy">
+                <div class="review-text">
+                  <blockquote>We forgot Dane was in the room. Then the contact sheet came, and there was my father wiping his glasses during the vows. Frame 17, circled twice.</blockquote>
+                  <figcaption><strong>Soraya Haddad</strong><span>Married in Fishtown, May 2026</span></figcaption>
+                </div>
+              </figure>
+            </div>
+            <div class="swiper-slide">
+              <figure class="review">
+                <img src="assets/img/portfolio/studio-portrait-4.webp" alt="Woman in a black turtleneck in front of a grey wall" loading="lazy">
+                <div class="review-text">
+                  <blockquote>I have hated every author photo I ever had. This one took forty minutes, most of it spent talking about dogs, and my publisher stopped asking for another.</blockquote>
+                  <figcaption><strong>Vera Lindqvist</strong><span>Novelist, portrait session, 2025</span></figcaption>
+                </div>
+              </figure>
+            </div>
+            <div class="swiper-slide">
+              <figure class="review">
+                <img src="assets/img/portfolio/craft-1.webp" alt="Violin maker standing at a bench in a dark workshop" loading="lazy">
+                <div class="review-text">
+                  <blockquote>He spent the first morning without lifting the camera. By lunch my daughter had stopped posing and gone back to work, and those are the pictures we use.</blockquote>
+                  <figcaption><strong>Walter Brandt</strong><span>Owner, Brandt &amp; Daughter Violins</span></figcaption>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="review-nav">
+          <button type="button" class="review-prev" aria-label="Previous review"><i class="bi bi-arrow-left"></i></button>
+          <button type="button" class="review-next" aria-label="Next review"><i class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+
+    </section><!-- /Testimonials Section -->
+
+    <!-- Open Dates Section -->
+    <section id="open-dates" class="open-dates section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade">
+        <span class="subtitle">Open dates</span>
+        <div class="title-grid">
+          <h2>Saturdays still open in 2027</h2>
+          <p>Eleven of my twenty weddings for 2027 are booked. Pick a circled date and I will hold it for a week while you decide.</p>
+        </div>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+        <div class="calendar" data-aos="fade">
+          <div class="month">
+            <h3>May</h3>
+            <ul>
+              <li class="is-open"><a href="contact.html" aria-label="May 1, open, ask about this date">1<svg class="wax-ring" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M118 21 C 214 6 284 38 289 95 C 293 148 238 187 158 189 C 80 192 13 160 12 103 C 11 47 72 8 154 13 C 196 15 232 25 252 40"></path>
+                  </svg></a></li>
+              <li class="is-booked"><span>8</span><span class="visually-hidden"> booked</span></li>
+              <li class="is-open"><a href="contact.html" aria-label="May 15, open, ask about this date">15<svg class="wax-ring" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M118 21 C 214 6 284 38 289 95 C 293 148 238 187 158 189 C 80 192 13 160 12 103 C 11 47 72 8 154 13 C 196 15 232 25 252 40"></path>
+                  </svg></a></li>
+              <li class="is-booked"><span>22</span><span class="visually-hidden"> booked</span></li>
+              <li class="is-held"><span>29</span><span class="visually-hidden"> on hold</span></li>
+            </ul>
+          </div>
+          <div class="month">
+            <h3>June</h3>
+            <ul>
+              <li class="is-booked"><span>5</span><span class="visually-hidden"> booked</span></li>
+              <li class="is-booked"><span>12</span><span class="visually-hidden"> booked</span></li>
+              <li class="is-booked"><span>19</span><span class="visually-hidden"> booked</span></li>
+              <li class="is-open"><a href="contact.html" aria-label="June 26, open, ask about this date">26<svg class="wax-ring" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M118 21 C 214 6 284 38 289 95 C 293 148 238 187 158 189 C 80 192 13 160 12 103 C 11 47 72 8 154 13 C 196 15 232 25 252 40"></path>
+                  </svg></a></li>
+            </ul>
+          </div>
+          <div class="month">
+            <h3>July</h3>
+            <ul>
+              <li class="is-open"><a href="contact.html" aria-label="July 3, open, ask about this date">3<svg class="wax-ring" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M118 21 C 214 6 284 38 289 95 C 293 148 238 187 158 189 C 80 192 13 160 12 103 C 11 47 72 8 154 13 C 196 15 232 25 252 40"></path>
+                  </svg></a></li>
+              <li class="is-booked"><span>10</span><span class="visually-hidden"> booked</span></li>
+              <li class="is-open"><a href="contact.html" aria-label="July 17, open, ask about this date">17<svg class="wax-ring" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M118 21 C 214 6 284 38 289 95 C 293 148 238 187 158 189 C 80 192 13 160 12 103 C 11 47 72 8 154 13 C 196 15 232 25 252 40"></path>
+                  </svg></a></li>
+              <li class="is-open"><a href="contact.html" aria-label="July 24, open, ask about this date">24<svg class="wax-ring" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M118 21 C 214 6 284 38 289 95 C 293 148 238 187 158 189 C 80 192 13 160 12 103 C 11 47 72 8 154 13 C 196 15 232 25 252 40"></path>
+                  </svg></a></li>
+              <li class="is-open"><a href="contact.html" aria-label="July 31, open, ask about this date">31<svg class="wax-ring" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M118 21 C 214 6 284 38 289 95 C 293 148 238 187 158 189 C 80 192 13 160 12 103 C 11 47 72 8 154 13 C 196 15 232 25 252 40"></path>
+                  </svg></a></li>
+            </ul>
+          </div>
+          <div class="month">
+            <h3>August</h3>
+            <ul>
+              <li class="is-open"><a href="contact.html" aria-label="August 7, open, ask about this date">7<svg class="wax-ring" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M118 21 C 214 6 284 38 289 95 C 293 148 238 187 158 189 C 80 192 13 160 12 103 C 11 47 72 8 154 13 C 196 15 232 25 252 40"></path>
+                  </svg></a></li>
+              <li class="is-open"><a href="contact.html" aria-label="August 14, open, ask about this date">14<svg class="wax-ring" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M118 21 C 214 6 284 38 289 95 C 293 148 238 187 158 189 C 80 192 13 160 12 103 C 11 47 72 8 154 13 C 196 15 232 25 252 40"></path>
+                  </svg></a></li>
+              <li class="is-booked"><span>21</span><span class="visually-hidden"> booked</span></li>
+              <li class="is-held"><span>28</span><span class="visually-hidden"> on hold</span></li>
+            </ul>
+          </div>
+          <div class="month">
+            <h3>September</h3>
+            <ul>
+              <li class="is-open"><a href="contact.html" aria-label="September 4, open, ask about this date">4<svg class="wax-ring" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M118 21 C 214 6 284 38 289 95 C 293 148 238 187 158 189 C 80 192 13 160 12 103 C 11 47 72 8 154 13 C 196 15 232 25 252 40"></path>
+                  </svg></a></li>
+              <li class="is-booked"><span>11</span><span class="visually-hidden"> booked</span></li>
+              <li class="is-booked"><span>18</span><span class="visually-hidden"> booked</span></li>
+              <li class="is-booked"><span>25</span><span class="visually-hidden"> booked</span></li>
+            </ul>
+          </div>
+          <div class="month">
+            <h3>October</h3>
+            <ul>
+              <li class="is-open"><a href="contact.html" aria-label="October 2, open, ask about this date">2<svg class="wax-ring" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M118 21 C 214 6 284 38 289 95 C 293 148 238 187 158 189 C 80 192 13 160 12 103 C 11 47 72 8 154 13 C 196 15 232 25 252 40"></path>
+                  </svg></a></li>
+              <li class="is-booked"><span>9</span><span class="visually-hidden"> booked</span></li>
+              <li class="is-held"><span>16</span><span class="visually-hidden"> on hold</span></li>
+              <li class="is-open"><a href="contact.html" aria-label="October 23, open, ask about this date">23<svg class="wax-ring" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M118 21 C 214 6 284 38 289 95 C 293 148 238 187 158 189 C 80 192 13 160 12 103 C 11 47 72 8 154 13 C 196 15 232 25 252 40"></path>
+                  </svg></a></li>
+              <li class="is-open"><a href="contact.html" aria-label="October 30, open, ask about this date">30<svg class="wax-ring" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M118 21 C 214 6 284 38 289 95 C 293 148 238 187 158 189 C 80 192 13 160 12 103 C 11 47 72 8 154 13 C 196 15 232 25 252 40"></path>
+                  </svg></a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="calendar-foot" data-aos="fade">
+          <ul class="legend">
+            <li class="is-open"><span class="key">8<svg class="wax-ring" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M118 21 C 214 6 284 38 289 95 C 293 148 238 187 158 189 C 80 192 13 160 12 103 C 11 47 72 8 154 13 C 196 15 232 25 252 40"></path>
+                </svg></span> Open</li>
+            <li class="is-held"><span class="key">8</span> On hold for a couple</li>
+            <li class="is-booked"><span class="key">8</span> Booked</li>
+          </ul>
+          <p>Weekdays, Fridays and winter weddings are usually free. <a href="contact.html">Ask about another date</a></p>
+        </div>
+      </div>
+
+    </section><!-- /Open Dates Section -->
+
+    <!-- Recognition Section -->
+    <section id="recognition" class="recognition section light-background">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade">
+        <span class="subtitle">Press and awards</span>
+        <div class="title-grid">
+          <h2>Printed, hung and shortlisted</h2>
+          <p>Where the pictures went after the clients had theirs.</p>
+        </div>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+        <div class="row gy-5 gx-lg-5">
+          <div class="col-lg-6" data-aos="fade">
+            <h3>In print</h3>
+            <ul class="credits-list">
+              <li><strong>Low Light Quarterly</strong><span>Cover and 12 pages, “The Long Dusk”</span><em>2026</em></li>
+              <li><strong>Mid-Atlantic Weddings</strong><span>Ten photographers to book early</span><em>2026</em></li>
+              <li><strong>The Delaware Ledger</strong><span>Portrait column, 31 installments</span><em>2023 to 2025</em></li>
+              <li><strong>Bench &amp; Bow</strong><span>Feature on Brandt &amp; Daughter Violins</span><em>2025</em></li>
+              <li><strong>Table for Six</strong><span>Chef portraits, spring issue</span><em>2024</em></li>
+            </ul>
+          </div>
+          <div class="col-lg-6" data-aos="fade" data-aos-delay="100">
+            <h3>On the wall</h3>
+            <ul class="credits-list">
+              <li><strong>Philadelphia Portrait Prize</strong><span>Winner, for “Rafe, after service”</span><em>2026</em></li>
+              <li><strong>Coral Mill Open Studios</strong><span>Solo show, 40 silver prints</span><em>2025</em></li>
+              <li><strong>Northeast Print Fair</strong><span>Best handmade print</span><em>2024</em></li>
+              <li><strong>Documentary Wedding Awards</strong><span>Finalist, single image</span><em>2023</em></li>
+              <li><strong>Kensington Arts Fund</strong><span>Darkroom teaching grant</span><em>2021</em></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /Recognition Section -->
+
+    <!-- Faq Section -->
+    <section id="faq" class="faq section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade">
+        <span class="subtitle">Questions</span>
+        <div class="title-grid">
+          <h2>Asked at nearly every first call</h2>
+          <p>If yours is not here, call the studio at (215) 555-0148. I pick up when I am not holding a camera.</p>
+        </div>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+        <div class="row justify-content-end">
+          <div class="col-lg-10 col-xl-9" data-aos="fade">
+            <div class="faq-container">
+              <div class="faq-item faq-active">
+                <h3>How far ahead should we book?</h3>
+                <div class="faq-content">
+                  <p>Saturdays from May to October usually go nine to twelve months ahead. Weekdays and winter dates are often free with six weeks' notice.</p>
+                </div>
+                <i class="faq-toggle bi bi-plus-lg"></i>
+              </div>
+              <div class="faq-item">
+                <h3>Do you shoot film or digital?</h3>
+                <div class="faq-content">
+                  <p>Both, at every wedding. Digital covers the fast parts. Film is for portraits and quiet moments, and it is included in the price.</p>
+                </div>
+                <i class="faq-toggle bi bi-plus-lg"></i>
+              </div>
+              <div class="faq-item">
+                <h3>What if you are ill on the day?</h3>
+                <div class="faq-content">
+                  <p>It has happened once in 214 weddings. Three photographers I trust are on call for me, and I still edit and print everything myself.</p>
+                </div>
+                <i class="faq-toggle bi bi-plus-lg"></i>
+              </div>
+              <div class="faq-item">
+                <h3>Can we have the unedited files?</h3>
+                <div class="faq-content">
+                  <p>No. The contact sheet shows you every strip I shot on film, so nothing is hidden, and I will gladly edit any frame you circle.</p>
+                </div>
+                <i class="faq-toggle bi bi-plus-lg"></i>
+              </div>
+              <div class="faq-item">
+                <h3>Do you travel?</h3>
+                <div class="faq-content">
+                  <p>Yes. The first fifty miles are free. Beyond that you pay mileage, and past three hours' drive you pay for one hotel night.</p>
+                </div>
+                <i class="faq-toggle bi bi-plus-lg"></i>
+              </div>
+              <div class="faq-item">
+                <h3>Who owns the photographs?</h3>
+                <div class="faq-content">
+                  <p>You may print, share and frame them as often as you like. I keep the copyright and ask before I publish any picture of you.</p>
+                </div>
+                <i class="faq-toggle bi bi-plus-lg"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /Faq Section -->
+
+    <!-- Call To Action Section -->
+    <section id="call-to-action" class="call-to-action section dark-background">
+
+      <img src="assets/img/portfolio/showcase-2.webp" alt="" class="cta-bg" loading="lazy">
+
+      <div class="container" data-aos="fade">
+        <div class="cta-box">
+          <h2>Get your date <span class="ringed">circled<svg class="wax-ring" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M118 21 C 214 6 284 38 289 95 C 293 148 238 187 158 189 C 80 192 13 160 12 103 C 11 47 72 8 154 13 C 196 15 232 25 252 40"></path>
+              </svg></span></h2>
+          <p>Tell me when and where. You will hear from me, not a booking system, within one working day.</p>
+          <div class="cta-actions">
+            <a href="contact.html" class="btn-wax">Send me your date</a>
+            <a href="tel:+12155550148" class="btn-line">Call (215) 555-0148</a>
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /Call To Action Section -->
+
+  </main>
+
+  <footer id="footer" class="footer">
+
+    <div class="container">
+
+      <div class="footer-main">
+        <div class="row align-items-start gy-5">
+
+          <div class="col-lg-5">
+            <div class="brand-section">
+              <a href="index.html" class="logo d-flex align-items-center">
+                <span class="sitename">PhotoLook</span>
+              </a>
+              <p class="brand-description">Weddings, portraits and brand stories by Dane Holloway. Shot in low light and printed by hand in Philadelphia since 2014.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="footer-nav-wrapper">
+              <div class="row gy-4">
+                <div class="col-6 col-md-4">
+                  <div class="nav-column">
+                    <h6>Pages</h6>
+                    <nav class="footer-nav">
+                      <a href="portfolio.html">Portfolio</a>
+                      <a href="about.html">About</a>
+                      <a href="services.html">Services</a>
+                      <a href="contact.html">Contact</a>
+                    </nav>
+                  </div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div class="nav-column">
+                    <h6>Hire me for</h6>
+                    <nav class="footer-nav">
+                      <a href="service-details.html">Weddings</a>
+                      <a href="services.html">Portraits</a>
+                      <a href="services.html">Brand stories</a>
+                      <a href="index.html#open-dates">Open dates</a>
+                    </nav>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                  <div class="nav-column contact-info">
+                    <h6>Studio</h6>
+                    <p>1846 Coral Mill Street, Suite 3<br>Philadelphia, PA 19125</p>
+                    <p><a href="tel:+12155550148">(215) 555-0148</a><br><a href="mailto:dane@example.com">dane@example.com</a></p>
+                    <p>Open door Thursday, 1 pm to 6 pm</p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="footer-social">
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="bi bi-instagram"></i><span>Instagram</span></a>
+          <a href="#" class="social-link"><i class="bi bi-behance"></i><span>Behance</span></a>
+          <a href="#" class="social-link"><i class="bi bi-pinterest"></i><span>Pinterest</span></a>
+          <a href="#" class="social-link"><i class="bi bi-vimeo"></i><span>Vimeo</span></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="bottom-content">
+          <div class="copyright">
+            <p>© <span>Copyright</span> <strong class="px-1 sitename">PhotoLook</strong> <span>All Rights Reserved</span></p>
+          </div>
+          <div class="credits">
+            <!-- All the links in the footer should remain intact. -->
+            <!-- You can delete the links only if you've purchased the pro version. -->
+            <!-- Licensing information: https://bootstrapmade.com/license/ -->
+            <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
+            Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> & <a href="https://inboxforms.com">Inbox Forms</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="line"></div>
+  </div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+<script>
+(()=>{try{
+  const A=window.__AOS_SITE__; if(!A||!A.siteName) return;
+  const name=String(A.siteName).trim(); if(!name) return;
+  const logo=document.getElementById('siteLogo'); if(logo){ const a=logo.querySelector('a'); if(a) a.textContent=name; else logo.textContent=name; }
+  document.title = A.tagline ? name+' - '+String(A.tagline) : name;
+}}catch(e){}})();
+</script>
+</body>
+
+</html>

@@ -1,0 +1,14 @@
+// Compatibility rules written by tools/codemod.mjs (known-fixes): Bootstrap 5 order classes above 5,
+// a :focus-visible ring after outline:none was deleted. Keep or fold into the theme partials.
+/* outline:none was deleted from the theme rules: one visible ring for keyboard focus */
+:where(a, button, [role="button"], summary, [tabindex]:not([tabindex="-1"])):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+/* Bootstrap 5 stops at .order-5; the markup uses higher orders (Bootstrap 4 went to 12) */
+@media (min-width: 992px) { .order-lg-6 { order: 6 !important; } }
+@media (min-width: 992px) { .order-lg-7 { order: 7 !important; } }
+@media (min-width: 992px) { .order-lg-8 { order: 8 !important; } }
+/* Bootstrap 5 sizes and pads every .row child; Bootstrap 4 only columns. Non-column children keep their own box (and shrink, as in BS4: Snipp overflowed 1649 px at 390). */
+.row > :where(:not([class*="col"]):not([class*="container"]):not(.owl-carousel):not(.ts-slider)) { flex-shrink: 1; width: auto; max-width: none; padding-right: 0; padding-left: 0; }
+/* Font Awesome 7 brand icons: natural widths in social rows, as Font Awesome 4–6 drew them */
+.fa-brands, .fab { --fa-width: auto; }
+/* images.mjs writes width/height on <img>: keep the aspect where CSS sets only a width (zero specificity, theme heights win) */
+:where(img[width][height]) { height: auto; }

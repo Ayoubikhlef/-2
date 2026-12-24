@@ -1,0 +1,5 @@
+/*!
+ * Colorlib kit: avif-fallback.css — paints the JPEG/PNG that avif-fallback.js chose when a background
+ * AVIF failed. Keep a plain url() declaration before every image-set() in the theme as well.
+ */
+[data-kit-bg-fallback] { background-image: var(--kit-bg-fallback) !important; }

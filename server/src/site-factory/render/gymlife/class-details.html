@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="GymLife 3.0.1">
+    <title>Classes | GymLife</title>
+    <meta name="description" content="Bodybuilding, cardio, yoga and boxing classes at GymLife, with the weekly schedule and the coach who leads each session.">
+    <meta name="theme-color" content="#151515">
+    <!-- Before going live, set your domain: add <link rel="canonical" href="https://your-domain.com/page.html"> and og:url, and make the image URLs below absolute (see README, "SEO"). -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="GymLife">
+    <meta property="og:title" content="Classes | GymLife">
+    <meta property="og:description" content="Bodybuilding, cardio, yoga and boxing classes at GymLife, with the weekly schedule and the coach who leads each session.">
+    <meta property="og:image" content="img/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Classes | GymLife">
+    <meta name="twitter:description" content="Bodybuilding, cardio, yoga and boxing classes at GymLife, with the weekly schedule and the coach who leads each session.">
+    <meta name="twitter:image" content="img/og-image.jpg">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <!-- Google Analytics 4: replace G-XXXXXXXXXX with your Measurement ID and uncomment (see README, "Analytics").
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    -->
+
+    <link rel="preload" href="fonts/mulish/mulish-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/oswald/oswald-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Css Styles -->
+    <link rel="stylesheet" href="vendor/fontawesome/7.3.1/css/fontawesome.subset.css?v=3.0.1" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="vendor/fontawesome/7.3.1/css/fontawesome.subset.css?v=3.0.1"></noscript>
+    <link rel="stylesheet" href="css/style.min.css?v=3.0.1">
+</head>
+
+<body>
+<!-- icons:start -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+<symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+</svg>
+<!-- icons:end -->
+    <a class="skip-link visually-hidden-focusable" href="#main">Skip to content</a>
+    <!-- Page Preloder -->
+
+    <!-- Offcanvas Menu Section Begin -->
+    <div class="offcanvas-menu-overlay"></div>
+    <div class="offcanvas-menu-wrapper" id="offcanvas-menu">
+        <button type="button" class="canvas-close" aria-label="Close menu">
+            <i class="ico"><svg class="lucide" aria-hidden="true"><use href="#i-x"/></svg></i>
+        </button>
+        <button type="button" class="canvas-search search-switch" aria-label="Search">
+            <i class="ico"><svg class="lucide" aria-hidden="true"><use href="#i-search"/></svg></i>
+        </button>
+        <nav class="canvas-menu" aria-label="Main menu">
+            <ul>
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./about-us.html">About Us</a></li>
+                <li><a href="./class-details.html">Classes</a></li>
+                <li><a href="./services.html">Services</a></li>
+                <li><a href="./team.html">Our Team</a></li>
+                <li class="has-sub"><a href="./class-timetable.html">Pages</a><button type="button" class="sub-toggle" aria-expanded="false" aria-controls="canvas-pages" aria-label="Show the Pages submenu"><i class="ico"><svg class="lucide" aria-hidden="true"><use href="#i-chevron-down"/></svg></i></button>
+                    <ul class="dropdown" id="canvas-pages" hidden>
+                        <li><a href="./about-us.html">About us</a></li>
+                        <li><a href="./class-timetable.html">Classes timetable</a></li>
+                        <li><a href="./bmi-calculator.html">BMI calculator</a></li>
+                        <li><a href="./team.html">Our team</a></li>
+                        <li><a href="./gallery.html">Gallery</a></li>
+                        <li><a href="./blog.html">Our blog</a></li>
+                        <li><a href="./404.html">404</a></li>
+                    </ul>
+                </li>
+                <li><a href="./contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="canvas-social">
+            <a href="https://www.facebook.com/" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://x.com/" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://www.youtube.com/" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://www.instagram.com/" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+    </div>
+    <!-- Offcanvas Menu Section End -->
+
+    <!-- Header Section Begin -->
+    <header class="header-section">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-3">
+                    <div class="logo">
+                        <a href="./index.html">
+                            <img src="img/logo.png" alt="GymLife" width="182" height="41">
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <nav class="nav-menu" aria-label="Main menu">
+                        <ul>
+                            <li><a href="./index.html">Home</a></li>
+                            <li><a href="./about-us.html">About Us</a></li>
+                            <li class="active"><a href="./class-details.html">Classes</a></li>
+                            <li><a href="./services.html">Services</a></li>
+                            <li><a href="./team.html">Our Team</a></li>
+                            <li class="has-sub"><a href="./class-timetable.html" aria-haspopup="true">Pages</a>
+                                <ul class="dropdown">
+                                    <li><a href="./about-us.html">About us</a></li>
+                                    <li><a href="./class-timetable.html">Classes timetable</a></li>
+                                    <li><a href="./bmi-calculator.html">BMI calculator</a></li>
+                                    <li><a href="./team.html">Our team</a></li>
+                                    <li><a href="./gallery.html">Gallery</a></li>
+                                    <li><a href="./blog.html">Our blog</a></li>
+                                    <li><a href="./404.html">404</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="./contact.html">Contact</a></li>
+                        </ul>
+                    </nav>
+                </div>
+                <div class="col-lg-3">
+                    <div class="top-option">
+                        <button type="button" class="to-search search-switch" aria-label="Search">
+                            <i class="ico"><svg class="lucide" aria-hidden="true"><use href="#i-search"/></svg></i>
+                        </button>
+                        <div class="to-social">
+                            <a href="https://www.facebook.com/" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://x.com/" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="https://www.youtube.com/" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                            <a href="https://www.instagram.com/" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="canvas-open" aria-label="Open menu" aria-expanded="false" aria-controls="offcanvas-menu">
+                <i class="ico"><svg class="lucide" aria-hidden="true"><use href="#i-menu"/></svg></i>
+            </button>
+        </div>
+    </header>
+    <!-- Header End -->
+
+    <main id="main" tabindex="-1">
+
+    <!-- Breadcrumb Section Begin -->
+    <section class="breadcrumb-section set-bg" style="background-image: url('img/breadcrumb-bg.jpg'); background-image: image-set(url('img/breadcrumb-bg.avif') type('image/avif'), url('img/breadcrumb-bg.jpg') type('image/jpeg'));">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <div class="breadcrumb-text">
+                        <h1>Classes detail</h1>
+                        <div class="bt-option">
+                            <a href="./index.html">Home</a>
+                            <a href="./blog.html?q=classes">Classes</a>
+                            <span>Body building</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Breadcrumb Section End -->
+
+    <!-- Class Details Section Begin -->
+    <section class="class-details-section spad">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="class-details-text">
+                        <div class="cd-pic">
+                            <picture>
+                              <source srcset="img/classes/class-details/class-detailsl.avif" type="image/avif">
+                              <img src="img/classes/class-details/class-detailsl.jpg" alt="Woman stretching on a mat" width="800" height="533">
+                            </picture>
+                        </div>
+                        <div class="cd-text">
+                            <div class="cd-single-item">
+                                <h3>Body building</h3>
+                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor
+                                    incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+                                    exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute
+                                    irure Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+                                    tempor incididunt ut labore et dolore magna aliqua accusantium doloremque
+                                    laudantium. Excepteur sint occaecat cupidatat non proident sculpa.</p>
+                            </div>
+                            <div class="cd-single-item">
+                                <h3>Trainer</h3>
+                                <p>Dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut
+                                    labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+                                    ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
+                                    reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur officia
+                                    deserunt mollit.</p>
+                            </div>
+                        </div>
+                        <div class="cd-trainer">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="cd-trainer-pic">
+                                        <picture>
+                                          <source srcset="img/classes/class-details/trainer-profile.avif" type="image/avif">
+                                          <img src="img/classes/class-details/trainer-profile.jpg" alt="Trainer Maya Torres" width="370" height="450" loading="lazy">
+                                        </picture>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="cd-trainer-text">
+                                        <div class="trainer-title">
+                                            <h4>Maya Torres</h4>
+                                            <span>Gym Trainer</span>
+                                        </div>
+                                        <div class="trainer-social">
+                                            <a href="https://www.facebook.com/" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                                            <a href="https://x.com/" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+                                            <a href="https://www.youtube.com/" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                                            <a href="https://www.instagram.com/" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                                            <a href="mailto:hello@gymlife.example.com" aria-label="Email"><i class="ico"><svg class="lucide" aria-hidden="true"><use href="#i-mail"/></svg></i></a>
+                                        </div>
+                                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+                                            tempor incididunt ut labore et dolore magna aliqua viverra maecenas lacus
+                                            vel facilisis.</p>
+                                        <ul class="trainer-info">
+                                            <li><span>Age</span>35</li>
+                                            <li><span>Weight</span>148lbs</li>
+                                            <li><span>Height</span>10' 2``</li>
+                                            <li><span>Occupation</span>no-founder</li>
+                                        </ul>
+                                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+                                            tempor incididunt ut labore et dolore magna aliqua viverra maecenas lacus
+                                            vel facilisis. </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-8">
+                    <div class="sidebar-option">
+                        <div class="so-categories">
+                            <h5 class="title">Categories</h5>
+                            <ul>
+                                <li><a href="./blog.html?q=yoga">Yoga <span>12</span></a></li>
+                                <li><a href="./blog.html?q=running">Running <span>32</span></a></li>
+                                <li><a href="./blog.html?q=weightloss">Weightloss <span>86</span></a></li>
+                                <li><a href="./blog.html?q=cardio">Cardio <span>25</span></a></li>
+                                <li><a href="./blog.html?q=body+building">Body building <span>36</span></a></li>
+                                <li><a href="./blog.html?q=nutrition">Nutrition <span>15</span></a></li>
+                            </ul>
+                        </div>
+                        <div class="so-latest">
+                            <h5 class="title">Latest posts</h5>
+                            <div class="latest-large set-bg" style="background-image: url('img/letest-blog/latest-1.jpg'); background-image: image-set(url('img/letest-blog/latest-1.avif') type('image/avif'), url('img/letest-blog/latest-1.jpg') type('image/jpeg'));">
+                                <div class="ll-text">
+                                    <h5><a href="./blog-details.html">Ten minutes of mobility work that pays off every session</a></h5>
+                                    <ul>
+                                        <li>Aug 20, 2019</li>
+                                        <li>20 Comment</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="latest-item">
+                                <div class="li-pic">
+                                    <picture>
+                                      <source srcset="img/letest-blog/latest-2.avif" type="image/avif">
+                                      <img src="img/letest-blog/latest-2.jpg" alt="Dumbbell, vegetables and a measuring tape" width="105" height="70" loading="lazy">
+                                    </picture>
+                                </div>
+                                <div class="li-text">
+                                    <h6><a href="./blog-details.html">A high-protein lunch you can prep in 20 minutes</a></h6>
+                                    <span class="li-time">Aug 15, 2019</span>
+                                </div>
+                            </div>
+                            <div class="latest-item">
+                                <div class="li-pic">
+                                    <picture>
+                                      <source srcset="img/letest-blog/latest-3.avif" type="image/avif">
+                                      <img src="img/letest-blog/latest-3.jpg" alt="Gymnast doing the splits" width="105" height="70" loading="lazy">
+                                    </picture>
+                                </div>
+                                <div class="li-text">
+                                    <h6><a href="./blog-details.html">How much water to drink on training days</a></h6>
+                                    <span class="li-time">Aug 15, 2019</span>
+                                </div>
+                            </div>
+                            <div class="latest-item">
+                                <div class="li-pic">
+                                    <picture>
+                                      <source srcset="img/letest-blog/latest-4.avif" type="image/avif">
+                                      <img src="img/letest-blog/latest-4.jpg" alt="Trainer coaching a suspension workout" width="105" height="70" loading="lazy">
+                                    </picture>
+                                </div>
+                                <div class="li-text">
+                                    <h6><a href="./blog-details.html">Three warm-up drills for heavy squat days</a></h6>
+                                    <span class="li-time">Aug 15, 2019</span>
+                                </div>
+                            </div>
+                            <div class="latest-item">
+                                <div class="li-pic">
+                                    <picture>
+                                      <source srcset="img/letest-blog/latest-5.avif" type="image/avif">
+                                      <img src="img/letest-blog/latest-5.jpg" alt="Woman stretching on a mat" width="105" height="70" loading="lazy">
+                                    </picture>
+                                </div>
+                                <div class="li-text">
+                                    <h6><a href="./blog-details.html">Rest days: why recovery builds strength</a></h6>
+                                    <span class="li-time">Aug 15, 2019</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="so-banner set-bg" style="background-image: url('img/sidebar-banner.jpg'); background-image: image-set(url('img/sidebar-banner.avif') type('image/avif'), url('img/sidebar-banner.jpg') type('image/jpeg'));">
+                            <h5>Banner 300x300</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Class Details Section End -->
+
+    <!-- Class Timetable Section Begin -->
+    <section class="class-timetable-section class-details-timetable spad">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="class-details-timetable_title">
+                        <h5>Classes timetable</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="class-timetable details-timetable" tabindex="0" role="region" aria-label="Weekly class timetable">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>Monday</th>
+                                    <th>Tuesday</th>
+                                    <th>Wednesday</th>
+                                    <th>Thursday</th>
+                                    <th>Friday</th>
+                                    <th>Saturday</th>
+                                    <th>Sunday</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="class-time">6.00am - 8.00am</td>
+                                    <td class="dark-bg hover-dp ts-meta" data-tsmeta="workout">
+                                        <h5>WEIGHT LOSS</h5>
+                                        <span>Maya Torres</span>
+                                    </td>
+                                    <td class="hover-dp ts-meta" data-tsmeta="fitness">
+                                        <h5>Cardio</h5>
+                                        <span>Darnell Brooks</span>
+                                    </td>
+                                    <td class="dark-bg hover-dp ts-meta" data-tsmeta="workout">
+                                        <h5>Yoga</h5>
+                                        <span>Keaf Shen</span>
+                                    </td>
+                                    <td class="hover-dp ts-meta" data-tsmeta="fitness">
+                                        <h5>Fitness</h5>
+                                        <span>Kimberly Stone</span>
+                                    </td>
+                                    <td class="dark-bg blank-td"></td>
+                                    <td class="hover-dp ts-meta" data-tsmeta="motivation">
+                                        <h5>Boxing</h5>
+                                        <span>Rachel Adam</span>
+                                    </td>
+                                    <td class="dark-bg hover-dp ts-meta" data-tsmeta="workout">
+                                        <h5>Body Building</h5>
+                                        <span>Robert Cage</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="class-time">10.00am - 12.00am</td>
+                                    <td class="blank-td"></td>
+                                    <td class="dark-bg hover-dp ts-meta" data-tsmeta="fitness">
+                                        <h5>Fitness</h5>
+                                        <span>Kimberly Stone</span>
+                                    </td>
+                                    <td class="hover-dp ts-meta" data-tsmeta="workout">
+                                        <h5>WEIGHT LOSS</h5>
+                                        <span>Lukas Varga</span>
+                                    </td>
+                                    <td class="dark-bg hover-dp ts-meta" data-tsmeta="motivation">
+                                        <h5>Cardio</h5>
+                                        <span>Ethan Cole</span>
+                                    </td>
+                                    <td class="hover-dp ts-meta" data-tsmeta="workout">
+                                        <h5>Body Building</h5>
+                                        <span>Robert Cage</span>
+                                    </td>
+                                    <td class="dark-bg hover-dp ts-meta" data-tsmeta="motivation">
+                                        <h5>Karate</h5>
+                                        <span>Donald Grey</span>
+                                    </td>
+                                    <td class="blank-td"></td>
+                                </tr>
+                                <tr>
+                                    <td class="class-time">5.00pm - 7.00pm</td>
+                                    <td class="dark-bg hover-dp ts-meta" data-tsmeta="fitness">
+                                        <h5>Boxing</h5>
+                                        <span>Rachel Adam</span>
+                                    </td>
+                                    <td class="hover-dp ts-meta" data-tsmeta="motivation">
+                                        <h5>Karate</h5>
+                                        <span>Donald Grey</span>
+                                    </td>
+                                    <td class="dark-bg hover-dp ts-meta" data-tsmeta="workout">
+                                        <h5>Body Building</h5>
+                                        <span>Robert Cage</span>
+                                    </td>
+                                    <td class="blank-td"></td>
+                                    <td class="dark-bg hover-dp ts-meta" data-tsmeta="workout">
+                                        <h5>Yoga</h5>
+                                        <span>Keaf Shen</span>
+                                    </td>
+                                    <td class="hover-dp ts-meta" data-tsmeta="motivation">
+                                        <h5>Cardio</h5>
+                                        <span>Sofia Marin</span>
+                                    </td>
+                                    <td class="dark-bg hover-dp ts-meta" data-tsmeta="fitness">
+                                        <h5>Fitness</h5>
+                                        <span>Kimberly Stone</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="class-time">7.00pm - 9.00pm</td>
+                                    <td class="hover-dp ts-meta" data-tsmeta="motivation">
+                                        <h5>Cardio</h5>
+                                        <span>Nadia Reyes</span>
+                                    </td>
+                                    <td class="dark-bg blank-td"></td>
+                                    <td class="hover-dp ts-meta" data-tsmeta="fitness">
+                                        <h5>Boxing</h5>
+                                        <span>Rachel Adam</span>
+                                    </td>
+                                    <td class="dark-bg hover-dp ts-meta" data-tsmeta="workout">
+                                        <h5>Yoga</h5>
+                                        <span>Keaf Shen</span>
+                                    </td>
+                                    <td class="hover-dp ts-meta" data-tsmeta="motivation">
+                                        <h5>Karate</h5>
+                                        <span>Donald Grey</span>
+                                    </td>
+                                    <td class="dark-bg hover-dp ts-meta" data-tsmeta="fitness">
+                                        <h5>Boxing</h5>
+                                        <span>Rachel Adam</span>
+                                    </td>
+                                    <td class="hover-dp ts-meta" data-tsmeta="workout">
+                                        <h5>WEIGHT LOSS</h5>
+                                        <span>Maya Torres</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Class Timetable Section End -->
+
+    <!-- Get In Touch Section Begin -->
+    <div class="gettouch-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="gt-text">
+                        <i class="ico"><svg class="lucide" aria-hidden="true"><use href="#i-map-pin"/></svg></i>
+                        <p>48 Foundry Street, Springfield,<br/> ST 01234</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gt-text">
+                        <i class="ico"><svg class="lucide" aria-hidden="true"><use href="#i-smartphone"/></svg></i>
+                        <ul>
+                            <li>(555) 010-4821</li>
+                            <li>(555) 010-7736</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gt-text email">
+                        <i class="ico"><svg class="lucide" aria-hidden="true"><use href="#i-mail"/></svg></i>
+                        <p>hello@gymlife.example.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Get In Touch Section End -->
+
+    </main>
+
+    <!-- Footer Section Begin -->
+    <section class="footer-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="fs-about">
+                        <div class="fa-logo">
+                            <a href="./index.html"><img src="img/logo.png" alt="GymLife home" width="182" height="41" loading="lazy"></a>
+                        </div>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+                            labore dolore magna aliqua endisse ultrices gravida lorem.</p>
+                        <div class="fa-social">
+                            <a href="https://www.facebook.com/" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://x.com/" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="https://www.youtube.com/" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                            <a href="https://www.instagram.com/" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="mailto:hello@gymlife.example.com" aria-label="Email"><i class="ico"><svg class="lucide" aria-hidden="true"><use href="#i-mail"/></svg></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-3 col-sm-6">
+                    <div class="fs-widget">
+                        <h4>Useful links</h4>
+                        <ul>
+                            <li><a href="./about-us.html">About</a></li>
+                            <li><a href="./blog.html">Blog</a></li>
+                            <li><a href="./class-details.html">Classes</a></li>
+                            <li><a href="./contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-3 col-sm-6">
+                    <div class="fs-widget">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="./contact.html">Login</a></li>
+                            <li><a href="./contact.html">My account</a></li>
+                            <li><a href="./contact.html">Subscribe</a></li>
+                            <li><a href="./contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="fs-widget">
+                        <h4>Tips & Guides</h4>
+                        <div class="fw-recent">
+                            <h6><a href="./blog-details.html">Physical fitness may help prevent depression, anxiety</a></h6>
+                            <ul>
+                                <li>3 min read</li>
+                                <li>20 Comment</li>
+                            </ul>
+                        </div>
+                        <div class="fw-recent">
+                            <h6><a href="./blog-details.html">Fitness: The best exercise to lose belly fat and tone up...</a></h6>
+                            <ul>
+                                <li>3 min read</li>
+                                <li>20 Comment</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <div class="copyright-text">
+                        <p>  Copyright &copy;<span data-year>2026</span> All rights reserved | This template is made with <i class="ico"><svg class="lucide" aria-hidden="true"><use href="#i-heart"/></svg></i> by <a href="https://colorlib.com" target="_blank" rel="nofollow noopener">Colorlib</a>
+</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer Section End -->
+
+    <!-- Search model Begin -->
+    <div class="search-model" role="dialog" aria-modal="true" aria-label="Search" aria-hidden="true">
+        <div class="h-100 d-flex align-items-center justify-content-center">
+            <button type="button" class="search-close-switch" aria-label="Close search">+</button>
+            <form class="search-model-form" action="blog.html" method="get" role="search">
+                <label for="search-input" class="visually-hidden">Search the blog</label>
+                <input type="search" id="search-input" name="q" placeholder="Search here....." required>
+            </form>
+        </div>
+    </div>
+    <!-- Search model end -->
+
+    <!-- Js Plugins -->
+    <script src="js/main.min.js?v=3.0.1"></script>
+
+
+
+<script>
+(()=>{try{
+  const A=window.__AOS_SITE__; if(!A||!A.siteName) return;
+  const name=String(A.siteName).trim(); if(!name) return;
+  const logo=document.getElementById('siteLogo'); if(logo){ const a=logo.querySelector('a'); if(a) a.textContent=name; else logo.textContent=name; }
+  document.title = A.tagline ? name+' - '+String(A.tagline) : name;
+}}catch(e){}})();
+</script>
+</body>
+
+</html>

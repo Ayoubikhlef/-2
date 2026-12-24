@@ -1,0 +1,27 @@
+// shop-method-area
+.shop-method-area{
+    .method-wrapper{
+        background: #c81010; // was #ea0000: white text 4.5:1 needs a deeper red
+        .single-method{
+            padding: 43px 20px 0 45px;
+            i{
+                font-size: 40px;
+                color:#ffff;
+                margin-bottom: 25px;
+                display: block;
+            }
+            h6{
+                color:#fff;
+                font-size: 20px;
+                font-weight: 700;
+                line-height: 1.2;
+                margin-bottom: 12px; 
+                font-family: $font_2;
+            }
+            p{
+                font-size: 16px;
+                color:#fff; // was #d3d1d1 (3.1:1 on the red)
+            }
+        }
+    }
+}

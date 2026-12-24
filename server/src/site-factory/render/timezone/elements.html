@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Elements: Buttons, Forms and Typography | TimeZone</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="generator" content="TimeZone 3.0.1">
+    <meta name="description" content="The buttons, forms, tables and typography styles that come with the TimeZone template.">
+    <meta name="theme-color" content="#d40d0d">
+    <!-- Canonical: uncomment and set your own domain (README "SEO"). Never leave a placeholder domain live.
+    <link rel="canonical" href="https://your-domain.com/"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TimeZone">
+    <meta property="og:title" content="Elements: Buttons, Forms and Typography | TimeZone">
+    <meta property="og:description" content="The buttons, forms, tables and typography styles that come with the TimeZone template.">
+    <meta property="og:image" content="assets/img/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Google Analytics 4: replace G-XXXXXXXXXX with your measurement ID and uncomment (README "Analytics").
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-XXXXXXXXXX');</script> -->
+    <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="vendor/fontawesome/7.3.1/css/fontawesome.subset.css?v=3.0.1">
+    <link rel="stylesheet" href="vendor/photoswipe/5.4.4/photoswipe.css?v=3.0.1">
+    <link rel="stylesheet" href="assets/css/style.min.css?v=3.0.1">
+    <script>document.documentElement.classList.add('kit-reveal-on')</script>
+</head>
+<body>
+<!-- icons:start -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol>
+<symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+<symbol id="i-shopping-cart" viewBox="0 0 24 24"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"/><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle cx="18" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+</svg>
+<!-- icons:end -->
+    <a class="skip-link" href="#main">Skip to content</a>
+	<!-- Preloader Start -->
+    <header>
+        <!-- Header Start -->
+        <div class="header-area">
+            <div class="main-header header-sticky" data-sticky-offset="245">
+                <div class="container-fluid">
+                    <div class="menu-wrapper">
+                        <!-- Logo -->
+                        <div class="logo">
+                            <a href="index.html"><img src="assets/img/logo/logo.png" alt="TimeZone" width="132" height="24"></a>
+                        </div>
+                        <!-- Main-menu -->
+                        <div class="main-menu d-none d-lg-block">
+                            <nav aria-label="Main">
+                                <ul id="navigation">
+                                    <li><a href="index.html">Home</a></li>
+                                    <li><a href="shop.html">Shop</a></li>
+                                    <li><a href="about.html">About</a></li>
+                                    <li class="hot"><a href="shop.html">Latest</a>
+                                        <ul class="submenu">
+                                            <li><a href="shop.html">Product List</a></li>
+                                            <li><a href="product_details.html">Product Details</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a href="blog.html">Blog</a>
+                                        <ul class="submenu">
+                                            <li><a href="blog.html">Blog</a></li>
+                                            <li><a href="blog-details.html">Blog Details</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a href="login.html">Pages</a>
+                                        <ul class="submenu">
+                                            <li><a href="login.html">Login</a></li>
+                                            <li><a href="cart.html">Cart</a></li>
+                                            <li><a href="elements.html">Elements</a></li>
+                                            <li><a href="confirmation.html">Confirmation</a></li>
+                                            <li><a href="checkout.html">Product Checkout</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a href="contact.html">Contact</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                        <!-- Header Right -->
+                        <div class="header-right">
+                            <ul>
+                                <li>
+                                    <button type="button" class="nav-search search-switch" aria-label="Search" aria-controls="search-box" aria-expanded="false">
+                                        <span class="ico ico-lh-inherit"><svg class="lucide" aria-hidden="true"><use href="#i-search"/></svg></span>
+                                    </button>
+                                </li>
+                                <li><a href="login.html" aria-label="Account"><span class="ico ico-lh-inherit"><svg class="lucide" aria-hidden="true"><use href="#i-user"/></svg></span></a></li>
+                                <li><a href="cart.html" aria-label="Cart" data-cart-link><span class="ico ico-lh-inherit"><svg class="lucide" aria-hidden="true"><use href="#i-shopping-cart"/></svg></span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Mobile Menu -->
+                    <div class="col-12">
+                        <div class="mobile_menu d-block d-lg-none"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Header End -->
+    </header>
+	<main id="main">
+		<!-- Hero Area Start-->
+		<div class="slider-area ">
+			<div class="single-slider slider-height2 d-flex align-items-center">
+				<div class="container">
+					<div class="row">
+						<div class="col-xl-12">
+							<div class="hero-cap text-center">
+								<h1>Elements</h1>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- Hero Area End-->
+		<!--? Start Sample Area -->
+		<section class="sample-text-area">
+			<div class="container box_1170">
+				<h3 class="text-heading">Text Sample</h3>
+				<p class="sample-text">
+					A good watch is <b>Bold</b> about the time and quiet about everything else. A dial can be <i>Italic</i> in its numerals, a movement can run at 28,800<sup>vph</sup> beats an hour, and the case can be 316<sub>L</sub> steel. When a price drops, the old one stays visible as <del>Strike</del> through text, and every strap and bracelet we sell has its size and lug width <u>“Underlined”</u> in the product details, so you know it fits before you order.
+				</p>
+			</div>
+		</section>
+		<!-- End Sample Area -->
+		<!--? Start Button -->
+		<section class="button-area">
+			<div class="container box_1170 border-top-generic">
+				<h3 class="text-heading">Sample Buttons</h3>
+				<div class="button-group-area">
+					<a href="#" class="genric-btn default">Default</a>
+					<a href="#" class="genric-btn primary">Primary</a>
+					<a href="#" class="genric-btn success">Success</a>
+					<a href="#" class="genric-btn info">Info</a>
+					<a href="#" class="genric-btn warning">Warning</a>
+					<a href="#" class="genric-btn danger">Danger</a>
+					<a href="#" class="genric-btn link">Link</a>
+					<a href="#" class="genric-btn disable">Disable</a>
+				</div>
+				<div class="button-group-area mt-10">
+					<a href="#" class="genric-btn default-border">Default</a>
+					<a href="#" class="genric-btn primary-border">Primary</a>
+					<a href="#" class="genric-btn success-border">Success</a>
+					<a href="#" class="genric-btn info-border">Info</a>
+					<a href="#" class="genric-btn warning-border">Warning</a>
+					<a href="#" class="genric-btn danger-border">Danger</a>
+					<a href="#" class="genric-btn link-border">Link</a>
+					<a href="#" class="genric-btn disable">Disable</a>
+				</div>
+				<div class="button-group-area mt-40">
+					<a href="#" class="genric-btn default radius">Default</a>
+					<a href="#" class="genric-btn primary radius">Primary</a>
+					<a href="#" class="genric-btn success radius">Success</a>
+					<a href="#" class="genric-btn info radius">Info</a>
+					<a href="#" class="genric-btn warning radius">Warning</a>
+					<a href="#" class="genric-btn danger radius">Danger</a>
+					<a href="#" class="genric-btn link radius">Link</a>
+					<a href="#" class="genric-btn disable radius">Disable</a>
+				</div>
+				<div class="button-group-area mt-10">
+					<a href="#" class="genric-btn default-border radius">Default</a>
+					<a href="#" class="genric-btn primary-border radius">Primary</a>
+					<a href="#" class="genric-btn success-border radius">Success</a>
+					<a href="#" class="genric-btn info-border radius">Info</a>
+					<a href="#" class="genric-btn warning-border radius">Warning</a>
+					<a href="#" class="genric-btn danger-border radius">Danger</a>
+					<a href="#" class="genric-btn link-border radius">Link</a>
+					<a href="#" class="genric-btn disable radius">Disable</a>
+				</div>
+				<div class="button-group-area mt-40">
+					<a href="#" class="genric-btn default circle">Default</a>
+					<a href="#" class="genric-btn primary circle">Primary</a>
+					<a href="#" class="genric-btn success circle">Success</a>
+					<a href="#" class="genric-btn info circle">Info</a>
+					<a href="#" class="genric-btn warning circle">Warning</a>
+					<a href="#" class="genric-btn danger circle">Danger</a>
+					<a href="#" class="genric-btn link circle">Link</a>
+					<a href="#" class="genric-btn disable circle">Disable</a>
+				</div>
+				<div class="button-group-area mt-10">
+					<a href="#" class="genric-btn default-border circle">Default</a>
+					<a href="#" class="genric-btn primary-border circle">Primary</a>
+					<a href="#" class="genric-btn success-border circle">Success</a>
+					<a href="#" class="genric-btn info-border circle">Info</a>
+					<a href="#" class="genric-btn warning-border circle">Warning</a>
+					<a href="#" class="genric-btn danger-border circle">Danger</a>
+					<a href="#" class="genric-btn link-border circle">Link</a>
+					<a href="#" class="genric-btn disable circle">Disable</a>
+				</div>
+				<div class="button-group-area mt-40">
+					<a href="#" class="genric-btn default circle arrow">Default<span><svg class="lucide" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+					<a href="#" class="genric-btn primary circle arrow">Primary<span><svg class="lucide" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+					<a href="#" class="genric-btn success circle arrow">Success<span><svg class="lucide" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+					<a href="#" class="genric-btn info circle arrow">Info<span><svg class="lucide" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+					<a href="#" class="genric-btn warning circle arrow">Warning<span><svg class="lucide" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+					<a href="#" class="genric-btn danger circle arrow">Danger<span><svg class="lucide" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+				</div>
+				<div class="button-group-area mt-10">
+					<a href="#" class="genric-btn default-border circle arrow">Default<span><svg class="lucide" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+						<a href="#" class="genric-btn primary-border circle arrow">Primary<span><svg class="lucide" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+							<a href="#" class="genric-btn success-border circle arrow">Success<span><svg class="lucide" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+								<a href="#" class="genric-btn info-border circle arrow">Info<span><svg class="lucide" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+									<a href="#" class="genric-btn warning-border circle arrow">Warning<span><svg class="lucide" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+										<a href="#" class="genric-btn danger-border circle arrow">Danger<span><svg class="lucide" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+										</div>
+										<div class="button-group-area mt-40">
+											<a href="#" class="genric-btn primary e-large">Extra Large</a>
+											<a href="#" class="genric-btn success large">Large</a>
+											<a href="#" class="genric-btn primary">Default</a>
+											<a href="#" class="genric-btn success medium">Medium</a>
+											<a href="#" class="genric-btn primary small">Small</a>
+										</div>
+										<div class="button-group-area mt-10">
+											<a href="#" class="genric-btn primary-border e-large">Extra Large</a>
+											<a href="#" class="genric-btn success-border large">Large</a>
+											<a href="#" class="genric-btn primary-border">Default</a>
+											<a href="#" class="genric-btn success-border medium">Medium</a>
+											<a href="#" class="genric-btn primary-border small">Small</a>
+										</div>
+									</div>
+								</section>
+								<!-- End Button -->
+								<!--? Start Align Area -->
+								<div class="whole-wrap">
+									<div class="container box_1170">
+										<div class="section-top-border">
+											<h3 class="mb-30">Left Aligned</h3>
+											<div class="row">
+												<div class="col-md-3">
+													<picture>
+													  <source srcset="assets/img/elements/d.avif" type="image/avif">
+													  <img src="assets/img/elements/d.jpg" alt="" class="img-fluid" width="263" height="180" loading="lazy" decoding="async">
+													</picture>
+												</div>
+												<div class="col-md-9 mt-sm-20">
+													<p>A watch is chosen once and worn every day, so we check the details before it reaches the shop. Each case is inspected for scratches, the crown is tested for smooth winding, and the date window is set against a reference clock. Mechanical models are timed for a full day on the bench, and quartz models are checked for battery life before the box is closed.</p>
+												</div>
+											</div>
+										</div>
+										<div class="section-top-border text-end">
+											<h3 class="mb-30">Right Aligned</h3>
+											<div class="row">
+												<div class="col-md-9">
+													<p class="text-end">A mechanical watch loses or gains a few seconds a day, and that is normal. Wear it for a week, note the drift and ask us to regulate it if it runs faster than ten seconds a day. Wind a hand-wound model at the same time every morning, and let an automatic rest on a winder or wear it for at least eight hours before you expect it to keep perfect time.</p>
+													<p class="text-end">Keep it away from strong magnets such as speakers and phone cases, and rinse it in fresh water after the sea. A service every four to five years keeps the oils fresh, the seals tight and the movement running the way it did on the first day.</p>
+												</div>
+												<div class="col-md-3">
+													<picture>
+													  <source srcset="assets/img/elements/d.avif" type="image/avif">
+													  <img src="assets/img/elements/d.jpg" alt="" class="img-fluid" width="263" height="180" loading="lazy" decoding="async">
+													</picture>
+												</div>
+											</div>
+										</div>
+										<div class="section-top-border">
+											<h3 class="mb-30">Definition</h3>
+											<div class="row">
+												<div class="col-md-4">
+													<div class="single-defination">
+														<h4 class="mb-20">Water resistance</h4>
+						<p>3 ATM covers splashes and rain, 5 ATM suits a shower and swimming, and 10 ATM is for snorkelling. Crowns must be screwed down before the water.</p>
+													</div>
+												</div>
+												<div class="col-md-4">
+													<div class="single-defination">
+														<h4 class="mb-20">Movement</h4>
+						<p>Quartz is accurate and needs a battery every two to three years. Automatic movements wind themselves from the motion of your wrist and need no battery at all.</p>
+													</div>
+												</div>
+												<div class="col-md-4">
+													<div class="single-defination">
+														<h4 class="mb-20">Case size</h4>
+						<p>Measured across the case without the crown. Most wrists suit 36 to 42 mm, and a thinner case sits under a cuff more easily than a thick one.</p>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="section-top-border">
+											<h3 class="mb-30">Block Quotes</h3>
+											<div class="row">
+												<div class="col-lg-12">
+													<blockquote class="generic-blockquote">
+						“I wanted one watch that goes with a suit and with a rainy Saturday. The rose gold case looks better in person than in the photos, the strap is soft from the first day, and it has not lost a minute in three months.”
+					</blockquote>
+												</div>
+											</div>
+										</div>
+										<div class="section-top-border">
+											<h3 class="mb-30">Table</h3>
+											<div class="progress-table-wrap" tabindex="0" role="region" aria-label="Shop visits by country">
+												<div class="progress-table">
+													<div class="table-head">
+														<div class="serial">#</div>
+														<div class="country">Countries</div>
+														<div class="visit">Visits</div>
+														<div class="percentage">Percentages</div>
+													</div>
+													<div class="table-row">
+														<div class="serial">01</div>
+														<div class="country"> <picture><source srcset="assets/img/elements/f1.avif" type="image/avif"><img src="assets/img/elements/f1.jpg" alt="" width="50" height="30" loading="lazy" decoding="async"></picture>Canada</div>
+														<div class="visit">48,210</div>
+														<div class="percentage">
+															<div class="progress">
+																<div class="progress-bar color-1" role="progressbar" aria-label="Visit share" style="width: 80%"
+																aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+															</div>
+														</div>
+													</div>
+													<div class="table-row">
+														<div class="serial">02</div>
+														<div class="country"> <picture><source srcset="assets/img/elements/f2.avif" type="image/avif"><img src="assets/img/elements/f2.jpg" alt="" width="50" height="30" loading="lazy" decoding="async"></picture>United States</div>
+														<div class="visit">39,845</div>
+														<div class="percentage">
+															<div class="progress">
+																<div class="progress-bar color-2" role="progressbar" aria-label="Visit share" style="width: 30%"
+																aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"></div>
+															</div>
+														</div>
+													</div>
+													<div class="table-row">
+														<div class="serial">03</div>
+														<div class="country"> <picture><source srcset="assets/img/elements/f3.avif" type="image/avif"><img src="assets/img/elements/f3.jpg" alt="" width="50" height="30" loading="lazy" decoding="async"></picture>United Kingdom</div>
+														<div class="visit">27,160</div>
+														<div class="percentage">
+															<div class="progress">
+																<div class="progress-bar color-3" role="progressbar" aria-label="Visit share" style="width: 55%"
+																aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"></div>
+															</div>
+														</div>
+													</div>
+													<div class="table-row">
+														<div class="serial">04</div>
+														<div class="country"> <picture><source srcset="assets/img/elements/f4.avif" type="image/avif"><img src="assets/img/elements/f4.jpg" alt="" width="51" height="31" loading="lazy" decoding="async"></picture>Germany</div>
+														<div class="visit">21,930</div>
+														<div class="percentage">
+															<div class="progress">
+																<div class="progress-bar color-4" role="progressbar" aria-label="Visit share" style="width: 60%"
+																aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
+															</div>
+														</div>
+													</div>
+													<div class="table-row">
+														<div class="serial">05</div>
+														<div class="country"> <picture><source srcset="assets/img/elements/f5.avif" type="image/avif"><img src="assets/img/elements/f5.jpg" alt="" width="50" height="30" loading="lazy" decoding="async"></picture>Australia</div>
+														<div class="visit">15,475</div>
+														<div class="percentage">
+															<div class="progress">
+																<div class="progress-bar color-5" role="progressbar" aria-label="Visit share" style="width: 40%"
+																aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div>
+															</div>
+														</div>
+													</div>
+													<div class="table-row">
+														<div class="serial">06</div>
+														<div class="country"> <picture><source srcset="assets/img/elements/f6.avif" type="image/avif"><img src="assets/img/elements/f6.jpg" alt="" width="50" height="30" loading="lazy" decoding="async"></picture>China</div>
+														<div class="visit">12,310</div>
+														<div class="percentage">
+															<div class="progress">
+																<div class="progress-bar color-6" role="progressbar" aria-label="Visit share" style="width: 70%"
+																aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
+															</div>
+														</div>
+													</div>
+													<div class="table-row">
+														<div class="serial">07</div>
+														<div class="country"> <picture><source srcset="assets/img/elements/f7.avif" type="image/avif"><img src="assets/img/elements/f7.jpg" alt="" width="50" height="30" loading="lazy" decoding="async"></picture>Bangladesh</div>
+														<div class="visit">8,640</div>
+														<div class="percentage">
+															<div class="progress">
+																<div class="progress-bar color-7" role="progressbar" aria-label="Visit share" style="width: 30%"
+																aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"></div>
+															</div>
+														</div>
+													</div>
+													<div class="table-row">
+														<div class="serial">08</div>
+														<div class="country"> <picture><source srcset="assets/img/elements/f8.avif" type="image/avif"><img src="assets/img/elements/f8.jpg" alt="" width="50" height="30" loading="lazy" decoding="async"></picture>Belgium</div>
+														<div class="visit">6,205</div>
+														<div class="percentage">
+															<div class="progress">
+																<div class="progress-bar color-8" role="progressbar" aria-label="Visit share" style="width: 60%"
+																aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="section-top-border">
+											<h3>Image Gallery</h3>
+											<div class="row gallery-item">
+												<div class="col-md-4">
+													<a href="assets/img/elements/g1.jpg" class="img-pop-up" aria-label="Open gallery image 1" data-pswp-width="653" data-pswp-height="250">
+														<div class="single-gallery-image" style="background: url(assets/img/elements/g1.jpg); background-image: image-set(url('assets/img/elements/g1.avif') type('image/avif'), url('assets/img/elements/g1.jpg') type('image/jpeg'));"></div>
+													</a>
+												</div>
+												<div class="col-md-4">
+													<a href="assets/img/elements/g2.jpg" class="img-pop-up" aria-label="Open gallery image 2" data-pswp-width="457" data-pswp-height="250">
+														<div class="single-gallery-image" style="background: url(assets/img/elements/g2.jpg); background-image: image-set(url('assets/img/elements/g2.avif') type('image/avif'), url('assets/img/elements/g2.jpg') type('image/jpeg'));"></div>
+													</a>
+												</div>
+												<div class="col-md-4">
+													<a href="assets/img/elements/g3.jpg" class="img-pop-up" aria-label="Open gallery image 3" data-pswp-width="360" data-pswp-height="250">
+														<div class="single-gallery-image" style="background: url(assets/img/elements/g3.jpg); background-image: image-set(url('assets/img/elements/g3.avif') type('image/avif'), url('assets/img/elements/g3.jpg') type('image/jpeg'));"></div>
+													</a>
+												</div>
+												<div class="col-md-6">
+													<a href="assets/img/elements/g4.jpg" class="img-pop-up" aria-label="Open gallery image 4" data-pswp-width="360" data-pswp-height="250">
+														<div class="single-gallery-image" style="background: url(assets/img/elements/g4.jpg); background-image: image-set(url('assets/img/elements/g4.avif') type('image/avif'), url('assets/img/elements/g4.jpg') type('image/jpeg'));"></div>
+													</a>
+												</div>
+												<div class="col-md-6">
+													<a href="assets/img/elements/g5.jpg" class="img-pop-up" aria-label="Open gallery image 5" data-pswp-width="360" data-pswp-height="250">
+														<div class="single-gallery-image" style="background: url(assets/img/elements/g5.jpg); background-image: image-set(url('assets/img/elements/g5.avif') type('image/avif'), url('assets/img/elements/g5.jpg') type('image/jpeg'));"></div>
+													</a>
+												</div>
+												<div class="col-md-4">
+													<a href="assets/img/elements/g6.jpg" class="img-pop-up" aria-label="Open gallery image 6" data-pswp-width="458" data-pswp-height="250">
+														<div class="single-gallery-image" style="background: url(assets/img/elements/g6.jpg); background-image: image-set(url('assets/img/elements/g6.avif') type('image/avif'), url('assets/img/elements/g6.jpg') type('image/jpeg'));"></div>
+													</a>
+												</div>
+												<div class="col-md-4">
+													<a href="assets/img/elements/g7.jpg" class="img-pop-up" aria-label="Open gallery image 7" data-pswp-width="652" data-pswp-height="250">
+														<div class="single-gallery-image" style="background: url(assets/img/elements/g7.jpg); background-image: image-set(url('assets/img/elements/g7.avif') type('image/avif'), url('assets/img/elements/g7.jpg') type('image/jpeg'));"></div>
+													</a>
+												</div>
+												<div class="col-md-4">
+													<a href="assets/img/elements/g8.jpg" class="img-pop-up" aria-label="Open gallery image 8" data-pswp-width="360" data-pswp-height="200">
+														<div class="single-gallery-image" style="background: url(assets/img/elements/g8.jpg); background-image: image-set(url('assets/img/elements/g8.avif') type('image/avif'), url('assets/img/elements/g8.jpg') type('image/jpeg'));"></div>
+													</a>
+												</div>
+											</div>
+										</div>
+										<div class="section-top-border">
+											<div class="row">
+												<div class="col-md-4">
+													<h3 class="mb-20">Typography</h3>
+													<div class="typography">
+														<div class="h1">This is header 01</div>
+														<h2>This is header 02</h2>
+														<h3>This is header 03</h3>
+														<h4>This is header 04</h4>
+														<h5>This is header 05</h5>
+														<h6>This is header 06</h6>
+													</div>
+												</div>
+												<div class="col-md-4 mt-sm-30">
+													<h3 class="mb-20">Unordered List</h3>
+													<div class="">
+														<ul class="unordered-list">
+															<li>Mechanical watches</li>
+															<li>Quartz watches for every day</li>
+															<li>Straps and bracelets
+																<ul>
+																	<li>Leather and mesh straps
+																		<ul>
+																			<li>Fitting a strap in two minutes</li>
+																		</ul>
+																	</li>
+																</ul>
+															</li>
+															<li>How to read a chronograph: 10 useful tips</li>
+															<li>Choosing a watch for a small wrist</li>
+															<li>Cleaning and storing your watch</li>
+														</ul>
+													</div>
+												</div>
+												<div class="col-md-4 mt-sm-30">
+													<h3 class="mb-20">Ordered List</h3>
+													<div class="">
+														<ol class="ordered-list">
+															<li><span>Mechanical watches</span></li>
+															<li><span>Quartz watches for every day</span></li>
+															<li><span>Straps and bracelets</span>
+																<ol class="ordered-list-alpha">
+																	<li><span>Leather and mesh straps</span>
+																		<ol class="ordered-list-roman">
+																			<li><span>Fitting a strap in two minutes</span></li>
+																		</ol>
+																	</li>
+																</ol>
+															</li>
+															<li><span>How to read a chronograph: 10 useful tips</span></li>
+															<li><span>Choosing a watch for a small wrist</span></li>
+															<li><span>Cleaning and storing your watch</span></li>
+														</ol>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="section-top-border">
+											<div class="row">
+												<div class="col-lg-8 col-md-8">
+													<h3 class="mb-30">Form Element</h3>
+													<form action="#" data-local-form data-success="Thank you! This sample form sends nothing.">
+														<div class="mt-10">
+															<input type="text" name="first_name" placeholder="First Name" required
+															class="single-input">
+														</div>
+														<div class="mt-10">
+															<input type="text" name="last_name" placeholder="Last Name" required
+															class="single-input">
+														</div>
+														<div class="mt-10">
+															<input type="tel" name="phone" placeholder="Phone number" required
+															class="single-input">
+														</div>
+														<div class="mt-10">
+															<input type="email" name="EMAIL" placeholder="Email address" required
+															class="single-input">
+														</div>
+														<div class="input-group-icon mt-10">
+															<div class="icon"><i><svg class="lucide" aria-hidden="true"><use href="#i-pin"/></svg></i></div>
+															<input type="text" name="address" placeholder="Address" required class="single-input">
+														</div>
+														<div class="input-group-icon mt-10">
+															<div class="icon"><i><svg class="lucide" aria-hidden="true"><use href="#i-plane"/></svg></i></div>
+															<div class="form-select-wrap" id="city-select">
+																<select class="nice-select" aria-label="City">
+																	<option value=" 1">City</option>
+																	<option value="1">London</option>
+																	<option value="1">Berlin</option>
+																	<option value="1">New York</option>
+																	<option value="1">Sydney</option>
+																</select>
+															</div>
+														</div>
+														<div class="input-group-icon mt-10">
+															<div class="icon"><i><svg class="lucide" aria-hidden="true"><use href="#i-globe"/></svg></i></div>
+															<div class="form-select-wrap" id="country-select">
+																<select class="nice-select" aria-label="Country">
+																	<option value=" 1">Country</option>
+																	<option value="1">Canada</option>
+																	<option value="1">Australia</option>
+																	<option value="1">United Kingdom</option>
+																	<option value="1">Germany</option>
+																</select>
+															</div>
+														</div>
+														
+														<div class="mt-10">
+															<textarea class="single-textarea" placeholder="Message" required></textarea>
+														</div>
+														<div class="mt-10">
+															<input type="text" name="primary_color" placeholder="Primary color" required
+															class="single-input-primary">
+														</div>
+														<div class="mt-10">
+															<input type="text" name="accent_color" placeholder="Accent color" required
+															class="single-input-accent">
+														</div>
+														<div class="mt-10">
+															<input type="text" name="secondary_color" placeholder="Secondary color" 
+															required class="single-input-secondary">
+														</div>
+													</form>
+												</div>
+												<div class="col-lg-3 col-md-4 mt-sm-30">
+													<div class="single-element-widget">
+														<h3 class="mb-30">Switches</h3>
+														<div class="switch-wrap d-flex justify-content-between">
+															<p>01. Sample Switch</p>
+															<div class="primary-switch">
+																<input type="checkbox" id="default-switch" aria-label="default switch">
+																<label for="default-switch"></label>
+															</div>
+														</div>
+														<div class="switch-wrap d-flex justify-content-between">
+															<p>02. Primary Color Switch</p>
+															<div class="primary-switch">
+																<input type="checkbox" id="primary-switch" aria-label="primary switch" checked>
+																<label for="primary-switch"></label>
+															</div>
+														</div>
+														<div class="switch-wrap d-flex justify-content-between">
+															<p>03. Confirm Color Switch</p>
+															<div class="confirm-switch">
+																<input type="checkbox" id="confirm-switch" aria-label="confirm switch" checked>
+																<label for="confirm-switch"></label>
+															</div>
+														</div>
+													</div>
+													<div class="single-element-widget mt-30">
+														<h3 class="mb-30">Selectboxes</h3>
+														<div class="default-select" id="language-select">
+															<select class="nice-select" aria-label="Language">
+																<option value=" 1">English</option>
+																<option value="1">Spanish</option>
+																<option value="1">French</option>
+																<option value="1">Portuguese</option>
+																<option value="1">German</option>
+															</select>
+														</div>
+													</div>
+													<div class="single-element-widget mt-30">
+														<h3 class="mb-30">Checkboxes</h3>
+														<div class="switch-wrap d-flex justify-content-between">
+															<p>01. Sample Checkbox</p>
+															<div class="primary-checkbox">
+																<input type="checkbox" id="default-checkbox" aria-label="default checkbox">
+																<label for="default-checkbox"></label>
+															</div>
+														</div>
+														<div class="switch-wrap d-flex justify-content-between">
+															<p>02. Primary Color Checkbox</p>
+															<div class="primary-checkbox">
+																<input type="checkbox" id="primary-checkbox" aria-label="primary checkbox" checked>
+																<label for="primary-checkbox"></label>
+															</div>
+														</div>
+														<div class="switch-wrap d-flex justify-content-between">
+															<p>03. Confirm Color Checkbox</p>
+															<div class="confirm-checkbox">
+																<input type="checkbox" id="confirm-checkbox" aria-label="confirm checkbox">
+																<label for="confirm-checkbox"></label>
+															</div>
+														</div>
+														<div class="switch-wrap d-flex justify-content-between">
+															<p>04. Disabled Checkbox</p>
+															<div class="disabled-checkbox">
+																<input type="checkbox" id="disabled-checkbox" aria-label="disabled checkbox" disabled>
+																<label for="disabled-checkbox"></label>
+															</div>
+														</div>
+														<div class="switch-wrap d-flex justify-content-between">
+															<p>05. Disabled Checkbox active</p>
+															<div class="disabled-checkbox">
+																<input type="checkbox" id="disabled-checkbox-active" aria-label="disabled checkbox active" checked disabled>
+																<label for="disabled-checkbox-active"></label>
+															</div>
+														</div>
+													</div>
+													<div class="single-element-widget mt-30">
+														<h3 class="mb-30">Radios</h3>
+														<div class="switch-wrap d-flex justify-content-between">
+															<p>01. Sample radio</p>
+															<div class="primary-radio">
+																<input type="checkbox" id="default-radio" aria-label="default radio">
+																<label for="default-radio"></label>
+															</div>
+														</div>
+														<div class="switch-wrap d-flex justify-content-between">
+															<p>02. Primary Color radio</p>
+															<div class="primary-radio">
+																<input type="checkbox" id="primary-radio" aria-label="primary radio" checked>
+																<label for="primary-radio"></label>
+															</div>
+														</div>
+														<div class="switch-wrap d-flex justify-content-between">
+															<p>03. Confirm Color radio</p>
+															<div class="confirm-radio">
+																<input type="checkbox" id="confirm-radio" aria-label="confirm radio" checked>
+																<label for="confirm-radio"></label>
+															</div>
+														</div>
+														<div class="switch-wrap d-flex justify-content-between">
+															<p>04. Disabled radio</p>
+															<div class="disabled-radio">
+																<input type="checkbox" id="disabled-radio" aria-label="disabled radio" disabled>
+																<label for="disabled-radio"></label>
+															</div>
+														</div>
+														<div class="switch-wrap d-flex justify-content-between">
+															<p>05. Disabled radio active</p>
+															<div class="disabled-radio">
+																<input type="checkbox" id="disabled-radio-active" aria-label="disabled radio active" checked disabled>
+																<label for="disabled-radio-active"></label>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<!-- End Align Area -->
+							
+	</main>
+    <footer>
+        <!-- Footer Start-->
+        <div class="footer-area footer-padding">
+            <div class="container">
+                <div class="row d-flex justify-content-between">
+                    <div class="col-xl-3 col-lg-3 col-md-5 col-sm-6">
+                        <div class="single-footer-caption mb-50">
+                            <div class="single-footer-caption mb-30">
+                                <!-- logo -->
+                                <div class="footer-logo">
+                                    <a href="index.html"><img src="assets/img/logo/logo2_footer.png" alt="TimeZone" width="132" height="24"></a>
+                                </div>
+                                <div class="footer-tittle">
+                                    <div class="footer-pera">
+                                        <p>Mechanical, quartz and everyday watches, chosen for good movements and honest prices.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-5">
+                        <div class="single-footer-caption mb-50">
+                            <div class="footer-tittle">
+                                <h4>Quick Links</h4>
+                                <ul>
+                                    <li><a href="about.html">About</a></li>
+                                    <li><a href="shop.html">Offers &amp; Discounts</a></li>
+                                    <li><a href="cart.html">Use a Coupon</a></li>
+                                    <li><a href="contact.html">Contact Us</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-3 col-md-4 col-sm-7">
+                        <div class="single-footer-caption mb-50">
+                            <div class="footer-tittle">
+                                <h4>New Products</h4>
+                                <ul>
+                                    <li><a href="shop.html">Men's Watches</a></li>
+                                    <li><a href="shop.html">Women's Watches</a></li>
+                                    <li><a href="shop.html">Chronographs</a></li>
+                                    <li><a href="shop.html">Leather Straps</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-3 col-md-5 col-sm-7">
+                        <div class="single-footer-caption mb-50">
+                            <div class="footer-tittle">
+                                <h4>Support</h4>
+                                <ul>
+                                    <li><a href="contact.html">Help &amp; Questions</a></li>
+                                    <li><a href="cart.html">Shipping Rates</a></li>
+                                    <li><a href="login.html">Your Account</a></li>
+                                    <li><a href="contact.html">Report a Payment Issue</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Footer bottom -->
+                <div class="row align-items-center">
+                    <div class="col-xl-7 col-lg-8 col-md-7">
+                        <div class="footer-copy-right">
+                            <p>Copyright &copy;<span data-year>2026</span> All rights reserved | This template is made with <i class="ico ico-fa-heart"><svg class="lucide ico-fa" aria-hidden="true"><use href="#i-heart"/></svg></i> by <a href="https://colorlib.com" target="_blank" rel="nofollow noopener">Colorlib</a></p>
+                        </div>
+                    </div>
+                    <div class="col-xl-5 col-lg-4 col-md-5">
+                        <div class="footer-copy-right f-right">
+                            <!-- social -->
+                            <div class="footer-social">
+                                <a href="https://x.com/" aria-label="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+                                <a href="https://www.facebook.com/" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                                <a href="https://www.behance.net/" aria-label="Behance"><i class="fa-brands fa-behance" aria-hidden="true"></i></a>
+                                <a href="index.html" aria-label="Website"><i class="ico ico-fa-globe"><svg class="lucide ico-fas" aria-hidden="true"><use href="#i-globe"/></svg></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer End-->
+    </footer>
+    <!-- Scroll Up -->
+    <a id="scrollUp" href="#top" aria-label="Back to top"><i class="ico ico-fa-level-up-alt"><svg class="lucide ico-fas" aria-hidden="true"><use href="#i-arrow-up"/></svg></i></a>
+    <!--? Search model Begin -->
+    <div class="search-model-box" id="search-box" hidden>
+        <div class="h-100 d-flex align-items-center justify-content-center">
+            <button type="button" class="search-close-btn" aria-label="Close search">+</button>
+            <form class="search-model-form" action="shop.html" method="get" role="search">
+                <label class="visually-hidden" for="search-input">Search watches</label>
+                <input type="search" id="search-input" name="q" placeholder="Searching key....." autocomplete="off">
+            </form>
+        </div>
+    </div>
+    <!-- Search model end -->
+    <!-- JS here -->
+    <script src="vendor/photoswipe/5.4.4/umd/photoswipe.umd.min.js?v=3.0.1"></script>
+    <script src="vendor/photoswipe/5.4.4/umd/photoswipe-lightbox.umd.min.js?v=3.0.1"></script>
+    <script src="assets/js/main.min.js?v=3.0.1"></script>
+<script>
+(()=>{try{
+  const A=window.__AOS_SITE__; if(!A||!A.siteName) return;
+  const name=String(A.siteName).trim(); if(!name) return;
+  const logo=document.getElementById('siteLogo'); if(logo){ const a=logo.querySelector('a'); if(a) a.textContent=name; else logo.textContent=name; }
+  document.title = A.tagline ? name+' - '+String(A.tagline) : name;
+}}catch(e){}})();
+</script>
+</body>
+</html>

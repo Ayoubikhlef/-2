@@ -1,0 +1,76 @@
+// Bootstrap 5.3.8 for Shionhouse (npm run css builds it into assets/css/bootstrap.min.css), from
+// vendor/bootstrap/5.3.8/scss with the Bootstrap 4 proportions in _bootstrap-variables.scss.
+// Only the parts the pages use; the full list is in vendor/bootstrap/5.3.8/scss/bootstrap.scss.
+@import "bootstrap-variables";
+@import "../../vendor/bootstrap/5.3.8/scss/mixins/banner";
+@include bsBanner("");
+@import "../../vendor/bootstrap/5.3.8/scss/functions";
+@import "../../vendor/bootstrap/5.3.8/scss/variables";
+@import "../../vendor/bootstrap/5.3.8/scss/variables-dark";
+@import "../../vendor/bootstrap/5.3.8/scss/maps";
+@import "../../vendor/bootstrap/5.3.8/scss/mixins";
+@import "../../vendor/bootstrap/5.3.8/scss/utilities";
+@import "../../vendor/bootstrap/5.3.8/scss/root";
+@import "../../vendor/bootstrap/5.3.8/scss/reboot";
+@import "../../vendor/bootstrap/5.3.8/scss/type";
+@import "../../vendor/bootstrap/5.3.8/scss/images";
+@import "../../vendor/bootstrap/5.3.8/scss/containers";
+@import "../../vendor/bootstrap/5.3.8/scss/grid";
+// Forms: text inputs and input groups. Not form-select: elements.html uses .form-select as the
+// theme's wrapper around a <select>.
+@import "../../vendor/bootstrap/5.3.8/scss/forms/labels";
+@import "../../vendor/bootstrap/5.3.8/scss/forms/form-text";
+@import "../../vendor/bootstrap/5.3.8/scss/forms/form-control";
+@import "../../vendor/bootstrap/5.3.8/scss/forms/input-group";
+@import "../../vendor/bootstrap/5.3.8/scss/buttons";
+@import "../../vendor/bootstrap/5.3.8/scss/transitions";
+@import "../../vendor/bootstrap/5.3.8/scss/card";
+@import "../../vendor/bootstrap/5.3.8/scss/breadcrumb";
+@import "../../vendor/bootstrap/5.3.8/scss/pagination";
+@import "../../vendor/bootstrap/5.3.8/scss/progress";
+@import "../../vendor/bootstrap/5.3.8/scss/helpers";
+@import "../../vendor/bootstrap/5.3.8/scss/utilities/api";
+
+// Bootstrap 4 gave every grid column `position: relative` and `min-height: 1px`; Bootstrap 5 does neither.
+.col,
+[class*="col-"] {
+  position: relative;
+  min-height: 1px;
+}
+
+// Bootstrap 4 sized only the column classes inside a .row; Bootstrap 5 gives every child of a .row
+// width: 100%, flex-shrink: 0 and gutter padding. :where() keeps Bootstrap's own specificity.
+.row > :where(:not([class*="col-"]):not(.col)) {
+  flex-shrink: 1;
+  width: auto;
+  max-width: none;
+  padding-right: 0;
+  padding-left: 0;
+  margin-top: 0;
+}
+
+// Bootstrap 4's reboot left lists at the browser's 40px indent; Bootstrap 5 sets 2rem.
+ol,
+ul {
+  padding-left: 40px;
+}
+
+// Bootstrap 4 padded a column class wherever it was used; Bootstrap 5 pads only .row children.
+:where(:not(.row)) > [class*="col-"] {
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+// Bootstrap 4 headings kept the page font through .h1–.h6 { font-family: inherit }.
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: inherit;
+}
+
+// Bootstrap 4's .media object (comment lists, recent posts): Bootstrap 5 dropped it.
+.media {
+  display: flex;
+  align-items: flex-start;
+}
+.media-body {
+  flex: 1;
+}

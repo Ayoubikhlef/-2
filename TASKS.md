@@ -153,7 +153,13 @@
 
 ## 2026-12-24 - Volta Haus 3D showroom template
 - [x] Added olta-haus 3D template to Site Factory (static demo server/src/site-factory/render/volta-haus-demo.html from provided akery-tour.html), wired in static-demo/demo/defaults/categories/icon/preview+thumb scripts. Kept original design/motion (WebGL tour, mp4box clips, switches, walk/spec UI) at high fidelity.
-- [x] Sellable branding hook: reads window.__AOS_SITE__ to apply customer site name to logo/loader/title; enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still includes README/site-data.json.
+- [x] Sellable branding hook: reads window.__AOS_SITE__ to apply customer site name to logo/loader/title; 
+enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still includes README/site-data.json.
 - [x] CSP: added https://images.higgs.ai to /templates/(.*) connect-src (template fetches proxied images). Cloudfront/unpkg already allowed.
 - [x] Verified: server 	sc --noEmit pass; root ite build pass (template previews 135 templates / 1147 files); thumb + preview assets generated (public/thumbs/volta-haus.webp, public/previews/volta-haus/*).
 - [ ] Owner: review /templates/volta-haus/ in gallery after deploy; run a real 3D site-factory request/ZIP and confirm branding replacement is acceptable for sale.
+## 2026-12-24 - Batch import HTML5UP/Theme templates from desktop folder
+- [x] Imported 14 templates from C:\Users\PC\Desktop\قوالب as separate Site Factory static folders (each kept isolated): callie, gymlife, html5up-dimension, html5up-editorial, html5up-eventually, html5up-phantom, html5up-spectral, photolook, shionhouse, startbootstrap-agency, startbootstrap-grayscale, templatemo-572, templatemo-631, timezone.
+- [x] Each template copied to server/src/site-factory/render/<slug>/, branding hook injected (window.__AOS_SITE__ name/title/logo), registered in static-demo/demo/defaults/FactoryShared icons.
+- [x] Verified: server tsc pass, vite build pass (150 templates / 2892 files), thumbs+previews generated for all 14, manifest updated.
+- [ ] Owner: review new template cards/previews on live /site-factory after deploy.

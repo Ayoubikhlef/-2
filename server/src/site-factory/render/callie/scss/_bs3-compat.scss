@@ -1,0 +1,110 @@
+// Bootstrap 3.3.7 behaviour the 1.0 design relies on, rebuilt on Bootstrap 5. Rules keep
+// Bootstrap 3's selectors and specificity, so the theme's overrides win or lose as they did.
+
+// BS3 columns: position: relative, at least 1 px high.
+:where([class*="col-"]) {
+  position: relative;
+  min-height: 1px;
+}
+
+// BS3 containers cleared their floats (the logo and buttons float below 992 px).
+.container,
+.container-fluid {
+  &::before,
+  &::after {
+    display: table;
+    content: " ";
+  }
+  &::after {
+    clear: both;
+  }
+}
+
+// Below 992 px BS3 md columns were plain blocks, so margins collapsed between stacked
+// columns and out of the row. Rows stay flex from 992 px, where the columns sit side by side.
+@include media-breakpoint-down(lg) {
+  .row {
+    display: block;
+    &::before,
+    &::after {
+      display: table;
+      content: " ";
+    }
+    &::after {
+      clear: both;
+    }
+  }
+}
+
+// Bootstrap 3 base rules the theme was drawn over.
+label {
+  display: inline-block;
+  max-width: 100%;
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+:where(h1, h2, h3) { margin-top: 20px; }
+:where(h4, h5, h6) { margin-top: 10px; }
+ul, ol { margin-top: 0; margin-bottom: 10px; }
+button, input, optgroup, select, textarea { color: inherit; }
+figure { margin: 0; }
+.img-fluid { display: block; }
+.lead {
+  margin-bottom: 20px;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.4;
+}
+@include media-breakpoint-up(md) {
+  .lead { font-size: 21px; }
+}
+blockquote {
+  padding: 10px 20px;
+  margin: 0 0 20px;
+  font-size: 17.5px;
+  border-left: 5px solid #eee;
+}
+blockquote p:last-child,
+blockquote ul:last-child,
+blockquote ol:last-child {
+  margin-bottom: 0;
+}
+blockquote footer {
+  display: block;
+  font-size: 80%;
+  line-height: 1.428571429;
+  color: #777;
+  &::before { content: "\2014 \00A0"; }
+}
+.dropdown { position: relative; }
+
+// Bootstrap 3 tab panes (the Lifestyle mega menu); main.js switches them.
+.tab-content > .tab-pane { display: none; }
+.tab-content > .active { display: block; }
+
+// Bootstrap 3 media object (author box and comments).
+.media { margin-top: 15px; }
+.media:first-child { margin-top: 0; }
+.media,
+.media-body {
+  overflow: hidden;
+}
+.media-body { width: 10000px; }
+.media-object { display: block; }
+.media-left { padding-right: 10px; }
+.media-left,
+.media-body {
+  display: table-cell;
+  vertical-align: top;
+}
+.media-heading {
+  margin-top: 0;
+  margin-bottom: 5px;
+}
+
+// Bootstrap 3 also styled .page-header (the theme's page banners keep its 1 px bottom line).
+.page-header {
+  padding-bottom: 9px;
+  margin: 40px 0 20px;
+  border-bottom: 1px solid #eee;
+}

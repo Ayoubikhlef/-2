@@ -1,0 +1,12 @@
+// Lucide icons (assets/css/kit/icons.css) replaced Themify and Font Awesome 5 solid. migrate-icons kept
+// the old <i> element as a wrapper (class "ico") so the theme's `… i` rules still size and colour the
+// icon; Font Awesome's base rule gave that element an inline-block, 1-line-height box.
+.ico {
+	display: inline-block;
+	font-style: normal;
+	line-height: 1;
+}
+// Themify chevrons were narrower than Lucide's box.
+.lucide-chevron {
+	margin-inline: -.2em;
+}

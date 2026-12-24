@@ -1,0 +1,140 @@
+.category-area{
+    padding-bottom: 120px;
+    @media #{$xs}{
+       padding-bottom: 70px;
+    }
+    @media #{$sm}{
+       padding-bottom: 70px;
+    }
+    .count{
+        span{
+            color:#001d38;
+            font-size: 18px;
+            @media #{$xs}{
+                margin-bottom: 30px;
+             }
+        }
+    }
+}
+
+.category-listing{
+
+    .single-listing{
+            // input
+            .input-form input {
+                width: 100%;
+                height: 45px;
+                background: #fff;
+                color: #777777;
+                font-size: 18px;
+                font-weight: 400;
+                padding: 9px 33px 9px 18px;
+                border: 1px solid #ededed;
+                border-radius: 5px;
+                position: relative;
+                margin-bottom: 20px;
+            }
+        .select-job-items1, .select-job-items2,{
+            .nice-select {
+                width: 100%;
+                height: 45px;
+                background: #fff;
+                border-radius: 5px;
+                padding: 11px 19px 11px 18px;
+                 color: #616875;
+                 line-height: 20px;
+                border: 1px solid #ededed;
+                margin-bottom: 20px;
+                @media #{$xs}{
+                    padding-left: 25px;
+                }
+                @media #{$sm}{
+                    padding-left: 25px;
+                }
+                // Native select (was jQuery Nice Select): its rotated-border chevron as a background.
+                padding-right: 50px;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23a9b6cd' stroke-width='1.5'/%3E%3C/svg%3E");
+                background-repeat: no-repeat;
+                background-position: right 27px center;
+                background-size: 14px 8px;
+            }
+        }
+
+        /* check_box Start */
+        .select-Categories{
+            .container {
+                    display: block;
+                    position: relative;
+                    padding-left: 35px;
+                    margin-bottom: 12px;
+                    cursor: pointer;
+                    font-size: 22px;
+                    user-select: none;
+                    color: #666666;
+                    font-size: 16px;
+                    @media #{$xs}{
+                        font-size: 14px;
+                    }
+                }
+            .container input {
+                    position: absolute;
+                    opacity: 0;
+                    cursor: pointer;
+                    height: 0;
+                    width: 0;
+                }
+                .checkmark {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    height: 24px;
+                    width: 24px;
+                    border: 1px solid  #ddd;
+                }
+                .container input:checked ~ .checkmark {
+                    background-color:$theme-color;
+                    border: 2px solid transparent;
+                }
+                .checkmark:after {
+                    content: "";
+                    position: absolute;
+                    display: none;
+                }
+            .container input:checked ~ .checkmark:after {
+                    display: block;
+                }
+                .container .checkmark::after {
+                    left: 8px;
+                    top: 1px;
+                    width: 6px;
+                    height: 14px;
+                    border: solid white;
+                    border-width: 0px 2px 2px 0;
+                    transform: rotate(45deg);
+                }
+            }
+            /* check_box Start */
+    }
+}
+    @media #{$tab}{
+        .product_top_bar{
+        margin-top: 70px;
+        h2{
+            font-size: 25px;
+        }
+        }
+        .product_bar_single {
+        margin-left: 0;
+        margin-right: 5px;
+        }
+        .product_bar_single .nice-select {
+        padding-left: 15px;
+        padding-right: 35px;
+        }
+    }
+  // Range Style End
+// Shop filters: the selects are a GET form now, with a submit button under them.
+.category-listing .filter-btn {
+    width: 100%;
+    padding: 12px 20px;
+}

@@ -1,0 +1,248 @@
+{
+ "./img/ad-1.jpg": {
+  "src": "d9340876a1a03c248dbc",
+  "avif": true,
+  "w": 300,
+  "h": 450
+ },
+ "./img/ad-2.jpg": {
+  "src": "7a8e69cc3f317ac1f7ab",
+  "avif": true,
+  "w": 728,
+  "h": 90
+ },
+ "./img/ad-3.jpg": {
+  "src": "18ccbdea41a4a2000391",
+  "avif": true,
+  "w": 300,
+  "h": 250
+ },
+ "./img/avatar-1.jpg": {
+  "src": "5cb1cc419973f694e73c",
+  "avif": true,
+  "w": 300,
+  "h": 300
+ },
+ "./img/avatar-2.jpg": {
+  "src": "f22f77cb5b7b9b4f874d",
+  "avif": true,
+  "w": 100,
+  "h": 100
+ },
+ "./img/avatar-3.jpg": {
+  "src": "611bd746e5e184cffa53",
+  "avif": true,
+  "w": 300,
+  "h": 300
+ },
+ "./img/galery-1.jpg": {
+  "src": "20bfcc47beffe8d53ede",
+  "avif": true,
+  "w": 480,
+  "h": 480
+ },
+ "./img/galery-2.jpg": {
+  "src": "15773ea33d9f683d87de",
+  "avif": true,
+  "w": 480,
+  "h": 480
+ },
+ "./img/galery-3.jpg": {
+  "src": "5b20589afab4e45f48e7",
+  "avif": true,
+  "w": 480,
+  "h": 480
+ },
+ "./img/galery-4.jpg": {
+  "src": "50598e0a2137ac2b8df6",
+  "avif": true,
+  "w": 480,
+  "h": 480
+ },
+ "./img/galery-5.jpg": {
+  "src": "7f01b1dddee38dd986bb",
+  "avif": true,
+  "w": 480,
+  "h": 480
+ },
+ "./img/galery-6.jpg": {
+  "src": "3dd95991c9db1c38a22a",
+  "avif": true,
+  "w": 480,
+  "h": 480
+ },
+ "./img/header-1.jpg": {
+  "src": "5b616a7aea94b238c875",
+  "avif": true,
+  "w": 2560,
+  "h": 1707
+ },
+ "./img/header-2.jpg": {
+  "src": "6c33d12979c8e1b2e564",
+  "avif": true,
+  "w": 2560,
+  "h": 1440
+ },
+ "./img/hot-post-1.jpg": {
+  "src": "ab48b9c2a55b74c76674",
+  "avif": true,
+  "w": 1600,
+  "h": 1067
+ },
+ "./img/hot-post-2.jpg": {
+  "src": "00792ac9d15fcb826fb8",
+  "avif": true,
+  "w": 1600,
+  "h": 1067
+ },
+ "./img/hot-post-3.jpg": {
+  "src": "3727329580b62e51dac8",
+  "avif": true,
+  "w": 1600,
+  "h": 1067
+ },
+ "./img/media-1.jpg": {
+  "src": "ce31602c2b2644ff46d0",
+  "avif": true,
+  "w": 1200,
+  "h": 900
+ },
+ "./img/media-2.jpg": {
+  "src": "05928772c847dc9869b0",
+  "avif": true,
+  "w": 1600,
+  "h": 1200
+ },
+ "./img/post-1.jpg": {
+  "src": "3918241c1dfc0f6c7afc",
+  "avif": true,
+  "w": 1440,
+  "h": 960
+ },
+ "./img/post-10.jpg": {
+  "src": "27d4cbb0ea0de736470e",
+  "avif": true,
+  "w": 1440,
+  "h": 960
+ },
+ "./img/post-11.jpg": {
+  "src": "5d318676025065f5b91c",
+  "avif": true,
+  "w": 1440,
+  "h": 960
+ },
+ "./img/post-12.jpg": {
+  "src": "0c51e929e3164d5c5c86",
+  "avif": true,
+  "w": 1440,
+  "h": 960
+ },
+ "./img/post-13.jpg": {
+  "src": "f07121aadceaef4458d5",
+  "avif": true,
+  "w": 1440,
+  "h": 960
+ },
+ "./img/post-2.jpg": {
+  "src": "ed4b8a0a3a8c52e2ee8b",
+  "avif": true,
+  "w": 1440,
+  "h": 960
+ },
+ "./img/post-3.jpg": {
+  "src": "a35b958548c4b194f527",
+  "avif": true,
+  "w": 1440,
+  "h": 960
+ },
+ "./img/post-4.jpg": {
+  "src": "dda63bfb151f583bdd9f",
+  "avif": true,
+  "w": 1440,
+  "h": 960
+ },
+ "./img/post-5.jpg": {
+  "src": "412661c0674e641f723f",
+  "avif": true,
+  "w": 1440,
+  "h": 960
+ },
+ "./img/post-6.jpg": {
+  "src": "988a72cb7c5c9b699435",
+  "avif": true,
+  "w": 1440,
+  "h": 960
+ },
+ "./img/post-7.jpg": {
+  "src": "bf38878e84ba5b98a3f1",
+  "avif": true,
+  "w": 1440,
+  "h": 960
+ },
+ "./img/post-8.jpg": {
+  "src": "b632b3808aff2ae916e6",
+  "avif": true,
+  "w": 1440,
+  "h": 960
+ },
+ "./img/post-9.jpg": {
+  "src": "96c957c60a764a14a2ae",
+  "avif": true,
+  "w": 1440,
+  "h": 960
+ },
+ "./img/widget-1.jpg": {
+  "src": "aa8cfd2fb3cf627e6677",
+  "avif": true,
+  "w": 420,
+  "h": 280
+ },
+ "./img/widget-10.jpg": {
+  "src": "0037c19381f783f68ab4",
+  "avif": true,
+  "w": 420,
+  "h": 280
+ },
+ "./img/widget-2.jpg": {
+  "src": "fe8fe05934589a3ee375",
+  "avif": true,
+  "w": 420,
+  "h": 280
+ },
+ "./img/widget-3.jpg": {
+  "src": "981c46a19e29e09b87e9",
+  "avif": true,
+  "w": 420,
+  "h": 280
+ },
+ "./img/widget-4.jpg": {
+  "src": "c092e9538494496307d6",
+  "avif": true,
+  "w": 420,
+  "h": 280
+ },
+ "./img/widget-5.jpg": {
+  "src": "aed7a165c1680561f8b4",
+  "avif": true,
+  "w": 420,
+  "h": 280
+ },
+ "./img/widget-6.jpg": {
+  "src": "e1f0e442256a6738c318",
+  "avif": true,
+  "w": 420,
+  "h": 280
+ },
+ "./img/widget-8.jpg": {
+  "src": "c63e62983c87a8e5cae6",
+  "avif": true,
+  "w": 420,
+  "h": 280
+ },
+ "./img/widget-9.jpg": {
+  "src": "7e578b6dad22ea8fcd3d",
+  "avif": true,
+  "w": 420,
+  "h": 280
+ }
+}

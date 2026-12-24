@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Shionhouse 3.0.1">
+<title>Shionhouse documentation</title>
+<meta name="description" content="How to use, build and customise the Shionhouse HTML template.">
+<meta name="robots" content="noindex">
+<link rel="shortcut icon" type="image/x-icon" href="../assets/img/favicon.ico">
+<style>
+:root { --text: #222; --muted: #5f5f6b; --accent: #2f5bd3; --line: #e6e6ec; --code: #f4f4f7; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: #fff; }
+a { color: var(--accent); }
+a:focus-visible, pre:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.skip { position: absolute; left: 8px; top: 8px; padding: 8px 14px; background: var(--text); color: #fff; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+header { background: #f7f7fa; border-bottom: 1px solid var(--line); padding: 28px 20px; }
+header p { margin: 4px 0 0; color: var(--muted); }
+.wrap { max-width: 1100px; margin: 0 auto; }
+.layout { display: grid; grid-template-columns: 220px 1fr; gap: 40px; padding: 32px 20px 64px; }
+nav ul { list-style: none; margin: 0; padding: 0; position: sticky; top: 20px; }
+nav li { margin: 0 0 6px; }
+nav a { color: var(--text); text-decoration: none; }
+nav a:hover { color: var(--accent); }
+main { min-width: 0; overflow-wrap: anywhere; }
+h1 { margin: 0 0 12px; font-size: 30px; }
+h2 { margin: 40px 0 12px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 24px; }
+h3 { margin: 28px 0 8px; font-size: 19px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 3px; font-size: .92em; }
+pre { background: var(--code); padding: 14px 16px; overflow-x: auto; border-radius: 4px; }
+pre code { background: none; padding: 0; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { overflow-wrap: normal; }
+@media (max-width: 800px) { .layout { grid-template-columns: 1fr; } nav ul { position: static; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><strong>Shionhouse 3.0.1</strong><p>HTML template by Colorlib. This page is <code>README.md</code> as a web page.</p></div></header>
+<div class="wrap layout">
+<nav aria-label="Contents"><ul>
+<li><a href="#pages">Pages</a></li>
+<li><a href="#quick-start">Quick start</a></li>
+<li><a href="#file-structure">File structure</a></li>
+<li><a href="#build">Build</a></li>
+<li><a href="#customising">Customising</a></li>
+<li><a href="#forms">Forms</a></li>
+<li><a href="#map">Map</a></li>
+<li><a href="#seo-and-analytics">SEO and analytics</a></li>
+<li><a href="#accessibility">Accessibility</a></li>
+<li><a href="#browser-support">Browser support</a></li>
+<li><a href="#credits">Credits</a></li>
+<li><a href="#licence">Licence</a></li>
+</ul></nav>
+<main id="main">
+<h1 id="shionhouse-fashion-and-clothing-shop-html-template">Shionhouse - Fashion and Clothing Shop HTML Template</h1>
+<p>A website template for fashion labels, clothing boutiques and accessory shops: nine pages built with Bootstrap 5.3.8 and vanilla JavaScript. No jQuery, no third-party requests at runtime (the maps load only when a visitor clicks "Show map").</p>
+<h2 id="pages">Pages</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Pages"><table><thead><tr><th>Page</th><th>File</th><th>Sections</th></tr></thead><tbody><tr><td>Home</td><td><code>index.html</code></td><td>Hero slider, category cards, new arrivals, collection banner, promo cards, services</td></tr><tr><td>Shop</td><td><code>shop.html</code></td><td>Filters (category, type, size, colour, price), product grid, header search results</td></tr><tr><td>Product details</td><td><code>product_details.html</code></td><td>Description, product gallery, studio map, question form, promo cards</td></tr><tr><td>About</td><td><code>about.html</code></td><td>Story, photos, category cards, services</td></tr><tr><td>Blog</td><td><code>blog.html</code></td><td>Post list, sidebar (search, categories, recent posts, tags, Instagram, newsletter)</td></tr><tr><td>Blog details</td><td><code>blog_details.html</code></td><td>Article, author, comments, comment form, sidebar</td></tr><tr><td>Contact</td><td><code>contact.html</code></td><td>Map, contact form, contact details</td></tr><tr><td>Elements</td><td><code>elements.html</code></td><td>Typography, buttons, lists, tables, forms, image gallery with lightbox</td></tr><tr><td>Thank you</td><td><code>main.html</code></td><td>Template information page</td></tr></tbody></table></div>
+<h2 id="quick-start">Quick start</h2>
+<p>Open <code>index.html</code> in a browser, or upload the folder to any web host. Edit the HTML files to change the content. Everything the pages need is in the folder; nothing loads from a CDN.</p>
+<p>The forms need PHP to send email (see <a href="#forms">Forms</a>). Everything else is static.</p>
+<h2 id="file-structure">File structure</h2>
+<pre tabindex="0"><code>shionhouse/
+├── *.html                  the pages
+├── assets/
+│   ├── css/
+│   │   ├── style.min.css   the theme stylesheet the pages load (built from assets/scss/)
+│   │   ├── bootstrap.min.css  Bootstrap 5.3.8, compiled with the template's settings
+│   │   ├── style.css, bootstrap.css  the same, not minified
+│   │   └── kit/            styles of the kit modules (compiled into style.min.css)
+│   ├── scss/               the source of both stylesheets
+│   │   ├── style.scss      entry: kit styles, fonts, theme partials
+│   │   ├── bootstrap.scss  entry for bootstrap.min.css: only the Bootstrap parts the pages use
+│   │   ├── _color.scss     colours
+│   │   ├── _variables.scss fonts and breakpoints
+│   │   ├── _fonts.scss     self-hosted Cinzel and Poppins
+│   │   ├── _a11y.scss      skip link, scrims behind text on photos, keyboard-visible card overlays
+│   │   └── _*.scss         the theme, one partial per area (header, hero, products, blog…)
+│   ├── js/
+│   │   ├── main.min.js     the script the pages load (built from the files below)
+│   │   ├── index.js        build entry: kit settings, kit modules, main.js
+│   │   ├── main.js         the template's own code (hero slider, search overlay, submenu, ?q= search, back to top)
+│   │   └── kit/            mobile menu and sticky header, sliders, scroll reveals, lightbox, forms, map, AVIF fallback
+│   ├── fonts/              Cinzel and Poppins (woff2)
+│   └── img/                photos: JPG/PNG originals plus AVIF copies
+├── vendor/                 Bootstrap 5.3.8 (Sass), Swiper 14.3.0, PhotoSwipe 5.4.4, Font Awesome Free 7.3.1 (brand logos subset)
+├── php/send-email.php      mail handler for every form
+├── tools/                  images.mjs (AVIF + markup), icons.mjs (Lucide sprites), fontawesome.mjs (logo subset), version.mjs (version stamp)
+└── package.json            build scripts</code></pre>
+<h2 id="build">Build</h2>
+<p>You only need this to change the styles, scripts, icons or images. Install <a href="https://nodejs.org">Node.js</a> 20.19 or newer, then in this folder:</p>
+<pre tabindex="0"><code>npm install          # once: Dart Sass, esbuild, sharp, Lucide, Font Awesome (for the logo subset)
+npm run build        # assets/scss -&gt; assets/css/*.min.css, assets/js -&gt; main.min.js, icon sprites, version stamp
+npm run watch        # recompiles assets/css/style.css and bootstrap.css while you edit (run npm run build before publishing)
+npm run images       # after adding or replacing photos (below)
+npm run icons        # after adding a Lucide icon (below)
+npm run icons:fa     # after adding a social logo (Font Awesome Brands subset; needs Python fontTools)</code></pre>
+<p><code>npm run build</code> runs <code>css</code> (Dart Sass, then esbuild), <code>js</code> (esbuild), <code>icons</code> and <code>stamp</code> (<code>tools/version.mjs</code>: <code>?v=</code> on every local CSS/JS link, the generator meta tag and the version banner). The pages load the <code>.min</code> files, so edits to <code>assets/scss/</code> or <code>assets/js/</code> show only after a build.</p>
+<p>Bootstrap is compiled from its own Sass in <code>vendor/bootstrap/5.3.8/scss/</code>, with only the parts the pages use and the template's grid settings (30 px gutters, a 1200 px container). To add a component, add its <code>@import</code> line to <code>assets/scss/bootstrap.scss</code> and run <code>npm run css</code>. The pages do not load Bootstrap's JavaScript, because no page needs it.</p>
+<h2 id="customising">Customising</h2>
+<h3 id="colours">Colours</h3>
+<p><code>assets/scss/_color.scss</code>:</p>
+<pre tabindex="0"><code>$theme-color: #7346E0;          // brand purple: buttons, links, the hamburger, the bag button
+$theme-color-on-dark: #AB8BFF;  // the same purple, lighter: links and icons on the dark footer
+$theme-color2: #1f2b7b;         // navy: skip link, map pin, links in notes
+$heading-color: #140C40;</code></pre>
+<p>3.0 darkened the brand purple from <code>#9F78FF</code> (3.2:1 behind white text) to <code>#7346E0</code> (5.7:1) so button labels and purple text meet WCAG AA. If you change it, keep text colours at 4.5:1, then run <code>npm run css</code>.</p>
+<h3 id="fonts">Fonts</h3>
+<p>Cinzel (headings, 400 and 700) and Poppins (body, 300-700) are self-hosted in <code>assets/fonts/</code> and declared in <code>assets/scss/_fonts.scss</code>. To use another font, download its woff2 files (for example from <a href="https://fontsource.org">Fontsource</a>), add <code>@font-face</code> blocks like the ones there, and change <code>$font_1</code> (headings) and <code>$font_2</code> (body) in <code>assets/scss/_variables.scss</code>.</p>
+<h3 id="icons">Icons</h3>
+<ul><li><strong>Lucide</strong> icons are inline SVG: <code>&lt;svg class="lucide" aria-hidden="true"&gt;&lt;use href="#i-search"/&gt;&lt;/svg&gt;</code>. Each page carries a small sprite with only the icons it uses. To add one, pick a name at <a href="https://lucide.dev/icons">lucide.dev/icons</a>, write the markup and run <code>npm run icons</code>.</li><li><strong>Font Awesome Free 7.3.1 Brands</strong> draws the social logos (X, Facebook, Pinterest, Dribbble, Behance), subset to those five in <code>vendor/fontawesome/7.3.1/</code>. To add a logo, use its class (<code>fa-brands fa-instagram</code>) and run <code>npm run icons:fa</code> (needs <code>pip install fonttools brotli</code>).</li></ul>
+<h3 id="images">Images</h3>
+<p>Photos are <code>&lt;picture&gt;</code> elements or CSS backgrounds (the hero slides and the collection banner). Each has a JPG or PNG original in <code>assets/img/</code> and an AVIF copy that browsers use when they can; <code>assets/js/kit/avif-fallback.js</code> switches back to the original if an AVIF fails to load. To replace a photo, save the new file under the same name and run <code>npm run images</code>: it writes the AVIF and updates the markup (<code>&lt;picture&gt;</code> sources, <code>width</code>/<code>height</code>, the lightbox sizes, the hero backgrounds).</p>
+<p>The product photos in the shop cards are 1100 x 1375 px (4:5) on the card colour <code>#F6F8FA</code>.</p>
+<h2 id="forms">Forms</h2>
+<p>Every form posts to <code>php/send-email.php</code>: the contact page, the product question form, the blog newsletter box and the blog comment form. The elements page's demo form only shows a confirmation and sends nothing.</p>
+<ul><li>Open <code>php/send-email.php</code> and set <code>'to'</code> (where messages go) and <code>'from'</code> (an address on your own domain; many hosts refuse mail from other domains). The <code>'fields'</code> list there matches the forms' field names; a hidden <code>subject</code> field in some forms names the form in the email ("Newsletter signup", "New blog comment"…).</li><li>The script strips line breaks from single-line fields (no header injection), validates the email, escapes the message and has a hidden honeypot field against bots. It needs a host with PHP and working <code>mail()</code>; on a static host the forms show their error message.</li><li><code>assets/js/kit/form.js</code> checks the required fields, sends the form without reloading the page and shows the result under the form.</li><li><strong>Search</strong>: the header search sends <code>?q=</code> to <code>shop.html</code>, which lists the matching products; the blog sidebar search sends <code>?q=</code> to <code>blog.html</code>, which lists the matching posts. The shop filters send their choices as <code>?category=…&amp;size=…</code> to <code>shop.html</code>. Wire them to your shop's search and catalogue when you connect a back end.</li></ul>
+<h2 id="map">Map</h2>
+<p>The contact and product pages show a placeholder with the address, a "Show map" button and an "Open in maps" link. The OpenStreetMap map loads only after the click (<code>assets/js/kit/map.js</code>), so the pages make no third-party request until then. No API key is needed. To show your location, open <a href="https://www.openstreetmap.org">openstreetmap.org</a>, choose Share, then HTML, and put the iframe's <code>src</code> into the <code>data-map-src</code> attribute of each <code>.kit-map</code>; change the address text and the "Open in maps" link too.</p>
+<h2 id="seo-and-analytics">SEO and analytics</h2>
+<ul><li>Each page has its own <code>&lt;title&gt;</code>, meta description, Open Graph and Twitter tags. <code>og:image</code> uses a relative path: make it absolute (<code>https://your-domain/...</code>) when you publish.</li><li>Structured data (JSON-LD): <code>ClothingStore</code> on <code>index.html</code>, <code>Product</code> on <code>product_details.html</code>, <code>BlogPosting</code> on <code>blog_details.html</code>, <code>WebPage</code> elsewhere. Replace the example name, address, phone and email with yours.</li><li><strong>Analytics:</strong> every page has a commented-out Google Analytics 4 block in its <code>&lt;head&gt;</code>. To use it, remove the comment markers and replace <code>G-XXXXXXXXXX</code> with your Measurement ID. Nothing is sent until you do.</li></ul>
+<h2 id="accessibility">Accessibility</h2>
+<p>Skip link and <code>&lt;main&gt;</code> landmark, one <code>&lt;h1&gt;</code> per page, names on all icon-only links and buttons, labelled form fields, visible keyboard focus, text colours at WCAG AA contrast (scrims behind text on photos), category-card buttons that appear on keyboard focus, a keyboard-operable mobile menu, submenu and search overlay (Esc closes them and focus returns to their button), and <code>prefers-reduced-motion</code> respected by the slider and reveals.</p>
+<h2 id="browser-support">Browser support</h2>
+<p>Current Chrome, Edge, Firefox and Safari. Browsers without AVIF get the JPG/PNG.</p>
+<h2 id="credits">Credits</h2>
+<ul><li><a href="https://getbootstrap.com">Bootstrap</a> 5.3.8: MIT</li><li><a href="https://swiperjs.com">Swiper</a> 14.3.0 (hero slider): MIT</li><li><a href="https://photoswipe.com">PhotoSwipe</a> 5.4.4 (lightbox on the elements page): MIT</li><li>Colorlib kit modules (<code>assets/js/kit/</code>, <code>assets/css/kit/</code>, <code>php/send-email.php</code>): MIT</li><li><a href="https://lucide.dev">Lucide</a> 1.49.0 icons: ISC</li><li><a href="https://fontawesome.com">Font Awesome Free</a> 7.3.1 Brands: icons CC BY 4.0, fonts SIL OFL 1.1, code MIT (<code>vendor/fontawesome/7.3.1/LICENSE.txt</code>)</li><li><a href="https://fonts.google.com/specimen/Cinzel">Cinzel</a> by Natanael Gama and <a href="https://fonts.google.com/specimen/Poppins">Poppins</a> by Indian Type Foundry: SIL OFL 1.1 (<code>assets/fonts/*/OFL.txt</code>)</li><li>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (shown after the visitor clicks "Show map")</li><li>Build tools (not shipped in the pages): Dart Sass, esbuild, sharp</li></ul>
+<h3 id="photos">Photos</h3>
+<ul><li>Photos from <a href="https://unsplash.com">Unsplash</a> (Unsplash License):<ul><li><code>assets/img/hero/h1_hero2.jpg</code>: Mahdi Bafande, https://unsplash.com/photos/HOTWXfbII6k</li><li><code>assets/img/blog/single_blog_1.jpg</code>: Aviv Rachmadian, https://unsplash.com/photos/7F7kEHj72MQ</li><li><code>assets/img/blog/single_blog_2.jpg</code>: Fujiphilm, https://unsplash.com/photos/ojZ4wJNUM5w</li><li><code>assets/img/blog/single_blog_3.jpg</code>: Priscilla Du Preez, https://unsplash.com/photos/my5cwTzhmNI</li><li><code>assets/img/blog/single_blog_4.jpg</code>: Max Harlynking, https://unsplash.com/photos/CDLBz2lPpLM</li><li><code>assets/img/blog/single_blog_5.jpg</code>: Alyssa Strohmann, https://unsplash.com/photos/TS--uNw-JqE</li><li><code>assets/img/blog/author.jpg</code>: Ludovic Migneault, https://unsplash.com/photos/EZ4TYgXPNWk</li><li><code>assets/img/blog/comment_1.jpg</code>: Josias Garibay, https://unsplash.com/photos/rifCUO-4X8k</li><li><code>assets/img/blog/comment_2.jpg</code>: Alex Suprun, https://unsplash.com/photos/ZHvM3XIOHoE</li><li><code>assets/img/blog/comment_3.jpg</code>: Alex Suprun, https://unsplash.com/photos/Rvu_XqWgp80</li><li><code>assets/img/gallery/popular3.jpg</code>: DAVOD, https://unsplash.com/photos/s2jKggobI0g</li><li><code>assets/img/elements/d.jpg</code>: Craig Manners, https://unsplash.com/photos/IzXz9B_gUfs</li><li><code>assets/img/elements/g1.jpg</code>: Jake Willett, https://unsplash.com/photos/H2idXYemvik</li><li><code>assets/img/elements/g3.jpg</code>: Johannes Plenio, https://unsplash.com/photos/EOIToTneyZ4</li><li><code>assets/img/elements/g4.jpg</code>: Henry Lai, https://unsplash.com/photos/klMk70RskNc</li><li><code>assets/img/elements/g5.jpg</code>: MeadowZ, https://unsplash.com/photos/wKxeTomwnto</li><li><code>assets/img/elements/g6.jpg</code>: Karo K., https://unsplash.com/photos/CBZRLDR-E2Q</li><li><code>assets/img/elements/g7.jpg</code>: Craig Manners, https://unsplash.com/photos/IzXz9B_gUfs</li><li><code>assets/img/post/post_1.jpg</code>: Thom Bradley, https://unsplash.com/photos/mwa_nzFpnJw</li><li><code>assets/img/post/post_3.jpg</code>: Amanda Vick, https://unsplash.com/photos/zw_oaDbfzyE</li><li><code>assets/img/post/post_9.jpg</code>: Marcus Loke, https://unsplash.com/photos/xXJ6utyoSw0</li><li><code>assets/img/gallery/arrival1.jpg</code>: TuanAnh Blue, https://unsplash.com/photos/h6PKsr0wDH4</li><li><code>assets/img/gallery/arrival2.jpg</code>: vitoandwilly, https://unsplash.com/photos/dx0Df9VJYfE</li><li><code>assets/img/gallery/arrival3.jpg</code>: M. Ghufanil Muta Ali, https://unsplash.com/photos/hT1R6Z5pY5I</li><li><code>assets/img/gallery/arrival4.jpg</code>: Claire Abdo, https://unsplash.com/photos/aWLTXw6kbDw</li><li><code>assets/img/gallery/arrival5.jpg</code>: engin akyurt, https://unsplash.com/photos/LdekusMFSsA</li><li><code>assets/img/gallery/arrival6.jpg</code>: Jake, https://unsplash.com/photos/2wBcRIWGVM8</li><li><code>assets/img/gallery/arrival7.jpg</code>: tian dayong, https://unsplash.com/photos/CztYfHeb_Ow</li><li><code>assets/img/gallery/arrival8.jpg</code>: Aymen Chabani, https://unsplash.com/photos/IpSk8rGM64Q</li><li><code>assets/img/gallery/popular-imtes1.jpg</code>: Brooke Cagle, https://unsplash.com/photos/z1B9f48F5dc</li></ul></li></ul>
+<p>The remaining photos shipped with the original template; the watch dial in <code>assets/img/gallery/popular2.jpg</code> had its brand name retouched out in 3.0.</p>
+<h2 id="licence">Licence</h2>
+<p>Shionhouse (free edition) is a free template by <a href="https://colorlib.com" rel="nofollow">Colorlib</a>. Keep the visible Colorlib credit link; <a href="../LICENSE.md">LICENSE.md</a> has the full terms. To remove the credit, <a href="https://colorlib.com/wp/template/shionhouse/" rel="nofollow">buy a licence</a>. Third-party libraries, fonts, icons and photos keep their own licences.</p>
+</main>
+</div>
+<script>
+(()=>{try{
+  const A=window.__AOS_SITE__; if(!A||!A.siteName) return;
+  const name=String(A.siteName).trim(); if(!name) return;
+  const logo=document.getElementById('siteLogo'); if(logo){ const a=logo.querySelector('a'); if(a) a.textContent=name; else logo.textContent=name; }
+  document.title = A.tagline ? name+' - '+String(A.tagline) : name;
+}}catch(e){}})();
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+.gallery-img{
+    img{
+        width: 100%;
+        margin-bottom: 30px;
+    }
+}
+.map{
+
+    img{
+        width: 100%;
+    }
+}
+// Click-to-load map (assets/css/kit/map.css) in the box of the old 362 x 320 map picture.
+.product-map {
+    aspect-ratio: 362 / 320;
+    --kit-map-min-height: 0;
+    --kit-map-bg: #f5f5f5;
+    --kit-map-color: #2a2a2a;
+    .kit-map__placeholder {
+        background-image: linear-gradient(rgba(0, 0, 0, .04) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 0, 0, .04) 1px, transparent 1px);
+        background-size: 40px 40px;
+    }
+    .kit-map__actions a {
+        font-weight: 600;
+        color: $theme-color2;
+        text-decoration: underline;
+    }
+}
+
+// Form Wrapper
+.form-wrapper{
+    // padding: 65px;
+    // box-shadow: 0 23px 46px rgba(20, 12, 64,0.1);
+    // @media #{$xs}{
+    //     padding: 25px;
+    // }
+    // Visible field labels (3.0; the placeholders were the only labels)
+    label {
+        display: block;
+        margin-bottom: 6px;
+        color: $heading-color;
+        font-weight: 500;
+    }
+    // Start contact
+    input {
+        border: 1px solid #eaeaea;
+        height: 50px;
+        width: 100%;
+        padding: 10px 25px;
+        padding-right: 30px;
+        color: #5d6670; // was #a3a3a3 (2.5:1)
+        font-weight: 300;
+        text-transform: capitalize;
+        border-radius: 0px;
+        .list {
+            width: 100%;
+            border-radius: 0;
+        }
+    }
+    .nice-select {
+        border: 1px solid #eaeaea;
+        height: 50px;
+        width: 100%;
+        color: #a3a3a3;
+        font-weight: 500;
+        text-transform: capitalize;
+        padding-top: 10px;
+        border-radius: 0px;
+        &::after {
+            border-bottom: 2px solid #a3a3a3;
+            border-right: 2px solid #a3a3a3;
+            height: 7px;
+            right: 41px;
+            width: 7px;
+        }
+        &.open .list {
+            width: 100%;
+            border-radius: 0;
+        }
+        .option {
+            color: #a3a3a3;
+        }
+    }
+    textarea {
+            color: #5d6670;
+            border: 1px solid #eaeaea;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: capitalize;
+            height: 180px;
+            width: 100%;
+            padding: 30px 50px;
+            border-radius: 0px;
+            @media #{$md}{
+                padding: 30px 42px;
+            }
+            @media #{$sm}{
+                padding: 30px 42px;
+            }
+            @media #{$xs}{
+                padding: 30px 42px;
+            }
+        &::placeholder {
+                color: #6b7088;
+                font-size: 16px;
+                font-weight: 300;
+                transition: .4s;
+            }
+    }
+}
+.product-map .submit-btn2 {
+    width: auto;
+    height: auto;
+    padding: 12px 28px;
+}

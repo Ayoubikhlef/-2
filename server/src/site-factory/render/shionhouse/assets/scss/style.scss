@@ -1,0 +1,81 @@
+// Shionhouse: fashion shop template by Colorlib.
+// Build with `npm run build`: Dart Sass compiles this file into assets/css/style.css, esbuild
+// minifies it into assets/css/style.min.css, which the pages load after assets/css/bootstrap.min.css
+// (built the same way from bootstrap.scss). Edit the partials, never assets/css/.
+
+// Kit modules (plain CSS, byte-identical copies of the upgrade kit in assets/css/kit/).
+@import "../css/kit/sliders";
+@import "../css/kit/reveal";
+@import "../css/kit/mobile-nav";
+@import "../css/kit/gallery";
+@import "../css/kit/form";
+@import "../css/kit/map";
+@import "../css/kit/select";
+@import "../css/kit/icons";
+@import "../css/kit/avif-fallback";
+
+// Self-hosted Cinzel and Poppins.
+@import "fonts";
+
+/* Theme Description
+-------------------------------------------------
+
+	  Theme Name:
+	  Author:
+	  Support:
+	  Description:
+	  Version:
+	  
+------------------------------------------------- 
+*/
+
+/* CSS Index
+-------------------------------------------------
+
+	1. Theme default css
+	2. header
+	3. slider
+	4. about-area
+	5. features-box
+	6. department
+	7. team
+	8. video-area
+	9. counter
+	10. footer
+
+-------------------------------------------------
+*/
+
+// Default
+	@import 'variables';
+	@import 'root';
+	@import 'mixins';
+	@import 'overlay';
+	@import 'common';
+	@import 'color';
+	@import 'icons';
+	@import 'a11y';
+
+	
+// Homepage1
+	@import 'headerMenu';
+	@import 'mobile-nav';
+	@import 'h1-hero';
+	@import 'popular-items';
+	@import 'new-arrival';
+	@import 'services_section';
+	@import 'collection';
+	@import 'popular-product';
+	@import 'footer';
+
+// inner Page
+	@import 'pagination';
+	@import 'category-page';
+	@import 'details';
+
+// Default Element Page
+	@import 'blog_page';
+	@import 'contact';
+	@import 'extend';
+	@import 'elements';
+@import 'compat';

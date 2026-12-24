@@ -1,0 +1,314 @@
+{
+ "img/about-us.jpg": {
+  "src": "b08eec831370747726a9",
+  "avif": true,
+  "w": 2400,
+  "h": 1600
+ },
+ "img/banner-bg.jpg": {
+  "src": "b2e433f229bdc31852d1",
+  "avif": true,
+  "w": 1920,
+  "h": 550
+ },
+ "img/blog/blog-1.jpg": {
+  "src": "23939e23d8458188fe1c",
+  "avif": true,
+  "w": 1440,
+  "h": 960
+ },
+ "img/blog/blog-2.jpg": {
+  "src": "b5a6fa7b74d6ec70d820",
+  "avif": true,
+  "w": 1350,
+  "h": 900
+ },
+ "img/blog/blog-3.jpg": {
+  "src": "405e92ece2582f3d336a",
+  "avif": true,
+  "w": 1440,
+  "h": 960
+ },
+ "img/blog/blog-4.jpg": {
+  "src": "21736db4ddc9be99df05",
+  "avif": true,
+  "w": 1440,
+  "h": 960
+ },
+ "img/blog/blog-5.jpg": {
+  "src": "03fea5606be4c40a3057",
+  "avif": true,
+  "w": 1440,
+  "h": 960
+ },
+ "img/blog/details/blog-profile.jpg": {
+  "src": "01c9a6d5cc45067b4233",
+  "avif": true,
+  "w": 90,
+  "h": 90
+ },
+ "img/blog/details/comment-1.jpg": {
+  "src": "ae22483e1b2f2b2b6552",
+  "avif": true,
+  "w": 30,
+  "h": 30
+ },
+ "img/blog/details/comment-2.jpg": {
+  "src": "0beac42e1e3c110f587c",
+  "avif": true,
+  "w": 30,
+  "h": 30
+ },
+ "img/blog/details/comment-3.jpg": {
+  "src": "221d083a5aa42de6333f",
+  "avif": true,
+  "w": 30,
+  "h": 30
+ },
+ "img/blog/details/details-1.jpg": {
+  "src": "eac02c571f0716c3c5c8",
+  "avif": true,
+  "w": 395,
+  "h": 395
+ },
+ "img/blog/details/details-2.jpg": {
+  "src": "6e802388d2cf4ef36597",
+  "avif": true,
+  "w": 395,
+  "h": 395
+ },
+ "img/blog/details/details-hero.jpg": {
+  "src": "51bb7f833a1faec248f2",
+  "avif": true,
+  "w": 1920,
+  "h": 900
+ },
+ "img/blog/details/quote-left.png": {
+  "src": "769107015e89414c35da",
+  "avif": true,
+  "w": 17,
+  "h": 14
+ },
+ "img/breadcrumb-bg.jpg": {
+  "src": "025d366eef65688aaeb9",
+  "avif": true,
+  "w": 1920,
+  "h": 500
+ },
+ "img/classes/class-1.jpg": {
+  "src": "601a16cd4f8f1bc79a62",
+  "avif": true,
+  "w": 370,
+  "h": 247
+ },
+ "img/classes/class-2.jpg": {
+  "src": "128293296277df117b0a",
+  "avif": true,
+  "w": 370,
+  "h": 247
+ },
+ "img/classes/class-3.jpg": {
+  "src": "e1b2d6734a5ed1b9b47c",
+  "avif": true,
+  "w": 370,
+  "h": 247
+ },
+ "img/classes/class-4.jpg": {
+  "src": "b2f8a52121265ec0dc5c",
+  "avif": true,
+  "w": 570,
+  "h": 381
+ },
+ "img/classes/class-5.jpg": {
+  "src": "bb744c6f5c4baa09d99c",
+  "avif": true,
+  "w": 1380,
+  "h": 922
+ },
+ "img/classes/class-details/class-detailsl.jpg": {
+  "src": "1e52c6e60a811e246eaf",
+  "avif": true,
+  "w": 800,
+  "h": 533
+ },
+ "img/classes/class-details/trainer-profile.jpg": {
+  "src": "f32ae9e9fc6beee544b4",
+  "avif": true,
+  "w": 370,
+  "h": 450
+ },
+ "img/gallery/gallery-1.jpg": {
+  "src": "fca0be41ecbc04c3d63b",
+  "avif": true,
+  "w": 955,
+  "h": 472
+ },
+ "img/gallery/gallery-2.jpg": {
+  "src": "2016434b1076b03d5639",
+  "avif": true,
+  "w": 473,
+  "h": 473
+ },
+ "img/gallery/gallery-3.jpg": {
+  "src": "baa7cc6e58395f5493de",
+  "avif": true,
+  "w": 472,
+  "h": 472
+ },
+ "img/gallery/gallery-4.jpg": {
+  "src": "7474b4b642c08d17217f",
+  "avif": true,
+  "w": 472,
+  "h": 472
+ },
+ "img/gallery/gallery-5.jpg": {
+  "src": "f22e19078bb29f6f30af",
+  "avif": true,
+  "w": 472,
+  "h": 472
+ },
+ "img/gallery/gallery-6.jpg": {
+  "src": "39a719f7a56faa0a4a2b",
+  "avif": true,
+  "w": 955,
+  "h": 472
+ },
+ "img/gallery/gallery-7.jpg": {
+  "src": "2700868c4907f32aa445",
+  "avif": true,
+  "w": 955,
+  "h": 472
+ },
+ "img/gallery/gallery-8.jpg": {
+  "src": "29518430da80d41196cb",
+  "avif": true,
+  "w": 472,
+  "h": 472
+ },
+ "img/gallery/gallery-9.jpg": {
+  "src": "0c18afdd427f7daace6e",
+  "avif": true,
+  "w": 472,
+  "h": 472
+ },
+ "img/hero/hero-1.jpg": {
+  "src": "340a59a750d37dbfebf6",
+  "avif": true,
+  "w": 1920,
+  "h": 1040
+ },
+ "img/hero/hero-2.jpg": {
+  "src": "a7096391cea64185efe6",
+  "avif": true,
+  "w": 1920,
+  "h": 1040
+ },
+ "img/letest-blog/latest-1.jpg": {
+  "src": "2906d7051f1f05ca211b",
+  "avif": true,
+  "w": 1080,
+  "h": 720
+ },
+ "img/letest-blog/latest-2.jpg": {
+  "src": "6cada881d4a24cd1f4d3",
+  "avif": true,
+  "w": 105,
+  "h": 70
+ },
+ "img/letest-blog/latest-3.jpg": {
+  "src": "3221295f7ea78d9fde39",
+  "avif": true,
+  "w": 105,
+  "h": 70
+ },
+ "img/letest-blog/latest-4.jpg": {
+  "src": "7494974be1809acc34d4",
+  "avif": true,
+  "w": 105,
+  "h": 70
+ },
+ "img/letest-blog/latest-5.jpg": {
+  "src": "a250741ac89771f3924c",
+  "avif": true,
+  "w": 105,
+  "h": 70
+ },
+ "img/services/services-1.jpg": {
+  "src": "c7fa9809445cd7788ddd",
+  "avif": true,
+  "w": 293,
+  "h": 293
+ },
+ "img/services/services-2.jpg": {
+  "src": "02af508051e3c9c2ffc9",
+  "avif": true,
+  "w": 293,
+  "h": 293
+ },
+ "img/services/services-3.jpg": {
+  "src": "ffb8d840b952a74ce9a4",
+  "avif": true,
+  "w": 292,
+  "h": 292
+ },
+ "img/services/services-4.jpg": {
+  "src": "7ff3adc82849e4d23d1c",
+  "avif": true,
+  "w": 292,
+  "h": 292
+ },
+ "img/sidebar-banner.jpg": {
+  "src": "40b884ecb8c6a47f4639",
+  "avif": true,
+  "w": 300,
+  "h": 300
+ },
+ "img/team/team-1.jpg": {
+  "src": "3a2fcc585e9f90e13c60",
+  "avif": true,
+  "w": 370,
+  "h": 450
+ },
+ "img/team/team-2.jpg": {
+  "src": "0149ab3e846a9d766da4",
+  "avif": true,
+  "w": 370,
+  "h": 450
+ },
+ "img/team/team-3.jpg": {
+  "src": "814d8349cdbd7aa56cbb",
+  "avif": true,
+  "w": 370,
+  "h": 450
+ },
+ "img/team/team-4.jpg": {
+  "src": "1ba1c64e69d1c78bb0ee",
+  "avif": true,
+  "w": 370,
+  "h": 450
+ },
+ "img/team/team-5.jpg": {
+  "src": "2a9fc85d57a6da5e6691",
+  "avif": true,
+  "w": 370,
+  "h": 450
+ },
+ "img/team/team-6.jpg": {
+  "src": "d2a6b3d0bd6167e8eb0b",
+  "avif": true,
+  "w": 370,
+  "h": 450
+ },
+ "img/testimonial/testimonial-1.jpg": {
+  "src": "c19832cd281b16c97964",
+  "avif": true,
+  "w": 200,
+  "h": 200
+ },
+ "img/testimonial/testimonial-2.jpg": {
+  "src": "5895923ff50872fbb057",
+  "avif": true,
+  "w": 200,
+  "h": 200
+ }
+}

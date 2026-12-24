@@ -1,0 +1,57 @@
+// Accessibility (3.0): skip link, keyboard focus, headings kept at their 1.0 look.
+
+.skip-link {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1000;
+  padding: 10px 20px;
+  font-weight: 700;
+  color: #fff;
+  background: #11151c;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  color: #fff;
+  transform: none;
+}
+
+main:focus {
+  outline: none;
+}
+
+// One h1 per page: the typography demo's second h1 is a paragraph drawn as an h1.
+.h1 {
+  font-family: 'Montserrat', sans-serif;
+  color: #11151c;
+  font-weight: 700;
+  font-size: 32.437px;
+  line-height: 1.1;
+  margin: 0 0 15px;
+}
+
+// The keyboard focus ring: the brand pink on white and dark grounds alike.
+:where(a, button, input, textarea, select, [role="tab"]):focus-visible {
+  outline: 2px solid #d81d4b;
+  outline-offset: 2px;
+}
+#footer :where(a, button, input):focus-visible,
+#nav-aside :where(a, button):focus-visible,
+.post-thumb :where(a):focus-visible,
+.page-header :where(a):focus-visible {
+  outline-color: #ff8fa8;
+}
+
+// Greys on the footer's dark grounds (#1b1c1e, #323335 tags and newsletter box): 5:1 and more.
+#footer .category-widget ul li a span,
+#footer .tags-widget ul li a,
+#footer .newsletter-widget p {
+  color: #a5a6a9;
+}
+
+// Target size (WCAG 2.5.8): category and author links are short inline words; vertical padding on
+// the inline box makes each hit area at least 24 px tall without moving the line.
+.post-category a,
+.post-meta li a {
+  padding-block: 5px;
+}
