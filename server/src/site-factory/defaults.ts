@@ -1664,7 +1664,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'landed',
     category: 'landing',
     accent: '#e44c65',
-    sortOrder: 107,
+    sortOrder: -31,
     name: { ar: 'Landed - صفحة هبوط داكنة', fr: 'Landed - Landing page sombre', en: 'Landed - Dark Landing Page' },
     description: {
       ar: 'قالب HTML5 UP Landed: صفحة هبوط داكنة عصرية بتأثيرات تمرير وقسم بطل وصور وأقسام محتوى. مناسب للشركات والتطبيقات والعروض.',
@@ -1677,7 +1677,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'callie',
     category: 'agency',
     accent: '#4f7cff',
-    sortOrder: 108,
+    sortOrder: -30,
     name: { ar: 'Callie - قالب وكالة', fr: "Callie - Modèle d'agence", en: 'Callie - Agency Template' },
     description: {
       ar: 'قالب وكالة (Callie) متعدد الصفحات مع تخطيط قائمة جانبية وتفاعلات تمرير.',
@@ -1689,7 +1689,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'gymlife',
     category: 'gym',
     accent: '#f97316',
-    sortOrder: 109,
+    sortOrder: -29,
     name: { ar: 'GymLife - قالب رياضي', fr: 'GymLife - Modèle sportif', en: 'GymLife - Sports Template' },
     description: {
       ar: 'قالب رياضي (GymLife) متعدد الصفحات مع صفحات لمتابعة الرياضيين والفعاليات.',
@@ -1701,7 +1701,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'html5up-dimension',
     category: 'landing',
     accent: '#0ea5e9',
-    sortOrder: 110,
+    sortOrder: -28,
     name: { ar: 'HTML5 UP Dimension - صفحة هبوط', fr: 'HTML5 UP Dimension - Landing', en: 'HTML5 UP Dimension - Landing' },
     description: {
       ar: 'قالب صفحة هبوط HTML5 UP Dimension بتصميم عصري مع تمرير وتفاعلات.',
@@ -1713,7 +1713,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'html5up-editorial',
     category: 'landing',
     accent: '#8b5cf6',
-    sortOrder: 111,
+    sortOrder: -27,
     name: { ar: 'HTML5 UP Editorial - صفحة هبوط', fr: 'HTML5 UP Editorial - Landing', en: 'HTML5 UP Editorial - Landing' },
     description: {
       ar: 'قالب تصميم التحرير (HTML5 UP Editorial) من متعدد الصفحات.',
@@ -1725,7 +1725,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'html5up-eventually',
     category: 'landing',
     accent: '#ec4899',
-    sortOrder: 112,
+    sortOrder: -26,
     name: { ar: 'HTML5 UP Eventually - صفحة هبوط', fr: 'HTML5 UP Eventually - Landing', en: 'HTML5 UP Eventually - Landing' },
     description: {
       ar: 'قالب صفحة هبوط HTML5 UP Eventually بتصميم جريء.',
@@ -1737,7 +1737,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'html5up-phantom',
     category: 'landing',
     accent: '#14b8a6',
-    sortOrder: 113,
+    sortOrder: -25,
     name: { ar: 'HTML5 UP Phantom - صفحة هبوط', fr: 'HTML5 UP Phantom - Landing', en: 'HTML5 UP Phantom - Landing' },
     description: {
       ar: 'قالب صفحة هبوط HTML5 UP Phantom بتصميم غامق.',
@@ -1749,7 +1749,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'html5up-spectral',
     category: 'landing',
     accent: '#eab308',
-    sortOrder: 114,
+    sortOrder: -24,
     name: { ar: 'HTML5 UP Spectral - صفحة هبوط', fr: 'HTML5 UP Spectral - Landing', en: 'HTML5 UP Spectral - Landing' },
     description: {
       ar: 'قالب صفحة هبوط HTML5 UP Spectral بتصميم زاهٍ.',
@@ -1761,7 +1761,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'photolook',
     category: 'portfolio',
     accent: '#64748b',
-    sortOrder: 115,
+    sortOrder: -23,
     name: { ar: 'PhotoLook - متجر صور', fr: 'PhotoLook - Boutique photos', en: 'PhotoLook - Photo Portfolio' },
     description: {
       ar: 'قالب متجر صور (PhotoLook) متعدد الصفحات مع معرض وخدمات.',
@@ -1773,7 +1773,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'shionhouse',
     category: 'agency',
     accent: '#ef4444',
-    sortOrder: 116,
+    sortOrder: -22,
     name: { ar: 'ShionHouse - قالب وكالة', fr: "ShionHouse - Modèle d'agence", en: 'ShionHouse - Agency Template' },
     description: {
       ar: 'قالب وكالة (ShionHouse) متعدد الصفحات مع مدونة وتسوق.',
@@ -1785,7 +1785,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'startbootstrap-agency',
     category: 'agency',
     accent: '#0f172a',
-    sortOrder: 117,
+    sortOrder: -21,
     name: { ar: 'StartBootstrap Agency - قالب وكالة', fr: "StartBootstrap Agency - Modèle d'agence", en: 'StartBootstrap Agency - Agency Template' },
     description: {
       ar: 'قالب وكالة من StartBootstrap مع تخطيط أنماط.',
@@ -1797,7 +1797,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'startbootstrap-grayscale',
     category: 'agency',
     accent: '#6b7280',
-    sortOrder: 118,
+    sortOrder: -20,
     name: { ar: 'StartBootstrap Grayscale - قالب عصري', fr: 'StartBootstrap Grayscale - Modèle moderne', en: 'StartBootstrap Grayscale - Modern Template' },
     description: {
       ar: 'قالب StartBootstrap بتصميم رمادي (Grayscale).',
@@ -1809,7 +1809,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'templatemo-572',
     category: 'agency',
     accent: '#2563eb',
-    sortOrder: 119,
+    sortOrder: -19,
     name: { ar: 'TemplateMo 572 - قالب وكالة', fr: "TemplateMo 572 - Modèle d'agence", en: 'TemplateMo 572 - Agency Template' },
     description: {
       ar: 'قالب TemplateMo 572 متعدد الصفحات مع تخطيطات.',
@@ -1821,7 +1821,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'templatemo-631',
     category: 'landing',
     accent: '#db2777',
-    sortOrder: 120,
+    sortOrder: -18,
     name: { ar: 'TemplateMo 631 - قالب حركي', fr: 'TemplateMo 631 - Modèle dynamique', en: 'TemplateMo 631 - Dynamic Template' },
     description: {
       ar: 'قالب TemplateMo 631 متعدد الصفحات مع تفعيلات.',
@@ -1833,7 +1833,7 @@ export const TEMPLATES: TemplateSeed[] = [
     slug: 'timezone',
     category: 'store',
     accent: '#059669',
-    sortOrder: 121,
+    sortOrder: -17,
     name: { ar: 'Timezone - قالب متجر', fr: 'Timezone - Modèle boutique', en: 'Timezone - Store Template' },
     description: {
       ar: 'قالب متجر (Timezone) متعدد الصفحات مع عربة وتسوق ومدونة.',
