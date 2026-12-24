@@ -136,3 +136,11 @@
 - [ ] Continue per-template product mapping for remaining 3D shop/menu templates (keep motion intact, test each template). Data is already injected; remaining work is in-design product array binding.
 - [ ] After deploy: test 3D request -> admin ZIP -> edit/upload flow on a real template; confirm preview and regenerate use new 3D renderer.
 - Exact next step: continue product-array mapping for remaining 3D templates that have product/menu UI (inspect each: `ember-bun-burger`, `maison-levain-bakery`, `cave-ostara-cheese`, `halden-peaks-alpine`, `haven-smart-home`, etc.) one by one with Playwright smoke; keep data-injection fallback for story-only templates.
+
+## 2026-12-24 - Admin auto-confirmation toggle (orders, services, websites)
+- [x] Add `AutoConfirmTab` to Admin (`التأكيد التلقائي` tab) with master toggle, per-type toggles (product orders / service bookings / website requests), delay selector, provider status badge and pending counts.
+- [x] Persist settings server-side (`aos_whatsapp_auto_confirm` via `server/src/services/autoConfirm.ts`) with admin-only `GET/PUT /api/whatsapp/admin/auto-confirm` and audit log.
+- [x] Make `confirmationScheduler.ts` honour the master toggle, per-type toggles, delay and re-enable `since` cutoff; manual WhatsApp confirmation stays available.
+- [x] Verify: server tsc, root Vite build, mocked service/scheduler tests, Playwright UI (desktop AR, mobile 390px, FR) all pass; commit `5d53364` pushed and live Render/Vercel checks passed.
+- [ ] Owner: open Admin on production, confirm the "التأكيد التلقائي" tab displays and toggle settings persist.
+- [ ] Optional: test a real new order/service/site request end-to-end and confirm the customer receives the WhatsApp auto-confirmation; if actual phone calls are required, choose and configure a voice provider.
