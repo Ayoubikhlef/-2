@@ -36,7 +36,6 @@ import { visitRouter } from './routes/visits';
 import { whatsappRouter } from './routes/whatsapp';
 import { whatsappWebhookRouter } from './routes/whatsappWebhook';
 import { whatsappDecisionRouter } from './routes/whatsappDecision';
-import { voiceWebhookRouter } from './routes/voiceWebhook';
 import { ensureWhatsAppSchema } from './services/whatsappConfirmations';
 import { sendDueConfirmations } from './services/confirmationScheduler';
 import { errorHandler } from './middleware/errorHandler';
@@ -302,7 +301,6 @@ app.use('/api/calculator', calculatorRouter);
 app.use('/api/visits', visitLimiter, visitRouter);
 
 app.use('/api/whatsapp', generalLimiter);
-app.use('/api/whatsapp/voice', voiceWebhookRouter);
 app.use('/api/whatsapp/webhook', whatsappWebhookRouter);
 app.use('/api/whatsapp/c', whatsappDecisionRouter);
 app.use('/api/whatsapp', whatsappRouter);

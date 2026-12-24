@@ -18,12 +18,6 @@ import {
   saveAutoConfirmSettings,
 } from '../services/autoConfirm';
 import { getWhatsAppMode } from '../services/whatsapp';
-import {
-  getVoiceCallMode,
-  normalizeCallNumber,
-  sendTestVoiceCall,
-  type VoiceCallLanguage,
-} from '../services/voiceCall';
 import { logAction } from '../services/audit';
 
 export const whatsappRouter = Router();
@@ -81,8 +75,6 @@ const autoConfirmSchema = z.object({
   orders: z.boolean(),
   services: z.boolean(),
   sites: z.boolean(),
-  // Optional for older clients: when absent the saved voice toggle is kept.
-  voiceEnabled: z.boolean().optional(),
   delayMinutes: z.number().int().min(0).max(1440),
 });
 
@@ -107,7 +99,6 @@ whatsappRouter.get(
           ...getWhatsAppMode(),
           decisionLinks: hasDecisionSigningSecret(),
           envDelayMinutes: envDelayMinutes(),
-          voice: getVoiceCallMode(),
         },
       });
     } catch (err) {
@@ -134,15 +125,13 @@ whatsappRouter.put(
           orders: settings.orders,
           services: settings.services,
           sites: settings.sites,
-          voiceEnabled: settings.voiceEnabled,
           delayMinutes: settings.delayMinutes,
         },
         req.ip
       );
       console.log(
         `[WhatsApp] Auto-confirm updated: ${settings.enabled ? 'ON' : 'OFF'} ` +
-        `(products:${settings.orders} services:${settings.services} sites:${settings.sites}, ` +
-        `voice:${settings.voiceEnabled ? 'ON' : 'OFF'}, delay:${settings.delayMinutes}m)`
+        `(products:${settings.orders} services:${settings.services} sites:${settings.sites}, delay:${settings.delayMinutes}m)`
       );
       res.json({ ok: true, settings });
     } catch (err) {
@@ -151,57 +140,6 @@ whatsappRouter.put(
       }
       console.error('[WhatsApp] Auto-confirm settings save failed:', err);
       res.status(500).json({ error: 'Failed to save auto-confirmation settings' });
-    }
-  }
-);
-
-/**
- * Admin: place a short test voice call to verify Twilio credentials, caller ID
- * and keypad handling (press 1/2) before enabling automated calls for orders.
- * Admin/Owner only; the call does not touch any order.
- */
-const testCallSchema = z.object({
-  phone: z.string().trim().min(6).max(30),
-  language: z.enum(['ar', 'fr', 'en']).optional(),
-});
-
-whatsappRouter.post(
-  '/admin/test-call',
-  requireAuth,
-  requireRole('SUPER_ADMIN', 'ADMIN'),
-  async (req: AuthRequest, res: Response) => {
-    try {
-      const input = testCallSchema.parse(req.body);
-      const language: VoiceCallLanguage = input.language || 'ar';
-      const normalized = normalizeCallNumber(input.phone);
-      if (!normalized || normalized.length < 8) {
-        return res.status(400).json({ error: 'Invalid phone number' });
-      }
-      const result = await sendTestVoiceCall({ phone: input.phone, language });
-      if (!result.placed) {
-        const notConfigured = result.error === 'Voice provider is not configured';
-        return res.status(notConfigured ? 503 : 502).json({
-          error: result.error || 'Test call failed',
-          provider: result.provider,
-        });
-      }
-      await logAction(
-        req.userId,
-        'whatsapp.voice.test_call',
-        'voice:test',
-        { phoneLast4: normalized.slice(-4), language, callSid: result.callSid, status: result.status },
-        req.ip
-      );
-      console.log(
-        `[Voice] Admin test call queued to ***${normalized.slice(-4)} (${language}) sid: ${result.callSid || 'n/a'}`
-      );
-      res.json({ ok: true, ...result });
-    } catch (err: any) {
-      if (err instanceof z.ZodError) {
-        return res.status(400).json({ error: 'Invalid test call request', details: err.issues });
-      }
-      console.error('[Voice] Test call failed:', err?.message || err);
-      res.status(500).json({ error: 'Test call failed' });
     }
   }
 );

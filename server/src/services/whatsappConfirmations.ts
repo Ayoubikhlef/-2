@@ -30,9 +30,6 @@ export async function ensureWhatsAppSchema() {
     `ALTER TABLE "WhatsAppConfirmation" ADD COLUMN IF NOT EXISTS "code" TEXT`,
     `ALTER TABLE "WhatsAppConfirmation" ADD COLUMN IF NOT EXISTS "imageUrl" TEXT`,
     `ALTER TABLE "WhatsAppConfirmation" ADD COLUMN IF NOT EXISTS "title" TEXT`,
-    // Automated phone-call channel state (Twilio voice).
-    `ALTER TABLE "WhatsAppConfirmation" ADD COLUMN IF NOT EXISTS "callSid" TEXT`,
-    `ALTER TABLE "WhatsAppConfirmation" ADD COLUMN IF NOT EXISTS "callStatus" TEXT`,
   ];
   try {
     for (const sql of statements) await prisma.$executeRawUnsafe(sql);
@@ -53,8 +50,6 @@ export type PendingConfirmation = {
   title: string | null;
   messageId: string | null;
   status: string;
-  callSid?: string | null;
-  callStatus?: string | null;
 };
 
 export async function recordConfirmation(input: {
@@ -169,55 +164,6 @@ export async function findConfirmation(messageId?: string | null, phone?: string
 export async function setConfirmationMessageId(id: string, messageId: string) {
   await prisma.$executeRaw`
     UPDATE "WhatsAppConfirmation" SET "messageId" = ${messageId} WHERE "id" = ${id}
-  `;
-}
-
-/** A still-pending row already recorded for an order/site (used to share its code with the call channel). */
-export async function findPendingConfirmationForTarget(input: {
-  orderId?: string | null;
-  siteRequestId?: string | null;
-}): Promise<PendingConfirmation | null> {
-  if (input.orderId) {
-    const rows = await prisma.$queryRaw<PendingConfirmation[]>`
-      SELECT * FROM "WhatsAppConfirmation"
-      WHERE "orderId" = ${input.orderId} AND "status" = 'pending'
-      ORDER BY "createdAt" DESC LIMIT 1
-    `;
-    if (rows[0]) return rows[0];
-  }
-  if (input.siteRequestId) {
-    const rows = await prisma.$queryRaw<PendingConfirmation[]>`
-      SELECT * FROM "WhatsAppConfirmation"
-      WHERE "siteRequestId" = ${input.siteRequestId} AND "status" = 'pending'
-      ORDER BY "createdAt" DESC LIMIT 1
-    `;
-    if (rows[0]) return rows[0];
-  }
-  return null;
-}
-
-export async function setConfirmationCall(
-  id: string,
-  input: { callSid?: string | null; callStatus?: string | null }
-) {
-  await prisma.$executeRaw`
-    UPDATE "WhatsAppConfirmation"
-    SET "callSid" = COALESCE(${input.callSid ?? null}, "callSid"),
-        "callStatus" = COALESCE(${input.callStatus ?? null}, "callStatus")
-    WHERE "id" = ${id}
-  `;
-}
-
-export async function setCallStatusByCode(
-  code: string,
-  callSid: string | null,
-  callStatus: string
-) {
-  await prisma.$executeRaw`
-    UPDATE "WhatsAppConfirmation"
-    SET "callStatus" = ${callStatus},
-        "callSid" = COALESCE(${callSid}, "callSid")
-    WHERE "code" = ${code}
   `;
 }
 

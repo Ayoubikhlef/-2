@@ -4,14 +4,10 @@ import { prisma } from '../utils/prisma';
  * Admin-controlled automatic order confirmation.
  *
  * A single Setting row stores the master switch, the order types it covers
- * (product orders, service bookings and website-factory requests), the delay
- * before the confirmation is sent, and whether the automated phone-call
- * channel (Twilio Voice) is enabled alongside WhatsApp.
- *
- * When the row does not exist yet the WhatsApp behaviour matches the original
- * always-on scheduler (enabled, all types, WHATSAPP_CONFIRM_DELAY_MINUTES or
- * 15 min). Voice calls default to off until an admin enables them after the
- * Twilio env vars are configured.
+ * (product orders, service bookings and website-factory requests) and the
+ * delay before the WhatsApp confirmation is sent to the customer's phone.
+ * When the row does not exist yet the behaviour matches the original always-on
+ * scheduler (enabled, all types, WHATSAPP_CONFIRM_DELAY_MINUTES or 15 min).
  */
 export const AUTO_CONFIRM_SETTING_KEY = 'aos_whatsapp_auto_confirm';
 
@@ -22,13 +18,9 @@ export type AutoConfirmSettings = {
   orders: boolean;
   services: boolean;
   sites: boolean;
-  /** Automated phone calls (Twilio Voice) for the same enabled types/delay. */
-  voiceEnabled: boolean;
   delayMinutes: number;
   /** Start time per order type: orders created before it are not auto-sent. */
   since: Record<AutoConfirmKind, string | null>;
-  /** Start time for voice when the voice channel is enabled. */
-  voiceSince: string | null;
   updatedAt: string | null;
 };
 
@@ -37,7 +29,6 @@ export type AutoConfirmInput = {
   orders: boolean;
   services: boolean;
   sites: boolean;
-  voiceEnabled?: boolean;
   delayMinutes?: number;
 };
 
@@ -63,10 +54,8 @@ function defaultSettings(): AutoConfirmSettings {
     orders: true,
     services: true,
     sites: true,
-    voiceEnabled: false,
     delayMinutes: envDelayMinutes(),
     since: { orders: null, services: null, sites: null },
-    voiceSince: null,
     updatedAt: null,
   };
 }
@@ -87,14 +76,12 @@ function normalizeStored(raw: unknown): AutoConfirmSettings {
     orders: typeof obj.orders === 'boolean' ? obj.orders : fallback.orders,
     services: typeof obj.services === 'boolean' ? obj.services : fallback.services,
     sites: typeof obj.sites === 'boolean' ? obj.sites : fallback.sites,
-    voiceEnabled: typeof obj.voiceEnabled === 'boolean' ? obj.voiceEnabled : fallback.voiceEnabled,
     delayMinutes: clampDelay(obj.delayMinutes, fallback.delayMinutes),
     since: {
       orders: isoOrNull(sinceRaw.orders),
       services: isoOrNull(sinceRaw.services),
       sites: isoOrNull(sinceRaw.sites),
     },
-    voiceSince: isoOrNull(obj.voiceSince),
     updatedAt: isoOrNull(obj.updatedAt),
   };
 }
@@ -111,25 +98,20 @@ export async function getAutoConfirmSettings(): Promise<AutoConfirmSettings> {
 }
 
 /**
- * Persist the toggles. Whenever a type (or the voice channel) becomes active
- * after being inactive its `since` timestamp is reset to now, so turning the
- * feature back on does not blast every older pending order with a late
- * confirmation or phone call.
+ * Persist the toggle. Whenever a type becomes active after being inactive its
+ * `since` timestamp is reset to now, so turning the feature back on does not
+ * blast every older pending order with a late confirmation.
  */
 export async function saveAutoConfirmSettings(input: AutoConfirmInput): Promise<AutoConfirmSettings> {
   const current = await getAutoConfirmSettings();
   const now = new Date().toISOString();
-  const voiceEnabled =
-    typeof input.voiceEnabled === 'boolean' ? input.voiceEnabled : current.voiceEnabled;
   const next: AutoConfirmSettings = {
     enabled: input.enabled,
     orders: input.orders,
     services: input.services,
     sites: input.sites,
-    voiceEnabled,
     delayMinutes: clampDelay(input.delayMinutes ?? current.delayMinutes, current.delayMinutes),
     since: { ...current.since },
-    voiceSince: current.voiceSince,
     updatedAt: now,
   };
 
@@ -141,14 +123,6 @@ export async function saveAutoConfirmSettings(input: AutoConfirmInput): Promise<
     } else if (!wasActive) {
       next.since[kind] = now;
     }
-  }
-
-  const wasVoiceActive = current.enabled && current.voiceEnabled;
-  const isVoiceActive = next.enabled && next.voiceEnabled;
-  if (!isVoiceActive) {
-    next.voiceSince = null;
-  } else if (!wasVoiceActive) {
-    next.voiceSince = now;
   }
 
   const value = JSON.stringify(next);

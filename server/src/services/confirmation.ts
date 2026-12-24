@@ -30,7 +30,7 @@ function absoluteUrl(url?: string | null): string | undefined {
 }
 
 /** Arabic is the store's default; only an unmistakably French name switches. */
-export function detectLanguage(value?: string | null): ConfirmationLanguage {
+function detectLanguage(value?: string | null): ConfirmationLanguage {
   const text = value || '';
   if (/[àâäçéèêëîïöùûüÿœ]/i.test(text)) return 'fr';
   return 'ar';
