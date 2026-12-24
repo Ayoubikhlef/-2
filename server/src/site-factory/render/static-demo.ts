@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { RenderConfig, RenderedFile, RenderedSite } from './types';
-import { attr, esc } from './types';
+import { attr, esc, mimeFor } from './types';
 import type { Lang } from '../defaults';
 
 const SLUG_TO_FILE: Record<string, string> = {
@@ -50,37 +50,76 @@ const SLUG_TO_FILE: Record<string, string> = {
   'aos-workshop-diorama': 'aos-workshop-diorama-demo.html',
 };
 
-function readHtml(slug: string): string {
-  const fileName = SLUG_TO_FILE[slug];
-  if (!fileName) throw new Error(`No static demo for ${slug}`);
-  const candidates = [
-    path.resolve(process.cwd(), 'src/site-factory/render/' + fileName),
-    path.resolve(process.cwd(), 'server/src/site-factory/render/' + fileName),
+// Multi-file static templates (folder with index.html + assets).
+const SLUG_TO_DIR: Record<string, string> = {
+  landed: 'landed',
+};
+
+function resolveCandidates(rel: string): string[] {
+  return [
+    path.resolve(process.cwd(), 'src/site-factory/render/' + rel),
+    path.resolve(process.cwd(), 'server/src/site-factory/render/' + rel),
   ];
-  for (const file of candidates) {
+}
+
+function readTextFile(rel: string): string {
+  for (const file of resolveCandidates(rel)) {
     if (fs.existsSync(file)) return fs.readFileSync(file, 'utf8');
   }
-  throw new Error(fileName + ' not found');
+  throw new Error(rel + ' not found');
+}
+
+function readHtml(slug: string): string {
+  const fileName = SLUG_TO_FILE[slug];
+  if (fileName) return readTextFile(fileName);
+  const dirName = SLUG_TO_DIR[slug];
+  if (dirName) return readTextFile(dirName + '/index.html');
+  throw new Error(`No static demo for ${slug}`);
+}
+
+function isTextLike(file: string): boolean {
+  return /\.(html?|css|js|mjs|json|svg|txt|xml|webmanifest|map)$/i.test(file);
+}
+
+function readDirFiles(slug: string): Record<string, RenderedFile> {
+  const dirName = SLUG_TO_DIR[slug];
+  if (!dirName) throw new Error(`No static dir for ${slug}`);
+  let root = '';
+  for (const candidate of resolveCandidates(dirName)) {
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isDirectory()) { root = candidate; break; }
+  }
+  if (!root) throw new Error(dirName + ' directory not found');
+  const out: Record<string, RenderedFile> = {};
+  const walk = (abs: string, rel: string) => {
+    for (const entry of fs.readdirSync(abs, { withFileTypes: true })) {
+      const childAbs = path.join(abs, entry.name);
+      const childRel = rel ? rel + '/' + entry.name : entry.name;
+      if (entry.isDirectory()) walk(childAbs, childRel);
+      else if (entry.isFile()) {
+        const buf = fs.readFileSync(childAbs);
+        if (isTextLike(entry.name)) out[childRel] = { content: buf.toString('utf8'), encoding: 'utf8', type: mimeFor(childRel) };
+        else out[childRel] = { content: buf.toString('base64'), encoding: 'base64', type: mimeFor(childRel) };
+      }
+    }
+  };
+  walk(root, '');
+  return out;
 }
 
 export function renderStaticDemo(slug: string, _lang: Lang): RenderedSite {
+  if (SLUG_TO_DIR[slug]) {
+    const files = readDirFiles(slug);
+    const size = Object.values(files).reduce((n, f) => n + (f.encoding === 'base64' ? Math.ceil(f.content.length * 0.75) : Buffer.byteLength(f.content, 'utf8')), 0);
+    return { files, defaultPage: 'index.html', pages: { ar: 'index.html', fr: 'index.html', en: 'index.html' }, siteUrl: `/templates/${slug}`, previewUrl: `/templates/${slug}`, size };
+  }
   const html = readHtml(slug);
-  const files = {
-    'index.html': { content: html, encoding: 'utf8' as const, type: 'text/html; charset=utf-8' },
-  };
+  const files = { 'index.html': { content: html, encoding: 'utf8' as const, type: 'text/html; charset=utf-8' } };
   const size = Buffer.byteLength(html, 'utf8');
-  return {
-    files,
-    defaultPage: 'index.html',
-    pages: { ar: 'index.html', fr: 'index.html', en: 'index.html' },
-    siteUrl: `/templates/${slug}`,
-    previewUrl: `/templates/${slug}`,
-    size,
-  };
+  return { files, defaultPage: 'index.html', pages: { ar: 'index.html', fr: 'index.html', en: 'index.html' }, siteUrl: `/templates/${slug}`, previewUrl: `/templates/${slug}`, size };
 }
 
 export function hasStaticDemo(slug: string): boolean {
-  return Object.prototype.hasOwnProperty.call(SLUG_TO_FILE, slug);
+  return Object.prototype.hasOwnProperty.call(SLUG_TO_FILE, slug) || Object.prototype.hasOwnProperty.call(SLUG_TO_DIR, slug);
 }
 
 function stripLargeImages(value: string | null | undefined): string | null {
@@ -88,176 +127,49 @@ function stripLargeImages(value: string | null | undefined): string | null {
   return /^data:/i.test(value) ? null : value;
 }
 
-/**
- * Build the customer-facing files for a standalone 3D template.
- *
- * The 3D templates are single-file sites (inline CSS/JS, hand-authored
- * product data), so the customer preview and the admin ZIP must ship that
- * same HTML instead of the generic landing renderer. Customer metadata is
- * applied to the document head, and a README plus a JSON reference of the
- * customer's products are included so the owner can edit the product data
- * in index.html before publishing.
- */
+function injectBranding(html: string, config: RenderConfig): string {
+  const title = config.tagline ? `${config.siteName} - ${config.tagline}` : config.siteName;
+  const description = (config.description || config.tagline || config.siteName || '').replace(/\s+/g, ' ').trim().slice(0, 158);
+  let out = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(title)}</title>`);
+  const descriptionTag = `<meta name="description" content="${attr(description)}">`;
+  if (/<meta\s+name=["']description["'][^>]*>/i.test(out)) out = out.replace(/<meta\s+name=["']description["'][^>]*>/i, descriptionTag);
+  else out = out.replace(/<\/head>/i, `${descriptionTag}\n</head>`);
+  if (config.preview && !/<meta\s+name=["']robots["']/i.test(out)) out = out.replace(/<\/head>/i, '<meta name="robots" content="noindex,nofollow">\n</head>');
+  const injectedProducts = (config.products || []).map((product) => ({ name: product.name, description: product.description || '', price: Number(product.price) || 0, category: product.category || '', imageUrl: stripLargeImages(product.imageUrl) }));
+  const aosSite = { siteName: config.siteName, tagline: config.tagline || '', description: config.description || '', category: config.category || '', phone: config.phone || '', whatsapp: config.whatsapp || '', email: config.email || '', address: config.address || '', city: config.city || '', hours: config.hours || '', currency: 'DA ', language: config.language, products: injectedProducts, services: (config.services || []).map((service) => ({ title: service.title, description: service.description })) };
+  const aosScript = `<script>window.__AOS_SITE__=${JSON.stringify(aosSite).replace(/</g, '\\u003c')};</script>`;
+  if (out.includes('</head>')) out = out.replace('</head>', `${aosScript}\n</head>`); else out = aosScript + '\n' + out;
+  const brandName = esc(config.siteName || '').toUpperCase();
+  if (brandName) out = out.replace(/(<[^>]*id=["']siteLogo["'][^>]*>)([\s\S]*?)(<\/[^>]+>)/i, `$1${brandName}$3`);
+  return out;
+}
+
 export function renderStaticSite(config: RenderConfig): RenderedSite {
   const rawHtml = readHtml(config.templateSlug);
-  const title = config.tagline ? `${config.siteName} - ${config.tagline}` : config.siteName;
-  const description = (config.description || config.tagline || config.siteName || '')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, 158);
-
-  let html = rawHtml.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(title)}</title>`);
-  const descriptionTag = `<meta name="description" content="${attr(description)}">`;
-  if (/<meta\s+name=["']description["'][^>]*>/i.test(html)) {
-    html = html.replace(/<meta\s+name=["']description["'][^>]*>/i, descriptionTag);
-  } else {
-    html = html.replace(/<\/head>/i, `${descriptionTag}\n</head>`);
-  }
-  if (config.preview && !/<meta\s+name=["']robots["']/i.test(html)) {
-    html = html.replace(/<\/head>/i, '<meta name="robots" content="noindex,nofollow">\n</head>');
-  }
-
-  const injectedProducts = (config.products || []).map((product) => ({
-    name: product.name,
-    description: product.description || '',
-    price: Number(product.price) || 0,
-    category: product.category || '',
-    imageUrl: stripLargeImages(product.imageUrl),
-  }));
-  const aosSite = {
-    siteName: config.siteName,
-    tagline: config.tagline || '',
-    description: config.description || '',
-    category: config.category || '',
-    phone: config.phone || '',
-    whatsapp: config.whatsapp || '',
-    email: config.email || '',
-    address: config.address || '',
-    city: config.city || '',
-    hours: config.hours || '',
-    currency: 'DA ',
-    language: config.language,
-    products: injectedProducts,
-    services: (config.services || []).map((service) => ({ title: service.title, description: service.description })),
-  };
-  const aosScript = `<script>window.__AOS_SITE__=${JSON.stringify(aosSite).replace(/</g, '\\u003c')};</script>`;
-  if (html.includes('</head>')) html = html.replace('</head>', `${aosScript}\n</head>`);
-  else html = aosScript + '\n' + html;
-
-  // Best-effort branding for templates that expose a logo hook.
-  const brandName = esc(config.siteName || '').toUpperCase();
-  if (brandName) {
-    html = html.replace(/(<[^>]*id=["']siteLogo["'][^>]*>)([\s\S]*?)(<\/[^>]+>)/i, `$1${brandName}$3`);
-  }
-
-  const domain = (config.customDomain || `${config.subdomain}.pages.dev`)
-    .replace(/^https?:\/\//i, '')
-    .replace(/\/+$/, '');
+  const html = injectBranding(rawHtml, config);
+  const domain = (config.customDomain || `${config.subdomain}.pages.dev`).replace(/^https?:\/\//i, '').replace(/\/+$/, '');
   const siteUrl = `https://${domain}`;
-
-  const products = (config.products || []).map((product) => ({
-    name: product.name,
-    description: product.description || '',
-    price: Number(product.price) || 0,
-    category: product.category || '',
-    imageUrl: stripLargeImages(product.imageUrl),
-  }));
-
-  const reference = {
-    template: config.templateSlug,
-    siteName: config.siteName,
-    tagline: config.tagline,
-    description: config.description,
-    category: config.category,
-    language: config.language,
-    siteUrl,
-    phone: config.phone,
-    whatsapp: config.whatsapp,
-    email: config.email,
-    address: config.address,
-    city: config.city,
-    hours: config.hours || '',
-    socials: config.socials || {},
-    services: (config.services || []).map((service) => ({
-      title: service.title,
-      description: service.description,
-    })),
-    products,
-  };
-
-  const lines: string[] = [
-    'AOS Site Factory - 3D template package',
-    '======================================',
+  const products = (config.products || []).map((product) => ({ name: product.name, description: product.description || '', price: Number(product.price) || 0, category: product.category || '', imageUrl: stripLargeImages(product.imageUrl) }));
+  const reference = { template: config.templateSlug, siteName: config.siteName, tagline: config.tagline, description: config.description, category: config.category, language: config.language, siteUrl, phone: config.phone, whatsapp: config.whatsapp, email: config.email, address: config.address, city: config.city, hours: config.hours || '', socials: config.socials || {}, services: (config.services || []).map((service) => ({ title: service.title, description: service.description })), products };
+  const readme = [
+    'AOS Site Factory - template package',
+    '===================================',
     `Template: ${config.templateSlug}`,
     `Site: ${config.siteName}`,
     `URL: ${siteUrl}`,
     '',
-    'هذا الموقع قالب 3D بملف واحد (index.html) يحتوي HTML و CSS و JavaScript مدمجة.',
-    'This is a standalone single-file 3D website (index.html with inline CSS and JS).',
+    'This is a standalone static website package. Edit index.html (and assets) in a code editor, then upload the folder to Cloudflare Pages or any static host.',
+    'site-data.json is a reference copy of the customer details and requested products.',
     '',
-    'طريقة تعديل المنتجات / How to edit products:',
-    '1. افتح index.html بمحرر أكواد (VS Code أو Notepad++). / Open index.html in a code editor.',
-    '2. ابحث داخل وسم <script> عن مصفوفة المنتجات، وعادةً يكون اسمها P أو PRODUCTS أو CAMS أو MENU أو ITEMS.',
-    '   Search inside <script> for the product array (often named P, PRODUCTS, CAMS, MENU or ITEMS).',
-    '3. عدّل الاسم والسعر والوصف وروابط الصور لتطابق منتجات الزبون.',
-    '   Replace the name, price, description and image URLs with the customer products.',
-    '4. ملف site-data.json يحتوي بيانات الزبون والمنتجات المطلوبة كمرجع فقط، وليس جزءاً من تصميم الصفحة.',
-    '   site-data.json is a reference copy of the customer details and requested products only.',
-    '5. ارفع index.html (ومعه site-data.json اختيارياً) إلى Cloudflare Pages أو أي استضافة، ثم ضع الرابط في لوحة الإدارة.',
-    '   Upload index.html (and optionally site-data.json) to Cloudflare Pages or any host, then paste the URL in the admin panel.',
+    `Requested products (${products.length}):`,
+    ...(products.length ? products.map((product, index) => `${index + 1}. ${product.name} - ${product.price} DZD${product.category ? ` [${product.category}]` : ''}${product.description ? ` - ${product.description}` : ''}`) : ['- No customer products were entered.']),
     '',
-    'ملاحظة: بعض الصور والوسائط في هذا القالب قد تكون مستضافة على روابط خارجية، لذا استبدلها بصور الزبون عند الحاجة.',
-    'Note: some images or media in this template may be hosted on external URLs; replace them with the customer assets when needed.',
-    '',
-    'Customer details / بيانات الزبون:',
-    `- Name: ${config.siteName}`,
-    config.tagline ? `- Tagline: ${config.tagline}` : '',
-    config.phone ? `- Phone: ${config.phone}` : '',
-    config.whatsapp ? `- WhatsApp: ${config.whatsapp}` : '',
-    config.email ? `- Email: ${config.email}` : '',
-    config.address ? `- Address: ${config.address}${config.city ? `, ${config.city}` : ''}` : '',
-    config.hours ? `- Hours: ${config.hours}` : '',
-    '',
-    `Requested products (${products.length}) / المنتجات المطلوبة:`,
-    ...(products.length
-      ? products.map(
-          (product, index) =>
-            `${index + 1}. ${product.name} - ${product.price} DZD${product.category ? ` [${product.category}]` : ''}${product.description ? ` - ${product.description}` : ''}`,
-        )
-      : ['- لا توجد منتجات مدخلة من الزبون. / No customer products were entered.']),
-    '',
-  ];
-  const readme = lines.filter((line, index, array) => line !== '' || array[index - 1] !== '').join('\n');
+  ].join('\n');
 
-  const files: Record<string, RenderedFile> = {
-    'index.html': {
-      content: html,
-      encoding: 'utf8',
-      type: 'text/html; charset=utf-8',
-    },
-    'README.txt': {
-      content: readme,
-      encoding: 'utf8',
-      type: 'text/plain; charset=utf-8',
-    },
-    'site-data.json': {
-      content: JSON.stringify(reference, null, 2),
-      encoding: 'utf8',
-      type: 'application/json; charset=utf-8',
-    },
-  };
-
-  const size = Object.values(files).reduce(
-    (total, file) => total + Buffer.byteLength(file.content, 'utf8'),
-    0,
-  );
-
-  return {
-    files,
-    defaultPage: 'index.html',
-    pages: { ar: 'index.html', fr: 'index.html', en: 'index.html' },
-    siteUrl,
-    previewUrl: undefined,
-    size,
-  };
+  const files: Record<string, RenderedFile> = SLUG_TO_DIR[config.templateSlug] ? readDirFiles(config.templateSlug) : {};
+  files['index.html'] = { content: html, encoding: 'utf8', type: 'text/html; charset=utf-8' };
+  files['README.txt'] = { content: readme, encoding: 'utf8', type: 'text/plain; charset=utf-8' };
+  files['site-data.json'] = { content: JSON.stringify(reference, null, 2), encoding: 'utf8', type: 'application/json; charset=utf-8' };
+  const size = Object.values(files).reduce((total, file) => total + (file.encoding === 'base64' ? Math.ceil(file.content.length * 0.75) : Buffer.byteLength(file.content, 'utf8')), 0);
+  return { files, defaultPage: 'index.html', pages: { ar: 'index.html', fr: 'index.html', en: 'index.html' }, siteUrl, previewUrl: undefined, size };
 }

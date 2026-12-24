@@ -232,6 +232,7 @@ const TEMPLATE_ICONS: Record<string, typeof CreditCard> = {
   'atelia-spatial-closet': ShoppingBag,
   'n07-parka-3d-dashboard': Box,
   'volta-haus': Box,
+  landed: Globe,
   'aos-devices-orbit': Box,
   'aos-circuit-city': Box,
   'aos-delivery-globe': Box,

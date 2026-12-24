@@ -1660,6 +1660,18 @@ export const TEMPLATES: TemplateSeed[] = [
       en: 'Tire store with sales and mounting of all tire types and air pressure services.',
     },
   },
+  {
+    slug: 'landed',
+    category: 'landing',
+    accent: '#e44c65',
+    sortOrder: 107,
+    name: { ar: 'Landed - صفحة هبوط داكنة', fr: 'Landed - Landing page sombre', en: 'Landed - Dark Landing Page' },
+    description: {
+      ar: 'قالب HTML5 UP Landed: صفحة هبوط داكنة عصرية بتأثيرات تمرير وقسم بطل وصور وأقسام محتوى. مناسب للشركات والتطبيقات والعروض.',
+      fr: 'Template HTML5 UP Landed : landing page sombre moderne avec effets au scroll, hero, visuels et sections de contenu. Idéal pour startups et produits.',
+      en: 'HTML5 UP Landed template: a dark modern landing page with scroll effects, hero, visuals, and content sections. Great for startups and products.',
+    },
+  },
 
 ];
 

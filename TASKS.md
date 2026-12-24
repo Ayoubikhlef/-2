@@ -150,3 +150,10 @@
 - [x] Admin `AutoConfirmTab` is WhatsApp-only again (master switch, product orders, service bookings, website requests, delay, pending counts); no Twilio credentials required.
 - [x] Re-verified server tsc/build, root vite build, mocked scheduler tests, Playwright AR desktop/mobile 390px + FR UI: all pass, 0 console errors, no overflow.
 - [ ] Owner: sign in on production Admin -> Auto Confirmation to confirm the WhatsApp-only tab; optionally run one real test order to see the auto-confirmation.
+
+## 2026-12-24 - Volta Haus 3D showroom template
+- [x] Added olta-haus 3D template to Site Factory (static demo server/src/site-factory/render/volta-haus-demo.html from provided akery-tour.html), wired in static-demo/demo/defaults/categories/icon/preview+thumb scripts. Kept original design/motion (WebGL tour, mp4box clips, switches, walk/spec UI) at high fidelity.
+- [x] Sellable branding hook: reads window.__AOS_SITE__ to apply customer site name to logo/loader/title; enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still includes README/site-data.json.
+- [x] CSP: added https://images.higgs.ai to /templates/(.*) connect-src (template fetches proxied images). Cloudfront/unpkg already allowed.
+- [x] Verified: server 	sc --noEmit pass; root ite build pass (template previews 135 templates / 1147 files); thumb + preview assets generated (public/thumbs/volta-haus.webp, public/previews/volta-haus/*).
+- [ ] Owner: review /templates/volta-haus/ in gallery after deploy; run a real 3D site-factory request/ZIP and confirm branding replacement is acceptable for sale.
