@@ -6,7 +6,19 @@ import {
   sendOrderConfirmation,
   sendSiteConfirmation,
 } from '../services/confirmation';
-import { findConfirmationByCodeAny } from '../services/whatsappConfirmations';
+import {
+  findConfirmationByCodeAny,
+  hasDecisionSigningSecret,
+} from '../services/whatsappConfirmations';
+import {
+  AUTO_CONFIRM_SETTING_KEY,
+  envDelayMinutes,
+  getAutoConfirmCounts,
+  getAutoConfirmSettings,
+  saveAutoConfirmSettings,
+} from '../services/autoConfirm';
+import { getWhatsAppMode } from '../services/whatsapp';
+import { logAction } from '../services/audit';
 
 export const whatsappRouter = Router();
 
@@ -57,6 +69,80 @@ whatsappRouter.get('/preview/:code', async (req, res: Response) => {
 whatsappRouter.get('/config', (_req, res: Response) => {
   res.json(getConfirmationConfig());
 });
+
+const autoConfirmSchema = z.object({
+  enabled: z.boolean(),
+  orders: z.boolean(),
+  services: z.boolean(),
+  sites: z.boolean(),
+  delayMinutes: z.number().int().min(0).max(1440),
+});
+
+/**
+ * Admin: automatic reply/confirmation settings for all order types (product
+ * orders, service bookings, website-factory requests). Admin/Owner only.
+ */
+whatsappRouter.get(
+  '/admin/auto-confirm',
+  requireAuth,
+  requireRole('SUPER_ADMIN', 'ADMIN'),
+  async (_req: AuthRequest, res: Response) => {
+    try {
+      const [settings, counts] = await Promise.all([
+        getAutoConfirmSettings(),
+        getAutoConfirmCounts(),
+      ]);
+      res.json({
+        settings,
+        counts,
+        config: {
+          ...getWhatsAppMode(),
+          decisionLinks: hasDecisionSigningSecret(),
+          envDelayMinutes: envDelayMinutes(),
+        },
+      });
+    } catch (err) {
+      console.error('[WhatsApp] Auto-confirm settings read failed:', err);
+      res.status(500).json({ error: 'Failed to load auto-confirmation settings' });
+    }
+  }
+);
+
+whatsappRouter.put(
+  '/admin/auto-confirm',
+  requireAuth,
+  requireRole('SUPER_ADMIN', 'ADMIN'),
+  async (req: AuthRequest, res: Response) => {
+    try {
+      const input = autoConfirmSchema.parse(req.body);
+      const settings = await saveAutoConfirmSettings(input);
+      await logAction(
+        req.userId,
+        'whatsapp.auto_confirm.update',
+        AUTO_CONFIRM_SETTING_KEY,
+        {
+          enabled: settings.enabled,
+          orders: settings.orders,
+          services: settings.services,
+          sites: settings.sites,
+          delayMinutes: settings.delayMinutes,
+        },
+        req.ip
+      );
+      console.log(
+        `[WhatsApp] Auto-confirm updated: ${settings.enabled ? 'ON' : 'OFF'} ` +
+        `(products:${settings.orders} services:${settings.services} sites:${settings.sites}, delay:${settings.delayMinutes}m)`
+      );
+      res.json({ ok: true, settings });
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ error: 'Invalid settings', details: err.issues });
+      }
+      console.error('[WhatsApp] Auto-confirm settings save failed:', err);
+      res.status(500).json({ error: 'Failed to save auto-confirmation settings' });
+    }
+  }
+);
 
 /**
  * Admin: build (and try to send) a WhatsApp confirmation with the real

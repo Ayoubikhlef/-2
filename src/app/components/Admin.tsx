@@ -5,7 +5,7 @@ import { getStoredProducts, initializeProducts, pullProductsFromServer } from '.
 import { type Product } from '../data/products';
 import { getStoredServices, initializeServices } from '../utils/serviceStorage';
 import { defaultServices, type ServiceCategory } from '../data/services';
-import { RefreshCw, Trash2, ChevronDown, Phone, MapPin, Mail, DollarSign, Package, Eye, EyeOff, Lock, Lightbulb, Wrench, FileText, Globe, Settings, Star, MailOpen, Download, Shield, ArrowRight, Sparkles, MessageCircle } from 'lucide-react';
+import { RefreshCw, Trash2, ChevronDown, Phone, MapPin, Mail, DollarSign, Package, Eye, EyeOff, Lock, Lightbulb, Wrench, FileText, Globe, Settings, Star, MailOpen, Download, Shield, ArrowRight, Sparkles, MessageCircle, PhoneCall } from 'lucide-react';
 import { toast } from 'sonner';
 import { isMaintenanceMode, setMaintenanceMode, getMaintenanceMessage, setMaintenanceMessage } from '../utils/maintenanceStorage';
 import { syncAllFromServer, getSyncStatus, getLastSyncTime } from '../utils/globalSync';
@@ -34,6 +34,7 @@ const MessagesTab = lazy(() => import('./MessagesTab').then(m => ({ default: m.M
 const SecurityTab = lazy(() => import('./SecurityTab').then(m => ({ default: m.SecurityTab })));
 const SiteFactoryTab = lazy(() => import('./SiteFactoryTab').then(m => ({ default: m.SiteFactoryTab })));
 const SubscriptionAdmin = lazy(() => import('./SubscriptionAdmin').then(m => ({ default: m.SubscriptionAdmin })));
+const AutoConfirmTab = lazy(() => import('./AutoConfirmTab').then(m => ({ default: m.AutoConfirmTab })));
 
 const statusConfig: Record<OrderStatus, { label: Record<string, string>; color: string; icon: string }> = {
   new: {
@@ -96,7 +97,7 @@ export function Admin() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const [tab, setTab] = useState<'dashboard' | 'orders' | 'products' | 'services' | 'manage-products' | 'manage-services' | 'digital-catalog' | 'customers' | 'coupons' | 'content' | 'settings' | 'reviews' | 'newsletter' | 'messages' | 'security' | 'factory' | 'subscriptions'>('orders');
+  const [tab, setTab] = useState<'dashboard' | 'orders' | 'products' | 'services' | 'manage-products' | 'manage-services' | 'digital-catalog' | 'customers' | 'coupons' | 'content' | 'settings' | 'reviews' | 'newsletter' | 'messages' | 'security' | 'factory' | 'subscriptions' | 'auto-confirm'>('orders');
   const [manageProducts, setManageProducts] = useState<Product[]>([]);
   const [manageServices, setManageServices] = useState<ServiceCategory[]>([]);
   const [syncStatus, setSyncStatus] = useState<'idle' | 'syncing' | 'success' | 'error'>(getSyncStatus());
@@ -950,7 +951,7 @@ export function Admin() {
                 })}
               </p>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-2 text-xs text-white/40">
                 <span className={`w-2 h-2 rounded-full ${
                   syncStatus === 'syncing' ? 'bg-amber-400 animate-pulse' :
@@ -1105,6 +1106,17 @@ export function Admin() {
             }`}
           >
             {t({ ar: 'الإعدادات', fr: 'Paramètres', en: 'Settings' })}
+          </button>
+          <button
+            onClick={() => setTab('auto-confirm')}
+            className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all border flex items-center gap-2 ${
+              tab === 'auto-confirm'
+                ? 'bg-primary text-slate-950 border-primary'
+                : 'bg-slate-900 text-white/70 border-white/10 hover:bg-slate-800'
+            }`}
+          >
+            <PhoneCall className="w-4 h-4" />
+            {t({ ar: 'التأكيد التلقائي', fr: 'Confirmation auto', en: 'Auto Confirmation' })}
           </button>
           <button
             onClick={() => setTab('reviews')}
@@ -1305,6 +1317,8 @@ export function Admin() {
           <ManageContentTab />
         ) : tab === 'settings' ? (
           <SiteSettingsTab />
+        ) : tab === 'auto-confirm' ? (
+          <AutoConfirmTab />
         ) : tab === 'reviews' ? (
           <ReviewsTab />
         ) : tab === 'newsletter' ? (
