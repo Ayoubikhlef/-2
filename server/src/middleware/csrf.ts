@@ -20,6 +20,10 @@ const EXEMPT_PATHS = new Set([
 
 function isExempt(req: Request): boolean {
   if (EXEMPT_PATHS.has(req.path)) return true;
+  // Twilio posts form-encoded callbacks with no CSRF cookie/header; they are
+  // protected by the signed decision token and X-Twilio-Signature instead.
+  const fullPath = String(req.originalUrl || '').split('?')[0];
+  if (fullPath.startsWith('/api/whatsapp/voice/')) return true;
   // Public factory endpoints are intentionally cross-origin and credentialless.
   if (req.path.startsWith('/api/site-factory/public') || req.path.startsWith('/api/site-factory/preview')) return true;
   // OAuth callbacks are browser redirects (GET) and are already safe-method exempt.

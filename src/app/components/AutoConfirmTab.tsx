@@ -21,8 +21,10 @@ type AutoConfirmSettings = {
   orders: boolean;
   services: boolean;
   sites: boolean;
+  voiceEnabled: boolean;
   delayMinutes: number;
   since: { orders: string | null; services: string | null; sites: string | null };
+  voiceSince: string | null;
   updatedAt: string | null;
 };
 
@@ -34,6 +36,10 @@ type AutoConfirmResponse = {
     provider: 'graph' | 'webhook' | 'link';
     decisionLinks: boolean;
     envDelayMinutes: number;
+    voice: {
+      configured: boolean;
+      provider: 'twilio' | 'none';
+    };
   };
 };
 
@@ -71,6 +77,9 @@ export function AutoConfirmTab() {
   const [draft, setDraft] = useState<AutoConfirmSettings | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [testing, setTesting] = useState(false);
+  const [testPhone, setTestPhone] = useState('');
+  const [testLanguage, setTestLanguage] = useState<'ar' | 'fr' | 'en'>('ar');
   const [error, setError] = useState('');
 
   const locale = language === 'ar' ? 'ar-DZ' : language === 'fr' ? 'fr-FR' : 'en-US';
@@ -81,7 +90,11 @@ export function AutoConfirmTab() {
     try {
       const res = await api.get<AutoConfirmResponse>('/whatsapp/admin/auto-confirm');
       setData(res);
-      setDraft(res.settings);
+      setDraft({
+        ...res.settings,
+        voiceEnabled: !!res.settings.voiceEnabled,
+        voiceSince: res.settings.voiceSince ?? null,
+      });
     } catch (err: any) {
       setError(err?.message || t({ ar: 'تعذّر تحميل الإعدادات', fr: 'Impossible de charger les paramètres', en: 'Could not load settings' }));
     } finally {
@@ -102,6 +115,7 @@ export function AutoConfirmTab() {
       saved.orders !== draft.orders ||
       saved.services !== draft.services ||
       saved.sites !== draft.sites ||
+      saved.voiceEnabled !== draft.voiceEnabled ||
       saved.delayMinutes !== draft.delayMinutes
     );
   }, [data, draft]);
@@ -116,10 +130,15 @@ export function AutoConfirmTab() {
         orders: draft.orders,
         services: draft.services,
         sites: draft.sites,
+        voiceEnabled: draft.voiceEnabled,
         delayMinutes: delay,
       });
       setData((prev) => (prev ? { ...prev, settings: res.settings } : prev));
-      setDraft(res.settings);
+      setDraft({
+        ...res.settings,
+        voiceEnabled: !!res.settings.voiceEnabled,
+        voiceSince: res.settings.voiceSince ?? null,
+      });
       toast.success(t({
         ar: 'تم حفظ إعدادات التأكيد التلقائي',
         fr: 'Paramètres de confirmation automatique enregistrés',
@@ -134,6 +153,31 @@ export function AutoConfirmTab() {
       }));
     } finally {
       setSaving(false);
+    }
+  };
+
+  const placeTestCall = async () => {
+    const phone = testPhone.trim();
+    if (!phone || testing) return;
+    setTesting(true);
+    try {
+      await api.post<{ ok: boolean; callSid?: string; status?: string }>('/whatsapp/admin/test-call', {
+        phone,
+        language: testLanguage,
+      });
+      toast.success(t({
+        ar: 'تم بدء المكالمة التجريبية. أجب على الهاتف واضغط 1 للتأكيد أو 2 للرفض.',
+        fr: 'L’appel de test est lancé. Répondez et appuyez sur 1 pour confirmer ou 2 pour refuser.',
+        en: 'Test call started. Answer and press 1 to confirm or 2 to reject.',
+      }));
+    } catch (err: any) {
+      toast.error(err?.message || t({
+        ar: 'تعذّر إجراء المكالمة التجريبية',
+        fr: 'Impossible de passer l’appel de test',
+        en: 'Could not place the test call',
+      }));
+    } finally {
+      setTesting(false);
     }
   };
 
@@ -175,6 +219,11 @@ export function AutoConfirmTab() {
       : data.config.provider === 'webhook'
         ? t({ ar: 'القناة: Webhook واتساب', fr: 'Canal : Webhook WhatsApp', en: 'Channel: WhatsApp webhook' })
         : t({ ar: 'القناة غير مهيأة — سيُنشأ رابط فقط', fr: 'Canal non configuré — lien uniquement', en: 'Channel not configured — link only' });
+
+  const voiceConfigured = data.config.voice?.configured === true;
+  const voiceProviderLabel = voiceConfigured
+    ? t({ ar: 'المكالمات الصوتية: Twilio جاهز', fr: 'Appels vocaux : Twilio prêt', en: 'Voice calls: Twilio ready' })
+    : t({ ar: 'المكالمات الصوتية غير مهيأة', fr: 'Appels vocaux non configurés', en: 'Voice calls not configured' });
 
   const kinds = [
     {
@@ -222,9 +271,9 @@ export function AutoConfirmTab() {
         });
 
   const masterDescription = t({
-    ar: 'عند التفعيل يتواصل النظام تلقائياً عبر واتساب مع رقم هاتف الزبون ويؤكد له الطلب (منتج، خدمة، أو موقع) بعد المدة المحددة. عند الإيقاف يبقى التأكيد اليدوي متاحاً من زر واتساب في صفحة الطلبات.',
-    fr: 'Une fois activé, le système contacte automatiquement le client sur WhatsApp au numéro de téléphone fourni dans la commande et confirme la commande (produit, service ou site) après le délai choisi. Désactivé, la confirmation manuelle reste disponible via le bouton WhatsApp des commandes.',
-    en: 'When enabled, the system automatically contacts the customer on WhatsApp at the phone number in the order and confirms it (product, service or website) after the chosen delay. When off, manual confirmation stays available from the WhatsApp button on orders.',
+    ar: 'عند التفعيل يتواصل النظام تلقائياً مع رقم هاتف الزبون عبر واتساب، وعبر مكالمة صوتية حقيقية إذا كانت قناة المكالمات مفعّلة، لتأكيد الطلب (منتج، خدمة، أو موقع) بعد المدة المحددة. عند الإيقاف يبقى التأكيد اليدوي متاحاً من زر واتساب في صفحة الطلبات.',
+    fr: 'Une fois activé, le système contacte automatiquement le client au numéro fourni sur WhatsApp et, si le canal vocal est activé, par un véritable appel téléphonique pour confirmer la commande (produit, service ou site) après le délai choisi. Désactivé, la confirmation manuelle reste disponible via le bouton WhatsApp des commandes.',
+    en: 'When enabled, the system automatically contacts the customer at the order phone number on WhatsApp and, when the voice channel is enabled, by a real phone call to confirm the order (product, service or website) after the chosen delay. When off, manual confirmation stays available from the WhatsApp button on orders.',
   });
 
   return (
@@ -241,9 +290,9 @@ export function AutoConfirmTab() {
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-white/60">
               {t({
-                ar: 'إعدادات التواصل التلقائي مع الزبون عبر الهاتف (واتساب) لتأكيد جميع الطلبات: المنتجات، الخدمات، وإنشاء المواقع. يمكن للزبون بعدها الرد بتأكيد أو رفض الطلب لتحديث حالته.',
-                fr: 'Paramètres de contact automatique du client sur WhatsApp pour confirmer toutes les commandes : produits, services et création de sites. Le client peut ensuite répondre pour confirmer ou refuser la commande.',
-                en: 'Settings for automatically contacting the customer on WhatsApp to confirm all orders: products, services, and website creation. The customer can reply to confirm or reject the order.',
+                ar: 'إعدادات التواصل التلقائي مع الزبون عبر الهاتف (واتساب ومكالمات صوتية) لتأكيد جميع الطلبات: المنتجات، الخدمات، وإنشاء المواقع. يمكن للزبون تأكيد أو رفض الطلب بالرد أو بزر الهاتف لتحديث حالته تلقائياً.',
+                fr: 'Paramètres de contact automatique du client (WhatsApp et appels vocaux) pour confirmer toutes les commandes : produits, services et création de sites. Le client peut confirmer ou refuser par message ou via le clavier du téléphone pour mettre à jour la commande.',
+                en: 'Settings for automatically contacting the customer (WhatsApp and voice calls) to confirm all orders: products, services, and website creation. The customer can confirm or reject by message or phone keypad to update the order.',
               })}
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -254,6 +303,14 @@ export function AutoConfirmTab() {
               }`}>
                 {data.config.configured ? <CheckCircle2 className="h-3.5 w-3.5" /> : <AlertTriangle className="h-3.5 w-3.5" />}
                 {providerLabel}
+              </span>
+              <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${
+                voiceConfigured
+                  ? 'border-emerald-400/25 bg-emerald-500/15 text-emerald-300'
+                  : 'border-amber-400/25 bg-amber-500/15 text-amber-300'
+              }`}>
+                {voiceConfigured ? <CheckCircle2 className="h-3.5 w-3.5" /> : <AlertTriangle className="h-3.5 w-3.5" />}
+                {voiceProviderLabel}
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-slate-950/50 px-3 py-1 text-xs font-semibold text-white/55">
                 <MessageCircle className="h-3.5 w-3.5" />
@@ -356,6 +413,117 @@ export function AutoConfirmTab() {
             })}
           </p>
         </div>
+      </section>
+
+      {/* Voice call channel */}
+      <section className="space-y-4 rounded-2xl border border-white/10 bg-slate-900/60 p-5 sm:p-6">
+        <div className="flex flex-col gap-4 rounded-xl border border-primary/20 bg-primary/5 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex min-w-0 items-start gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/15">
+              <PhoneCall className="h-5 w-5 text-primary" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-sm font-bold text-white sm:text-base">
+                {t({ ar: 'المكالمات الصوتية التلقائية للطلبات', fr: 'Appels vocaux automatiques des commandes', en: 'Automatic order voice calls' })}
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-white/50">
+                {t({
+                  ar: 'يتصل النظام تلقائياً بالزبون على رقم هاتفه ويقرأ له تفاصيل الطلب بصوت عربي أو فرنسي أو إنجليزي: اضغط 1 للتأكيد أو 2 للرفض. تتبع المكالمات نفس أنواع الطلبات والمهلة أعلاه.',
+                  fr: 'Le système appelle automatiquement le client et lit les détails de la commande en arabe, français ou anglais : appuyez sur 1 pour confirmer ou 2 pour refuser. Les appels suivent les mêmes types de commandes et le même délai que ci-dessus.',
+                  en: 'The system automatically calls the customer and reads the order details in Arabic, French or English: press 1 to confirm or 2 to reject. Calls follow the same order types and delay as above.',
+                })}
+              </p>
+            </div>
+          </div>
+          <div className="flex shrink-0 flex-wrap items-center gap-3 self-start sm:self-auto">
+            <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${
+              voiceConfigured
+                ? 'border-emerald-400/25 bg-emerald-500/15 text-emerald-300'
+                : 'border-amber-400/25 bg-amber-500/15 text-amber-300'
+            }`}>
+              {voiceConfigured ? <CheckCircle2 className="h-3.5 w-3.5" /> : <AlertTriangle className="h-3.5 w-3.5" />}
+              {voiceProviderLabel}
+            </span>
+            <Toggle
+              checked={draft.voiceEnabled}
+              disabled={!draft.enabled || (!voiceConfigured && !draft.voiceEnabled)}
+              onChange={(v) => setDraft({ ...draft, voiceEnabled: v })}
+              label={t({ ar: 'تفعيل المكالمات الصوتية التلقائية', fr: 'Activer les appels vocaux automatiques', en: 'Enable automatic voice calls' })}
+            />
+          </div>
+        </div>
+
+        {!voiceConfigured && (
+          <p className="rounded-xl border border-amber-400/20 bg-amber-500/10 px-3 py-2 text-xs leading-relaxed text-amber-200/90">
+            {t({
+              ar: 'قناة المكالمات غير مهيأة على الخادم. أضف متغيرات Twilio (TWILIO_ACCOUNT_SID و TWILIO_AUTH_TOKEN و TWILIO_FROM_NUMBER) في إعدادات الخادم ثم أعد النشر لتفعيل زر المكالمات. في الحساب التجريبي المجاني يمكن الاتصال بالأرقام الموثقة فقط.',
+              fr: 'Le canal vocal n’est pas configuré sur le serveur. Ajoutez les variables Twilio (TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM_NUMBER) puis redéployez pour activer l’interrupteur des appels. Un compte d’essai gratuit ne peut appeler que des numéros vérifiés.',
+              en: 'The voice channel is not configured on the server. Add the Twilio variables (TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM_NUMBER) and redeploy to enable the call switch. A free trial account can only call verified numbers.',
+            })}
+          </p>
+        )}
+
+        {voiceConfigured && draft.voiceEnabled && (
+          <p className="rounded-xl border border-emerald-400/20 bg-emerald-500/10 px-3 py-2 text-xs leading-relaxed text-emerald-200/85">
+            {t({
+              ar: 'المكالمات مفعّلة. عند أول تفعيل تبدأ المكالمات فقط بالطلبات الجديدة التي تُنشأ من لحظة الحفظ. يمكنك تجربة القناة الآن برقم هاتفك.',
+              fr: 'Les appels sont activés. Lors de la première activation, seules les nouvelles commandes créées à partir de l’enregistrement sont appelées. Vous pouvez tester le canal maintenant avec votre téléphone.',
+              en: 'Calls are enabled. On first activation only new orders created from the moment of saving are called. You can test the channel now with your phone.',
+            })}
+          </p>
+        )}
+
+        {voiceConfigured && (
+          <div className="rounded-xl border border-white/10 bg-slate-950/40 p-4">
+            <div className="mb-2 flex items-center gap-2">
+              <PhoneCall className="h-4 w-4 text-primary" />
+              <label htmlFor="auto-confirm-test-phone" className="text-sm font-bold text-white">
+                {t({ ar: 'مكالمة تجريبية (اختياري)', fr: 'Appel de test (optionnel)', en: 'Test call (optional)' })}
+              </label>
+            </div>
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+              <input
+                id="auto-confirm-test-phone"
+                type="tel"
+                dir="ltr"
+                inputMode="tel"
+                autoComplete="tel"
+                placeholder="+213 5 55 12 34 56"
+                value={testPhone}
+                onChange={(e) => setTestPhone(e.target.value)}
+                className="min-w-0 flex-1 rounded-lg border border-white/10 bg-slate-800 px-3 py-2 text-left text-sm text-white outline-none placeholder:text-white/30 focus:border-primary/60"
+              />
+              <select
+                aria-label={t({ ar: 'لغة المكالمة التجريبية', fr: 'Langue de l’appel de test', en: 'Test call language' })}
+                value={testLanguage}
+                onChange={(e) => setTestLanguage(e.target.value as 'ar' | 'fr' | 'en')}
+                className="w-full rounded-lg border border-white/10 bg-slate-800 px-3 py-2 text-sm text-white outline-none focus:border-primary/60 sm:w-36"
+              >
+                <option value="ar">العربية</option>
+                <option value="fr">Français</option>
+                <option value="en">English</option>
+              </select>
+              <button
+                type="button"
+                onClick={() => void placeTestCall()}
+                disabled={testing || !testPhone.trim()}
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-primary/40 bg-primary/15 px-4 py-2 text-sm font-bold text-primary transition-colors hover:bg-primary/25 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                {testing ? <Loader2 className="h-4 w-4 animate-spin" /> : <PhoneCall className="h-4 w-4" />}
+                {testing
+                  ? t({ ar: 'جاري الاتصال...', fr: 'Appel en cours...', en: 'Calling...' })
+                  : t({ ar: 'اتصال تجريبي', fr: 'Appel de test', en: 'Test call' })}
+              </button>
+            </div>
+            <p className="mt-2 text-xs leading-relaxed text-white/45">
+              {t({
+                ar: 'يرن هاتفك برسالة تجريبية: اضغط 1 أو 2 للتحقق من عمل لوحة المفاتيح. لا يرتبط هذا الاختبار بأي طلب. في التجربة المجانية من Twilio يجب أولاً توثيق الرقم المستلم من لوحة Twilio.',
+                fr: 'Votre téléphone sonne avec un message de test : appuyez sur 1 ou 2 pour vérifier le clavier. Cet appel ne touche aucune commande. Avec l’essai gratuit Twilio, le numéro destinataire doit d’abord être vérifié dans la console Twilio.',
+                en: 'Your phone rings with a test message: press 1 or 2 to verify the keypad. This call does not touch any order. On a Twilio free trial, the destination number must first be verified in the Twilio console.',
+              })}
+            </p>
+          </div>
+        )}
       </section>
 
       {/* Footer actions */}

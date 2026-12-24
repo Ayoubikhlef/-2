@@ -50,7 +50,12 @@ function decision(payload: string): 'confirm' | 'reject' | null {
   return null;
 }
 
-export async function applyDecision(row: PendingConfirmation, choice: 'confirm' | 'reject') {
+export async function applyDecision(
+  row: PendingConfirmation,
+  choice: 'confirm' | 'reject',
+  channel: 'whatsapp' | 'voice' = 'whatsapp',
+) {
+  const channelLabel = channel === 'voice' ? 'phone call' : 'WhatsApp';
   if (row.orderId) {
     const order = await prisma.order.findUnique({ where: { id: row.orderId } });
     if (!order || order.status === 'cancelled' || order.status === 'completed') return false;
@@ -58,7 +63,7 @@ export async function applyDecision(row: PendingConfirmation, choice: 'confirm' 
     await prisma.$transaction(async (tx) => {
       await tx.order.update({ where: { id: row.orderId! }, data: { status } });
       await tx.orderStatusEvent.create({
-        data: { orderId: row.orderId!, status, note: `whatsapp:${choice}` },
+        data: { orderId: row.orderId!, status, note: `${channel}:${choice}` },
       });
       if (choice === 'reject') await restoreOrderStock(tx, row.orderId!);
     });
@@ -67,7 +72,10 @@ export async function applyDecision(row: PendingConfirmation, choice: 'confirm' 
       emitDataChanged('aos_products', 'stock');
     }
     clearCache('orders:list');
-    emitOrderUpdated(row.orderId, choice === 'confirm' ? 'whatsapp-confirm' : 'whatsapp-reject');
+    emitOrderUpdated(
+      row.orderId,
+      `${channel}-${choice === 'confirm' ? 'confirm' : 'reject'}`
+    );
     await sendPlainWhatsApp(
       row.phone,
       choice === 'confirm'
@@ -83,7 +91,11 @@ export async function applyDecision(row: PendingConfirmation, choice: 'confirm' 
     const status = choice === 'confirm' ? 'confirmed' : 'rejected';
     await prisma.siteRequest.update({ where: { id: row.siteRequestId }, data: { status } });
     await prisma.siteRequestEvent.create({
-      data: { requestId: row.siteRequestId, type: `whatsapp:${choice}`, message: `Customer replied ${choice} via WhatsApp` },
+      data: {
+        requestId: row.siteRequestId,
+        type: `${channel}:${choice}`,
+        message: `Customer replied ${choice} via ${channelLabel}`,
+      },
     });
     await sendPlainWhatsApp(
       row.phone,

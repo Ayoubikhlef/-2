@@ -144,3 +144,14 @@
 - [x] Verify: server tsc, root Vite build, mocked service/scheduler tests, Playwright UI (desktop AR, mobile 390px, FR) all pass; commit `5d53364` pushed and live Render/Vercel checks passed.
 - [ ] Owner: open Admin on production, confirm the "التأكيد التلقائي" tab displays and toggle settings persist.
 - [ ] Optional: test a real new order/service/site request end-to-end and confirm the customer receives the WhatsApp auto-confirmation; if actual phone calls are required, choose and configure a voice provider.
+
+## 2026-12-24 - Automated voice-call confirmations (Twilio Voice)
+- [x] Add Twilio Programmable Voice confirmation calls for product orders, service bookings and site requests: spoken AR/FR/EN order details, keypad 1 = confirm / 2 = reject, same pending confirmation row/code shared with WhatsApp.
+- [x] Add `server/src/services/voiceCall.ts`, `server/src/routes/voiceWebhook.ts` (`POST /api/whatsapp/voice/decision`, `POST /api/whatsapp/voice/status`), Twilio signature validation, signed decision-token capability links, call status/SID storage (`callSid`/`callStatus` runtime columns), CSRF exemption for machine callbacks.
+- [x] Extend auto-confirm settings with `voiceEnabled` (default off) + `voiceSince` re-enable cutoff; scheduler honors master/per-type toggles and delay for both channels, skips already-called rows, WhatsApp first then voice.
+- [x] Admin API: `GET /api/whatsapp/admin/auto-confirm` returns `config.voice`; `PUT` accepts optional `voiceEnabled`; admin-only `POST /api/whatsapp/admin/test-call` (zod, audit-logged) for verifying Twilio + keypad without touching orders.
+- [x] Admin UI: voice provider badge, accessible voice toggle, unconfigured warning, enabled note, test-call phone/language controls with toast; AR/FR/EN copy, mobile/RTL layout unchanged.
+- [x] Verify: server `tsc` + build pass, root `vite build` pass, mocked voice/scheduler/webhook/admin tests pass (`ALL VOICE TESTS PASSED`), Playwright UI desktop AR/FR + mobile 390px + unconfigured state pass (`VOICE UI TEST PASSED`, 0 console errors, 0 overflow).
+- [ ] Owner: create Twilio account, add Render env `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM_NUMBER` (optional `TWILIO_API_KEY_SID`/`TWILIO_API_KEY_SECRET`, `TWILIO_VOICE_*`), ensure `WHATSAPP_APP_SECRET` or `WHATSAPP_DECISION_SECRET` is set, redeploy. Trial accounts can only call verified caller IDs; upgrade to call arbitrary Algerian customers (consent/abuse rules apply).
+- [ ] Owner: after deploy, sign in as admin -> Auto Confirmation -> verify voice badge ready -> use Test call with own number -> enable automatic voice calls. Then test one real new order end-to-end (WhatsApp + voice).
+- [ ] Follow-up optional: detect English customer names for order call language; clean up very old orphan test-call pending rows if they accumulate.
