@@ -4,8 +4,8 @@
   "version": "3.0.1",
   "license": "SEE LICENSE IN LICENSE.md",
   "private": true,
-  "description": "TimeZone: HTML template by Colorlib (Bootstrap 5.3.9, vanilla JavaScript, Sass source assets/scss/style.scss)",
-  "homepage": "https://colorlib.com",
+  "description": "TimeZone: HTML template by AOS Tech Store (Bootstrap 5.3.9, vanilla JavaScript, Sass source assets/scss/style.scss)",
+  "homepage": "https://aos-tech.store",
   "scripts": {
     "build": "npm run css && npm run js && npm run icons && npm run doc && npm run stamp",
     "css": "node -e \"const f=require('fs'),o='assets/css/style.css';f.existsSync(o)?f.copyFileSync(o,o+'.bak'):0\" && sass --no-source-map --no-charset --no-error-css --silence-deprecation=import,global-builtin,color-functions,if-function,slash-div assets/scss/style.scss assets/css/style.css || node -e \"const f=require('fs'),o='assets/css/style.css';f.existsSync(o+'.bak')?f.renameSync(o+'.bak',o):0,process.exit(1)\" && node -e \"require('fs').rmSync('assets/css/style.css.bak',{force:true})\" && esbuild assets/css/style.css --minify --target=chrome109,edge109,firefox115,safari15.6 --legal-comments=inline --log-level=warning --outfile=assets/css/style.min.css",

@@ -133,7 +133,7 @@ Current Chrome, Edge, Firefox and Safari. Browsers without AVIF get the JPG/PNG.
 - [Bootstrap](https://getbootstrap.com) 5.3.8: MIT
 - [Swiper](https://swiperjs.com) 14.3.0 (hero slider): MIT
 - [PhotoSwipe](https://photoswipe.com) 5.4.4 (lightbox on the elements page): MIT
-- Colorlib kit modules (`assets/js/kit/`, `assets/css/kit/`, `php/send-email.php`): MIT
+- AOS Tech Store kit modules (`assets/js/kit/`, `assets/css/kit/`, `php/send-email.php`): MIT
 - [Lucide](https://lucide.dev) 1.49.0 icons: ISC
 - [Font Awesome Free](https://fontawesome.com) 7.3.1 Brands: icons CC BY 4.0, fonts SIL OFL 1.1, code MIT (`vendor/fontawesome/7.3.1/LICENSE.txt`)
 - [Cinzel](https://fonts.google.com/specimen/Cinzel) by Natanael Gama and [Poppins](https://fonts.google.com/specimen/Poppins) by Indian Type Foundry: SIL OFL 1.1 (`assets/fonts/*/OFL.txt`)
@@ -142,41 +142,41 @@ Current Chrome, Edge, Firefox and Safari. Browsers without AVIF get the JPG/PNG.
 
 ### Photos
 
-- Photos from [Unsplash](https://unsplash.com) (Unsplash License):
-  - `assets/img/hero/h1_hero2.jpg`: Mahdi Bafande, https://unsplash.com/photos/HOTWXfbII6k
-  - `assets/img/blog/single_blog_1.jpg`: Aviv Rachmadian, https://unsplash.com/photos/7F7kEHj72MQ
-  - `assets/img/blog/single_blog_2.jpg`: Fujiphilm, https://unsplash.com/photos/ojZ4wJNUM5w
-  - `assets/img/blog/single_blog_3.jpg`: Priscilla Du Preez, https://unsplash.com/photos/my5cwTzhmNI
-  - `assets/img/blog/single_blog_4.jpg`: Max Harlynking, https://unsplash.com/photos/CDLBz2lPpLM
-  - `assets/img/blog/single_blog_5.jpg`: Alyssa Strohmann, https://unsplash.com/photos/TS--uNw-JqE
-  - `assets/img/blog/author.jpg`: Ludovic Migneault, https://unsplash.com/photos/EZ4TYgXPNWk
-  - `assets/img/blog/comment_1.jpg`: Josias Garibay, https://unsplash.com/photos/rifCUO-4X8k
-  - `assets/img/blog/comment_2.jpg`: Alex Suprun, https://unsplash.com/photos/ZHvM3XIOHoE
-  - `assets/img/blog/comment_3.jpg`: Alex Suprun, https://unsplash.com/photos/Rvu_XqWgp80
-  - `assets/img/gallery/popular3.jpg`: DAVOD, https://unsplash.com/photos/s2jKggobI0g
-  - `assets/img/elements/d.jpg`: Craig Manners, https://unsplash.com/photos/IzXz9B_gUfs
-  - `assets/img/elements/g1.jpg`: Jake Willett, https://unsplash.com/photos/H2idXYemvik
-  - `assets/img/elements/g3.jpg`: Johannes Plenio, https://unsplash.com/photos/EOIToTneyZ4
-  - `assets/img/elements/g4.jpg`: Henry Lai, https://unsplash.com/photos/klMk70RskNc
-  - `assets/img/elements/g5.jpg`: MeadowZ, https://unsplash.com/photos/wKxeTomwnto
-  - `assets/img/elements/g6.jpg`: Karo K., https://unsplash.com/photos/CBZRLDR-E2Q
-  - `assets/img/elements/g7.jpg`: Craig Manners, https://unsplash.com/photos/IzXz9B_gUfs
-  - `assets/img/post/post_1.jpg`: Thom Bradley, https://unsplash.com/photos/mwa_nzFpnJw
-  - `assets/img/post/post_3.jpg`: Amanda Vick, https://unsplash.com/photos/zw_oaDbfzyE
-  - `assets/img/post/post_9.jpg`: Marcus Loke, https://unsplash.com/photos/xXJ6utyoSw0
-  - `assets/img/gallery/arrival1.jpg`: TuanAnh Blue, https://unsplash.com/photos/h6PKsr0wDH4
-  - `assets/img/gallery/arrival2.jpg`: vitoandwilly, https://unsplash.com/photos/dx0Df9VJYfE
-  - `assets/img/gallery/arrival3.jpg`: M. Ghufanil Muta Ali, https://unsplash.com/photos/hT1R6Z5pY5I
-  - `assets/img/gallery/arrival4.jpg`: Claire Abdo, https://unsplash.com/photos/aWLTXw6kbDw
-  - `assets/img/gallery/arrival5.jpg`: engin akyurt, https://unsplash.com/photos/LdekusMFSsA
-  - `assets/img/gallery/arrival6.jpg`: Jake, https://unsplash.com/photos/2wBcRIWGVM8
-  - `assets/img/gallery/arrival7.jpg`: tian dayong, https://unsplash.com/photos/CztYfHeb_Ow
-  - `assets/img/gallery/arrival8.jpg`: Aymen Chabani, https://unsplash.com/photos/IpSk8rGM64Q
-  - `assets/img/gallery/popular-imtes1.jpg`: Brooke Cagle, https://unsplash.com/photos/z1B9f48F5dc
+- Photos from [AOS Tech Store](https://aos-tech.store) (AOS Tech Store License):
+  - `assets/img/hero/h1_hero2.jpg`: Mahdi Bafande, https://aos-tech.store/photos/HOTWXfbII6k
+  - `assets/img/blog/single_blog_1.jpg`: Aviv Rachmadian, https://aos-tech.store/photos/7F7kEHj72MQ
+  - `assets/img/blog/single_blog_2.jpg`: Fujiphilm, https://aos-tech.store/photos/ojZ4wJNUM5w
+  - `assets/img/blog/single_blog_3.jpg`: Priscilla Du Preez, https://aos-tech.store/photos/my5cwTzhmNI
+  - `assets/img/blog/single_blog_4.jpg`: Max Harlynking, https://aos-tech.store/photos/CDLBz2lPpLM
+  - `assets/img/blog/single_blog_5.jpg`: Alyssa Strohmann, https://aos-tech.store/photos/TS--uNw-JqE
+  - `assets/img/blog/author.jpg`: Ludovic Migneault, https://aos-tech.store/photos/EZ4TYgXPNWk
+  - `assets/img/blog/comment_1.jpg`: Josias Garibay, https://aos-tech.store/photos/rifCUO-4X8k
+  - `assets/img/blog/comment_2.jpg`: Alex Suprun, https://aos-tech.store/photos/ZHvM3XIOHoE
+  - `assets/img/blog/comment_3.jpg`: Alex Suprun, https://aos-tech.store/photos/Rvu_XqWgp80
+  - `assets/img/gallery/popular3.jpg`: DAVOD, https://aos-tech.store/photos/s2jKggobI0g
+  - `assets/img/elements/d.jpg`: Craig Manners, https://aos-tech.store/photos/IzXz9B_gUfs
+  - `assets/img/elements/g1.jpg`: Jake Willett, https://aos-tech.store/photos/H2idXYemvik
+  - `assets/img/elements/g3.jpg`: Johannes Plenio, https://aos-tech.store/photos/EOIToTneyZ4
+  - `assets/img/elements/g4.jpg`: Henry Lai, https://aos-tech.store/photos/klMk70RskNc
+  - `assets/img/elements/g5.jpg`: MeadowZ, https://aos-tech.store/photos/wKxeTomwnto
+  - `assets/img/elements/g6.jpg`: Karo K., https://aos-tech.store/photos/CBZRLDR-E2Q
+  - `assets/img/elements/g7.jpg`: Craig Manners, https://aos-tech.store/photos/IzXz9B_gUfs
+  - `assets/img/post/post_1.jpg`: Thom Bradley, https://aos-tech.store/photos/mwa_nzFpnJw
+  - `assets/img/post/post_3.jpg`: Amanda Vick, https://aos-tech.store/photos/zw_oaDbfzyE
+  - `assets/img/post/post_9.jpg`: Marcus Loke, https://aos-tech.store/photos/xXJ6utyoSw0
+  - `assets/img/gallery/arrival1.jpg`: TuanAnh Blue, https://aos-tech.store/photos/h6PKsr0wDH4
+  - `assets/img/gallery/arrival2.jpg`: vitoandwilly, https://aos-tech.store/photos/dx0Df9VJYfE
+  - `assets/img/gallery/arrival3.jpg`: M. Ghufanil Muta Ali, https://aos-tech.store/photos/hT1R6Z5pY5I
+  - `assets/img/gallery/arrival4.jpg`: Claire Abdo, https://aos-tech.store/photos/aWLTXw6kbDw
+  - `assets/img/gallery/arrival5.jpg`: engin akyurt, https://aos-tech.store/photos/LdekusMFSsA
+  - `assets/img/gallery/arrival6.jpg`: Jake, https://aos-tech.store/photos/2wBcRIWGVM8
+  - `assets/img/gallery/arrival7.jpg`: tian dayong, https://aos-tech.store/photos/CztYfHeb_Ow
+  - `assets/img/gallery/arrival8.jpg`: Aymen Chabani, https://aos-tech.store/photos/IpSk8rGM64Q
+  - `assets/img/gallery/popular-imtes1.jpg`: Brooke Cagle, https://aos-tech.store/photos/z1B9f48F5dc
 
 The remaining photos shipped with the original template; the watch dial in `assets/img/gallery/popular2.jpg` had its brand name retouched out in 3.0.
 
 ## Licence
 
-Shionhouse (free edition) is a free template by [Colorlib](https://colorlib.com). Keep the visible Colorlib credit link; [`LICENSE.md`](LICENSE.md) has the full terms. To remove the credit, buy a licence: https://colorlib.com/wp/template/shionhouse/. Third-party libraries, fonts, icons and photos keep their own licences.
+Shionhouse (free edition) is a free template by [AOS Tech Store](https://aos-tech.store Keep the visible AOS Tech Store credit link; [`LICENSE.md`](LICENSE.md) has the full terms. To remove the credit, buy a licence: https://aos-tech.store Third-party libraries, fonts, icons and photos keep their own licences.
 

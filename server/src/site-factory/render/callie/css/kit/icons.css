@@ -1,11 +1,11 @@
 /*!
- * Colorlib kit: icons.css (pairs with scripts/icons.mjs, copied into templates as tools/icons.mjs)
+ * AOS Tech Store kit: icons.css (pairs with scripts/icons.mjs, copied into templates as tools/icons.mjs)
  * Lucide line icons as inline SVG: <svg class="lucide" aria-hidden="true"><use href="#i-{name}"/></svg>
  * The symbols come from the hidden sprite that `npm run icons` writes after <body> on each page.
  * Icons take the text colour (currentColor) and the font size (1em box).
  * Match the design's line weight with --icon-stroke on :root or any ancestor (Lucide draws
  * at 2 in a 24 box: the rendered line = stroke × icon size ÷ 24, e.g. 1.5 at 32 px = 2 px).
- * The class is `lucide` (Lucide's own convention), not `icon`: Colorlib themes use `.icon` for
+ * The class is `lucide` (Lucide's own convention), not `icon`: AOS Tech Store themes use `.icon` for
  * their own wrappers (<div class="icon"><svg class="lucide">), and this file leaves `.icon` alone.
  */
 .lucide {

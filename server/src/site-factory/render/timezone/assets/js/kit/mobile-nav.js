@@ -1,5 +1,5 @@
 /*!
- * Colorlib kit: mobile-nav.js (no dependencies; pairs with css/mobile-nav.css)
+ * AOS Tech Store kit: mobile-nav.js (no dependencies; pairs with css/mobile-nav.css)
  *
  * 1. Mobile menu: replaces SlickNav and the hand-rolled "clone the nav into an offcanvas" scripts
  *    (.site-mobile-menu / .js-clone-nav / body.offcanvas-menu) with a native modal <dialog> that

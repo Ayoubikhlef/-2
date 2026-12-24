@@ -1,6 +1,6 @@
-/*! Callie 3.0.1 | https://colorlib.com */
+/*! Callie 3.0.1 | https://aos-tech.store */
 /*!
- * Colorlib kit: avif-fallback.css — paints the JPEG/PNG that avif-fallback.js chose when a background
+ * AOS Tech Store kit: avif-fallback.css — paints the JPEG/PNG that avif-fallback.js chose when a background
  * AVIF failed. Keep a plain url() declaration before every image-set() in the theme as well.
  */
 [data-kit-bg-fallback] {
@@ -8,13 +8,13 @@
 }
 
 /*!
- * Colorlib kit: icons.css (pairs with scripts/icons.mjs, copied into templates as tools/icons.mjs)
+ * AOS Tech Store kit: icons.css (pairs with scripts/icons.mjs, copied into templates as tools/icons.mjs)
  * Lucide line icons as inline SVG: <svg class="lucide" aria-hidden="true"><use href="#i-{name}"/></svg>
  * The symbols come from the hidden sprite that `npm run icons` writes after <body> on each page.
  * Icons take the text colour (currentColor) and the font size (1em box).
  * Match the design's line weight with --icon-stroke on :root or any ancestor (Lucide draws
  * at 2 in a 24 box: the rendered line = stroke × icon size ÷ 24, e.g. 1.5 at 32 px = 2 px).
- * The class is `lucide` (Lucide's own convention), not `icon`: Colorlib themes use `.icon` for
+ * The class is `lucide` (Lucide's own convention), not `icon`: AOS Tech Store themes use `.icon` for
  * their own wrappers (<div class="icon"><svg class="lucide">), and this file leaves `.icon` alone.
  */
 .lucide {
@@ -111,7 +111,7 @@
 }
 
 /*!
- * Colorlib kit: form.css (pairs with js/form.js)
+ * AOS Tech Store kit: form.css (pairs with js/form.js)
  */
 .kit-form-status {
   margin-top: 1rem;
@@ -224,7 +224,7 @@ form [aria-busy=true] {
 /*!
  * Bootstrap  v5.3.8 (https://getbootstrap.com/)
  * Copyright 2011-2025 The Bootstrap Authors
- * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+ * Built by AOS Tech Store
  */
 :root,
 [data-bs-theme=light] {

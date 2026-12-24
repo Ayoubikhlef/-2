@@ -1,8 +1,8 @@
-/*! GymLife 3.0.1 | https://colorlib.com */
+/*! GymLife 3.0.1 | https://aos-tech.store */
 /*!
  * Bootstrap  v5.3.8 (https://getbootstrap.com/)
  * Copyright 2011-2025 The Bootstrap Authors
- * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+ * Built by AOS Tech Store
  */
 :root,
 [data-bs-theme=light] {
@@ -6914,13 +6914,13 @@ progress {
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 /*!
- * Colorlib kit: icons.css (pairs with scripts/icons.mjs, copied into templates as tools/icons.mjs)
+ * AOS Tech Store kit: icons.css (pairs with scripts/icons.mjs, copied into templates as tools/icons.mjs)
  * Lucide line icons as inline SVG: <svg class="lucide" aria-hidden="true"><use href="#i-{name}"/></svg>
  * The symbols come from the hidden sprite that `npm run icons` writes after <body> on each page.
  * Icons take the text colour (currentColor) and the font size (1em box).
  * Match the design's line weight with --icon-stroke on :root or any ancestor (Lucide draws
  * at 2 in a 24 box: the rendered line = stroke × icon size ÷ 24, e.g. 1.5 at 32 px = 2 px).
- * The class is `lucide` (Lucide's own convention), not `icon`: Colorlib themes use `.icon` for
+ * The class is `lucide` (Lucide's own convention), not `icon`: AOS Tech Store themes use `.icon` for
  * their own wrappers (<div class="icon"><svg class="lucide">), and this file leaves `.icon` alone.
  */
 .lucide {
@@ -6998,7 +6998,7 @@ progress {
 }
 
 /*!
- * Colorlib kit: avif-fallback.css — paints the JPEG/PNG that avif-fallback.js chose when a background
+ * AOS Tech Store kit: avif-fallback.css — paints the JPEG/PNG that avif-fallback.js chose when a background
  * AVIF failed. Keep a plain url() declaration before every image-set() in the theme as well.
  */
 [data-kit-bg-fallback] {
@@ -7006,7 +7006,7 @@ progress {
 }
 
 /*!
- * Colorlib kit: sliders.css (load after vendor/swiper/14.3.0/swiper-bundle.min.css, before the theme CSS)
+ * AOS Tech Store kit: sliders.css (load after vendor/swiper/14.3.0/swiper-bundle.min.css, before the theme CSS)
  *
  * Replaces owl.carousel.min.css / owl.theme.default.min.css / slick.css / slick-theme.css for
  * sliders built by js/sliders.js in Owl or Slick compat mode. Selectors keep the original plugin
@@ -7200,7 +7200,7 @@ progress {
 }
 
 /*!
- * Colorlib kit: gallery.css (load after vendor/photoswipe/5.4.4/photoswipe.css)
+ * AOS Tech Store kit: gallery.css (load after vendor/photoswipe/5.4.4/photoswipe.css)
  * Caption bar for js/gallery.js, and a visible focus ring on PhotoSwipe's buttons.
  */
 .pswp__kit-caption {
@@ -7233,7 +7233,7 @@ a[aria-busy=true] {
 }
 
 /*!
- * Colorlib kit: video-dialog.css (pairs with js/video-dialog.js)
+ * AOS Tech Store kit: video-dialog.css (pairs with js/video-dialog.js)
  * Override the custom properties in the theme CSS to restyle.
  */
 .kit-video-dialog {
@@ -7328,7 +7328,7 @@ html.kit-video-dialog-open {
   }
 }
 /*!
- * Colorlib kit: form.css (pairs with js/form.js)
+ * AOS Tech Store kit: form.css (pairs with js/form.js)
  */
 .kit-form-status {
   margin-top: 1rem;
@@ -7366,7 +7366,7 @@ form [aria-busy=true] {
 }
 
 /*!
- * Colorlib kit: map.css (pairs with js/map.js)
+ * AOS Tech Store kit: map.css (pairs with js/map.js)
  * Click-to-load map: the placeholder and, after "Show map", the iframe fill the container,
  * which keeps the size the theme gives it (#map { height: 400px } and the like).
  * Colours and the button come from the theme: set the custom properties below on the
@@ -7421,10 +7421,10 @@ form [aria-busy=true] {
 /******************************************************************
   Template Name: Gym
   Description:  Gym Fitness HTML Template
-  Author: Colorlib
-  Author URI: https://colorlib.com
+  Author: AOS Tech Store
+  Author URI: https://aos-tech.store
   Version: 1.0
-  Created: Colorlib
+  Created: AOS Tech Store
 ******************************************************************/
 /*------------------------------------------------------------------
 [Table of contents]

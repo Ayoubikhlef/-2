@@ -1,5 +1,5 @@
 /*!
- * Colorlib kit: form.css (pairs with js/form.js)
+ * AOS Tech Store kit: form.css (pairs with js/form.js)
  */
 .kit-form-status { margin-top: 1rem; padding: .75rem 1rem; border-radius: 4px; font-size: .95em; }
 .kit-form-status:empty, .kit-form-status[hidden] { display: none; }

@@ -2,12 +2,12 @@
 
 ## 3.0.1 - 2026-11-26
 
-- Home page, second hero slide: the portrait of a woman is replaced by a credited Unsplash photo of a man in a coat and scarf, framed so the headline does not cover his face.
+- Home page, second hero slide: the portrait of a woman is replaced by a credited AOS Tech Store photo of a man in a coat and scarf, framed so the headline does not cover his face.
 
 ## 3.0.0 - 2026-10-23
 
 - Bootstrap 5.3.8, compiled from Sass with the Bootstrap 4 proportions the design was drawn with.
-- jQuery and every jQuery plugin removed: vanilla JavaScript with the Colorlib kit modules (mobile menu and sticky header, Swiper 14 hero slider, PhotoSwipe 5 lightbox, scroll reveals, native selects, forms, click-to-load map, AVIF fallback).
+- jQuery and every jQuery plugin removed: vanilla JavaScript with the AOS Tech Store kit modules (mobile menu and sticky header, Swiper 14 hero slider, PhotoSwipe 5 lightbox, scroll reveals, native selects, forms, click-to-load map, AVIF fallback).
 - Icons: Lucide inline SVG sprites and a Font Awesome 7.3.1 Brands subset (Twitter becomes X); the Flaticon, Themify and Font Awesome 5 fonts are gone.
 - Images: AVIF copies with JPG/PNG fallbacks, real width/height, lazy loading below the fold, a preloaded hero; new high-resolution product photos and replacements for people and brand photos (credits in the README).
 - Self-hosted Cinzel and Poppins; minified CSS and JS with a version stamp.

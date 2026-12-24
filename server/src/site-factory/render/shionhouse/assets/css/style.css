@@ -1,5 +1,5 @@
 /*!
- * Colorlib kit: sliders.css (load after vendor/swiper/14.3.0/swiper-bundle.min.css, before the theme CSS)
+ * AOS Tech Store kit: sliders.css (load after vendor/swiper/14.3.0/swiper-bundle.min.css, before the theme CSS)
  *
  * Replaces owl.carousel.min.css / owl.theme.default.min.css / slick.css / slick-theme.css for
  * sliders built by js/sliders.js in Owl or Slick compat mode. Selectors keep the original plugin
@@ -193,7 +193,7 @@
 }
 
 /*!
- * Colorlib kit: reveal.css (pairs with js/reveal.js)
+ * AOS Tech Store kit: reveal.css (pairs with js/reveal.js)
  * Scroll reveal for AOS (data-aos), WOW.js (.wow fadeInUp), .ftco-animate and .animate-box markup.
  *
  * Content is visible without JavaScript: nothing is hidden until reveal.js (or the one-line head
@@ -443,7 +443,7 @@ html.kit-reveal-on [data-kit-reveal^=flip-] {
   }
 }
 /*!
- * Colorlib kit: mobile-nav.css (pairs with js/mobile-nav.js)
+ * AOS Tech Store kit: mobile-nav.css (pairs with js/mobile-nav.js)
  * Restyle through the custom properties below in the theme CSS.
  */
 .kit-mobile-nav {
@@ -687,7 +687,7 @@ html.kit-mobile-nav-open {
 }
 
 /*!
- * Colorlib kit: gallery.css (load after vendor/photoswipe/5.4.4/photoswipe.css)
+ * AOS Tech Store kit: gallery.css (load after vendor/photoswipe/5.4.4/photoswipe.css)
  * Caption bar for js/gallery.js, and a visible focus ring on PhotoSwipe's buttons.
  */
 .pswp__kit-caption {
@@ -720,7 +720,7 @@ a[aria-busy=true] {
 }
 
 /*!
- * Colorlib kit: form.css (pairs with js/form.js)
+ * AOS Tech Store kit: form.css (pairs with js/form.js)
  */
 .kit-form-status {
   margin-top: 1rem;
@@ -758,7 +758,7 @@ form [aria-busy=true] {
 }
 
 /*!
- * Colorlib kit: map.css (pairs with js/map.js)
+ * AOS Tech Store kit: map.css (pairs with js/map.js)
  * Click-to-load map: the placeholder and, after "Show map", the iframe fill the container,
  * which keeps the size the theme gives it (#map { height: 400px } and the like).
  * Colours and the button come from the theme: set the custom properties below on the
@@ -811,7 +811,7 @@ form [aria-busy=true] {
 }
 
 /*!
- * Colorlib kit: select.css (no JS)
+ * AOS Tech Store kit: select.css (no JS)
  *
  * Replaces jQuery Nice Select with the native <select>, styled to Nice Select's closed look
  * (42px box, 1px #e8e8e8 border, 5px radius, small chevron at 12px from the right). Phones keep
@@ -978,13 +978,13 @@ select:where(.nice-select, .kit-select)[size]:not([size="1"]) {
   }
 }
 /*!
- * Colorlib kit: icons.css (pairs with scripts/icons.mjs, copied into templates as tools/icons.mjs)
+ * AOS Tech Store kit: icons.css (pairs with scripts/icons.mjs, copied into templates as tools/icons.mjs)
  * Lucide line icons as inline SVG: <svg class="lucide" aria-hidden="true"><use href="#i-{name}"/></svg>
  * The symbols come from the hidden sprite that `npm run icons` writes after <body> on each page.
  * Icons take the text colour (currentColor) and the font size (1em box).
  * Match the design's line weight with --icon-stroke on :root or any ancestor (Lucide draws
  * at 2 in a 24 box: the rendered line = stroke × icon size ÷ 24, e.g. 1.5 at 32 px = 2 px).
- * The class is `lucide` (Lucide's own convention), not `icon`: Colorlib themes use `.icon` for
+ * The class is `lucide` (Lucide's own convention), not `icon`: AOS Tech Store themes use `.icon` for
  * their own wrappers (<div class="icon"><svg class="lucide">), and this file leaves `.icon` alone.
  */
 .lucide {
@@ -1062,7 +1062,7 @@ select:where(.nice-select, .kit-select)[size]:not([size="1"]) {
 }
 
 /*!
- * Colorlib kit: avif-fallback.css — paints the JPEG/PNG that avif-fallback.js chose when a background
+ * AOS Tech Store kit: avif-fallback.css — paints the JPEG/PNG that avif-fallback.js chose when a background
  * AVIF failed. Keep a plain url() declaration before every image-set() in the theme as well.
  */
 [data-kit-bg-fallback] {

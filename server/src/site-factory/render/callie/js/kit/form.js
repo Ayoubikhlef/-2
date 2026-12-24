@@ -1,5 +1,5 @@
 /*!
- * Colorlib kit: form.js (no dependencies; pairs with php/send-email.php and css/form.css)
+ * AOS Tech Store kit: form.js (no dependencies; pairs with php/send-email.php and css/form.css)
  *
  * Replaces jquery.form + jquery.validate + contact.js / mail-script.js / ajaxChimp-style AJAX
  * submits. Sends the form with fetch() and shows the result next to it; without JS the form

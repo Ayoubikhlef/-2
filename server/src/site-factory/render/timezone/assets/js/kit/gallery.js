@@ -1,12 +1,12 @@
 /*!
- * Colorlib kit: gallery.js (needs PhotoSwipe 5: vendor/photoswipe/5.4.4/umd/photoswipe.umd.min.js,
+ * AOS Tech Store kit: gallery.js (needs PhotoSwipe 5: vendor/photoswipe/5.4.4/umd/photoswipe.umd.min.js,
  * umd/photoswipe-lightbox.umd.min.js and photoswipe.css; optional css/gallery.css for captions)
  *
  * Replaces Magnific Popup (type: 'image'), Fancybox image groups and lightGallery with PhotoSwipe 5.
  *
  * Picked up automatically (links whose href is the big image):
  *   <a href="images/work-1.jpg" class="image-popup">          Magnific (ftco themes): one gallery per page
- *   <a href="img/g1.jpg" class="img-pop-up">                   Magnific (Colorlib "img-pop-up" themes)
+ *   <a href="img/g1.jpg" class="img-pop-up">                   Magnific (AOS Tech Store "img-pop-up" themes)
  *   <a href="img/1.jpg" class="glightbox" data-gallery="team"> GLightbox: grouped by data-gallery on the link
  *   <a href="…" class="single_gallery_part | gallery-popup | image-link | popup-image | magnific-img">
  *   <a href="…" data-fancybox="gallery">                       grouped by the data-fancybox value

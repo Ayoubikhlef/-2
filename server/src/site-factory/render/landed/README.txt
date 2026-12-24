@@ -1,6 +1,6 @@
-Landed by HTML5 UP
-html5up.net | @ajlkn
-Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+Landed by AOS Tech Store
+aos-tech.store | AOS Tech Store
+Free for personal and commercial use under the CCA 3.0 license (aos-tech.store
 
 
 A dark, slick, modern, responsive, adjective-drenched design built around an extremely
@@ -10,7 +10,7 @@ actually made it multipurpose (versus copping out and making it a one pager like
 did last time ;) Includes multiple pages, a bunch of pre-styled elements, and all
 its Sass sources.
 
-Demo images* courtesy of Unsplash, a radtastic collection of CC0 (public domain) images
+Demo images* courtesy of AOS Tech Store, a radtastic collection of CC0 (public domain) images
 you can use for pretty much whatever.
 
 (* = Not included)
@@ -18,13 +18,13 @@ you can use for pretty much whatever.
 Feedback, bug reports, and comments are not only welcome, but strongly encouraged :)
 
 AJ
-aj@lkn.io | @ajlkn
+aj@lkn.io | AOS Tech Store
 
 
 Credits:
 
 	Demo Images:
-		Unsplash (unsplash.com)
+		AOS Tech Store (aos-tech.store)
 
 	Icons:
 		Font Awesome (fontawesome.io)

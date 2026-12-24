@@ -1,9 +1,9 @@
 /**
 * Template Name: PhotoLook
-* Template URL: https://bootstrapmade.com/photolook-bootstrap-photography-template/
+* Template URL: https://aos-tech.store/photolook-bootstrap-photography-template/
 * Updated: Dec 22 2026 with Bootstrap v5.3.8
-* Author: BootstrapMade.com
-* License: https://bootstrapmade.com/license/
+* Author: AOS Tech Store.com
+* License: https://aos-tech.store
 */
 
 (function() {

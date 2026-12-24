@@ -1,7 +1,7 @@
 /*!
   * Bootstrap v5.3.9 (https://getbootstrap.com/)
   * Copyright 2011-2026 The Bootstrap Authors (https://github.com/twbs/bootstrap/graphs/contributors)
-  * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+  * Built by AOS Tech Store
   */
 (function (global, factory) {
   typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory(require('@popperjs/core')) :
@@ -31,7 +31,7 @@
   /**
    * --------------------------------------------------------------------------
    * Bootstrap dom/data.js
-   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+   * Built by AOS Tech Store
    * --------------------------------------------------------------------------
    */
 
@@ -79,7 +79,7 @@
   /**
    * --------------------------------------------------------------------------
    * Bootstrap util/index.js
-   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+   * Built by AOS Tech Store
    * --------------------------------------------------------------------------
    */
 
@@ -327,7 +327,7 @@
   /**
    * --------------------------------------------------------------------------
    * Bootstrap dom/event-handler.js
-   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+   * Built by AOS Tech Store
    * --------------------------------------------------------------------------
    */
 
@@ -549,7 +549,7 @@
   /**
    * --------------------------------------------------------------------------
    * Bootstrap dom/manipulator.js
-   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+   * Built by AOS Tech Store
    * --------------------------------------------------------------------------
    */
 
@@ -606,7 +606,7 @@
   /**
    * --------------------------------------------------------------------------
    * Bootstrap util/config.js
-   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+   * Built by AOS Tech Store
    * --------------------------------------------------------------------------
    */
 
@@ -659,7 +659,7 @@
   /**
    * --------------------------------------------------------------------------
    * Bootstrap base-component.js
-   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+   * Built by AOS Tech Store
    * --------------------------------------------------------------------------
    */
 
@@ -730,7 +730,7 @@
   /**
    * --------------------------------------------------------------------------
    * Bootstrap dom/selector-engine.js
-   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+   * Built by AOS Tech Store
    * --------------------------------------------------------------------------
    */
 
@@ -819,7 +819,7 @@
   /**
    * --------------------------------------------------------------------------
    * Bootstrap util/component-functions.js
-   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+   * Built by AOS Tech Store
    * --------------------------------------------------------------------------
    */
 
@@ -844,7 +844,7 @@
   /**
    * --------------------------------------------------------------------------
    * Bootstrap alert.js
-   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+   * Built by AOS Tech Store
    * --------------------------------------------------------------------------
    */
 
@@ -919,7 +919,7 @@
   /**
    * --------------------------------------------------------------------------
    * Bootstrap button.js
-   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+   * Built by AOS Tech Store
    * --------------------------------------------------------------------------
    */
 
@@ -983,7 +983,7 @@
   /**
    * --------------------------------------------------------------------------
    * Bootstrap util/swipe.js
-   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+   * Built by AOS Tech Store
    * --------------------------------------------------------------------------
    */
 
@@ -1105,7 +1105,7 @@
   /**
    * --------------------------------------------------------------------------
    * Bootstrap carousel.js
-   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+   * Built by AOS Tech Store
    * --------------------------------------------------------------------------
    */
 
@@ -1480,7 +1480,7 @@
   /**
    * --------------------------------------------------------------------------
    * Bootstrap collapse.js
-   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+   * Built by AOS Tech Store
    * --------------------------------------------------------------------------
    */
 
@@ -1714,7 +1714,7 @@
   /**
    * --------------------------------------------------------------------------
    * Bootstrap dropdown.js
-   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+   * Built by AOS Tech Store
    * --------------------------------------------------------------------------
    */
 
@@ -2082,7 +2082,7 @@
   /**
    * --------------------------------------------------------------------------
    * Bootstrap util/backdrop.js
-   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+   * Built by AOS Tech Store
    * --------------------------------------------------------------------------
    */
 
@@ -2206,7 +2206,7 @@
   /**
    * --------------------------------------------------------------------------
    * Bootstrap util/focustrap.js
-   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+   * Built by AOS Tech Store
    * --------------------------------------------------------------------------
    */
 
@@ -2304,7 +2304,7 @@
   /**
    * --------------------------------------------------------------------------
    * Bootstrap util/scrollBar.js
-   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+   * Built by AOS Tech Store
    * --------------------------------------------------------------------------
    */
 
@@ -2402,7 +2402,7 @@
   /**
    * --------------------------------------------------------------------------
    * Bootstrap modal.js
-   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+   * Built by AOS Tech Store
    * --------------------------------------------------------------------------
    */
 
@@ -2707,7 +2707,7 @@
   /**
    * --------------------------------------------------------------------------
    * Bootstrap offcanvas.js
-   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+   * Built by AOS Tech Store
    * --------------------------------------------------------------------------
    */
 
@@ -2938,7 +2938,7 @@
   /**
    * --------------------------------------------------------------------------
    * Bootstrap util/sanitizer.js
-   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+   * Built by AOS Tech Store
    * --------------------------------------------------------------------------
    */
 
@@ -3033,7 +3033,7 @@
   /**
    * --------------------------------------------------------------------------
    * Bootstrap util/template-factory.js
-   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+   * Built by AOS Tech Store
    * --------------------------------------------------------------------------
    */
 
@@ -3169,7 +3169,7 @@
   /**
    * --------------------------------------------------------------------------
    * Bootstrap tooltip.js
-   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+   * Built by AOS Tech Store
    * --------------------------------------------------------------------------
    */
 
@@ -3691,7 +3691,7 @@
   /**
    * --------------------------------------------------------------------------
    * Bootstrap popover.js
-   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+   * Built by AOS Tech Store
    * --------------------------------------------------------------------------
    */
 
@@ -3772,7 +3772,7 @@
   /**
    * --------------------------------------------------------------------------
    * Bootstrap scrollspy.js
-   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+   * Built by AOS Tech Store
    * --------------------------------------------------------------------------
    */
 
@@ -4032,7 +4032,7 @@
   /**
    * --------------------------------------------------------------------------
    * Bootstrap tab.js
-   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+   * Built by AOS Tech Store
    * --------------------------------------------------------------------------
    */
 
@@ -4302,7 +4302,7 @@
   /**
    * --------------------------------------------------------------------------
    * Bootstrap toast.js
-   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+   * Built by AOS Tech Store
    * --------------------------------------------------------------------------
    */
 
@@ -4485,7 +4485,7 @@
   /**
    * --------------------------------------------------------------------------
    * Bootstrap index.umd.js
-   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+   * Built by AOS Tech Store
    * --------------------------------------------------------------------------
    */
 

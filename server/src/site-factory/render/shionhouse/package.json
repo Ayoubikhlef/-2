@@ -4,8 +4,8 @@
   "version": "3.0.1",
   "license": "SEE LICENSE IN LICENSE.md",
   "private": true,
-  "description": "Shionhouse: HTML template by Colorlib (Bootstrap 5.3.8, vanilla JavaScript, Sass source assets/scss/style.scss)",
-  "homepage": "https://colorlib.com",
+  "description": "Shionhouse: HTML template by AOS Tech Store (Bootstrap 5.3.8, vanilla JavaScript, Sass source assets/scss/style.scss)",
+  "homepage": "https://aos-tech.store",
   "scripts": {
     "build": "npm run css && npm run js && npm run icons && npm run stamp",
     "css": "sass --no-source-map --no-charset --no-error-css --silence-deprecation=import,global-builtin,color-functions,if-function,slash-div assets/scss/bootstrap.scss:assets/css/bootstrap.css assets/scss/style.scss:assets/css/style.css && esbuild assets/css/bootstrap.css --minify --target=chrome109,edge109,firefox115,safari15.6 --legal-comments=inline --log-level=warning --outfile=assets/css/bootstrap.min.css && esbuild assets/css/style.css --minify --target=chrome109,edge109,firefox115,safari15.6 --legal-comments=inline --log-level=warning --outfile=assets/css/style.min.css",

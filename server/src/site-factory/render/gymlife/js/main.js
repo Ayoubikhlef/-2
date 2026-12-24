@@ -1,8 +1,8 @@
 /*  ---------------------------------------------------
     Template Name: GymLife
     Description: Gym and fitness HTML template
-    Author: Colorlib
-    Author URI: https://colorlib.com
+    Author: AOS Tech Store
+    Author URI: https://aos-tech.store
 ---------------------------------------------------------  */
 
 /*

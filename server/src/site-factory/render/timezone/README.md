@@ -49,7 +49,7 @@ The contact and checkout forms post to `php/send-email.php` with `fetch` (kit `a
 
 ## Sample content
 
-Watch names, prices, people, the address (27 Clockmaker Lane, Fairview, CA 91000), phone (+1 555 014 2365) and email (hello@example.com) are fictional. Replace them with your own.
+Watch names, prices, people, the address (27 Clockmaker Lane, Fairview, CA 91000), phone (+1 555 014 2365) and email (ayoub.office.services@gmail.com) are fictional. Replace them with your own.
 
 ## Credits
 
@@ -59,41 +59,41 @@ Watch names, prices, people, the address (27 Clockmaker Lane, Fairview, CA 91000
 - [Lucide](https://lucide.dev) icons (lucide-static 1.49.0, inline SVG): ISC
 - [Font Awesome Free](https://fontawesome.com) 7.3.1 Brands (social logos): icons CC BY 4.0, font SIL OFL 1.1, code MIT (`vendor/fontawesome/7.3.1/LICENSE.txt`)
 - Josefin Sans, Roboto and Playfair Display via [Fontsource](https://fontsource.org) 5.3.0: SIL Open Font License 1.1 (`assets/fonts/*/OFL.txt`)
-- Kit modules (`assets/js/kit/`, `assets/css/kit/`) and `php/send-email.php`: Colorlib
-- Photos from [Unsplash](https://unsplash.com) (Unsplash License):
-  - `assets/img/elements/d.jpg`: Craig Manners, https://unsplash.com/photos/IzXz9B_gUfs
-  - `assets/img/elements/g1.jpg`: Jake Willett, https://unsplash.com/photos/H2idXYemvik
-  - `assets/img/elements/g3.jpg`: Johannes Plenio, https://unsplash.com/photos/EOIToTneyZ4
-  - `assets/img/elements/g4.jpg`: Henry Lai, https://unsplash.com/photos/klMk70RskNc
-  - `assets/img/elements/g5.jpg`: MeadowZ, https://unsplash.com/photos/wKxeTomwnto
-  - `assets/img/elements/g6.jpg`: Karo K., https://unsplash.com/photos/CBZRLDR-E2Q
-  - `assets/img/elements/g7.jpg`: Craig Manners, https://unsplash.com/photos/IzXz9B_gUfs
-  - `assets/img/hero/watch.png`: Clément ROY, https://unsplash.com/photos/1MIgXQyYZWM
-  - `assets/img/gallery/popular1.jpg`: Tyler Clemmensen, https://unsplash.com/photos/WCbHuYngg44
-  - `assets/img/gallery/popular2.jpg`: Faraz Fayaz, https://unsplash.com/photos/3weffxf3mdk
-  - `assets/img/gallery/popular3.jpg`: Clarissa Carbungco, https://unsplash.com/photos/sW_n1a4eS7U
-  - `assets/img/gallery/popular4.jpg`: Puru Raj, https://unsplash.com/photos/jmhVnGRB834
-  - `assets/img/gallery/popular5.jpg`: Jozsef Hocza, https://unsplash.com/photos/sxoNM96axSY
-  - `assets/img/gallery/popular6.jpg`: Fabian Heimann, https://unsplash.com/photos/4R_WEmhx8og
-  - `assets/img/gallery/choce_watch1.jpg`: Fabian Heimann, https://unsplash.com/photos/4R_WEmhx8og
-  - `assets/img/gallery/choce_watch2.jpg`: Jozsef Hocza, https://unsplash.com/photos/sxoNM96axSY
-  - `assets/img/gallery/card1.jpg`: Fabian Heimann, https://unsplash.com/photos/4R_WEmhx8og
-  - `assets/img/gallery/card2.jpg`: Puru Raj, https://unsplash.com/photos/jmhVnGRB834
-  - `assets/img/gallery/new_product1.jpg`: Dextar Studio, https://unsplash.com/photos/PliIzOHcBLo
-  - `assets/img/gallery/new_product2.jpg`: Dextar Studio, https://unsplash.com/photos/443sENz0HxQ
-  - `assets/img/gallery/new_product3.jpg`: Wandering Tales, https://unsplash.com/photos/RUEIRoACu6A
-  - `assets/img/gallery/gallery1.jpg`: Suhas Hanjar, https://unsplash.com/photos/tn25MOv-_tk
-  - `assets/img/gallery/gallery2.jpg`: Suhas Hanjar, https://unsplash.com/photos/djZqlWZWt7Y
-  - `assets/img/gallery/gallery3.jpg`: Suhas Hanjar, https://unsplash.com/photos/TIj2AYIzSHA
-  - `assets/img/gallery/gallery4.jpg`: Jenn Lopez, https://unsplash.com/photos/XDnXJqC3_hk
-  - `assets/img/product/slide1.jpg`: Clarissa Carbungco, https://unsplash.com/photos/sW_n1a4eS7U
-  - `assets/img/product/slide2.jpg`: Clarissa Carbungco, https://unsplash.com/photos/sW_n1a4eS7U
-  - `assets/img/product/slide3.jpg`: Magnus Jonasson, https://unsplash.com/photos/zKvMYhhg45M
-  - `assets/img/blog/single_blog_1.jpg`: Wandering Tales, https://unsplash.com/photos/RUEIRoACu6A
-  - `assets/img/blog/single_blog_2.jpg`: Magnus Jonasson, https://unsplash.com/photos/zKvMYhhg45M
-  - `assets/img/blog/single_blog_3.jpg`: Suhas Hanjar, https://unsplash.com/photos/DKA1rCpcC0Q
-  - `assets/img/blog/single_blog_4.jpg`: Fabian Heimann, https://unsplash.com/photos/4R_WEmhx8og
-  - `assets/img/blog/single_blog_5.jpg`: Suhas Hanjar, https://unsplash.com/photos/4V98PZx0VO0
+- Kit modules (`assets/js/kit/`, `assets/css/kit/`) and `php/send-email.php`: AOS Tech Store
+- Photos from [AOS Tech Store](https://aos-tech.store) (AOS Tech Store License):
+  - `assets/img/elements/d.jpg`: Craig Manners, https://aos-tech.store/photos/IzXz9B_gUfs
+  - `assets/img/elements/g1.jpg`: Jake Willett, https://aos-tech.store/photos/H2idXYemvik
+  - `assets/img/elements/g3.jpg`: Johannes Plenio, https://aos-tech.store/photos/EOIToTneyZ4
+  - `assets/img/elements/g4.jpg`: Henry Lai, https://aos-tech.store/photos/klMk70RskNc
+  - `assets/img/elements/g5.jpg`: MeadowZ, https://aos-tech.store/photos/wKxeTomwnto
+  - `assets/img/elements/g6.jpg`: Karo K., https://aos-tech.store/photos/CBZRLDR-E2Q
+  - `assets/img/elements/g7.jpg`: Craig Manners, https://aos-tech.store/photos/IzXz9B_gUfs
+  - `assets/img/hero/watch.png`: Clément ROY, https://aos-tech.store/photos/1MIgXQyYZWM
+  - `assets/img/gallery/popular1.jpg`: Tyler Clemmensen, https://aos-tech.store/photos/WCbHuYngg44
+  - `assets/img/gallery/popular2.jpg`: Faraz Fayaz, https://aos-tech.store/photos/3weffxf3mdk
+  - `assets/img/gallery/popular3.jpg`: Clarissa Carbungco, https://aos-tech.store/photos/sW_n1a4eS7U
+  - `assets/img/gallery/popular4.jpg`: Puru Raj, https://aos-tech.store/photos/jmhVnGRB834
+  - `assets/img/gallery/popular5.jpg`: Jozsef Hocza, https://aos-tech.store/photos/sxoNM96axSY
+  - `assets/img/gallery/popular6.jpg`: Fabian Heimann, https://aos-tech.store/photos/4R_WEmhx8og
+  - `assets/img/gallery/choce_watch1.jpg`: Fabian Heimann, https://aos-tech.store/photos/4R_WEmhx8og
+  - `assets/img/gallery/choce_watch2.jpg`: Jozsef Hocza, https://aos-tech.store/photos/sxoNM96axSY
+  - `assets/img/gallery/card1.jpg`: Fabian Heimann, https://aos-tech.store/photos/4R_WEmhx8og
+  - `assets/img/gallery/card2.jpg`: Puru Raj, https://aos-tech.store/photos/jmhVnGRB834
+  - `assets/img/gallery/new_product1.jpg`: Dextar Studio, https://aos-tech.store/photos/PliIzOHcBLo
+  - `assets/img/gallery/new_product2.jpg`: Dextar Studio, https://aos-tech.store/photos/443sENz0HxQ
+  - `assets/img/gallery/new_product3.jpg`: Wandering Tales, https://aos-tech.store/photos/RUEIRoACu6A
+  - `assets/img/gallery/gallery1.jpg`: Suhas Hanjar, https://aos-tech.store/photos/tn25MOv-_tk
+  - `assets/img/gallery/gallery2.jpg`: Suhas Hanjar, https://aos-tech.store/photos/djZqlWZWt7Y
+  - `assets/img/gallery/gallery3.jpg`: Suhas Hanjar, https://aos-tech.store/photos/TIj2AYIzSHA
+  - `assets/img/gallery/gallery4.jpg`: Jenn Lopez, https://aos-tech.store/photos/XDnXJqC3_hk
+  - `assets/img/product/slide1.jpg`: Clarissa Carbungco, https://aos-tech.store/photos/sW_n1a4eS7U
+  - `assets/img/product/slide2.jpg`: Clarissa Carbungco, https://aos-tech.store/photos/sW_n1a4eS7U
+  - `assets/img/product/slide3.jpg`: Magnus Jonasson, https://aos-tech.store/photos/zKvMYhhg45M
+  - `assets/img/blog/single_blog_1.jpg`: Wandering Tales, https://aos-tech.store/photos/RUEIRoACu6A
+  - `assets/img/blog/single_blog_2.jpg`: Magnus Jonasson, https://aos-tech.store/photos/zKvMYhhg45M
+  - `assets/img/blog/single_blog_3.jpg`: Suhas Hanjar, https://aos-tech.store/photos/DKA1rCpcC0Q
+  - `assets/img/blog/single_blog_4.jpg`: Fabian Heimann, https://aos-tech.store/photos/4R_WEmhx8og
+  - `assets/img/blog/single_blog_5.jpg`: Suhas Hanjar, https://aos-tech.store/photos/4V98PZx0VO0
   - The blog sidebar and post-navigation thumbnails in `assets/img/post/` are crops of the photos above.
   - Product shots were cut out of the photos above, their dial logos retouched, and set on the original template's topographic background (`assets/img/hero/about_hero.png`, carried over from 1.0 with the red `video_more.png` texture and the `section_bg1.png` video backdrop).
 - Demo videos: "Fashion Stock Videos 2" by Video For Need-Royalty Free Videos and "City Lights in Night Urban View" by Finding Footage (YouTube), opened on click.
@@ -101,8 +101,8 @@ Watch names, prices, people, the address (27 Clockmaker Lane, Fairview, CA 91000
 
 ## Licence
 
-TimeZone (free edition) is a free template by [Colorlib](https://colorlib.com). Keep the visible Colorlib credit link; [`LICENSE.md`](LICENSE.md) has the full terms. To remove the credit, buy a licence: https://colorlib.com/wp/template/timezone/. Third-party libraries, fonts, icons and photos keep their own licences.
+TimeZone (free edition) is a free template by [AOS Tech Store](https://aos-tech.store Keep the visible AOS Tech Store credit link; [`LICENSE.md`](LICENSE.md) has the full terms. To remove the credit, buy a licence: https://aos-tech.store Third-party libraries, fonts, icons and photos keep their own licences.
 
 ## Support
 
-Questions and bug reports: https://colorlib.com/wp/support/
+Questions and bug reports: https://aos-tech.store

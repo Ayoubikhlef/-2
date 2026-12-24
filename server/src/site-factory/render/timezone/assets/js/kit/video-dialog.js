@@ -1,12 +1,12 @@
 /*!
- * Colorlib kit: video-dialog.js (no dependencies; pairs with css/video-dialog.css)
+ * AOS Tech Store kit: video-dialog.js (no dependencies; pairs with css/video-dialog.css)
  *
  * Replaces Magnific Popup type:'iframe' (and Fancybox/GLightbox video links) with a native
  * <dialog>: YouTube (as youtube-nocookie.com), Vimeo (dnt=1), Google Maps links, and local
  * .mp4/.webm files.
  *
  * Picked up automatically:
- *   <a href="https://www.youtube.com/watch?v=ID" class="popup-youtube">   also .popup-vimeo, .popup-video,
+ *   <a href="https://www.facebook.com/share/1BTrNWjYPx/" class="popup-youtube">   also .popup-vimeo, .popup-video,
  *   .video-popup, .popup-gmaps, .play-btn, .video-btn, [data-video], a[data-fancybox] / a.glightbox
  *   with a video href.
  *   Plain links to a YouTube/Vimeo *video* (watch, youtu.be, shorts, embed, vimeo.com/123) open too;

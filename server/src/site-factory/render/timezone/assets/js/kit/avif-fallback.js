@@ -1,5 +1,5 @@
 /*!
- * Colorlib kit: avif-fallback.js (no dependencies)
+ * AOS Tech Store kit: avif-fallback.js (no dependencies)
  *
  * Recovers JPEG/PNG when a selected AVIF fails: blocked by a client or proxy, a network error, or a
  * decoder that rejects the file. Neither `image-set()` nor `<picture>` falls back on its own once the

@@ -1,5 +1,5 @@
 /*!
- * Colorlib kit: map.js (no dependencies; pairs with css/map.css)
+ * AOS Tech Store kit: map.js (no dependencies; pairs with css/map.css)
  *
  * Click-to-load map. Replaces Google Maps JS API maps (sample keys), Leaflet, and embed iframes
  * that load on page load or on scroll (an OpenStreetMap or Google embed costs about 2 MB). Nothing

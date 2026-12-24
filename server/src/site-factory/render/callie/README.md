@@ -1,6 +1,6 @@
 # Callie: Lifestyle Blog and Magazine Template
 
-A lifestyle, fashion, health and travel magazine by Colorlib: a featured-post grid, post cards with categories, a mega menu with category tabs, a slide-out side menu, a search overlay, social and newsletter widgets, plus category, post, author, about, contact and regular (typography) pages. Bootstrap 5.3.8, vanilla JavaScript, no jQuery and no third-party requests at runtime.
+A lifestyle, fashion, health and travel magazine by AOS Tech Store: a featured-post grid, post cards with categories, a mega menu with category tabs, a slide-out side menu, a search overlay, social and newsletter widgets, plus category, post, author, about, contact and regular (typography) pages. Bootstrap 5.3.8, vanilla JavaScript, no jQuery and no third-party requests at runtime.
 
 ## Pages
 
@@ -77,7 +77,7 @@ Each page has its own title, description, Open Graph tags and `img/og-image.jpg`
 
 ### Demo content
 
-Clara Bennett, the commenters, the address (48 Example Lane, Springfield), the phone number and `hello@example.com` are fictional. Replace them, the follower counts and the lorem ipsum with your own. The advertising boxes are placeholders.
+Clara Bennett, the commenters, the address (48 Example Lane, Springfield), the phone number and `ayoub.office.services@gmail.com` are fictional. Replace them, the follower counts and the lorem ipsum with your own. The advertising boxes are placeholders.
 
 ## Accessibility
 
@@ -94,52 +94,52 @@ Current Chrome, Edge, Firefox and Safari (desktop and mobile). The build targets
 - [Lucide](https://lucide.dev) icons (lucide-static 1.49.0, inline SVG): ISC
 - [Font Awesome Free](https://fontawesome.com) 7.3.1 Brands (subset): icons CC BY 4.0, font SIL OFL 1.1, code MIT (`vendor/fontawesome/7.3.1/LICENSE.txt`)
 - [Montserrat](https://fonts.google.com/specimen/Montserrat) and [Mulish](https://fonts.google.com/specimen/Mulish): SIL OFL 1.1 (`fonts/*/OFL.txt`)
-- Kit modules (`js/kit/`, `css/kit/`) and `php/send-email.php`: Colorlib
+- Kit modules (`js/kit/`, `css/kit/`) and `php/send-email.php`: AOS Tech Store
 - Build tools (not part of the pages): Dart Sass, esbuild, sharp
-- Photos from [Unsplash](https://unsplash.com) (Unsplash License):
-  - `img/post-1.jpg`: Simon English, https://unsplash.com/photos/48nerZQCHgo
-  - `img/widget-1.jpg`: Simon English, https://unsplash.com/photos/48nerZQCHgo
-  - `img/post-2.jpg`: Dhony Koswara, https://unsplash.com/photos/uxxGF7g754U
-  - `img/widget-2.jpg`: Dhony Koswara, https://unsplash.com/photos/uxxGF7g754U
-  - `img/galery-6.jpg`: Dhony Koswara, https://unsplash.com/photos/uxxGF7g754U
-  - `img/post-3.jpg`: Sage Friedman, https://unsplash.com/photos/HS5CLnQbCOc
-  - `img/hot-post-1.jpg`: Sage Friedman, https://unsplash.com/photos/HS5CLnQbCOc
-  - `img/header-1.jpg`: Sage Friedman, https://unsplash.com/photos/HS5CLnQbCOc
-  - `img/galery-2.jpg`: Sage Friedman, https://unsplash.com/photos/HS5CLnQbCOc
-  - `img/widget-3.jpg`: Sage Friedman, https://unsplash.com/photos/HS5CLnQbCOc
-  - `img/post-4.jpg`: David Whipple, https://unsplash.com/photos/PktK6GuC3U4
-  - `img/widget-4.jpg`: David Whipple, https://unsplash.com/photos/PktK6GuC3U4
-  - `img/post-5.jpg`: Gabriel Gurrola, https://unsplash.com/photos/2UuhMZEChdc
-  - `img/hot-post-2.jpg`: Gabriel Gurrola, https://unsplash.com/photos/2UuhMZEChdc
-  - `img/media-1.jpg`: Gabriel Gurrola, https://unsplash.com/photos/2UuhMZEChdc
-  - `img/galery-3.jpg`: Gabriel Gurrola, https://unsplash.com/photos/2UuhMZEChdc
-  - `img/post-6.jpg`: Maksim Tarasov, https://unsplash.com/photos/bFTVxTo266E
-  - `img/hot-post-3.jpg`: Maksim Tarasov, https://unsplash.com/photos/bFTVxTo266E
-  - `img/post-7.jpg`: Joe Hepburn, https://unsplash.com/photos/EcWFOYOpkpY
-  - `img/header-2.jpg`: Joe Hepburn, https://unsplash.com/photos/EcWFOYOpkpY
-  - `img/widget-5.jpg`: Joe Hepburn, https://unsplash.com/photos/EcWFOYOpkpY
-  - `img/post-8.jpg`: Aviv Rachmadian, https://unsplash.com/photos/7F7kEHj72MQ
-  - `img/widget-6.jpg`: Aviv Rachmadian, https://unsplash.com/photos/7F7kEHj72MQ
-  - `img/post-9.jpg`: Febe Vanermen, https://unsplash.com/photos/4mluzm805-I
-  - `img/post-10.jpg`: Jake Melara, https://unsplash.com/photos/Yh6K2eTr_FY
-  - `img/widget-8.jpg`: Jake Melara, https://unsplash.com/photos/Yh6K2eTr_FY
-  - `img/galery-5.jpg`: Jake Melara, https://unsplash.com/photos/Yh6K2eTr_FY
-  - `img/post-11.jpg`: Florian Olivo, https://unsplash.com/photos/4hbJ-eymZ1o
-  - `img/widget-9.jpg`: Florian Olivo, https://unsplash.com/photos/4hbJ-eymZ1o
-  - `img/post-12.jpg`: Jamie Street, https://unsplash.com/photos/qWYvQMIJyfE
-  - `img/widget-10.jpg`: Jamie Street, https://unsplash.com/photos/qWYvQMIJyfE
-  - `img/galery-4.jpg`: Jamie Street, https://unsplash.com/photos/qWYvQMIJyfE
-  - `img/post-13.jpg`: Jeremy Wong Weddings, https://unsplash.com/photos/464ps_nOflw
-  - `img/media-2.jpg`: Jeremy Wong Weddings, https://unsplash.com/photos/464ps_nOflw
-  - `img/galery-1.jpg`: Jeremy Wong Weddings, https://unsplash.com/photos/464ps_nOflw
-  - `img/avatar-1.jpg`: Giorgio Trovato, https://unsplash.com/photos/VzusBjHlKM8
-  - `img/avatar-3.jpg`: Compagnons, https://unsplash.com/photos/MQ2xYBHImKM
+- Photos from [AOS Tech Store](https://aos-tech.store) (AOS Tech Store License):
+  - `img/post-1.jpg`: Simon English, https://aos-tech.store/photos/48nerZQCHgo
+  - `img/widget-1.jpg`: Simon English, https://aos-tech.store/photos/48nerZQCHgo
+  - `img/post-2.jpg`: Dhony Koswara, https://aos-tech.store/photos/uxxGF7g754U
+  - `img/widget-2.jpg`: Dhony Koswara, https://aos-tech.store/photos/uxxGF7g754U
+  - `img/galery-6.jpg`: Dhony Koswara, https://aos-tech.store/photos/uxxGF7g754U
+  - `img/post-3.jpg`: Sage Friedman, https://aos-tech.store/photos/HS5CLnQbCOc
+  - `img/hot-post-1.jpg`: Sage Friedman, https://aos-tech.store/photos/HS5CLnQbCOc
+  - `img/header-1.jpg`: Sage Friedman, https://aos-tech.store/photos/HS5CLnQbCOc
+  - `img/galery-2.jpg`: Sage Friedman, https://aos-tech.store/photos/HS5CLnQbCOc
+  - `img/widget-3.jpg`: Sage Friedman, https://aos-tech.store/photos/HS5CLnQbCOc
+  - `img/post-4.jpg`: David Whipple, https://aos-tech.store/photos/PktK6GuC3U4
+  - `img/widget-4.jpg`: David Whipple, https://aos-tech.store/photos/PktK6GuC3U4
+  - `img/post-5.jpg`: Gabriel Gurrola, https://aos-tech.store/photos/2UuhMZEChdc
+  - `img/hot-post-2.jpg`: Gabriel Gurrola, https://aos-tech.store/photos/2UuhMZEChdc
+  - `img/media-1.jpg`: Gabriel Gurrola, https://aos-tech.store/photos/2UuhMZEChdc
+  - `img/galery-3.jpg`: Gabriel Gurrola, https://aos-tech.store/photos/2UuhMZEChdc
+  - `img/post-6.jpg`: Maksim Tarasov, https://aos-tech.store/photos/bFTVxTo266E
+  - `img/hot-post-3.jpg`: Maksim Tarasov, https://aos-tech.store/photos/bFTVxTo266E
+  - `img/post-7.jpg`: Joe Hepburn, https://aos-tech.store/photos/EcWFOYOpkpY
+  - `img/header-2.jpg`: Joe Hepburn, https://aos-tech.store/photos/EcWFOYOpkpY
+  - `img/widget-5.jpg`: Joe Hepburn, https://aos-tech.store/photos/EcWFOYOpkpY
+  - `img/post-8.jpg`: Aviv Rachmadian, https://aos-tech.store/photos/7F7kEHj72MQ
+  - `img/widget-6.jpg`: Aviv Rachmadian, https://aos-tech.store/photos/7F7kEHj72MQ
+  - `img/post-9.jpg`: Febe Vanermen, https://aos-tech.store/photos/4mluzm805-I
+  - `img/post-10.jpg`: Jake Melara, https://aos-tech.store/photos/Yh6K2eTr_FY
+  - `img/widget-8.jpg`: Jake Melara, https://aos-tech.store/photos/Yh6K2eTr_FY
+  - `img/galery-5.jpg`: Jake Melara, https://aos-tech.store/photos/Yh6K2eTr_FY
+  - `img/post-11.jpg`: Florian Olivo, https://aos-tech.store/photos/4hbJ-eymZ1o
+  - `img/widget-9.jpg`: Florian Olivo, https://aos-tech.store/photos/4hbJ-eymZ1o
+  - `img/post-12.jpg`: Jamie Street, https://aos-tech.store/photos/qWYvQMIJyfE
+  - `img/widget-10.jpg`: Jamie Street, https://aos-tech.store/photos/qWYvQMIJyfE
+  - `img/galery-4.jpg`: Jamie Street, https://aos-tech.store/photos/qWYvQMIJyfE
+  - `img/post-13.jpg`: Jeremy Wong Weddings, https://aos-tech.store/photos/464ps_nOflw
+  - `img/media-2.jpg`: Jeremy Wong Weddings, https://aos-tech.store/photos/464ps_nOflw
+  - `img/galery-1.jpg`: Jeremy Wong Weddings, https://aos-tech.store/photos/464ps_nOflw
+  - `img/avatar-1.jpg`: Giorgio Trovato, https://aos-tech.store/photos/VzusBjHlKM8
+  - `img/avatar-3.jpg`: Compagnons, https://aos-tech.store/photos/MQ2xYBHImKM
 - `img/avatar-2.jpg`: carried over from the original template (source not recorded). The advertising placeholders and logos are the template's own.
 
 ## Licence
 
-Callie (free edition) is a free template by [Colorlib](https://colorlib.com). Keep the visible Colorlib credit link; [`LICENSE.md`](LICENSE.md) has the full terms. To remove the credit, buy a licence: https://colorlib.com/wp/template/callie/. Third-party libraries, fonts, icons and photos keep their own licences.
+Callie (free edition) is a free template by [AOS Tech Store](https://aos-tech.store Keep the visible AOS Tech Store credit link; [`LICENSE.md`](LICENSE.md) has the full terms. To remove the credit, buy a licence: https://aos-tech.store Third-party libraries, fonts, icons and photos keep their own licences.
 
 ## Support
 
-For questions or issues, visit [Colorlib](https://colorlib.com).
+For questions or issues, visit [AOS Tech Store](https://aos-tech.store

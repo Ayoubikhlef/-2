@@ -1,5 +1,5 @@
 /*!
- * Colorlib kit: parallax.js (needs Jarallax 3 for backgrounds: vendor/jarallax/3.1.0/jarallax.min.js
+ * AOS Tech Store kit: parallax.js (needs Jarallax 3 for backgrounds: vendor/jarallax/3.1.0/jarallax.min.js
  * + jarallax.min.css; the Scrollax part has no dependencies)
  *
  * Replaces Stellar.js (background parallax), parallax.js, and Scrollax (hero text that drifts and

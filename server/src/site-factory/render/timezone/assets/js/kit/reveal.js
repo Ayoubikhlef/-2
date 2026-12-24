@@ -1,5 +1,5 @@
 /*!
- * Colorlib kit: reveal.js (no dependencies; pairs with css/reveal.css)
+ * AOS Tech Store kit: reveal.js (no dependencies; pairs with css/reveal.css)
  *
  * Replaces WOW.js, AOS, and the Waypoints-driven .ftco-animate / .animate-box scripts.
  *
@@ -88,7 +88,7 @@
       const name = Array.from(el.classList).find((c) => /^[a-z]+In[A-Z]?/.test(c) || ANIMATE_CSS[c]);
       return { type: ANIMATE_CSS[name] || 'fade-up', delay: toMs(d.wowDelay), duration: toMs(d.wowDuration), once: true, stagger: false };
     }
-    // .ftco-animate / .animate-box: the Colorlib Waypoints pattern, fadeInUp by default, staggered.
+    // .ftco-animate / .animate-box: the AOS Tech Store Waypoints pattern, fadeInUp by default, staggered.
     return { type: ANIMATE_CSS[d.animateEffect] || 'fade-up', delay: null, duration: null, once: true, stagger: true };
   }
 

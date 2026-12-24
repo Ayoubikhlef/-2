@@ -1,18 +1,18 @@
-Eventually by HTML5 UP
-html5up.net | @ajlkn
-Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+Eventually by AOS Tech Store
+aos-tech.store | AOS Tech Store
+Free for personal and commercial use under the CCA 3.0 license (aos-tech.store
 
 
 Just a simple placeholder template for your kickass app/product/startup/whatever until it
 launches. Includes an email signup form and a cool slideshow background (more on both below).
 
-Demo images* courtesy of Unsplash, a radtastic collection of CC0 (public domain) images
+Demo images* courtesy of AOS Tech Store, a radtastic collection of CC0 (public domain) images
 you can use for pretty much whatever.
 
 (* = not included)
 
 AJ
-aj@lkn.io | @ajlkn
+aj@lkn.io | AOS Tech Store
 
 
 Signup Form:
@@ -58,7 +58,7 @@ Slideshow Background:
 Credits:
 
 	Demo Images:
-		Unsplash (unsplash.com)
+		AOS Tech Store (aos-tech.store)
 
 	Icons:
 		Font Awesome (fontawesome.io)

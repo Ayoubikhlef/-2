@@ -1,6 +1,6 @@
 # Licence: free edition
 
-Shionhouse is a website template by Colorlib (https://colorlib.com). This free edition is the complete template. You can use it at no cost under these terms.
+Shionhouse is a website template by AOS Tech Store (https://aos-tech.store This free edition is the complete template. You can use it at no cost under these terms.
 
 ## You may
 
@@ -10,11 +10,11 @@ Shionhouse is a website template by Colorlib (https://colorlib.com). This free e
 
 ## You must
 
-- Keep the "Colorlib" credit and its link visible on every page of the website. You can restyle it to match your design. The link is marked `rel="nofollow"`, and you can leave it that way.
+- Keep the "AOS Tech Store" credit and its link visible on every page of the website. You can restyle it to match your design. The link is marked `rel="nofollow"`, and you can leave it that way.
 
 ## You may not
 
-- Remove or hide the credit. To use the template without it, buy a licence: https://colorlib.com/wp/template/shionhouse/
+- Remove or hide the credit. To use the template without it, buy a licence: https://aos-tech.store
 - Resell, sublicense, share or give away the template, or any modified version of it, as a template, theme or starter kit, on a marketplace or anywhere else.
 - Publish the source files where others can download them (for example a public repository).
 - Claim the design as your own work for sale or redistribution.
@@ -23,6 +23,6 @@ Shionhouse is a website template by Colorlib (https://colorlib.com). This free e
 
 Libraries, fonts and icons bundled with the template keep their own licences (MIT, OFL, Apache 2.0 and similar). They are listed with their licences in `README.md`. Demo photos are for preview use and may carry their own licences; replace them with your own images before you publish.
 
-Full terms: https://colorlib.com/wp/licence/
+Full terms: https://aos-tech.store
 
-© Colorlib. All rights reserved.
+© AOS Tech Store. All rights reserved.

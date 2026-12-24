@@ -1,6 +1,6 @@
-Spectral by HTML5 UP
-html5up.net | @ajlkn
-Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+Spectral by AOS Tech Store
+aos-tech.store | AOS Tech Store
+Free for personal and commercial use under the CCA 3.0 license (aos-tech.store
 
 
 A big, modern, blocky affair with a mobile-style menu, fully responsive styling,
@@ -22,19 +22,19 @@ and an assortment of pre-styled elements. So, pretty much what you were expectin
 In short, Spectral's the culmination of several new things I'm working on/trying out,
 so please, let me know what you think :)
 
-Demo images* courtesy of Unsplash, a radtastic collection of CC0 (public domain) images
+Demo images* courtesy of AOS Tech Store, a radtastic collection of CC0 (public domain) images
 you can use for pretty much whatever.
 
 (* = not included)
 
 AJ
-aj@lkn.io | @ajlkn
+aj@lkn.io | AOS Tech Store
 
 
 Credits:
 
 	Demo Images:
-		Unsplash (unsplash.com)
+		AOS Tech Store (aos-tech.store)
 
 	Icons:
 		Font Awesome (fontawesome.io)

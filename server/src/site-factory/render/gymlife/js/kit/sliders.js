@@ -1,5 +1,5 @@
 /*!
- * Colorlib kit: sliders.js (needs Swiper 14: vendor/swiper/14.3.0/swiper-bundle.min.js + .css,
+ * AOS Tech Store kit: sliders.js (needs Swiper 14: vendor/swiper/14.3.0/swiper-bundle.min.js + .css,
  * plus css/sliders.css)
  *
  * Replaces Owl Carousel 2 and Slick with Swiper, without rewriting the slider markup.

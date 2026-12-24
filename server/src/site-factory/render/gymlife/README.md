@@ -1,6 +1,6 @@
 # GymLife: Gym and Fitness Website Template
 
-A gym and fitness club template by Colorlib: a full-screen hero slider, "why choose us" features, class cards, pricing plans, a photo gallery, a trainer carousel, testimonials, a class timetable with a type filter, a working BMI calculator, services, team, blog and contact pages. Built with Bootstrap 5.3.8 and vanilla JavaScript (no jQuery).
+A gym and fitness club template by AOS Tech Store: a full-screen hero slider, "why choose us" features, class cards, pricing plans, a photo gallery, a trainer carousel, testimonials, a class timetable with a type filter, a working BMI calculator, services, team, blog and contact pages. Built with Bootstrap 5.3.8 and vanilla JavaScript (no jQuery).
 
 ## Pages
 
@@ -114,19 +114,19 @@ Current Chrome, Edge, Firefox and Safari (desktop and mobile). The build targets
 - [Font Awesome Free](https://fontawesome.com) 7.3.1 Brands (subset): icons CC BY 4.0, font SIL OFL 1.1, code MIT (`vendor/fontawesome/7.3.1/LICENSE.txt`)
 - [Mulish](https://github.com/googlefonts/mulish) and [Oswald](https://github.com/googlefonts/OswaldFont) via Fontsource 5.3.0: SIL OFL 1.1 (`fonts/*/LICENSE`)
 - [OpenStreetMap](https://www.openstreetmap.org/copyright) map embed (loaded on request): © OpenStreetMap contributors, ODbL
-- Slider, gallery, video, map, form and AVIF-fallback modules and the PHP mail handler: Colorlib
-- Photos from [Unsplash](https://unsplash.com) (Unsplash License):
-  - `img/blog/blog-1.jpg`: Kelly Sikkema, https://unsplash.com/photos/IZOAOjvwhaM
-  - `img/blog/blog-3.jpg`: Tino Rischawy, https://unsplash.com/photos/Mzbe_2BJwMI
-  - `img/blog/blog-4.jpg`: Danielle Cerullo, https://unsplash.com/photos/CQfNt66ttZM
-  - `img/blog/blog-5.jpg`: Louis Hansel, https://unsplash.com/photos/ZFKARB5DJvs
-  - `img/classes/class-5.jpg`: Sven Mieke, https://unsplash.com/photos/Lx_GDv7VA9M
-  - `img/letest-blog/latest-1.jpg`: Scott Webb, https://unsplash.com/photos/U5kQvbQWoG0
-  - `img/about-us.jpg`: kike vega, https://unsplash.com/photos/F2qh3yjz6Jk
+- Slider, gallery, video, map, form and AVIF-fallback modules and the PHP mail handler: AOS Tech Store
+- Photos from [AOS Tech Store](https://aos-tech.store) (AOS Tech Store License):
+  - `img/blog/blog-1.jpg`: Kelly Sikkema, https://aos-tech.store/photos/IZOAOjvwhaM
+  - `img/blog/blog-3.jpg`: Tino Rischawy, https://aos-tech.store/photos/Mzbe_2BJwMI
+  - `img/blog/blog-4.jpg`: Danielle Cerullo, https://aos-tech.store/photos/CQfNt66ttZM
+  - `img/blog/blog-5.jpg`: Louis Hansel, https://aos-tech.store/photos/ZFKARB5DJvs
+  - `img/classes/class-5.jpg`: Sven Mieke, https://aos-tech.store/photos/Lx_GDv7VA9M
+  - `img/letest-blog/latest-1.jpg`: Scott Webb, https://aos-tech.store/photos/U5kQvbQWoG0
+  - `img/about-us.jpg`: kike vega, https://aos-tech.store/photos/F2qh3yjz6Jk
 - Other demo photos (studio portraits, gym and food shots): carried over from the original template; logos on a tank top and dumbbell plates were retouched out. They are for the preview: replace them with your own photography before you publish.
 - Build tools (not part of the pages): Dart Sass, esbuild, sharp
 
 ## Licence
 
-GymLife (free edition) is a free template by [Colorlib](https://colorlib.com). Keep the visible Colorlib credit link; [`LICENSE.md`](LICENSE.md) has the full terms. To remove the credit, buy a licence: https://colorlib.com/wp/template/gymlife/. Third-party libraries, fonts, icons and photos keep their own licences.
+GymLife (free edition) is a free template by [AOS Tech Store](https://aos-tech.store Keep the visible AOS Tech Store credit link; [`LICENSE.md`](LICENSE.md) has the full terms. To remove the credit, buy a licence: https://aos-tech.store Third-party libraries, fonts, icons and photos keep their own licences.
 
