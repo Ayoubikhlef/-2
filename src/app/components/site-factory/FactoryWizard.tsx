@@ -777,6 +777,8 @@ export function FactoryWizard({
                     templates={config.templates}
                     activeSlug={draft.templateSlug}
                     onSelect={selectTemplate}
+                    templateAssetPrice={(config as any).settings?.templateAssetPrice ?? 500}
+                    templateAssetPrices={(config as any).settings?.templateAssetPrices || {}}
                   />
                 )}
                 {errors.templateSlug && (

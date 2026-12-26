@@ -34,13 +34,18 @@ export function normalizeAction(value: unknown): Action {
   return 'prompt';
 }
 
-export async function getTemplateAssetPrice(): Promise<number> {
+export async function getTemplateAssetPrice(slug?: string): Promise<number> {
   try {
     const row = await prisma.setting.findUnique({ where: { key: 'site_factory_settings' } });
     if (!row) return 500;
     const parsed = JSON.parse(row.value || '{}');
+    const cleanSlug = String(slug || '').trim().toLowerCase();
+    if (cleanSlug && parsed.templateAssetPrices && typeof parsed.templateAssetPrices === 'object') {
+      const v = Number((parsed.templateAssetPrices as any)[cleanSlug]);
+      if (Number.isFinite(v) && v >= 0) return Math.round(v);
+    }
     const n = Number(parsed.templateAssetPrice);
-    if (Number.isFinite(n) && n >= 100) return Math.round(n);
+    if (Number.isFinite(n) && n >= 0) return Math.round(n);
     return 500;
   } catch {
     return 500;

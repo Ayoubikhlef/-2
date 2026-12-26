@@ -282,7 +282,7 @@ export function SiteFactoryTab() {
         })
         .catch((error: any) => toast.error(error?.message || 'Packages'));
     }
-    if (view === 'settings' && !settings) {
+    if ((view === 'settings' || view === 'templates') && !settings) {
       api.siteFactory.admin
         .settings()
         .then((response) => {
@@ -612,6 +612,21 @@ export function SiteFactoryTab() {
       toast.success(t({ ar: 'تم حفظ القالب.', fr: 'Modèle enregistré.', en: 'Template saved.' }));
     } catch (error: any) {
       toast.error(error?.message || t({ ar: 'تعذر الحفظ.', fr: 'Échec de l’enregistrement.', en: 'Could not save.' }));
+    } finally {
+      setBusy('');
+    }
+  }
+
+  async function saveTemplatePrice(slug: string, price: number) {
+    setBusy(`tpl-price-${slug}`);
+    try {
+      const next: any = { ...(settingsDraft || settings || {}), templateAssetPrices: { ...((settingsDraft || settings || {}).templateAssetPrices || {}), [slug]: Math.max(0, Math.round(price)) } };
+      const response = await api.siteFactory.admin.saveSettings(next);
+      setSettings(response.settings);
+      setSettingsDraft(response.settings);
+      toast.success(t({ ar: 'تم حفظ سعر القالب.', fr: 'Prix du modèle enregistré.', en: 'Template price saved.' }));
+    } catch (error: any) {
+      toast.error(error?.message || t({ ar: 'لم يتم حفظ السعر.', fr: 'Impossible d’enregistrer le prix.', en: 'Could not save price.' }));
     } finally {
       setBusy('');
     }
@@ -1101,6 +1116,34 @@ export function SiteFactoryTab() {
                     />
                   </label>
                 </div>
+                <div className="flex items-end gap-2">
+                  <label className="flex-1">
+                    <FieldLabel>{t({ ar: 'سعر القالب (DZD)', fr: 'Prix du modèle (DZD)', en: 'Template price (DZD)' })}</FieldLabel>
+                    <input
+                      type="number"
+                      min={0}
+                      value={((settingsDraft?.templateAssetPrices || settings?.templateAssetPrices || {})[template.slug] ?? settingsDraft?.templateAssetPrice ?? settings?.templateAssetPrice ?? 500)}
+                      onChange={(event) => {
+                        const v = Number(event.target.value);
+                        setSettingsDraft((prev: any) => ({ ...(prev || settings || {}), templateAssetPrices: { ...((prev || settings || {}).templateAssetPrices || {}), [template.slug]: Number.isFinite(v) ? v : 0 } }));
+                      }}
+                      className={inputCls}
+                      dir="ltr"
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const v = Number((settingsDraft?.templateAssetPrices || {})[template.slug] ?? settingsDraft?.templateAssetPrice ?? settings?.templateAssetPrice ?? 500);
+                      saveTemplatePrice(template.slug, v);
+                    }}
+                    disabled={busy === `tpl-price-${template.slug}`}
+                    className="inline-flex items-center gap-2 rounded-xl border border-primary/30 bg-primary/10 px-3 py-2 text-xs font-bold text-primary disabled:opacity-50"
+                  >
+                    {busy === `tpl-price-${template.slug}` ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
+                    {t({ ar: 'حفظ السعر', fr: 'Prix', en: 'Save price' })}
+                  </button>
+                </div>
                 <button
                   type="button"
                   onClick={() => saveTemplate(template)}
@@ -1108,7 +1151,7 @@ export function SiteFactoryTab() {
                   className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-slate-950 disabled:opacity-50"
                 >
                   {busy === `template-${template.id}` ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
-                  {t({ ar: 'حفظ', fr: 'Enregistrer', en: 'Save' })}
+                  {t({ ar: 'حفظ القالب', fr: 'Enregistrer', en: 'Save template' })}
                 </button>
               </div>
             );

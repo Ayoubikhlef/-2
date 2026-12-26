@@ -43,10 +43,14 @@ export function TemplateGallery({
   templates,
   activeSlug,
   onSelect,
+  templateAssetPrice = 500,
+  templateAssetPrices = {},
 }: {
   templates: FactoryTemplate[];
   activeSlug: string;
   onSelect: (template: FactoryTemplate) => void;
+  templateAssetPrice?: number;
+  templateAssetPrices?: Record<string, number>;
 }) {
   const { t, language } = useLanguage();
   const [query, setQuery] = useState('');
@@ -189,6 +193,8 @@ export function TemplateGallery({
             onSelect(template);
             setPreviewIndex(null);
           }}
+          templateAssetPrice={templateAssetPrice}
+          templateAssetPrices={templateAssetPrices}
         />
       )}
     </div>

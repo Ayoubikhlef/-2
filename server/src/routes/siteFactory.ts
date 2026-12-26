@@ -378,7 +378,7 @@ siteFactoryRouter.post('/public/templates/:slug/checkout', writeLimiter, async (
   const exists = await tplAssets.templateExists(slug);
   if (!exists) return res.status(404).json({ error: 'Template not found', code: 'template_not_found' });
   const { action } = parseBody(templateCheckoutSchema, req.body || {});
-  const amount = await tplAssets.getTemplateAssetPrice();
+  const amount = await tplAssets.getTemplateAssetPrice(slug);
   const unlock = await tplAssets.createTemplateUnlock(slug, action, amount);
 
   const base = (process.env.PUBLIC_SITE_URL || 'https://aos-tech.store').replace(/\/+$/, '');

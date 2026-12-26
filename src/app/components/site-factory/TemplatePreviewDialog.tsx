@@ -288,7 +288,12 @@ export function TemplatePreviewDialog({
           @media (prefers-reduced-motion:reduce){.tpl-btn,.tpl-btn *{transition:none!important;animation:none!important}}
         `}</style>
         <div>
-          <p className="text-xs font-bold text-foreground">{t({ ar: 'احصل على البرومبت وملف القالب', fr: 'Obtenir le prompt et le fichier du template', en: 'Get the prompt and template file' })}</p>
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-xs font-bold text-foreground">{t({ ar: 'احصل على البرومبت وملف القالب', fr: 'Obtenir le prompt et le fichier du template', en: 'Get the prompt and template file' })}</p>
+            <span className="inline-flex shrink-0 items-center rounded-full border border-primary/25 bg-primary/10 px-2.5 py-1 text-[11px] font-extrabold text-primary" dir="ltr">
+              {(templateAssetPrices[template?.slug] ?? templateAssetPrice ?? 500).toLocaleString('en-US')} DZD
+            </span>
+          </div>
           <p className="text-[11px] text-muted-foreground">{t({ ar: paid ? 'تم الدفع - يمكنك النسخ والتحميل الآن.' : 'الدفع عبر SlickPay يفتح الوصول فوراً.', fr: paid ? 'Paiement confirmé - vous pouvez copier et télécharger.' : "Le paiement via SlickPay débloque l'accès immédiatement.", en: paid ? 'Payment confirmed - you can copy and download now.' : 'Payment via SlickPay unlocks access instantly.' })}</p>
         </div>
         <div className="tpl-actions">

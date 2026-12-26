@@ -47,6 +47,8 @@ export interface FactorySettings {
   depositPercent: number;
   paymentNote: Localized;
   customDomainNote: Localized;
+  templateAssetPrice: number;
+  templateAssetPrices: Record<string, number>;
 }
 
 export const TEMPLATES: TemplateSeed[] = [
@@ -2102,26 +2104,27 @@ export const PACKAGES: PackageSeed[] = [
 ];
 
 export const DEFAULT_FACTORY_SETTINGS: FactorySettings = {
-  ownerName: 'AOS TECH STORE',
+  ownerName: 'Ayoub Ikhlef',
   ownerPhone: '0674113290',
   ownerWhatsapp: '213674113290',
   ownerEmail: 'ayoub.office.services@gmail.com',
-  // Filled by the owner from the admin panel before promoting the service.
   ccp: '',
   ccpKey: '',
   baridimob: '',
-  bankName: 'Algérie Poste',
+  bankName: 'BaridiMob / CCP',
   depositPercent: 50,
   paymentNote: {
-    ar: 'بعد إرسال الطلب سنتواصل معك عبر واتساب لتأكيد التفاصيل. يتم دفع 50% مقدماً و50% عند تسليم الموقع. أرسل صورة الوصل عبر واتساب أو من صفحة تتبع الطلب.',
-    fr: 'Après votre demande, nous vous contacterons sur WhatsApp pour confirmer. Paiement 50% à la commande et 50% à la livraison. Envoyez le reçu via WhatsApp ou depuis le suivi.',
-    en: 'After submitting, we will contact you on WhatsApp to confirm. Pay 50% upfront and 50% on delivery. Send the receipt via WhatsApp or the tracking page.',
+    ar: 'ادفع عربونك عبر BaridiMob أو CCP ثم أرسل وصل الدفع مع رقم الطلب لتأكيد موقعك.',
+    fr: 'Payez l acompte via BaridiMob ou CCP puis envoyez la preuve avec la r�f�rence de commande pour confirmer.',
+    en: 'Pay the deposit via BaridiMob or CCP, then send the payment proof with your order reference to confirm.',
   },
   customDomainNote: {
-    ar: 'يمكنك ربط نطاقك الخاص (مثل .com أو .dz) بعد الشراء من أي مزود. الربط مجاني، والنطاق يبقى ملكك.',
-    fr: 'Vous pouvez connecter votre propre domaine (.com ou .dz) acheté chez n’importe quel registrar. La connexion est gratuite et le domaine reste votre propriété.',
-    en: 'You can connect your own domain (.com or .dz) bought from any registrar. Connection is free and the domain stays yours.',
+    ar: 'الدومين المخصص (مثل .com) اختياري ويُحسب سعره سنوياً حسب الاسم. نطاق pages.dev مجاني.',
+    fr: 'Le domaine personnalisé (ex. .com) est optionnel et facturé annuellement selon le nom. Le sous-domaine pages.dev est gratuit.',
+    en: 'A custom domain (like .com) is optional and billed yearly depending on the name. The pages.dev subdomain is free.',
   },
+  templateAssetPrice: 500,
+  templateAssetPrices: {},
 };
 
 export const RESERVED_SUBDOMAINS = new Set([

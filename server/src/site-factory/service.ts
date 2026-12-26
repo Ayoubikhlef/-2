@@ -130,19 +130,33 @@ export async function ensureSiteFactoryDefaults(): Promise<void> {
   });
 }
 
+function sanitizeTemplateAssetPrices(input: unknown): Record<string, number> {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return {};
+  const out: Record<string, number> = {};
+  for (const [k, v] of Object.entries(input as Record<string, unknown>)) {
+    const slug = String(k || '').trim().toLowerCase();
+    if (!/^[a-z0-9][a-z0-9-]{1,80}$/.test(slug)) continue;
+    const n = Math.round(Number(v));
+    if (Number.isFinite(n) && n >= 0 && n <= 10_000_000) out[slug] = n;
+  }
+  return out;
+}
+
 export async function getFactorySettings(): Promise<FactorySettings> {
   try {
     const row = await prisma.setting.findUnique({ where: { key: 'site_factory_settings' } });
-    if (!row) return { ...DEFAULT_FACTORY_SETTINGS };
+    if (!row) return { ...DEFAULT_FACTORY_SETTINGS, templateAssetPrices: {} };
     const parsed = JSON.parse(row.value);
     return {
       ...DEFAULT_FACTORY_SETTINGS,
       ...parsed,
+      templateAssetPrice: Math.round(Number(parsed.templateAssetPrice ?? DEFAULT_FACTORY_SETTINGS.templateAssetPrice)) || DEFAULT_FACTORY_SETTINGS.templateAssetPrice,
+      templateAssetPrices: sanitizeTemplateAssetPrices(parsed.templateAssetPrices),
       paymentNote: { ...DEFAULT_FACTORY_SETTINGS.paymentNote, ...(parsed.paymentNote || {}) },
       customDomainNote: { ...DEFAULT_FACTORY_SETTINGS.customDomainNote, ...(parsed.customDomainNote || {}) },
     };
   } catch {
-    return { ...DEFAULT_FACTORY_SETTINGS };
+    return { ...DEFAULT_FACTORY_SETTINGS, templateAssetPrices: {} };
   }
 }
 
@@ -152,15 +166,20 @@ export async function saveFactorySettings(input: Partial<FactorySettings>): Prom
     ...current,
     ...input,
     depositPercent: Math.min(100, Math.max(0, Number(input.depositPercent ?? current.depositPercent) || 0)),
+    templateAssetPrice: Math.max(0, Math.round(Number(input.templateAssetPrice ?? current.templateAssetPrice) || 0)),
+    templateAssetPrices: input.templateAssetPrices
+      ? { ...current.templateAssetPrices, ...sanitizeTemplateAssetPrices(input.templateAssetPrices) }
+      : current.templateAssetPrices,
     paymentNote: { ...current.paymentNote, ...(input.paymentNote || {}) },
     customDomainNote: { ...current.customDomainNote, ...(input.customDomainNote || {}) },
   };
   const allowedKeys: (keyof FactorySettings)[] = [
     'ownerName', 'ownerPhone', 'ownerWhatsapp', 'ownerEmail', 'ccp', 'ccpKey',
     'baridimob', 'bankName', 'depositPercent', 'paymentNote', 'customDomainNote',
+    'templateAssetPrice', 'templateAssetPrices',
   ];
   const stored: any = {};
-  for (const key of allowedKeys) stored[key] = clean[key];
+  for (const key of allowedKeys) stored[key] = (clean as any)[key];
   await prisma.setting.upsert({
     where: { key: 'site_factory_settings' },
     update: { value: JSON.stringify(stored) },
@@ -182,6 +201,8 @@ export function publicSettings(settings: FactorySettings) {
     depositPercent: settings.depositPercent,
     paymentNote: settings.paymentNote,
     customDomainNote: settings.customDomainNote,
+    templateAssetPrice: settings.templateAssetPrice,
+    templateAssetPrices: settings.templateAssetPrices,
   };
 }
 
