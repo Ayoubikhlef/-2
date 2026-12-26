@@ -178,6 +178,6 @@ enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still incl
 - [x] Registered `fivefold` in static-demo/demo/defaults (sortOrder -32, category `agency`, accent `#ffb300`) and FactoryShared icon map (also removed duplicate icon keys from the earlier batch import).
 - [x] Generated thumb + preview video/webm/poster/fullpage + manifest entry and added `fivefold` to preview generator's canvas-wait list.
 - [x] Verified server tsc, root vite build (151 templates / 2899 files), Playwright static export + Vite dev rendering (0 errors), audit-templates includes fivefold.
-- [ ] After deploy: open live `/site-factory` and confirm Fivefold card appears first with thumb/preview, and the preview dialog opens `/templates/fivefold/` cleanly.
-- Exact next step: commit intended files, push `main`, verify Render (template seed) and Vercel (dist/templates + previews) deployments.
+- [x] After deploy (`80a48c4`): live `/api/site-factory/public/config` lists 150 templates with Fivefold first (`sortOrder -32`, category `agency`); `/templates/fivefold/` returns 200 and renders with canvas/scroll and 0 console/page errors; thumb and preview assets return 200.
+- Exact next step: none for this task; optional owner visual review of the Fivefold card/preview on live `/site-factory`.
 - Pre-existing unresolved error: root `npx tsc --noEmit` still fails on `src/lib/capture-error.ts` missing `@sentry/nextjs` and `process` types (unrelated to this change).
