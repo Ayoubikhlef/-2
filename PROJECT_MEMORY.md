@@ -181,6 +181,6 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 
 ## Session notes (2026-12-26) - Customer site dashboard claim fix
 - Problem: AOS customer site-owner dashboard link (`/api/site-admin/claim/<token>`) opened the confirmation page, but clicking "Open dashboard" returned 403 `{"error":"Invalid CSRF token","code":"csrf_invalid"}`. The claim POST is a plain HTML form with the single-use bearer token in the URL, so it has no `X-CSRF-Token` header.
-- Fix: exempt `/api/site-admin/claim/*` in `server/src/middleware/csrf.ts` (the token is the credential; link stays single-use and is consumed on POST).
+- Fix: `server/src/middleware/csrf.ts` now matches exemptions against `req.originalUrl` (inside `app.use('/api', ...)` Express strips `/api` from `req.path`, which also made the old `/api/...` exemption list ineffective) and exempts `/api/site-admin/claim/*` (the token is the credential). Other CSRF-protected routes still require the header.
 - Verification: server `tsc --noEmit` pass; isolated middleware check shows `POST /api/site-admin/claim/<token>` reaches next while `POST /api/site-admin/orders/123` still gets 403. Production test after Render deploy: `POST /api/site-admin/claim/<invalid>` should return 303 redirect to `/site-admin?error=invalid` instead of 403.
 - Note: existing unused claim links remain valid; opening the link and pressing the button should now open `/site-admin`.

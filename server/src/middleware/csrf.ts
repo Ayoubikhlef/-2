@@ -19,12 +19,15 @@ const EXEMPT_PATHS = new Set([
 ]);
 
 function isExempt(req: Request): boolean {
-  if (EXEMPT_PATHS.has(req.path)) return true;
+  // This middleware is mounted at `/api`, so Express strips the mount prefix
+  // from `req.path`. Match against the original URL instead.
+  const path = String(req.originalUrl || req.url || '').split('?')[0];
+  if (EXEMPT_PATHS.has(path)) return true;
   // The owner dashboard claim is a plain HTML form POST (no SPA header). The
   // URL holds the single-use bearer token, which is the credential itself.
-  if (req.path.startsWith('/api/site-admin/claim/')) return true;
+  if (path.startsWith('/api/site-admin/claim/')) return true;
   // Public factory endpoints are intentionally cross-origin and credentialless.
-  if (req.path.startsWith('/api/site-factory/public') || req.path.startsWith('/api/site-factory/preview')) return true;
+  if (path.startsWith('/api/site-factory/public') || path.startsWith('/api/site-factory/preview')) return true;
   // OAuth callbacks are browser redirects (GET) and are already safe-method exempt.
   return false;
 }

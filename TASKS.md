@@ -169,6 +169,6 @@ enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still incl
 - [x] Verified with root `vite build` and Playwright screenshot of the booking payment section; live deploy pending push.
 
 ## 2026-12-26 - Fix customer site dashboard claim
-- [x] Exempt `/api/site-admin/claim/*` from CSRF header check in `server/src/middleware/csrf.ts` (HTML form POST with single-use token got 403 `csrf_invalid`, blocking the owner dashboard from opening).
-- [x] Verified server `tsc --noEmit` and isolated middleware behavior; committed and pushed to `main`.
+- [x] Exempt `/api/site-admin/claim/*` from CSRF header check in `server/src/middleware/csrf.ts` and match exemptions with `req.originalUrl` (Express strips `/api` from `req.path` under the mount, which made the old exemption list ineffective). HTML form POST with single-use token got 403 `csrf_invalid`, blocking the owner dashboard from opening.
+- [x] Verified server `tsc --noEmit` and isolated Express check; committed and pushed to `main`.
 - [ ] After Render deploy: verify production invalid claim POST returns 303 (not 403), then open a real owner claim link and confirm `/site-admin` loads.
