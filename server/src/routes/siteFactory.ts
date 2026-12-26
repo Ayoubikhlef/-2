@@ -7,9 +7,11 @@ import { requireAuth, requireRole } from '../middleware/auth';
 import * as factory from '../site-factory/service';
 import { isCloudflareConfigured } from '../site-factory/cloudflare';
 import { isPaypalConfigured } from '../services/paypal';
-import { isSlickpayConfigured } from '../services/slickpay';
 import { normalizeSubdomain } from '../site-factory/subdomain';
 import { isDemoTemplate, renderTemplateDemo } from '../site-factory/demo';
+import { isSlickpayConfigured, createSlickpayInvoice } from '../services/slickpay';
+import * as tplAssets from '../site-factory/templateAssets';
+
 
 export const siteFactoryRouter = Router();
 
@@ -361,6 +363,106 @@ siteFactoryRouter.get('/public/template-preview/:slug', publicLimiter, (req, res
   serveTemplateDemo(req, res, 'index.html');
 });
 
+
+// -------------------------------------------------------------------------
+// Public template digital assets (prompt + file) - gated by SlickPay
+// -------------------------------------------------------------------------
+
+const templateCheckoutSchema = z.object({
+  action: z.enum(['prompt','download']).default('prompt'),
+});
+
+siteFactoryRouter.post('/public/templates/:slug/checkout', writeLimiter, async (req: Request, res: Response) => {
+  if (!isSlickpayConfigured()) return res.status(503).json({ error: 'SlickPay is not configured', code: 'slickpay_not_configured' });
+  const slug = tplAssets.assertTemplateSlug(String(req.params.slug || ''));
+  const exists = await tplAssets.templateExists(slug);
+  if (!exists) return res.status(404).json({ error: 'Template not found', code: 'template_not_found' });
+  const { action } = parseBody(templateCheckoutSchema, req.body || {});
+  const amount = await tplAssets.getTemplateAssetPrice();
+  const unlock = await tplAssets.createTemplateUnlock(slug, action, amount);
+
+  const base = (process.env.PUBLIC_SITE_URL || 'https://aos-tech.store').replace(/\/+$/, '');
+  const returnUrl = base + '/api/site-factory/public/templates/unlock-return?token=' + encodeURIComponent(unlock.token);
+  const webhookUrl = base + '/api/slickpay/webhook';
+  const inv = await createSlickpayInvoice({
+    amount,
+    firstname: 'Client',
+    lastname: 'AOS',
+    url: returnUrl,
+    note: 'AOS Template ' + slug + ' ' + unlock.token + ' ' + action,
+    webhookUrl,
+    items: [{ name: 'Template ' + slug + ' (' + action + ')', price: Math.round(amount), quantity: 1 }],
+  });
+  await tplAssets.attachUnlockInvoice(unlock.token, inv.id ?? null);
+  res.json({ ok: true, checkoutUrl: inv.paymentUrl, token: unlock.token, slug, action, amount, invoiceId: inv.id });
+});
+
+siteFactoryRouter.get('/public/templates/unlock/:token', publicLimiter, async (req: Request, res: Response) => {
+  const rec = await tplAssets.getUnlock(String(req.params.token || ''));
+  if (!rec) return res.status(404).json({ error: 'Not found', code: 'unlock_not_found' });
+  const payload: any = { ok: true, paid: rec.paid, slug: rec.slug, action: rec.action, token: rec.token };
+  if (rec.paid && rec.action === 'prompt') {
+    payload.prompt = tplAssets.buildTemplatePrompt(rec.slug);
+  }
+  res.json(payload);
+});
+
+siteFactoryRouter.get('/public/templates/:slug/prompt', publicLimiter, async (req: Request, res: Response) => {
+  const slug = tplAssets.assertTemplateSlug(String(req.params.slug || ''));
+  const token = String(req.query.token || '');
+  const rec = await tplAssets.getUnlock(token);
+  if (!rec || !rec.paid || rec.slug !== slug) return res.status(402).json({ error: 'Payment required', code: 'payment_required' });
+  res.json({ ok: true, slug, prompt: tplAssets.buildTemplatePrompt(slug) });
+});
+
+siteFactoryRouter.get('/public/templates/:slug/download', publicLimiter, async (req: Request, res: Response) => {
+  const slug = tplAssets.assertTemplateSlug(String(req.params.slug || ''));
+  const token = String(req.query.token || '');
+  const rec = await tplAssets.getUnlock(token);
+  if (!rec || !rec.paid || rec.slug !== slug) return res.status(402).json({ error: 'Payment required', code: 'payment_required' });
+  const file = await tplAssets.buildTemplateDownload(slug);
+  res.setHeader('Content-Type', file.contentType);
+  res.setHeader('Content-Disposition', 'attachment; filename="' + file.filename.replace(/[^a-zA-Z0-9._-]/g,'-') + '"');
+  res.send(file.body);
+});
+
+// SlickPay return lands here (we also handle via /api/slickpay/return as fallback)
+siteFactoryRouter.get('/public/templates/unlock-return', publicLimiter, async (req: Request, res: Response) => {
+  const token = String(req.query.token || '');
+  const invoiceId = String(req.query.invoice || req.query.invoice_id || req.query.id || '');
+  const base = (process.env.PUBLIC_SITE_URL || 'https://aos-tech.store').replace(/\/+$/, '');
+  const rec0 = await tplAssets.getUnlock(token);
+  const slug = rec0?.slug || '';
+  const action = rec0?.action || 'prompt';
+  const fail = base + '/create-website?tpl=failed&slug=' + encodeURIComponent(slug);
+  try {
+    let paid = false;
+    if (invoiceId) {
+      const { getSlickpayInvoice, slickpayPaidStatus } = await import('../services/slickpay');
+      const inv = await getSlickpayInvoice(invoiceId);
+      paid = slickpayPaidStatus(inv);
+    }
+    if (!paid && rec0?.invoiceId) {
+      const { getSlickpayInvoice, slickpayPaidStatus } = await import('../services/slickpay');
+      const inv = await getSlickpayInvoice(rec0.invoiceId);
+      paid = slickpayPaidStatus(inv);
+    }
+    if (paid) {
+      const rec = await tplAssets.markUnlockPaidByToken(token);
+      const s = rec?.slug || slug;
+      const a = rec?.action || action;
+      return res.redirect(303, base + '/create-website?tpl_paid=1&token=' + encodeURIComponent(token) + '&slug=' + encodeURIComponent(s) + '&action=' + encodeURIComponent(a));
+    }
+    const rec2 = await tplAssets.getUnlock(token);
+    if (rec2?.paid) {
+      return res.redirect(303, base + '/create-website?tpl_paid=1&token=' + encodeURIComponent(token) + '&slug=' + encodeURIComponent(rec2.slug) + '&action=' + encodeURIComponent(rec2.action));
+    }
+    return res.redirect(303, base + '/create-website?tpl=pending&token=' + encodeURIComponent(token) + '&slug=' + encodeURIComponent(slug) + '&action=' + encodeURIComponent(action));
+  } catch (err) {
+    console.error('[TemplateAssets] return failed:', err);
+    return res.redirect(303, fail);
+  }
+});
 /* -------------------------------------------------------------------------
  * Admin
  * ---------------------------------------------------------------------- */

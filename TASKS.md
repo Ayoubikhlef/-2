@@ -183,3 +183,10 @@ enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still incl
 - [x] After deploy (`80a48c4`): live `/api/site-factory/public/config` lists 150 templates with Fivefold first (`sortOrder -32`, category `agency`); `/templates/fivefold/` returns 200 and renders with canvas/scroll and 0 console/page errors; thumb and preview assets return 200.
 - Exact next step: none for this task; optional owner visual review of the Fivefold card/preview on live `/site-factory`.
 - Pre-existing unresolved error: root `npx tsc --noEmit` still fails on `src/lib/capture-error.ts` missing `@sentry/nextjs` and `process` types (unrelated to this change).
+
+## 2026-12-26 - Template prompt/download gated by SlickPay
+- [x] Added paid template assets: Copy Prompt + Download Template File on template preview dialog, gated by SlickPay checkout; after payment return auto-copies prompt or auto-downloads file.
+- [x] Backend: `server/src/site-factory/templateAssets.ts` (unlock tokens stored in Setting, prompt builder for all templates, download for static/demo/rendered templates), public endpoints in `server/src/routes/siteFactory.ts`, SlickPay webhook note handling in `server/src/routes/slickpay.ts`.
+- [x] Frontend: `TemplatePreviewDialog.tsx` buttons + checkout flow, `SiteFactoryPage.tsx` auto-unlock on return.
+- [x] Verified: server `tsc --noEmit` pass, root `vite build` pass (151 templates / 2899 files).
+- [ ] Owner: set `templateAssetPrice` in `site_factory_settings` if 500 DZD default is not desired; push/deploy; test a real 100+ DZD SlickPay template purchase end-to-end.

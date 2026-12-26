@@ -119,6 +119,44 @@ export function SiteFactoryPage() {
     }
   }, []);
 
+  const [tplUnlockMsg, setTplUnlockMsg] = useState('');
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const paid = params.get('tpl_paid');
+    const token = (params.get('token') || '').trim();
+    const slug = (params.get('slug') || '').trim();
+    const action = (params.get('action') || '').trim();
+    if (!paid || !token || !slug) return;
+    try { localStorage.setItem('aos_tpl_unlock_' + slug, token); } catch {}
+    params.delete('tpl_paid'); params.delete('token'); params.delete('slug'); params.delete('action'); params.delete('tpl');
+    const clean = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
+    window.history.replaceState({}, '', clean);
+    (async () => {
+      try {
+        const res = await fetch('/api/site-factory/public/templates/unlock/' + encodeURIComponent(token));
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data?.paid) { setTplUnlockMsg('Payment not confirmed yet. / الدفع غير مؤكد بعد.'); return; }
+        if (action === 'download') {
+          setTplUnlockMsg('Payment confirmed. Download starting... / تم الدفع. سيبدأ التحميل...');
+          const a = document.createElement('a');
+          a.href = '/api/site-factory/public/templates/' + encodeURIComponent(slug) + '/download?token=' + encodeURIComponent(token);
+          a.download = '';
+          document.body.appendChild(a); a.click(); a.remove();
+        } else {
+          const prompt = data.prompt || '';
+          if (prompt) { await navigator.clipboard.writeText(prompt); setTplUnlockMsg('Payment confirmed. Prompt copied! / تم الدفع وتم نسخ البرومبت!'); }
+          else {
+            const pRes = await fetch('/api/site-factory/public/templates/' + encodeURIComponent(slug) + '/prompt?token=' + encodeURIComponent(token));
+            const pData = await pRes.json().catch(() => ({}));
+            if (pRes.ok && pData?.prompt) { await navigator.clipboard.writeText(pData.prompt); setTplUnlockMsg('Payment confirmed. Prompt copied! / تم الدفع وتم نسخ البرومبت!'); }
+            else { setTplUnlockMsg('Payment confirmed. Open the template to copy the prompt. / تم الدفع. افتح القالب لنسخ البرومبت.'); }
+          }
+        }
+      } catch { setTplUnlockMsg('Payment confirmed. Open the template to copy/download. / تم الدفع. افتح القالب للنسخ أو التحميل.'); }
+    })();
+  }, []);
+
   const heroAccent = useMemo(() => {
     const store = config?.templates.find((template) => template.slug === 'store');
     return store?.accent || '#0b5ed7';
@@ -341,6 +379,13 @@ export function SiteFactoryPage() {
               >
                 {t({ ar: 'إعادة المحاولة', fr: 'Réessayer', en: 'Retry' })}
               </button>
+            </div>
+          )}
+
+          {tplUnlockMsg && (
+            <div className="mb-5 flex items-start gap-2 rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-4 text-sm font-semibold text-emerald-700 dark:text-emerald-300">
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>{tplUnlockMsg}</span>
             </div>
           )}
 

@@ -136,6 +136,11 @@ export function renderStaticDemo(slug: string, _lang: Lang): RenderedSite {
 export function hasStaticDemo(slug: string): boolean {
   return Object.prototype.hasOwnProperty.call(SLUG_TO_FILE, slug) || Object.prototype.hasOwnProperty.call(SLUG_TO_DIR, slug);
 }
+export function readStaticDemoFiles(slug: string): Record<string, RenderedFile> {
+  if (SLUG_TO_DIR[slug]) return readDirFiles(slug);
+  const html = readHtml(slug);
+  return { 'index.html': { content: html, encoding: 'utf8' as const, type: 'text/html; charset=utf-8' } };
+}
 
 function stripLargeImages(value: string | null | undefined): string | null {
   if (!value) return null;
@@ -188,3 +193,4 @@ export function renderStaticSite(config: RenderConfig): RenderedSite {
   const size = Object.values(files).reduce((total, file) => total + (file.encoding === 'base64' ? Math.ceil(file.content.length * 0.75) : Buffer.byteLength(file.content, 'utf8')), 0);
   return { files, defaultPage: 'index.html', pages: { ar: 'index.html', fr: 'index.html', en: 'index.html' }, siteUrl, previewUrl: undefined, size };
 }
+

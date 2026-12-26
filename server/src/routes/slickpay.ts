@@ -198,6 +198,14 @@ slickpayRouter.post('/webhook', async (req: Request, res: Response) => {
       return res.json({ ok: true, siteRef: ref });
     }
 
+    // Template asset purchase: AOS Template <slug> <token> <action>
+    const tplMatch = note.match(/AOS Template\s+(\S+)\s+([a-f0-9]{24,64})\s+(prompt|download)/i);
+    if (tplMatch?.[2]) {
+      const { markUnlockPaidByToken, markUnlockPaidByInvoiceId } = await import('../site-factory/templateAssets');
+      const rec = await markUnlockPaidByToken(tplMatch[2]) || await markUnlockPaidByInvoiceId(invoiceId);
+      return res.json({ ok: true, template: tplMatch[1], token: tplMatch[2], unlocked: Boolean(rec) });
+    }
+
     // Subscription invoices are noted as: AOS Subscription <plan> <payment reference>
     const subMatch = note.match(/AOS Subscription\s+(\S+)\s+(\S+)/i);
     if (subMatch?.[2]) {
