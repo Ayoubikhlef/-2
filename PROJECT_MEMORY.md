@@ -173,3 +173,8 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - Each folder copied under server/src/site-factory/render/<slug>/; HTML files got a small window.__AOS_SITE__ branding hook (name/title/logo) only. Registered in static-demo.ts (SLUG_TO_DIR), demo.ts (ACCENTS/CUSTOM_DEMO_SLUGS), defaults.ts (TEMPLATES), FactoryShared.tsx icons.
 - Verification: server 	sc --noEmit pass; ite build pass (150 templates / 2892 files); thumbs + previews generated for all 14; manifest contains all 14.
 - Follow-up: owner review live gallery/previews after deploy; some templates have many inner pages/assets (expected for full static packs).
+
+## Session notes (2026-12-26) - Booking payment method cards redesign
+- Redesigned `src/app/components/PaymentMethodSelector.tsx` (used only inside `ServiceBooking.tsx`) to match the provided `PaymentMethods.jsx` design: four gradient expandable cards (COD green, CIB blue, DZAPI purple, PayPal cyan), 3D tilt hover, shine sweep on selected card, check circle, chip/bill illustrations, masked number / cash note, fee badge and "coming soon" badge.
+- Kept existing behavior: controlled `selectedMethod`/`onSelect`, PAYMENT_GATEWAYS data, unavailable gateways disabled, AR/FR/EN descriptions, note text; rest of the booking form and page untouched.
+- Verification: root `npx vite build` pass; Playwright screenshot of `#booking .pm` confirmed card heights 116/218, selection ring and RTL layout. No changes to `SubscriptionPage` or Desktop `PaymentMethods.jsx`.

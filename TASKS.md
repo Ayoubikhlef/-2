@@ -163,3 +163,7 @@ enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still incl
 - [x] Each template copied to server/src/site-factory/render/<slug>/, branding hook injected (window.__AOS_SITE__ name/title/logo), registered in static-demo/demo/defaults/FactoryShared icons.
 - [x] Verified: server tsc pass, vite build pass (150 templates / 2892 files), thumbs+previews generated for all 14, manifest updated.
 - [ ] Owner: review new template cards/previews on live /site-factory after deploy.
+
+## 2026-12-26 - Booking payment method selector redesign
+- [x] Redesigned `PaymentMethodSelector.tsx` (booking form only) using the `PaymentMethods.jsx` gradient expandable-card design with tilt/shine/check/chip/cash visuals; preserved selection, fees, unavailable/coming-soon states and AR/FR/EN content.
+- [x] Verified with root `vite build` and Playwright screenshot of the booking payment section; live deploy pending push.
