@@ -35,12 +35,16 @@ export function TemplatePreviewDialog({
   onNavigate,
   onClose,
   onUse,
+  templateAssetPrice = 500,
+  templateAssetPrices = {},
 }: {
   templates: FactoryTemplate[];
   index: number;
   onNavigate: (index: number) => void;
   onClose: () => void;
   onUse: (template: FactoryTemplate) => void;
+  templateAssetPrice?: number;
+  templateAssetPrices?: Record<string, number>;
 }) {
   const { t, language } = useLanguage();
   const dialogRef = useRef<HTMLDialogElement>(null);
