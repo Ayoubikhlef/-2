@@ -52,6 +52,7 @@ const SLUG_TO_FILE: Record<string, string> = {
 
 // Multi-file static templates (folder with index.html + assets).
 const SLUG_TO_DIR: Record<string, string> = {
+  fivefold: 'fivefold',
   landed: 'landed',
   callie: 'callie',
   gymlife: 'gymlife',

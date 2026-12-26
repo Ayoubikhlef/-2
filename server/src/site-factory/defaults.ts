@@ -1842,6 +1842,19 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
 
+  {
+    slug: 'fivefold',
+    category: 'agency',
+    accent: '#ffb300',
+    sortOrder: -32,
+    name: { ar: 'Fivefold - استوديو العملية الإبداعية', fr: 'Fivefold - Studio de processus créatif', en: 'Fivefold - Creative Process Studio' },
+    description: {
+      ar: 'قالب استوديو إبداعي (Fivefold) بصفحة واحدة: واجهة تفاعلية مع canvas، خمس مراحل للعملية الإبداعية، ورش عمل ونموذج تواصل.',
+      fr: 'Template studio créatif (Fivefold) en une page : hero interactif sur canvas, cinq étapes du processus, ateliers et formulaire de contact.',
+      en: 'Creative studio template (Fivefold): interactive canvas hero, five-stage process, workshops, and a contact form.',
+    },
+  },
+
 ];
 
 export const PACKAGES: PackageSeed[] = [

@@ -172,3 +172,12 @@ enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still incl
 - [x] Exempt `/api/site-admin/claim/*` from CSRF header check in `server/src/middleware/csrf.ts` and match exemptions with `req.originalUrl` (Express strips `/api` from `req.path` under the mount, which made the old exemption list ineffective). HTML form POST with single-use token got 403 `csrf_invalid`, blocking the owner dashboard from opening.
 - [x] Verified server `tsc --noEmit` and isolated Express check; committed and pushed to `main`.
 - [x] After Render deploy (`30cad11`): production invalid claim POST returns 303 to `/site-admin?error=invalid` (no longer 403); `/site-admin` loads the localized expired-link screen. Owner should click the same claim link and press "Ouvrir / Open dashboard" again (failed claims were not consumed).
+
+## 2026-12-26 - Fivefold template added to Site Factory list
+- [x] Exported the Fivefold - Creative Process Studio site to a static template folder `server/src/site-factory/render/fivefold/` without changing its design/content; adapted asset/preload paths and router basepath for `/templates/fivefold/` (original desktop project untouched).
+- [x] Registered `fivefold` in static-demo/demo/defaults (sortOrder -32, category `agency`, accent `#ffb300`) and FactoryShared icon map (also removed duplicate icon keys from the earlier batch import).
+- [x] Generated thumb + preview video/webm/poster/fullpage + manifest entry and added `fivefold` to preview generator's canvas-wait list.
+- [x] Verified server tsc, root vite build (151 templates / 2899 files), Playwright static export + Vite dev rendering (0 errors), audit-templates includes fivefold.
+- [ ] After deploy: open live `/site-factory` and confirm Fivefold card appears first with thumb/preview, and the preview dialog opens `/templates/fivefold/` cleanly.
+- Exact next step: commit intended files, push `main`, verify Render (template seed) and Vercel (dist/templates + previews) deployments.
+- Pre-existing unresolved error: root `npx tsc --noEmit` still fails on `src/lib/capture-error.ts` missing `@sentry/nextjs` and `process` types (unrelated to this change).
