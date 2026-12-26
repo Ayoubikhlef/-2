@@ -2,9 +2,9 @@
 
 /*
 
-TemplateMo 599 Noir Fashion
+AOS Tech Store 599 Noir Fashion
 
-https://templatemo.com/tm-599-noir-fashion
+https://aos-tech.store
 
 */
 

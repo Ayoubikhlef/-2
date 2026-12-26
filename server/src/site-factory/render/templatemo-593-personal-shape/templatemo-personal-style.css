@@ -1,8 +1,8 @@
 /*
 
-TemplateMo 593 personal shape
+AOS Tech Store 593 personal shape
 
-https://templatemo.com/tm-593-personal-shape
+https://aos-tech.store
 
 */
 

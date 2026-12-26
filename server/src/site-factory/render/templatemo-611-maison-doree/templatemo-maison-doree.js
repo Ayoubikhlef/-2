@@ -2,9 +2,9 @@
 
 JavaScript Document
 
-TemplateMo 611 Maison Doree
+AOS Tech Store 611 Maison Doree
 
-https://templatemo.com/tm-611-maison-doree
+https://aos-tech.store
 
 */
 
