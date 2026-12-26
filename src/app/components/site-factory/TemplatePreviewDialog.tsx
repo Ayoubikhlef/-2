@@ -49,9 +49,15 @@ export function TemplatePreviewDialog({
   const [paid, setPaid] = useState(false);
   const [msg, setMsg] = useState('');
   const [promptDone, setPromptDone] = useState(false);
-  const [promptDown, setPromptDown] = useState(false);
+  const [downloadDone, setDownloadDone] = useState(false);
+  const [promptError, setPromptError] = useState(false);
+  const [downloadError, setDownloadError] = useState(false);
+  const [promptOpening, setPromptOpening] = useState(false);
+  const [downloadOpening, setDownloadOpening] = useState(false);
   const promptTimer = useRef<number | null>(null);
+  const downloadTimer = useRef<number | null>(null);
   const audioRef = useRef<AudioContext | null>(null);
+  const wasPaidRef = useRef(false);
   const template = templates[index];
 
   useEffect(() => {
@@ -70,44 +76,41 @@ export function TemplatePreviewDialog({
     setMsg('');
     setBusyAction(null);
     setPromptDone(false);
-    setPromptDown(false);
+    setDownloadDone(false);
+    setPromptError(false);
+    setDownloadError(false);
+    setPromptOpening(false);
+    setDownloadOpening(false);
+    wasPaidRef.current = false;
     if (promptTimer.current) window.clearTimeout(promptTimer.current);
+    if (downloadTimer.current) window.clearTimeout(downloadTimer.current);
   }, [template?.slug]);
 
   useEffect(
     () => () => {
       if (promptTimer.current) window.clearTimeout(promptTimer.current);
+      if (downloadTimer.current) window.clearTimeout(downloadTimer.current);
     },
     [],
   );
 
-  const thock = () => {
-    const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!Ctx) return;
-    const ac = audioRef.current || new Ctx();
-    audioRef.current = ac;
-    void ac.resume();
-    const o = ac.createOscillator();
-    const g = ac.createGain();
-    const t = ac.currentTime;
-    o.type = 'triangle';
-    o.frequency.setValueAtTime(320, t);
-    o.frequency.exponentialRampToValueAtTime(90, t + 0.08);
-    g.gain.setValueAtTime(0.4, t);
-    g.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
-    o.connect(g);
-    g.connect(ac.destination);
-    o.start(t);
-    o.stop(t + 0.12);
-  };
+  useEffect(() => {
+    if (paid && !wasPaidRef.current) {
+      wasPaidRef.current = true;
+      setPromptOpening(true);
+      setDownloadOpening(true);
+      window.setTimeout(() => setDownloadOpening(false), 550);
+      window.setTimeout(() => setPromptOpening(false), 730);
+    }
+    if (!paid) wasPaidRef.current = false;
+  }, [paid]);
 
-  const markPromptCopied = () => {
-    thock();
-    setPromptDown(true);
-    window.setTimeout(() => setPromptDown(false), 110);
-    setPromptDone(true);
-    if (promptTimer.current) window.clearTimeout(promptTimer.current);
-    promptTimer.current = window.setTimeout(() => setPromptDone(false), 1800);
+  const markDone = (action: Action) => {
+    const setDone = action === 'prompt' ? setPromptDone : setDownloadDone;
+    const timer = action === 'prompt' ? promptTimer : downloadTimer;
+    setDone(true);
+    if (timer.current) window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setDone(false), 2200);
   };
 
   useEffect(() => {
@@ -136,6 +139,8 @@ export function TemplatePreviewDialog({
   async function handleAsset(action: Action) {
     if (!template || busyAction) return;
     setMsg('');
+    setPromptError(false);
+    setDownloadError(false);
     setBusyAction(action);
     try {
       const token = getStoredToken(template.slug);
@@ -150,6 +155,7 @@ export function TemplatePreviewDialog({
               a.download = '';
               document.body.appendChild(a); a.click(); a.remove();
               setMsg(t({ ar: 'بدأ التحميل.', fr: 'Téléchargement lancé.', en: 'Download started.' }));
+              markDone('download');
               return;
             } else {
               let prompt = data.prompt || '';
@@ -160,9 +166,10 @@ export function TemplatePreviewDialog({
               }
               if (prompt) {
                 await navigator.clipboard.writeText(prompt);
-                markPromptCopied();
+                markDone('prompt');
                 setMsg(t({ ar: 'تم نسخ البرومبت.', fr: 'Prompt copié.', en: 'Prompt copied.' }));
               } else {
+                setPromptError(true);
                 setMsg(t({ ar: 'تعذر تحميل البرومبت.', fr: 'Impossible de charger le prompt.', en: 'Could not load prompt.' }));
               }
               return;
@@ -174,6 +181,8 @@ export function TemplatePreviewDialog({
       await startCheckout(template.slug, action);
     } catch (err: any) {
       const code = String(err?.message || '');
+      if (action === 'prompt') setPromptError(true);
+      if (action === 'download') setDownloadError(true);
       if (code.includes('slickpay_not_configured')) {
         setMsg(t({ ar: 'الدفع غير متاح حالياً. تواصل معنا.', fr: 'Paiement indisponible pour le moment. Contactez-nous.', en: 'Payment is unavailable right now. Please contact us.' }));
       } else {
@@ -246,55 +255,86 @@ export function TemplatePreviewDialog({
       </div>
 
       <div className="border-t border-border bg-muted/30 px-4 py-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="min-w-0 flex-1">
-            <p className="text-xs font-bold text-foreground">{t({ ar: 'احصل على البرومبت وملف القالب', fr: 'Obtenir le prompt et le fichier du template', en: 'Get the prompt and template file' })}</p>
-            <p className="text-[11px] text-muted-foreground">{t({ ar: paid ? 'تم الدفع - يمكنك النسخ والتحميل الآن.' : 'الدفع عبر SlickPay يفتح الوصول فوراً.', fr: paid ? 'Paiement confirmé - vous pouvez copier et télécharger.' : 'Le paiement via SlickPay débloque l\'accès immédiatement.', en: paid ? 'Payment confirmed - you can copy and download now.' : 'Payment via SlickPay unlocks access instantly.' })}</p>
-          </div>
-          <button
-            type="button"
-            onClick={() => void handleAsset('prompt')}
-            disabled={busyAction !== null}
-            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-[10px] border-0 px-4 text-xs font-bold transition-[transform,box-shadow,background-color] duration-75 disabled:opacity-60"
-            style={
-              promptDone
-                ? {
-                    background: 'linear-gradient(#3b8f72, #1e6b53)',
-                    color: '#fff',
-                    boxShadow: promptDown
-                      ? '0 1px 0 #154d3c, 0 2px 4px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.3)'
-                      : '0 6px 0 #154d3c, 0 9px 10px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.3)',
-                    transform: promptDown ? 'translateY(5px)' : 'translateY(0)',
-                  }
-                : {
-                    background: 'linear-gradient(#f8f6f2, #ddd6cc)',
-                    color: '#1a1714',
-                    boxShadow: promptDown
-                      ? '0 1px 0 #a89d8f, 0 2px 4px rgba(0,0,0,.25), inset 0 1px 0 #fff'
-                      : '0 6px 0 #a89d8f, 0 9px 10px rgba(0,0,0,.25), inset 0 1px 0 #fff',
-                    transform: promptDown ? 'translateY(5px)' : 'translateY(0)',
-                  }
-            }
-          >
-            {busyAction === 'prompt' ? (
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-            ) : paid ? (
-              promptDone ? (
-                <span aria-hidden="true" className="text-sm font-black leading-none">✓</span>
-              ) : (
-                <Copy className="h-4 w-4" aria-hidden="true" />
-              )
-            ) : (
-              <Lock className="h-4 w-4" aria-hidden="true" />
-            )}
-            {promptDone
-              ? t({ ar: 'تم النسخ', fr: 'Copié', en: 'Copied' })
-              : t({ ar: 'نسخ البرومبت', fr: 'Copier le prompt', en: 'Copy prompt' })}
-          </button>
-          <button type="button" onClick={() => void handleAsset('download')} disabled={busyAction !== null} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary/5 px-4 text-xs font-bold text-primary transition hover:bg-primary/10 disabled:opacity-60">
-            {busyAction === 'download' ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : paid ? <Download className="h-4 w-4" aria-hidden="true" /> : <Lock className="h-4 w-4" aria-hidden="true" />}
-            {t({ ar: 'تحميل ملف القالب', fr: 'Télécharger le fichier', en: 'Download template file' })}
-          </button>
+        <style>{`
+          .tpl-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}
+          .tpl-btn{position:relative;display:block;flex:1 1 240px;height:66px;padding:0;border:0;border-radius:99px;background:#0b1328;color:#fff;font:inherit;cursor:pointer;box-shadow:0 16px 26px -16px #0b1328;transition:transform .25s;text-align:inherit}
+          .tpl-btn:hover{transform:translateY(-2px)}
+          .tpl-btn:active{transform:scale(.96)}
+          .tpl-btn:focus-visible{outline:3px solid #19bfb0;outline-offset:4px}
+          .tpl-btn:disabled{cursor:not-allowed}
+          .tpl-btn .fill{position:absolute;top:6px;bottom:6px;inset-inline-start:6px;inset-inline-end:calc(100% - 60px);border-radius:99px;overflow:hidden;background:var(--a);transition:inset-inline-end var(--move),inset-inline-start var(--move),background .3s}
+          .tpl-btn[data-state=locked] .fill{background:#35446a}
+          .tpl-btn[data-state=busy] .fill{inset-inline-end:6px;background:var(--dim)}
+          .tpl-btn[data-state=done] .fill{inset-inline-end:6px;inset-inline-start:calc(100% - 60px);background:#0c9c62;animation:tpl-ring .8s .5s}
+          .tpl-btn .bar{position:absolute;top:0;bottom:0;inset-inline-start:0;width:0;background:var(--a);opacity:0}
+          .tpl-btn[data-state=busy] .bar{opacity:1}
+          .tpl-btn .icon{position:absolute;top:6px;inset-inline-start:6px;width:54px;height:54px;display:grid;place-items:center;transition:inset-inline-start var(--move)}
+          .tpl-btn[data-state=done] .icon{inset-inline-start:calc(100% - 60px)}
+          .tpl-btn svg{grid-area:1/1;width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;opacity:0;scale:.3;rotate:-90deg;transition:.35s}
+          .tpl-btn[data-state=locked] .lock,.tpl-btn[data-state=opening] .lock,.tpl-btn[data-state=ready] .act,.tpl-btn[data-state=error] .act,.tpl-btn[data-action=copy][data-state=busy] .act,.tpl-btn[data-action=file][data-state=busy] .stop,.tpl-btn[data-state=done] .ok{opacity:1;scale:1;rotate:0deg}
+          .tpl-btn .shackle{transform-origin:16px 11px;transition:transform .35s}
+          .tpl-btn[data-state=opening] .shackle{transform:translateY(-2px) rotate(34deg)}
+          .tpl-btn[data-state=ready]:hover .act{translate:0 3px}
+          .tpl-btn .ok path{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .4s .55s}
+          .tpl-btn[data-state=done] .ok path{stroke-dashoffset:0}
+          .tpl-btn .label{position:absolute;top:0;bottom:0;inset-inline-start:64px;inset-inline-end:14px;display:grid;align-content:center;line-height:1.45;text-align:center;transition:inset-inline-start var(--move),inset-inline-end var(--move)}
+          .tpl-btn[data-state=busy] .label{inset-inline-end:64px}
+          .tpl-btn[data-state=done] .label{inset-inline-start:14px;inset-inline-end:64px}
+          .tpl-btn b{font-size:16px}
+          .tpl-btn small{font-size:12px;opacity:.8}
+          .tpl-btn .pct{position:absolute;inset-inline-end:22px;top:22px;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .2s;direction:ltr}
+          .tpl-btn[data-state=busy] .pct{opacity:1;transition-delay:.3s}
+          @keyframes tpl-ring{from{box-shadow:0 0 0 0 #1fd995cc}to{box-shadow:0 0 0 18px #1fd99500}}
+          @media (prefers-reduced-motion:reduce){.tpl-btn,.tpl-btn *{transition:none!important;animation:none!important}}
+        `}</style>
+        <div>
+          <p className="text-xs font-bold text-foreground">{t({ ar: 'احصل على البرومبت وملف القالب', fr: 'Obtenir le prompt et le fichier du template', en: 'Get the prompt and template file' })}</p>
+          <p className="text-[11px] text-muted-foreground">{t({ ar: paid ? 'تم الدفع - يمكنك النسخ والتحميل الآن.' : 'الدفع عبر SlickPay يفتح الوصول فوراً.', fr: paid ? 'Paiement confirmé - vous pouvez copier et télécharger.' : "Le paiement via SlickPay débloque l'accès immédiatement.", en: paid ? 'Payment confirmed - you can copy and download now.' : 'Payment via SlickPay unlocks access instantly.' })}</p>
+        </div>
+        <div className="tpl-actions">
+          {(() => {
+            const common = (action: Action) => {
+              const isPrompt = action === 'prompt';
+              const isDone = isPrompt ? promptDone : downloadDone;
+              const isBusy = busyAction === action;
+              const isError = (isPrompt ? promptError : downloadError) && !isBusy && !isDone;
+              let state = paid ? 'ready' : 'locked';
+              if ((isPrompt ? promptOpening : downloadOpening) && !isBusy && !isDone) state = 'opening';
+              if (isBusy) state = 'busy';
+              if (isDone) state = 'done';
+              if (isError) state = 'error';
+              const labels = isPrompt ? {
+                locked: [t({ar:'نسخ البرومبت',fr:'Copier le prompt',en:'Copy prompt'}), t({ar:'يُفتح بعد الدفع',fr:'Débloqué après paiement',en:'Unlocks after payment'})],
+                ready: [t({ar:'نسخ البرومبت',fr:'Copier le prompt',en:'Copy prompt'}), t({ar:'اضغط للنسخ',fr:'Cliquez pour copier',en:'Click to copy'})],
+                busy: [t({ar:'جارٍ النسخ',fr:'Copie en cours',en:'Copying'}), t({ar:'لحظة واحدة',fr:'Un instant',en:'One moment'})],
+                done: [t({ar:'تم النسخ',fr:'Copié',en:'Copied'}), t({ar:'الصقه أينما تريد',fr:'Collez-le où vous voulez',en:'Paste it anywhere'})],
+                error: [t({ar:'تعذّر النسخ',fr:'Copie impossible',en:'Copy failed'}), t({ar:'حاول مجدداً',fr:'Réessayez',en:'Try again'})],
+              } : {
+                locked: [t({ar:'تحميل ملف القالب',fr:'Télécharger le fichier',en:'Download template file'}), t({ar:'يُفتح بعد الدفع',fr:'Débloqué après paiement',en:'Unlocks after payment'})],
+                ready: [t({ar:'تحميل ملف القالب',fr:'Télécharger le fichier',en:'Download template file'}), t({ar:'اضغط للتحميل',fr:'Cliquez pour télécharger',en:'Click to download'})],
+                busy: [t({ar:'جارٍ التحميل',fr:'Téléchargement',en:'Downloading'}), t({ar:'لحظة واحدة',fr:'Un instant',en:'One moment'})],
+                done: [t({ar:'تم التحميل',fr:'Téléchargé',en:'Downloaded'}), t({ar:'تجده في التنزيلات',fr:'Dans vos téléchargements',en:'Check your downloads'})],
+                error: [t({ar:'تعذّر التحميل',fr:'Téléchargement impossible',en:'Download failed'}), t({ar:'حاول مجدداً',fr:'Réessayez',en:'Try again'})],
+              };
+              const key = state === 'opening' ? 'ready' : (state as 'locked'|'ready'|'busy'|'done'|'error');
+              const [title, sub] = labels[key];
+              const pct = isBusy ? (isPrompt ? 72 : 55) : isDone ? 100 : 0;
+              return (
+                <button key={action} type="button" data-action={isPrompt ? 'copy' : 'file'} data-state={state} className="tpl-btn" style={{ ['--a' as string]: isPrompt ? '#0b8f84' : '#1f6fff', ['--dim' as string]: isPrompt ? '#083f3c' : '#0c2a66', ['--move' as string]: '.65s cubic-bezier(.65,-.25,.25,1.3)' } as React.CSSProperties} onClick={() => void handleAsset(action)} disabled={busyAction !== null && !isBusy}>
+                  <span className="fill"><span className="bar" style={{ width: isBusy || isDone ? pct + '%' : '0%' }} /></span>
+                  <span className="icon" aria-hidden="true">
+                    <svg className="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path className="shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                    <svg className="act" viewBox="0 0 24 24">{isPrompt ? <><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V6a2 2 0 0 1 2-2h9v1"/></> : <path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/>}</svg>
+                    <svg className="stop" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></svg>
+                    <svg className="ok" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                  </span>
+                  <span className="label" aria-live="polite"><b>{title}</b><small>{sub}</small></span>
+                  <span className="pct" aria-hidden="true">{pct}%</span>
+                </button>
+              );
+            };
+            return [common('download'), common('prompt')];
+          })()}
         </div>
         {msg && <p className="mt-2 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">{msg}</p>}
       </div>
