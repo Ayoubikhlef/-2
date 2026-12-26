@@ -48,6 +48,10 @@ export function TemplatePreviewDialog({
   const [busyAction, setBusyAction] = useState<Action | null>(null);
   const [paid, setPaid] = useState(false);
   const [msg, setMsg] = useState('');
+  const [promptDone, setPromptDone] = useState(false);
+  const [promptDown, setPromptDown] = useState(false);
+  const promptTimer = useRef<number | null>(null);
+  const audioRef = useRef<AudioContext | null>(null);
   const template = templates[index];
 
   useEffect(() => {
@@ -61,7 +65,50 @@ export function TemplatePreviewDialog({
     };
   }, []);
 
-  useEffect(() => { setMobile(false); setMsg(''); setBusyAction(null); }, [template?.slug]);
+  useEffect(() => {
+    setMobile(false);
+    setMsg('');
+    setBusyAction(null);
+    setPromptDone(false);
+    setPromptDown(false);
+    if (promptTimer.current) window.clearTimeout(promptTimer.current);
+  }, [template?.slug]);
+
+  useEffect(
+    () => () => {
+      if (promptTimer.current) window.clearTimeout(promptTimer.current);
+    },
+    [],
+  );
+
+  const thock = () => {
+    const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!Ctx) return;
+    const ac = audioRef.current || new Ctx();
+    audioRef.current = ac;
+    void ac.resume();
+    const o = ac.createOscillator();
+    const g = ac.createGain();
+    const t = ac.currentTime;
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(320, t);
+    o.frequency.exponentialRampToValueAtTime(90, t + 0.08);
+    g.gain.setValueAtTime(0.4, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+    o.connect(g);
+    g.connect(ac.destination);
+    o.start(t);
+    o.stop(t + 0.12);
+  };
+
+  const markPromptCopied = () => {
+    thock();
+    setPromptDown(true);
+    window.setTimeout(() => setPromptDown(false), 110);
+    setPromptDone(true);
+    if (promptTimer.current) window.clearTimeout(promptTimer.current);
+    promptTimer.current = window.setTimeout(() => setPromptDone(false), 1800);
+  };
 
   useEffect(() => {
     let alive = true;
@@ -113,6 +160,7 @@ export function TemplatePreviewDialog({
               }
               if (prompt) {
                 await navigator.clipboard.writeText(prompt);
+                markPromptCopied();
                 setMsg(t({ ar: 'تم نسخ البرومبت.', fr: 'Prompt copié.', en: 'Prompt copied.' }));
               } else {
                 setMsg(t({ ar: 'تعذر تحميل البرومبت.', fr: 'Impossible de charger le prompt.', en: 'Could not load prompt.' }));
@@ -203,9 +251,45 @@ export function TemplatePreviewDialog({
             <p className="text-xs font-bold text-foreground">{t({ ar: 'احصل على البرومبت وملف القالب', fr: 'Obtenir le prompt et le fichier du template', en: 'Get the prompt and template file' })}</p>
             <p className="text-[11px] text-muted-foreground">{t({ ar: paid ? 'تم الدفع - يمكنك النسخ والتحميل الآن.' : 'الدفع عبر SlickPay يفتح الوصول فوراً.', fr: paid ? 'Paiement confirmé - vous pouvez copier et télécharger.' : 'Le paiement via SlickPay débloque l\'accès immédiatement.', en: paid ? 'Payment confirmed - you can copy and download now.' : 'Payment via SlickPay unlocks access instantly.' })}</p>
           </div>
-          <button type="button" onClick={() => void handleAsset('prompt')} disabled={busyAction !== null} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 text-xs font-bold text-foreground transition hover:border-primary hover:text-primary disabled:opacity-60">
-            {busyAction === 'prompt' ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : paid ? <Copy className="h-4 w-4" aria-hidden="true" /> : <Lock className="h-4 w-4" aria-hidden="true" />}
-            {t({ ar: 'نسخ البرومبت', fr: 'Copier le prompt', en: 'Copy prompt' })}
+          <button
+            type="button"
+            onClick={() => void handleAsset('prompt')}
+            disabled={busyAction !== null}
+            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-[10px] border-0 px-4 text-xs font-bold transition-[transform,box-shadow,background-color] duration-75 disabled:opacity-60"
+            style={
+              promptDone
+                ? {
+                    background: 'linear-gradient(#3b8f72, #1e6b53)',
+                    color: '#fff',
+                    boxShadow: promptDown
+                      ? '0 1px 0 #154d3c, 0 2px 4px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.3)'
+                      : '0 6px 0 #154d3c, 0 9px 10px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.3)',
+                    transform: promptDown ? 'translateY(5px)' : 'translateY(0)',
+                  }
+                : {
+                    background: 'linear-gradient(#f8f6f2, #ddd6cc)',
+                    color: '#1a1714',
+                    boxShadow: promptDown
+                      ? '0 1px 0 #a89d8f, 0 2px 4px rgba(0,0,0,.25), inset 0 1px 0 #fff'
+                      : '0 6px 0 #a89d8f, 0 9px 10px rgba(0,0,0,.25), inset 0 1px 0 #fff',
+                    transform: promptDown ? 'translateY(5px)' : 'translateY(0)',
+                  }
+            }
+          >
+            {busyAction === 'prompt' ? (
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+            ) : paid ? (
+              promptDone ? (
+                <span aria-hidden="true" className="text-sm font-black leading-none">✓</span>
+              ) : (
+                <Copy className="h-4 w-4" aria-hidden="true" />
+              )
+            ) : (
+              <Lock className="h-4 w-4" aria-hidden="true" />
+            )}
+            {promptDone
+              ? t({ ar: 'تم النسخ', fr: 'Copié', en: 'Copied' })
+              : t({ ar: 'نسخ البرومبت', fr: 'Copier le prompt', en: 'Copy prompt' })}
           </button>
           <button type="button" onClick={() => void handleAsset('download')} disabled={busyAction !== null} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary/5 px-4 text-xs font-bold text-primary transition hover:bg-primary/10 disabled:opacity-60">
             {busyAction === 'download' ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : paid ? <Download className="h-4 w-4" aria-hidden="true" /> : <Lock className="h-4 w-4" aria-hidden="true" />}
