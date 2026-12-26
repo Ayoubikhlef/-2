@@ -2874,6 +2874,19 @@ const ACCENTS: Record<string, [string, string]> = {
   'templatemo-572': ['#2563eb', '#1e3a8a'],
   'templatemo-631': ['#db2777', '#9d174d'],
   timezone: ['#059669', '#065f46'],
+  'templatemo-588-ebook-landing': ['#E76F51', '#264653'],
+  'templatemo-611-maison-doree': ['#b89b5e', '#1a1a1a'],
+  'templatemo-559-zay-shop': ['#59ab6e', '#212934'],
+  'templatemo-571-hexashop': ['#2a2a2a', '#1e1e1e'],
+  'templatemo-574-mexant': ['#ff511a', '#212741'],
+  'templatemo-575-leadership-event': ['#0dcaf0', '#273053'],
+  'templatemo-577-liberty-market': ['#7453fc', '#1f1f2d'],
+  'templatemo-428-kool-store': ['#f78e21', '#2d2d2d'],
+  'templatemo-599-noir-fashion': ['#c9a96e', '#111111'],
+  'templatemo-582-tale-seo-agency': ['#5b03e4', '#2a2a2a'],
+  'templatemo-587-tiya-golf-club': ['#3D405B', '#81B29A'],
+  'templatemo-593-personal-shape': ['#7c6ee6', '#2d2b55'],
+  'templatemo-591-villa-agency': ['#f35525', '#1e1e1e'],
   fivefold: ['#ffb300', '#070203'],
   vestra: ['#18222D', '#56616A'],
   'harlow-barbershop': ['#B8893A', '#141821'],
@@ -2910,7 +2923,7 @@ const ACCENTS: Record<string, [string, string]> = {
 
 const cache = new Map<string, RenderedSite>();
 
-const CUSTOM_DEMO_SLUGS = new Set(['ascend','nova','mercury','voltrix','aeris','prism','portale','slhtte','oat-ember','volta-haus','landed','callie','gymlife','html5up-dimension','html5up-editorial','html5up-eventually','html5up-phantom','html5up-spectral','photolook','shionhouse','startbootstrap-agency','startbootstrap-grayscale','templatemo-572','templatemo-631','timezone','fivefold','vestra','harlow-barbershop','copperline-gym','krung-travel','jack-3d-portfolio','aero-drift-sneaker','lumen-wick-candle','maison-verrel-rail','perle-dress-rail','virtualfit-tryon','velia-creative-ai','rovin-chrome-footer','harborlux-summit','cave-ostara-cheese','maison-levain-bakery','halden-peaks-alpine','ember-bun-burger','seoul-street-menu','ember-wick-scents','haven-smart-home','kerbside-streetwear','aperture-row-camera','orvel-fragrance-store','bloom-ai-hero','nexova-404-planet','n07-parka-3d-dashboard','atelia-spatial-closet','aos-devices-orbit','aos-circuit-city','aos-delivery-globe','aos-neural','aos-paper-to-pixels','aos-workshop-diorama']);
+const CUSTOM_DEMO_SLUGS = new Set(['ascend','nova','mercury','voltrix','aeris','prism','portale','slhtte','oat-ember','volta-haus','landed','callie','gymlife','html5up-dimension','html5up-editorial','html5up-eventually','html5up-phantom','html5up-spectral','photolook','shionhouse','startbootstrap-agency','startbootstrap-grayscale','templatemo-572','templatemo-588-ebook-landing','templatemo-611-maison-doree','templatemo-559-zay-shop','templatemo-571-hexashop','templatemo-574-mexant','templatemo-575-leadership-event','templatemo-577-liberty-market','templatemo-428-kool-store','templatemo-599-noir-fashion','templatemo-582-tale-seo-agency','templatemo-587-tiya-golf-club','templatemo-593-personal-shape','templatemo-591-villa-agency','templatemo-631','timezone','fivefold','vestra','harlow-barbershop','copperline-gym','krung-travel','jack-3d-portfolio','aero-drift-sneaker','lumen-wick-candle','maison-verrel-rail','perle-dress-rail','virtualfit-tryon','velia-creative-ai','rovin-chrome-footer','harborlux-summit','cave-ostara-cheese','maison-levain-bakery','halden-peaks-alpine','ember-bun-burger','seoul-street-menu','ember-wick-scents','haven-smart-home','kerbside-streetwear','aperture-row-camera','orvel-fragrance-store','bloom-ai-hero','nexova-404-planet','n07-parka-3d-dashboard','atelia-spatial-closet','aos-devices-orbit','aos-circuit-city','aos-delivery-globe','aos-neural','aos-paper-to-pixels','aos-workshop-diorama']);
 
 export const DEMO_SLUGS = Array.from(
   new Set([

@@ -52,6 +52,19 @@ const SLUG_TO_FILE: Record<string, string> = {
 
 // Multi-file static templates (folder with index.html + assets).
 const SLUG_TO_DIR: Record<string, string> = {
+  'templatemo-588-ebook-landing': 'templatemo-588-ebook-landing',
+  'templatemo-611-maison-doree': 'templatemo-611-maison-doree',
+  'templatemo-559-zay-shop': 'templatemo-559-zay-shop',
+  'templatemo-571-hexashop': 'templatemo-571-hexashop',
+  'templatemo-574-mexant': 'templatemo-574-mexant',
+  'templatemo-575-leadership-event': 'templatemo-575-leadership-event',
+  'templatemo-577-liberty-market': 'templatemo-577-liberty-market',
+  'templatemo-428-kool-store': 'templatemo-428-kool-store',
+  'templatemo-599-noir-fashion': 'templatemo-599-noir-fashion',
+  'templatemo-582-tale-seo-agency': 'templatemo-582-tale-seo-agency',
+  'templatemo-587-tiya-golf-club': 'templatemo-587-tiya-golf-club',
+  'templatemo-593-personal-shape': 'templatemo-593-personal-shape',
+  'templatemo-591-villa-agency': 'templatemo-591-villa-agency',
   fivefold: 'fivefold',
   landed: 'landed',
   callie: 'callie',
@@ -193,4 +206,5 @@ export function renderStaticSite(config: RenderConfig): RenderedSite {
   const size = Object.values(files).reduce((total, file) => total + (file.encoding === 'base64' ? Math.ceil(file.content.length * 0.75) : Buffer.byteLength(file.content, 'utf8')), 0);
   return { files, defaultPage: 'index.html', pages: { ar: 'index.html', fr: 'index.html', en: 'index.html' }, siteUrl, previewUrl: undefined, size };
 }
+
 

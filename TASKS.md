@@ -182,7 +182,14 @@ enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still incl
 - [x] Verified server tsc, root vite build (151 templates / 2899 files), Playwright static export + Vite dev rendering (0 errors), audit-templates includes fivefold.
 - [x] After deploy (`80a48c4`): live `/api/site-factory/public/config` lists 150 templates with Fivefold first (`sortOrder -32`, category `agency`); `/templates/fivefold/` returns 200 and renders with canvas/scroll and 0 console/page errors; thumb and preview assets return 200.
 - Exact next step: none for this task; optional owner visual review of the Fivefold card/preview on live `/site-factory`.
-- Pre-existing unresolved error: root `npx tsc --noEmit` still fails on `src/lib/capture-error.ts` missing `@sentry/nextjs` and `process` types (unrelated to this change).
+
+## 2026-12-26 - 13 TemplateMo templates added to top of Site Factory list
+- [x] Imported 13 desktop templates one-by-one (no mixing) into `server/src/site-factory/render/<slug>/`: `templatemo-588-ebook-landing`, `templatemo-611-maison-doree`, `templatemo-559-zay-shop`, `templatemo-571-hexashop`, `templatemo-574-mexant`, `templatemo-575-leadership-event`, `templatemo-577-liberty-market`, `templatemo-428-kool-store`, `templatemo-599-noir-fashion`, `templatemo-582-tale-seo-agency`, `templatemo-587-tiya-golf-club`, `templatemo-593-personal-shape`, `templatemo-591-villa-agency`.
+- [x] Added branding hook to all HTML files in each template (same AOS_SITE title/name hook pattern used by previous static imports).
+- [x] Registered each in `static-demo.ts` (SLUG_TO_DIR), `demo.ts` (ACCENTS + CUSTOM_DEMO_SLUGS), `defaults.ts` (sortOrders -45 down to -33 so they appear above Fivefold), and `FactoryShared.tsx` icons.
+- [x] Verified: server `tsc --noEmit` pass; `vite build` pass (164 templates, 3454 files); thumbs + previews generated for all 13 (all `ok`).
+- [ ] Push/deploy and confirm on live `/site-factory` that these 13 appear first in the gallery (above Fivefold) with working previews.
+- Pre-existing unresolved error: root `npx tsc --noEmit` still fails on `src/lib/capture-error.ts` missing `@sentry/nextjs` and `process` types (unrelated).
 
 ## 2026-12-26 - Template prompt/download gated by SlickPay
 - [x] Added paid template assets: Copy Prompt + Download Template File on template preview dialog, gated by SlickPay checkout; after payment return auto-copies prompt or auto-downloads file.

@@ -1842,6 +1842,175 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
 
+
+  {
+    slug: 'templatemo-588-ebook-landing',
+    category: 'landing',
+    accent: '#E76F51',
+    sortOrder: -45,
+    name: { ar: 'كتاب إلكتروني - صفحة هبوط', fr: 'Ebook - Page d’atterrissage', en: 'Ebook Landing Page' },
+    description: {
+      ar: 'قالب صفحة هبوط لكتاب إلكتروني مع عرض المحتوى والمراجعات ونموذج تحميل.',
+      fr: 'Landing page ebook avec aperçu du contenu, avis et formulaire de téléchargement.',
+      en: 'Ebook landing page template with content preview, reviews, and a download form.',
+    },
+  },
+
+  {
+    slug: 'templatemo-611-maison-doree',
+    category: 'ecommerce',
+    accent: '#b89b5e',
+    sortOrder: -44,
+    name: { ar: 'ميزون دوريه - مجوهرات فاخرة', fr: 'Maison Dorée - Bijouterie fine', en: 'Maison Dorée Fine Jewelry' },
+    description: {
+      ar: 'قالب متجر مجوهرات فاخر بتصميم أنيق يعرض المجموعات والمنتجات.',
+      fr: 'Template boutique de bijoux de luxe avec collections et présentation élégante.',
+      en: 'Luxury jewelry store template with elegant collections and product showcase.',
+    },
+  },
+
+  {
+    slug: 'templatemo-559-zay-shop',
+    category: 'ecommerce',
+    accent: '#59ab6e',
+    sortOrder: -43,
+    name: { ar: 'زاي شوب - متجر إلكتروني', fr: 'Zay Shop - Boutique e-commerce', en: 'Zay Shop Ecommerce' },
+    description: {
+      ar: 'قالب متجر إلكتروني متعدد الصفحات للمنتجات مع صفحات المتجر والتفاصيل والتواصل.',
+      fr: 'Template e-commerce multi-pages avec boutique, fiche produit et contact.',
+      en: 'Multi-page ecommerce template with shop, product details, and contact pages.',
+    },
+  },
+
+  {
+    slug: 'templatemo-571-hexashop',
+    category: 'ecommerce',
+    accent: '#2a2a2a',
+    sortOrder: -42,
+    name: { ar: 'هيكسا شوب - متجر أزياء', fr: 'Hexashop - Boutique mode', en: 'Hexashop Fashion Store' },
+    description: {
+      ar: 'قالب متجر أزياء متعدد الصفحات مع أقسام للرجال والنساء والمنتجات.',
+      fr: 'Template boutique mode multi-pages avec sections homme, femme et produits.',
+      en: 'Multi-page fashion store template with men, women, and product sections.',
+    },
+  },
+
+  {
+    slug: 'templatemo-574-mexant',
+    category: 'business',
+    accent: '#ff511a',
+    sortOrder: -41,
+    name: { ar: 'ميكسانت - أعمال ومالية', fr: 'Mexant - Business et finance', en: 'Mexant Business & Finance' },
+    description: {
+      ar: 'قالب أعمال وخدمات مالية مع صفحات الخدمات ومن نحن والتواصل.',
+      fr: 'Template business et finance avec pages services, à propos et contact.',
+      en: 'Business and finance template with services, about, and contact pages.',
+    },
+  },
+
+  {
+    slug: 'templatemo-575-leadership-event',
+    category: 'business',
+    accent: '#0dcaf0',
+    sortOrder: -40,
+    name: { ar: 'ليدرشيب إيفنت - مؤتمر', fr: 'Leadership Event - Conférence', en: 'Leadership Event Conference' },
+    description: {
+      ar: 'قالب مؤتمر وفعالية مع برنامج المتحدثين والجدول والتسجيل.',
+      fr: 'Template conférence/événement avec intervenants, programme et inscription.',
+      en: 'Conference event template with speakers, schedule, and registration sections.',
+    },
+  },
+
+  {
+    slug: 'templatemo-577-liberty-market',
+    category: 'ecommerce',
+    accent: '#7453fc',
+    sortOrder: -39,
+    name: { ar: 'ليبرتي ماركت - سوق رقمي', fr: 'Liberty Market - Marketplace NFT', en: 'Liberty NFT Market' },
+    description: {
+      ar: 'قالب سوق رقمي/NFT متعدد الصفحات مع استكشاف وإنشاء وعرض التفاصيل.',
+      fr: 'Template marketplace NFT multi-pages avec exploration, création et détails.',
+      en: 'NFT marketplace template with explore, create, details, and author pages.',
+    },
+  },
+
+  {
+    slug: 'templatemo-428-kool-store',
+    category: 'ecommerce',
+    accent: '#f78e21',
+    sortOrder: -38,
+    name: { ar: 'كول ستور - متجر إلكتروني', fr: 'Kool Store - Boutique e-commerce', en: 'Kool Store Ecommerce' },
+    description: {
+      ar: 'قالب متجر إلكتروني بسيط مع صفحة منتجات وتفاصيل وتواصل.',
+      fr: 'Template boutique e-commerce simple avec produits, détail et contact.',
+      en: 'Simple ecommerce store template with products, details, and contact pages.',
+    },
+  },
+
+  {
+    slug: 'templatemo-599-noir-fashion',
+    category: 'ecommerce',
+    accent: '#c9a96e',
+    sortOrder: -37,
+    name: { ar: 'نوار - متجر أزياء', fr: 'Noir - Boutique mode', en: 'Noir Fashion' },
+    description: {
+      ar: 'قالب أزياء عصري بتصميم داكن أنيق لعرض المجموعات والمنتجات.',
+      fr: 'Template mode au style sombre et élégant pour collections et produits.',
+      en: 'Modern dark fashion template for showcasing collections and products.',
+    },
+  },
+
+  {
+    slug: 'templatemo-582-tale-seo-agency',
+    category: 'agency',
+    accent: '#5b03e4',
+    sortOrder: -36,
+    name: { ar: 'تيل - وكالة SEO', fr: 'Tale - Agence SEO', en: 'Tale SEO Agency' },
+    description: {
+      ar: 'قالب وكالة SEO وتسويق رقمي متعدد الصفحات مع خدمات وأسئلة شائعة.',
+      fr: 'Template agence SEO/marketing digital multi-pages avec services et FAQ.',
+      en: 'SEO and digital marketing agency template with services, about, and FAQ pages.',
+    },
+  },
+
+  {
+    slug: 'templatemo-587-tiya-golf-club',
+    category: 'business',
+    accent: '#3D405B',
+    sortOrder: -35,
+    name: { ar: 'تيّا - نادي جولف', fr: 'Tiya - Club de golf', en: 'Tiya Golf Club' },
+    description: {
+      ar: 'قالب نادي جولف/رياضة مع صفحات الفعاليات والقوائم والتفاصيل.',
+      fr: 'Template club de golf/sport avec événements, listing et détails.',
+      en: 'Golf club and sports template with event listing and detail pages.',
+    },
+  },
+
+  {
+    slug: 'templatemo-593-personal-shape',
+    category: 'portfolio',
+    accent: '#7c6ee6',
+    sortOrder: -34,
+    name: { ar: 'بيرسونال شيب - بورتفوليو', fr: 'Personal Shape - Portfolio', en: 'Personal Shape Portfolio' },
+    description: {
+      ar: 'قالب بورتفوليو شخصي إبداعي لعرض الأعمال والمهارات والتواصل.',
+      fr: 'Template portfolio personnel créatif pour projets, compétences et contact.',
+      en: 'Creative personal portfolio template for projects, skills, and contact.',
+    },
+  },
+
+  {
+    slug: 'templatemo-591-villa-agency',
+    category: 'business',
+    accent: '#f35525',
+    sortOrder: -33,
+    name: { ar: 'فيلا - وكالة عقارات', fr: 'Villa - Agence immobilière', en: 'Villa Real Estate Agency' },
+    description: {
+      ar: 'قالب وكالة عقارات متعدد الصفحات مع عرض العقارات والتفاصيل والتواصل.',
+      fr: 'Template agence immobilière multi-pages avec propriétés, détails et contact.',
+      en: 'Real estate agency template with property listings, details, and contact pages.',
+    },
+  },
   {
     slug: 'fivefold',
     category: 'agency',
