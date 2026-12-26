@@ -134,13 +134,45 @@ function readDirFiles(slug: string): Record<string, RenderedFile> {
   return out;
 }
 
+const AOS_DEMO_SITE = {
+  siteName: 'AOS Tech Store',
+  tagline: 'Digital services, AI tools, and web solutions',
+  description: 'AOS Tech Store helps businesses with websites, AI tools, digital services, and technical support.',
+  category: 'business',
+  phone: '+213770000000',
+  whatsapp: '+213770000000',
+  email: 'contact@aos-tech.store',
+  address: 'Algeria',
+  city: 'Algeria',
+  hours: '',
+  currency: 'DA ',
+  language: 'ar',
+  products: [],
+  services: [],
+};
+
+function injectDemoBranding(html: string, slug: string): string {
+  const aosScript = `<script>window.__AOS_SITE__=${JSON.stringify(AOS_DEMO_SITE).replace(/</g, '\\u003c')};window.__AOS_TEMPLATE_SLUG__=${JSON.stringify(slug)};</script>`;
+  let out = html;
+  const title = `AOS Tech Store - ${slug.replace(/[-_]+/g, ' ')}`;
+  out = out.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(title)}</title>`);
+  if (out.includes('</head>')) out = out.replace('</head>', `${aosScript}\n</head>`);
+  else out = aosScript + '\n' + out;
+  return out;
+}
+
 export function renderStaticDemo(slug: string, _lang: Lang): RenderedSite {
   if (SLUG_TO_DIR[slug]) {
     const files = readDirFiles(slug);
+    for (const [name, file] of Object.entries(files)) {
+      if (file.encoding === 'utf8' && /\.html?$/i.test(name)) {
+        file.content = injectDemoBranding(file.content, slug);
+      }
+    }
     const size = Object.values(files).reduce((n, f) => n + (f.encoding === 'base64' ? Math.ceil(f.content.length * 0.75) : Buffer.byteLength(f.content, 'utf8')), 0);
     return { files, defaultPage: 'index.html', pages: { ar: 'index.html', fr: 'index.html', en: 'index.html' }, siteUrl: `/templates/${slug}`, previewUrl: `/templates/${slug}`, size };
   }
-  const html = readHtml(slug);
+  const html = injectDemoBranding(readHtml(slug), slug);
   const files = { 'index.html': { content: html, encoding: 'utf8' as const, type: 'text/html; charset=utf-8' } };
   const size = Buffer.byteLength(html, 'utf8');
   return { files, defaultPage: 'index.html', pages: { ar: 'index.html', fr: 'index.html', en: 'index.html' }, siteUrl: `/templates/${slug}`, previewUrl: `/templates/${slug}`, size };

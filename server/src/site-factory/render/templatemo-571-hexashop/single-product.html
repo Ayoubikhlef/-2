@@ -260,8 +260,15 @@ https://templatemo.com/tm-571-hexashop
 (()=>{try{
   const A=window.__AOS_SITE__; if(!A||!A.siteName) return;
   const name=String(A.siteName).trim(); if(!name) return;
-  const logo=document.getElementById('siteLogo'); if(logo){ const a=logo.querySelector('a'); if(a) a.textContent=name; else logo.textContent=name; }
   document.title = A.tagline ? name+' - '+String(A.tagline) : name;
+  const setText=(el)=>{ if(!el) return; const t=(el.textContent||'').trim(); if(t.length>40) return; el.textContent=name; };
+  const logo=document.getElementById('siteLogo'); if(logo){ const a=logo.querySelector('a'); if(a) setText(a); else setText(logo); }
+  document.querySelectorAll('.navbar-brand, .logo h1, .logo h2, .brand, [data-brand]').forEach(el=>{
+    if(el.children.length===0) setText(el);
+    else { const a=el.querySelector('a'); if(a && a.children.length===0) setText(a); }
+  });
+  document.querySelectorAll('a.navbar-brand').forEach(a=>{ if(a.children.length===0) setText(a); });
+  const meta=document.querySelector('meta[name="description"]'); if(meta && A.description) meta.setAttribute('content', String(A.description).slice(0,160));
 }}catch(e){}})();
 </script>
 </body>
