@@ -178,3 +178,9 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - Redesigned `src/app/components/PaymentMethodSelector.tsx` (used only inside `ServiceBooking.tsx`) to match the provided `PaymentMethods.jsx` design: four gradient expandable cards (COD green, CIB blue, DZAPI purple, PayPal cyan), 3D tilt hover, shine sweep on selected card, check circle, chip/bill illustrations, masked number / cash note, fee badge and "coming soon" badge.
 - Kept existing behavior: controlled `selectedMethod`/`onSelect`, PAYMENT_GATEWAYS data, unavailable gateways disabled, AR/FR/EN descriptions, note text; rest of the booking form and page untouched.
 - Verification: root `npx vite build` pass; Playwright screenshot of `#booking .pm` confirmed card heights 116/218, selection ring and RTL layout. No changes to `SubscriptionPage` or Desktop `PaymentMethods.jsx`.
+
+## Session notes (2026-12-26) - Customer site dashboard claim fix
+- Problem: AOS customer site-owner dashboard link (`/api/site-admin/claim/<token>`) opened the confirmation page, but clicking "Open dashboard" returned 403 `{"error":"Invalid CSRF token","code":"csrf_invalid"}`. The claim POST is a plain HTML form with the single-use bearer token in the URL, so it has no `X-CSRF-Token` header.
+- Fix: exempt `/api/site-admin/claim/*` in `server/src/middleware/csrf.ts` (the token is the credential; link stays single-use and is consumed on POST).
+- Verification: server `tsc --noEmit` pass; isolated middleware check shows `POST /api/site-admin/claim/<token>` reaches next while `POST /api/site-admin/orders/123` still gets 403. Production test after Render deploy: `POST /api/site-admin/claim/<invalid>` should return 303 redirect to `/site-admin?error=invalid` instead of 403.
+- Note: existing unused claim links remain valid; opening the link and pressing the button should now open `/site-admin`.

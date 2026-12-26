@@ -167,3 +167,8 @@ enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still incl
 ## 2026-12-26 - Booking payment method selector redesign
 - [x] Redesigned `PaymentMethodSelector.tsx` (booking form only) using the `PaymentMethods.jsx` gradient expandable-card design with tilt/shine/check/chip/cash visuals; preserved selection, fees, unavailable/coming-soon states and AR/FR/EN content.
 - [x] Verified with root `vite build` and Playwright screenshot of the booking payment section; live deploy pending push.
+
+## 2026-12-26 - Fix customer site dashboard claim
+- [x] Exempt `/api/site-admin/claim/*` from CSRF header check in `server/src/middleware/csrf.ts` (HTML form POST with single-use token got 403 `csrf_invalid`, blocking the owner dashboard from opening).
+- [x] Verified server `tsc --noEmit` and isolated middleware behavior; committed and pushed to `main`.
+- [ ] After Render deploy: verify production invalid claim POST returns 303 (not 403), then open a real owner claim link and confirm `/site-admin` loads.
