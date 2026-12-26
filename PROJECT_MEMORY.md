@@ -174,10 +174,10 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - Verification: server 	sc --noEmit pass; ite build pass (150 templates / 2892 files); thumbs + previews generated for all 14; manifest contains all 14.
 - Follow-up: owner review live gallery/previews after deploy; some templates have many inner pages/assets (expected for full static packs).
 
-## Session notes (2026-12-26) - Booking payment method cards redesign
-- Redesigned `src/app/components/PaymentMethodSelector.tsx` (used only inside `ServiceBooking.tsx`) to match the provided `PaymentMethods.jsx` design: four gradient expandable cards (COD green, CIB blue, DZAPI purple, PayPal cyan), 3D tilt hover, shine sweep on selected card, check circle, chip/bill illustrations, masked number / cash note, fee badge and "coming soon" badge.
-- Kept existing behavior: controlled `selectedMethod`/`onSelect`, PAYMENT_GATEWAYS data, unavailable gateways disabled, AR/FR/EN descriptions, note text; rest of the booking form and page untouched.
-- Verification: root `npx vite build` pass; Playwright screenshot of `#booking .pm` confirmed card heights 116/218, selection ring and RTL layout. No changes to `SubscriptionPage` or Desktop `PaymentMethods.jsx`.
+## Session notes (2026-12-26) - Booking/subscription payment methods Ultra redesign
+- Added reusable `src/app/components/PaymentMethodsUltra.tsx` (3D rotating/drag card + reflection + method rows) based on the provided `PaymentMethodsUltra.jsx` design, adapted to the app's existing payment data/types.
+- Applied it to `SubscriptionPage.tsx` payment methods (Chargily, PayPal, SlickPay, CCP, BaridiMob) and to `PaymentMethodSelector.tsx` used by `ServiceBooking.tsx` (COD, CIB, DZAPI, PayPal) as requested ("change the earlier ones to ultra too"). Preserved existing selection/checkout/manual-proof/disabled-fee/language behavior.
+- Verification: `npx vite build` pass; Playwright (mocked API) confirmed subscription method selection/card update and booking selector selection enables submit, with no console/page errors. Needs push/deploy for production to reflect.
 
 ## Session notes (2026-12-26) - Customer site dashboard claim fix
 - Problem: AOS customer site-owner dashboard link (`/api/site-admin/claim/<token>`) opened the confirmation page, but clicking "Open dashboard" returned 403 `{"error":"Invalid CSRF token","code":"csrf_invalid"}`. The claim POST is a plain HTML form with the single-use bearer token in the URL, so it has no `X-CSRF-Token` header.

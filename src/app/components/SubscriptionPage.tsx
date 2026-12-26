@@ -7,9 +7,6 @@ import {
   CheckCircle2,
   Clock3,
   Copy,
-  CreditCard,
-  Globe,
-  Landmark,
   Loader2,
   Lock,
   Receipt,
@@ -25,6 +22,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
 import { LoginPage } from './LoginPage';
 import { BrutalistCard } from './BrutalistCard';
+import { PaymentMethodsUltra, type PaymentMethodOption } from './PaymentMethodsUltra';
 import {
   api,
   type ManualPaymentDetails,
@@ -121,6 +119,61 @@ const METHOD_LABEL: Record<string, { ar: string; fr: string; en: string }> = {
   ccp: { ar: 'تحويل CCP', fr: 'Virement CCP', en: 'CCP transfer' },
   baridimob: { ar: 'BaridiMob', fr: 'BaridiMob', en: 'BaridiMob' },
   admin: { ar: 'تفعيل من الإدارة', fr: 'Activé par l’admin', en: 'Activated by admin' },
+};
+
+const PAYMENT_VISUAL: Record<
+  SubscriptionPaymentMethod,
+  {
+    colors: [string, string];
+    tag: string;
+    description: { ar: string; fr: string; en: string };
+  }
+> = {
+  chargily: {
+    colors: ['#050a18', '#294b9a'],
+    tag: 'CIB',
+    description: {
+      ar: 'دفع فوري آمن عبر Chargily — يُفعّل الاشتراك تلقائياً.',
+      fr: 'Paiement immédiat et sécurisé via Chargily — activation automatique.',
+      en: 'Instant secure payment via Chargily — activated automatically.',
+    },
+  },
+  paypal: {
+    colors: ['#031232', '#0a74b8'],
+    tag: 'PayPal',
+    description: {
+      ar: 'دفع آمن عبر PayPal — يُفعّل الاشتراك تلقائياً بعد التأكيد.',
+      fr: 'Paiement sécurisé via PayPal — activation automatique.',
+      en: 'Secure PayPal checkout — activated automatically after confirmation.',
+    },
+  },
+  slickpay: {
+    colors: ['#04201a', '#0f9d76'],
+    tag: 'SlickPay',
+    description: {
+      ar: 'دفع آمن عبر SlickPay (CIB/Edahabia) مع تفعيل بعد التأكيد.',
+      fr: 'Paiement sécurisé via SlickPay (CIB/Edahabia) avec activation après confirmation.',
+      en: 'Secure SlickPay checkout (CIB/Edahabia) with activation after confirmation.',
+    },
+  },
+  ccp: {
+    colors: ['#171b3f', '#4f46e5'],
+    tag: 'CCP',
+    description: {
+      ar: 'تحويل إلى الحساب البريدي، ثم أرفق صورة الوصل.',
+      fr: 'Virement CCP puis joignez la photo du reçu.',
+      en: 'Transfer to the CCP account, then attach the receipt photo.',
+    },
+  },
+  baridimob: {
+    colors: ['#3a2604', '#b8860b'],
+    tag: 'BaridiMob',
+    description: {
+      ar: 'تحويل من تطبيق بريدي موب، ثم أرفق الوصل.',
+      fr: 'Virement depuis BaridiMob puis joignez le reçu.',
+      en: 'Transfer from the BaridiMob app, then attach the receipt.',
+    },
+  },
 };
 
 function CopyButton({ value, label }: { value: string; label: string }) {
@@ -233,8 +286,13 @@ export function SubscriptionPage() {
   }, [user, loadMe]);
 
   useEffect(() => {
-    if (!chargily && !paypal && !slickpay) setMethod('ccp');
-  }, [chargily, paypal, slickpay]);
+    const available: SubscriptionPaymentMethod[] = [];
+    if (chargily) available.push('chargily');
+    if (paypal) available.push('paypal');
+    if (slickpay) available.push('slickpay');
+    available.push('ccp', 'baridimob');
+    if (!available.includes(method)) setMethod(available[0]);
+  }, [chargily, paypal, slickpay, method]);
 
   const active = me?.subscription || null;
   const previews = me?.previews || null;
@@ -325,6 +383,22 @@ export function SubscriptionPage() {
       setReceiptBusy(false);
     }
   };
+
+  const availableMethods: SubscriptionPaymentMethod[] = [];
+  if (chargily) availableMethods.push('chargily');
+  if (paypal) availableMethods.push('paypal');
+  if (slickpay) availableMethods.push('slickpay');
+  availableMethods.push('ccp', 'baridimob');
+  const paymentOptions: PaymentMethodOption<SubscriptionPaymentMethod>[] = availableMethods.map((id) => {
+    const visual = PAYMENT_VISUAL[id];
+    return {
+      id,
+      label: t(METHOD_LABEL[id]),
+      description: t(visual.description),
+      colors: visual.colors,
+      tag: visual.tag,
+    };
+  });
 
   const whatsappMessage = manual
     ? t({
@@ -603,111 +677,16 @@ export function SubscriptionPage() {
 
               <div className="grid gap-6 p-5 lg:grid-cols-[1fr_20rem]">
                 <div>
-                  <p className="text-xs font-bold tracking-normal text-muted-foreground">
-                    {t({ ar: 'طريقة الدفع', fr: 'Moyen de paiement', en: 'Payment method' })}
-                  </p>
-                  <div className="mt-3 grid gap-2">
-                    {chargily && (
-                      <button
-                        type="button"
-                        onClick={() => setMethod('chargily')}
-                        className={`flex items-center gap-3 rounded-2xl border p-4 text-start transition ${
-                          method === 'chargily'
-                            ? 'border-primary bg-primary/5 ring-1 ring-primary/30'
-                            : 'border-border hover:border-primary/30'
-                        }`}
-                      >
-                        <CreditCard className="h-5 w-5 shrink-0 text-primary" />
-                        <span className="min-w-0">
-                          <span className="block text-sm font-bold">{t(METHOD_LABEL.chargily)}</span>
-                          <span className="mt-0.5 block text-[11px] text-muted-foreground">
-                            {t({ ar: 'دفع فوري آمن عبر Chargily — يُفعّل الاشتراك تلقائياً.', fr: 'Paiement immédiat et sécurisé via Chargily — activation automatique.', en: 'Instant secure payment via Chargily — activated automatically.' })}
-                          </span>
-                        </span>
-                      </button>
-                    )}
-                    {paypal && (
-                      <button
-                        type="button"
-                        onClick={() => setMethod('paypal')}
-                        className={`flex items-center gap-3 rounded-2xl border p-4 text-start transition ${
-                          method === 'paypal'
-                            ? 'border-primary bg-primary/5 ring-1 ring-primary/30'
-                            : 'border-border hover:border-primary/30'
-                        }`}
-                      >
-                        <Globe className="h-5 w-5 shrink-0 text-primary" />
-                        <span className="min-w-0">
-                          <span className="block text-sm font-bold">{t(METHOD_LABEL.paypal)}</span>
-                          <span className="mt-0.5 block text-[11px] text-muted-foreground">
-                            {t({ ar: 'دفع آمن عبر PayPal — يُفعّل الاشتراك تلقائياً بعد التأكيد.', fr: 'Paiement sécurisé via PayPal — activation automatique.', en: 'Secure PayPal checkout — activated automatically after confirmation.' })}
-                          </span>
-                        </span>
-                      </button>
-                    )}
-                    {slickpay && (
-                      <button
-                        type="button"
-                        onClick={() => setMethod('slickpay')}
-                        className={`group relative flex items-center gap-3 overflow-hidden rounded-2xl border p-4 text-start transition ${
-                          method === 'slickpay'
-                            ? 'border-emerald-500/70 bg-emerald-500/10 ring-1 ring-emerald-500/30 shadow-[0_0_0_1px_rgba(16,185,129,.12)]'
-                            : 'border-border bg-card hover:border-emerald-400/50 hover:bg-emerald-500/[0.04]'
-                        }`}
-                      >
-                        <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-500 text-white shadow-[0_10px_24px_-10px_rgba(16,185,129,.95)]">
-                          <span className="absolute inset-0 rounded-xl bg-gradient-to-br from-emerald-400 via-teal-300 to-cyan-400 opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-70" aria-hidden="true" />
-                          <span className="absolute -end-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-lime-300 shadow-[0_0_0_3px_rgba(132,204,22,.18)]">
-                            <span className="absolute inset-0 rounded-full bg-lime-300 animate-ping opacity-75" aria-hidden="true" />
-                          </span>
-                          <CreditCard className="relative h-5 w-5 animate-[pulse_2.2s_ease-in-out_infinite]" aria-hidden="true" />
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="flex flex-wrap items-center gap-2">
-                            <span className="block text-sm font-bold">{t(METHOD_LABEL.slickpay)}</span>
-                            <span className="rounded-md bg-gradient-to-r from-emerald-600 to-teal-500 px-2 py-0.5 text-[10px] font-black tracking-wide text-white shadow-sm">CIB / Edahabia</span>
-                          </span>
-                          <span className="mt-0.5 block text-[11px] text-muted-foreground">
-                            {t({ ar: 'دفع آمن عبر SlickPay (CIB/Edahabia) مع تفعيل بعد التأكيد.', fr: 'Paiement sécurisé via SlickPay (CIB/Edahabia) avec activation après confirmation.', en: 'Secure SlickPay checkout (CIB/Edahabia) with activation after confirmation.' })}
-                          </span>
-                        </span>
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => setMethod('ccp')}
-                      className={`flex items-center gap-3 rounded-2xl border p-4 text-start transition ${
-                        method === 'ccp'
-                          ? 'border-primary bg-primary/5 ring-1 ring-primary/30'
-                          : 'border-border hover:border-primary/30'
-                      }`}
-                    >
-                      <Landmark className="h-5 w-5 shrink-0 text-primary" />
-                      <span className="min-w-0">
-                        <span className="block text-sm font-bold">{t(METHOD_LABEL.ccp)}</span>
-                        <span className="mt-0.5 block text-[11px] text-muted-foreground">
-                          {t({ ar: 'تحويل إلى الحساب البريدي، ثم أرفق صورة الوصل.', fr: 'Virement CCP puis joignez la photo du reçu.', en: 'Transfer to the CCP account, then attach the receipt photo.' })}
-                        </span>
-                      </span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setMethod('baridimob')}
-                      className={`flex items-center gap-3 rounded-2xl border p-4 text-start transition ${
-                        method === 'baridimob'
-                          ? 'border-primary bg-primary/5 ring-1 ring-primary/30'
-                          : 'border-border hover:border-primary/30'
-                      }`}
-                    >
-                      <Smartphone className="h-5 w-5 shrink-0 text-primary" />
-                      <span className="min-w-0">
-                        <span className="block text-sm font-bold">{t(METHOD_LABEL.baridimob)}</span>
-                        <span className="mt-0.5 block text-[11px] text-muted-foreground">
-                          {t({ ar: 'تحويل من تطبيق بريدي موب، ثم أرفق الوصل.', fr: 'Virement depuis BaridiMob puis joignez le reçu.', en: 'Transfer from the BaridiMob app, then attach the receipt.' })}
-                        </span>
-                      </span>
-                    </button>
-                  </div>
+                  <PaymentMethodsUltra
+                    dir={language === 'ar' ? 'rtl' : 'ltr'}
+                    title={t({ ar: 'اختر طريقة الدفع', fr: 'Choisissez le moyen de paiement', en: 'Choose payment method' })}
+                    hint={t({ ar: 'اسحب البطاقة لتدويرها', fr: 'Glissez la carte pour la faire tourner', en: 'Drag the card to spin it' })}
+                    holder={user?.name?.trim() || t({ ar: 'حساب المشترك', fr: 'Compte client', en: 'Customer account' })}
+                    options={paymentOptions}
+                    selected={method}
+                    onSelect={setMethod}
+                    disabled={checkingOut}
+                  />
                   {!chargily && !paypal && (
                     <p className="mt-3 rounded-xl bg-amber-500/10 p-3 text-[11px] leading-relaxed text-amber-800 dark:text-amber-200">
                       {t({
