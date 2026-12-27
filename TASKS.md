@@ -226,3 +226,10 @@ enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still incl
 - [x] Captured fresh 1440x810 WebP screenshots for each AOS project from the built templates into `screens/`; removed old owner screenshots.
 - [x] Updated orbit filter categories (`الكل/تجارة/تقنية/خدمات/إبداع`) and made the ring panels auto-rotate continuously via `autoSpin` in `orbit.js` (pauses when leaving scene / with prefers-reduced-motion; scroll + pointer interactions preserved).
 - [x] Verified: `vite build` pass; Playwright check: ring auto-rotates (screenshots differ over time), 16 tiles, category filter works, dialog opens with AOS project, no page errors; regenerated mohbuild-orbit thumb + preview video/poster.
+
+## 2026-12-27 - Cache-busting for updated orbit template/previews
+- [x] User still saw old owner projects after deploy because `/templates/(.*)` had long CDN/browser cache (`max-age=3600/14400`, `s-maxage=86400`) and preview media `/previews/...`, `/thumbs/...` were cached by URL.
+- [x] Versioned `mohbuild-orbit` assets: `style.css?v=5`, `app.js?v=5`, `orbit.js?v=5`, screenshots `screens/<slug>.webp?v=5`.
+- [x] Added `src/app/components/site-factory/previewManifest.ts` (`getPreviewVersion(slug)` reads `/previews/manifest.json` hash) and used it to append `?v=<hash>` to poster/fullpage/video/thumb URLs in `TemplatePreviewMedia`, and `?v=<hash>` to template preview iframe/open links in `TemplatePreviewDialog` + `FactoryWizard`.
+- [x] Updated `vercel.json` Cache-Control for `/templates/(.*)` to `public, max-age=0, s-maxage=60, stale-while-revalidate=300, must-revalidate`.
+- [x] Verified server tsc + vite build pass; local dist orbit template loads new AOS projects with `?v=5` and auto-rotating ring; instruct user to hard refresh once for old cached HTML.

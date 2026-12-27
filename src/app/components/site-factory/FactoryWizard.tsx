@@ -28,6 +28,7 @@ import { api } from '../../utils/api';
 import { BrutalistCard } from '../BrutalistCard';
 import { Field, ImageField, PackageFeatures, PaymentDetails } from './FactoryShared';
 import { TemplateGallery } from './TemplateGallery';
+import { getPreviewVersion } from './previewManifest';
 import {
   CATEGORY_OPTIONS,
   COLOR_PRESETS,
@@ -115,6 +116,7 @@ export function FactoryWizard({
   const [formError, setFormError] = useState('');
   const [subdomainState, setSubdomainState] = useState<SubdomainState>({ status: 'idle' });
   const [checkingSubdomain, setCheckingSubdomain] = useState(false);
+  const [demoVersion, setDemoVersion] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [accepted, setAccepted] = useState(false);
   const [honeypot, setHoneypot] = useState('');
@@ -127,6 +129,14 @@ export function FactoryWizard({
     () => config.templates.find((item) => item.slug === draft.templateSlug),
     [config.templates, draft.templateSlug],
   );
+  useEffect(() => {
+    let alive = true;
+    setDemoVersion('');
+    const slug = selectedTemplate?.slug;
+    if (!slug) return;
+    getPreviewVersion(slug).then((v) => { if (alive) setDemoVersion(v); });
+    return () => { alive = false; };
+  }, [selectedTemplate?.slug]);
   const selectedPackage = useMemo(
     () => config.packages.find((item) => item.slug === draft.packageSlug),
     [config.packages, draft.packageSlug],
@@ -1747,7 +1757,7 @@ export function FactoryWizard({
                 </dl>
                 {selectedTemplate && (
                   <a
-                    href={`/templates/${selectedTemplate.slug}/`}
+                    href={`/templates/${selectedTemplate.slug}/${demoVersion ? `?v=${encodeURIComponent(demoVersion)}` : ''}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-3 flex items-center justify-center gap-1.5 rounded-xl border border-primary/30 bg-primary/5 px-3 py-2 text-[11px] font-bold text-primary transition hover:bg-primary/10"

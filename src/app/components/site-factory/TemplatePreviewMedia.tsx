@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { getPreviewVersion } from './previewManifest';
 import './TemplatePreviewMedia.css';
 
 type Props = {
@@ -71,13 +72,23 @@ export function TemplatePreviewMedia({ slug, name, accent, fallback, overlay }: 
   const [isPlaying, setIsPlaying] = useState(false);
   const [inView, setInView] = useState(false);
   const [scrollDistance, setScrollDistance] = useState(0);
+  const [version, setVersion] = useState('');
   const reducedMotion = usePrefersReducedMotion();
   const isTouch = useIsTouchDevice();
 
-  const poster = `/previews/${slug}/poster.webp`;
-  const fullpage = `/previews/${slug}/fullpage.webp`;
-  const mp4 = `/previews/${slug}/preview.mp4`;
-  const webm = `/previews/${slug}/preview.webm`;
+  // Cache-bust preview media when the manifest hash changes after a regeneration.
+  useEffect(() => {
+    let alive = true;
+    setVersion('');
+    getPreviewVersion(slug).then((v) => { if (alive) setVersion(v); });
+    return () => { alive = false; };
+  }, [slug]);
+
+  const suffix = version ? `?v=${encodeURIComponent(version)}` : '';
+  const poster = `/previews/${slug}/poster.webp${suffix}`;
+  const fullpage = `/previews/${slug}/fullpage.webp${suffix}`;
+  const mp4 = `/previews/${slug}/preview.mp4${suffix}`;
+  const webm = `/previews/${slug}/preview.webm${suffix}`;
 
   // Touch: play when ~60% visible, pause when it leaves.
   useEffect(() => {
@@ -148,7 +159,7 @@ export function TemplatePreviewMedia({ slug, name, accent, fallback, overlay }: 
 
   const showVideo = videoOk && !reducedMotion;
   const showFullpageFallback = !videoOk && fullOk;
-  const staticThumb = `/thumbs/${slug}.webp`;
+  const staticThumb = `/thumbs/${slug}.webp${suffix}`;
 
   return (
     <div

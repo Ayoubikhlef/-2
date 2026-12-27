@@ -25,7 +25,7 @@ const projects=data.map(([slug,name,kind,category],id)=>{
  tile.className='tile';
  tile.innerHTML='<span class="thumb"><img alt="" width="1440" height="810" style="height:auto"></span><span class="meta"><strong>'+name+'</strong><small>'+kind+'</small></span>';
  const img=tile.querySelector('img');
- img.src='screens/'+slug+'.webp';
+ img.src='screens/'+slug+'.webp?v=5';
  tile.onclick=()=>show(id);
  $('#grid').append(tile);
  return {img,name,kind,category,id,tile};

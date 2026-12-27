@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Copy, Download, ExternalLink, Monitor, Smartphon
 import { useLanguage } from '../../contexts/LanguageContext';
 import { templateDescription, templateName, type FactoryTemplate } from './factoryUtils';
 import { CATEGORY_LABELS, CATEGORY_TINT, displayCategory } from './templateCategories';
+import { getPreviewVersion } from './previewManifest';
 
 type Action = 'prompt' | 'download';
 
@@ -58,6 +59,7 @@ export function TemplatePreviewDialog({
   const [downloadError, setDownloadError] = useState(false);
   const [promptOpening, setPromptOpening] = useState(false);
   const [downloadOpening, setDownloadOpening] = useState(false);
+  const [demoVersion, setDemoVersion] = useState('');
   const promptTimer = useRef<number | null>(null);
   const downloadTimer = useRef<number | null>(null);
   const audioRef = useRef<AudioContext | null>(null);
@@ -119,6 +121,15 @@ export function TemplatePreviewDialog({
 
   useEffect(() => {
     let alive = true;
+    setDemoVersion('');
+    const slug = template?.slug;
+    if (!slug) return;
+    getPreviewVersion(slug).then((v) => { if (alive) setDemoVersion(v); });
+    return () => { alive = false; };
+  }, [template?.slug]);
+
+  useEffect(() => {
+    let alive = true;
     const slug = template?.slug;
     if (!slug) return;
     const token = getStoredToken(slug);
@@ -133,7 +144,7 @@ export function TemplatePreviewDialog({
   }, [template?.slug]);
 
   if (!template) return null;
-  const demoUrl = `/templates/${template.slug}/`;
+  const demoUrl = `/templates/${template.slug}/${demoVersion ? `?v=${encodeURIComponent(demoVersion)}` : ''}`;
   const bucket = displayCategory(template.category, template.slug);
   const go = (delta: number) => {
     const next = index + delta;
@@ -230,7 +241,7 @@ export function TemplatePreviewDialog({
 
       <div className={`flex justify-center px-4 py-5 ${CATEGORY_TINT[bucket]}`}>
         <div className={`w-full overflow-hidden rounded-xl bg-white shadow-lg ring-1 ring-slate-900/10 ${mobile ? 'max-w-[390px]' : ''}`}>
-          <iframe key={template.slug} src={demoUrl} title={t({ ar: `معاينة ${templateName(template, language)}`, fr: `Aperçu de ${templateName(template, language)}`, en: `${templateName(template, language)} preview` })} className="h-[min(58vh,520px)] min-h-[300px] w-full border-0" />
+          <iframe key={`${template.slug}-${demoVersion}`} src={demoUrl} title={t({ ar: `معاينة ${templateName(template, language)}`, fr: `Aperçu de ${templateName(template, language)}`, en: `${templateName(template, language)} preview` })} className="h-[min(58vh,520px)] min-h-[300px] w-full border-0" />
         </div>
       </div>
 
