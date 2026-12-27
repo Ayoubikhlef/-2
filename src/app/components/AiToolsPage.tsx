@@ -1121,7 +1121,7 @@ export function AiToolsPage() {
       const resolvedTheme = isLandingPage
         ? resolveLandingTheme(
             landingTheme,
-            `${selectedValues.productName || ''}|${selectedValues.details || ''}`,
+            `${selectedValues.productName || ''}|${selectedValues.details || ''}|${landingTheme === 'auto' ? Date.now().toString() : ''}`,
           )
         : undefined;
       const landingMeta: LandingMeta | undefined = isLandingPage
@@ -1132,7 +1132,7 @@ export function AiToolsPage() {
             theme: resolvedTheme,
           }
         : undefined;
-      if (resolvedTheme) setLandingTheme(resolvedTheme);
+      // Keep 'auto' selected so each generation can produce a fresh design.
       // The landing page keeps the photo in the browser: the AI only writes the
       // copy around it. The product video is different: the AI must actually see
       // the product photo to write a real ad scenario, so it is sent to the
@@ -1945,8 +1945,10 @@ export function AiToolsPage() {
                           {loading
                             ? t({ ar: 'جارٍ التوليد…', fr: 'Génération…', en: 'Generating…' })
                             : videoTool
-                              ? t({ ar: 'اكتب نص الفيديو بالذكاء الاصطناعي', fr: 'Rédiger le texte avec l’IA', en: 'Write the copy with AI' })
-                              : t({ ar: 'ولّد النتيجة', fr: 'Générer le résultat', en: 'Generate result' })}
+                              ? t({ ar: 'اكتب النص بالذكاء الاصطناعي', fr: "Rédiger le texte avec l'IA", en: 'Write the copy with AI' })
+                              : (activeTool.id === 'landing-page' && result?.tool === 'landing-page')
+                                ? t({ ar: 'ولّد نسخة أخرى', fr: 'Générer une autre version', en: 'Generate another version' })
+                                : t({ ar: 'ولّد النتيجة', fr: 'Générer le résultat', en: 'Generate result' })}
                         </button>
                       </>
                     )}

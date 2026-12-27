@@ -597,7 +597,7 @@ Do not invent certifications, warranty terms, stock or specifications.`,
     case 'landing-page':
       return {
         system,
-        prompt: `Task: write a complete, ready-to-publish e-commerce landing page for the product below. The page must feel bespoke and premium for this exact product (not generic, not template-like). Choose the strongest selling angle automatically from the product photo/details.
+        prompt: `Task: write a complete, ready-to-publish e-commerce landing page for the product below. The page must feel bespoke and premium for this exact product (not generic, not template-like). Choose the strongest selling angle automatically from the product photo/details. Create a fresh, distinct version: vary the headline angle, section wording, benefit framing, and CTA style so the result is not repetitive.
 
 ${base}
 
@@ -654,7 +654,7 @@ Rules:
 - Keep every sentence concrete and free of filler. Finish every section; never stop mid-sentence.
 - The seller attaches a product photo that the page template places automatically. Do not describe the photo and do not add image markdown.`,
         maxTokens: 2800,
-        temperature: 0.5,
+        temperature: 0.8,
       };
 
     case 'product-video':
