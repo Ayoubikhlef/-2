@@ -377,9 +377,15 @@ export function SubscriptionPage() {
             ? t({ ar: 'تعذر بدء الدفع بالبطاقة. جرّب CCP أو BaridiMob.', fr: 'Impossible de démarrer le paiement carte. Essayez CCP ou BaridiMob.', en: 'Could not start the card payment. Try CCP or BaridiMob.' })
             : code === 'paypal_not_configured' || code === 'paypal_rate_invalid'
               ? t({ ar: 'PayPal غير مفعّل حالياً. اختر CCP أو BaridiMob.', fr: 'PayPal n’est pas actif. Choisissez CCP ou BaridiMob.', en: 'PayPal is not enabled. Choose CCP or BaridiMob.' })
-              : code === 'paypal_error' || code === 'lemonsqueezy_error' || code === 'lemonsqueezy_not_configured' || code === 'paddle_error' || code === 'paddle_not_configured'
+              : code === 'paypal_error'
                 ? t({ ar: 'تعذر بدء الدفع عبر PayPal. جرّب طريقة أخرى.', fr: 'Impossible de démarrer PayPal. Essayez une autre méthode.', en: 'Could not start PayPal checkout. Try another method.' })
-                : t({ ar: 'تعذر إنشاء طلب الاشتراك. حاول مرة أخرى.', fr: 'Impossible de créer la demande. Réessayez.', en: 'Could not create the subscription request. Try again.' }),
+                : code === 'lemonsqueezy_error' || code === 'lemonsqueezy_not_configured'
+                  ? t({ ar: 'تعذر بدء الدفع عبر Lemon Squeezy. جرّب طريقة أخرى.', fr: 'Impossible de démarrer Lemon Squeezy. Essayez une autre méthode.', en: 'Could not start Lemon Squeezy checkout. Try another method.' })
+                  : code === 'paddle_error' || code === 'paddle_not_configured'
+                    ? t({ ar: 'تعذر بدء الدفع عبر Paddle. أكمل تفعيل حساب Paddle ثم حاول مجدداً.', fr: 'Impossible de démarrer Paddle. Terminez la vérification du compte Paddle puis réessayez.', en: 'Could not start Paddle checkout. Complete Paddle account verification, then try again.' })
+                    : code === 'slickpay_error' || code === 'slickpay_not_configured'
+                      ? t({ ar: 'تعذر بدء الدفع عبر SlickPay. جرّب طريقة أخرى أو تواصل معنا.', fr: 'Impossible de démarrer SlickPay. Essayez une autre méthode ou contactez-nous.', en: 'Could not start SlickPay checkout. Try another method or contact us.' })
+                      : t({ ar: 'تعذر إنشاء طلب الاشتراك. حاول مرة أخرى.', fr: 'Impossible de créer la demande. Réessayez.', en: 'Could not create the subscription request. Try again.' }),
       );
     } finally {
       setCheckingOut(false);
