@@ -52,6 +52,10 @@ const SLUG_TO_FILE: Record<string, string> = {
 
 // Multi-file static templates (folder with index.html + assets).
 const SLUG_TO_DIR: Record<string, string> = {
+  'mohbuild-orbit': 'mohbuild-orbit',
+  'sabq-running': 'sabq-running',
+  'finlo-ar-glass': 'finlo-ar-glass',
+  nabd: 'nabd',
   'templatemo-588-ebook-landing': 'templatemo-588-ebook-landing',
   'templatemo-611-maison-doree': 'templatemo-611-maison-doree',
   'templatemo-559-zay-shop': 'templatemo-559-zay-shop',

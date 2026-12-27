@@ -183,12 +183,25 @@ enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still incl
 - [x] After deploy (`80a48c4`): live `/api/site-factory/public/config` lists 150 templates with Fivefold first (`sortOrder -32`, category `agency`); `/templates/fivefold/` returns 200 and renders with canvas/scroll and 0 console/page errors; thumb and preview assets return 200.
 - Exact next step: none for this task; optional owner visual review of the Fivefold card/preview on live `/site-factory`.
 
+## 2026-12-26 - Per-template prompt/download pricing
+- [x] Added `templateAssetPrice`/`templateAssetPrices` to site factory settings (defaults/service/public config) and per-slug price lookup in template asset checkout.
+- [x] Admin Site Factory > Templates: price (DZD) input next to each template + save-price action.
+- [x] Template preview dialog shows the template price next to Copy Prompt / Download Template File actions.
+- [x] Build/server tsc passed; pushed `125cc99`.
+
+## 2026-12-26 - Template owner-contact cleanup (all templates)
+- [x] Scanned all `server/src/site-factory/render/` templates for old-owner credits/contact leftovers (emails, phones, TemplateMo/Tooplate/HTML5UP/Colorlib visible traces, placeholder socials).
+- [x] Replaced leftover placeholder/personal emails/phones with AOS Tech Store contact (`contact@aos-tech.store`, `+213674113290`) in affected templates (gymlife, photolook, callie, fivefold footer mailto/meta author, timezone, aeris/nova/prism/voltrix, remaining templatemo text/alt/meta traces, etc.).
+- [x] Build passed; pushed `b7d47c7`. No unrelated files committed.
+- [ ] Optional: owner visual spot-check on live templates after deploy.
+
 ## 2026-12-26 - 13 TemplateMo templates added to top of Site Factory list
 - [x] Imported 13 desktop templates one-by-one (no mixing) into `server/src/site-factory/render/<slug>/`: `templatemo-588-ebook-landing`, `templatemo-611-maison-doree`, `templatemo-559-zay-shop`, `templatemo-571-hexashop`, `templatemo-574-mexant`, `templatemo-575-leadership-event`, `templatemo-577-liberty-market`, `templatemo-428-kool-store`, `templatemo-599-noir-fashion`, `templatemo-582-tale-seo-agency`, `templatemo-587-tiya-golf-club`, `templatemo-593-personal-shape`, `templatemo-591-villa-agency`.
 - [x] Added branding hook to all HTML files in each template (same AOS_SITE title/name hook pattern used by previous static imports).
 - [x] Registered each in `static-demo.ts` (SLUG_TO_DIR), `demo.ts` (ACCENTS + CUSTOM_DEMO_SLUGS), `defaults.ts` (sortOrders -45 down to -33 so they appear above Fivefold), and `FactoryShared.tsx` icons.
 - [x] Verified: server `tsc --noEmit` pass; `vite build` pass (164 templates, 3454 files); thumbs + previews generated for all 13 (all `ok`).
-- [ ] Push/deploy and confirm on live `/site-factory` that these 13 appear first in the gallery (above Fivefold) with working previews.
+- [x] Pushed to main (`bb44d12` import, `e977775` AOS demo branding injection, `5f7f8ec` old-owner credit/contact/social cleanup). Render/Vercel deploy follows normal pipeline.
+- [ ] Confirm on live `/site-factory` that these 13 appear first in the gallery (above Fivefold) with working previews.
 - Pre-existing unresolved error: root `npx tsc --noEmit` still fails on `src/lib/capture-error.ts` missing `@sentry/nextjs` and `process` types (unrelated).
 
 ## 2026-12-26 - Template prompt/download gated by SlickPay
@@ -197,3 +210,13 @@ enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still incl
 - [x] Frontend: `TemplatePreviewDialog.tsx` buttons + checkout flow, `SiteFactoryPage.tsx` auto-unlock on return.
 - [x] Verified: server `tsc --noEmit` pass, root `vite build` pass (151 templates / 2899 files).
 - [ ] Owner: set `templateAssetPrice` in `site_factory_settings` if 500 DZD default is not desired; push/deploy; test a real 100+ DZD SlickPay template purchase end-to-end.
+- [ ] Fixed regression: template preview dialog crashed (white screen / refresh) because `TemplatePreviewDialog` did not declare the new `templateAssetPrice`/`templateAssetPrices` props while rendering the price badge. Props are now declared with defaults (`500` / `{}`); verified `vite build` + server `tsc --noEmit` pass; committed `01ac5d0`.
+
+## 2026-12-27 - Import 4 mohbuild.com templates at top of Site Factory
+- [x] Copied runtime files into isolated folders under `server/src/site-factory/render/`: `mohbuild-orbit` (portfolio, WebGL orbit), `sabq-running` (running fashion store), `finlo-ar-glass` (Arabic glass finance dashboard, dist only), `nabd` (AR/EN cardiology center).
+- [x] Fixed Finlo root-absolute paths (`/styles.css`, `/app.js`, `/assets/...`, brand `href="/"` → relative); injected standard `__AOS_SITE__` branding hook into all 4 `index.html`.
+- [x] Replaced template owner/demo brand names (MohBuild, سَبْق/سَبق, فينلو/Finlo, نبض/Nabd) with AOS Tech Store in visible content and catalog names while keeping layout, animations and interactions intact (all animation CSS/JS untouched vs originals).
+- [x] Registered slugs in `static-demo.ts` (`SLUG_TO_DIR`), `demo.ts` (`ACCENTS` + `CUSTOM_DEMO_SLUGS`), `defaults.ts` (`sortOrder` -49..-46 so they appear before TemplateMo/Fivefold), `FactoryShared.tsx` (`TEMPLATE_ICONS`).
+- [x] Generated thumbs (`public/thumbs/<slug>.webp`) and previews (`public/previews/<slug>/` + `manifest.json`) for all 4.
+- [x] Verified: server `npx tsc --noEmit` pass; root `npx vite build` pass (168 templates, 3525 files); Playwright smoke on dist: 0 errors, orbit WebGL canvas animates + project dialog opens, sabq hero slider switches + bag button, finlo theme toggle, nabd language + heartbeat controls, brand = AOS Tech Store, no old brand names visible.
+- [ ] Confirm on live `/site-factory` after deploy that the 4 templates appear first in the gallery with previews.

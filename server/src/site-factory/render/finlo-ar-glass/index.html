@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#735953"><meta name="description" content="AOS Tech Store، مساحة مالية عربية هادئة لمتابعة الحسابات والمدفوعات.">
+  <title>AOS Tech Store | ملخص الحسابات</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wallpaper" aria-hidden="true"></div><div class="wash" aria-hidden="true"></div>
+<div class="desktop-bar"><div class="desktop-brand"><span class="mini-logo">◔</span><b>AOS Tech Store</b><span>مساحتك المالية، بوضوح.</span></div><div class="desktop-info"><span class="connection">متصل</span><span id="clock"></span><span data-icon="wifi"></span></div></div>
+<main class="window">
+  <div class="window-chrome"><div class="traffic"><i></i><i></i><i></i></div><span>مساحة العمل الشخصية</span><span data-icon="panel"></span></div>
+  <header class="app-header">
+    <a class="brand" href="index.html" aria-label="AOS Tech Store الرئيسية"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M21 3A17 17 0 1 0 37 22H25l-5 10-2-12 10-3V5A17 17 0 0 0 21 3Z" fill="currentColor"/><path d="m11 8 9 4-7 6Z" fill="#a88c7f"/></svg><span>AOS Tech Store</span></a>
+    <nav aria-label="التنقل الرئيسي"><button class="nav-btn active" data-view="dashboard">نظرة عامة</button><button class="nav-btn" data-view="analytics">التحليلات</button><button class="nav-btn" data-view="companies">الشركات</button><button class="nav-btn" data-view="documents">المستندات</button><button class="nav-btn" data-view="calculator">الحاسبة</button></nav>
+    <div class="header-actions"><button class="icon-btn notifications" data-action="notifications" aria-label="الإشعارات"><span data-icon="bell"></span><i></i></button><button class="icon-btn sun" data-action="theme" aria-label="تغيير المظهر"><span data-icon="sun"></span></button><button class="icon-btn" data-action="settings" aria-label="الإعدادات"><span data-icon="settings"></span></button><button class="avatar main-avatar" data-action="profile" aria-label="الملف الشخصي">م</button></div>
+  </header>
+  <div class="workspace">
+    <aside class="side-column">
+      <section class="intro"><div class="eyebrow">صورة شاملة لأداء حساباتك <span class="sample-badge">بيانات تجريبية</span></div><h1>ملخّص<br>الحسابات<span class="title-dot">.</span></h1><p class="intro-sub">كل التفاصيل. في مساحة واحدة.</p><div class="filters"><label class="search-field"><span data-icon="search"></span><input id="client-search" placeholder="ابحث عن اسم أو رقم العميل" aria-label="البحث عن عميل"></label><label class="period-field"><select id="period" aria-label="الفترة الزمنية"><option value="apr">أبريل 2025</option><option value="mar">مارس 2025</option><option value="feb">فبراير 2025</option></select><span data-icon="chevron"></span></label><button class="icon-btn export" data-action="export" aria-label="تصدير التقرير"><span data-icon="download"></span></button></div></section>
+      <section class="assistant-card glass-card"><div class="card-heading"><h2><span data-icon="sparkles"></span>مساعدك الذكي</h2><button class="small-btn" data-action="chat-expand" aria-label="توسيع المساعد"><span data-icon="expand"></span></button></div><div class="chat-stream" id="chat-stream"><div class="chat-message"><span class="bot-avatar">◔</span><div><div class="message-head"><b>مساعد AOS Tech Store</b><time>10:16</time></div><p>أهلاً محمد، أستطيع مساعدتك في فهم مؤشراتك المالية. من أين نبدأ؟</p></div></div><div class="chat-message user-message"><span class="avatar">م</span><div><div class="message-head"><b>محمد عبد الهادي</b><time>10:18</time></div><p>أعطني نظرة سريعة على أداء هذا الشهر.</p></div></div><div class="chat-message"><span class="bot-avatar">◔</span><div><div class="message-head"><b>مساعد AOS Tech Store</b><time>10:18</time></div><p>تم إغلاق <strong>87.32%</strong> من الحسابات في موعدها. أداء أفضل بـ <strong>8.2%</strong> من الشهر السابق.</p><button class="report-chip" data-action="report"><span data-icon="file"></span><span>ملخص أبريل.pdf<small>تقرير تجريبي · 128 KB</small></span></button></div></div></div><div class="chat-bottom"><div class="chat-tools"><button data-action="attach" aria-label="إرفاق ملف"><span data-icon="plus"></span></button><button data-action="attach"><span data-icon="file"></span>ملف</button><button data-action="suggest"><span data-icon="sparkles"></span>حلّل الأداء</button><span class="local-label">مساعد تجريبي</span></div><form id="chat-form"><input id="chat-input" placeholder="اسأل عن حساباتك…" aria-label="رسالة للمساعد" autocomplete="off"><button class="send-btn" aria-label="إرسال"><span data-icon="send"></span></button></form><input type="file" id="file-input" accept=".pdf,.csv,.xlsx" hidden></div></section>
+    </aside>
+    <section class="data-column" aria-label="المؤشرات المالية"><div id="main-content"></div><section class="contacts" id="contacts"></section></section>
+  </div>
+  <footer class="app-footer"><span><i class="live-dot"></i>آخر تحديث: الآن <span class="divider">/</span>جميع الأنظمة تعمل</span><span>صُمّم لتفاصيلك <span class="footer-mark">✳</span></span></footer>
+</main>
+<div class="desktop-bottom"><div class="bottom-line"></div><span>FINANCIAL CLARITY, BEAUTIFULLY SIMPLE.</span><div class="bottom-line"></div></div>
+<dialog id="detail-dialog"><div class="dialog-top"><h2 id="dialog-title"></h2><button class="icon-btn" id="close-dialog" aria-label="إغلاق"><span data-icon="close"></span></button></div><div id="dialog-content"></div></dialog><div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+
+<script>
+(()=>{try{
+  const A=window.__AOS_SITE__; if(!A||!A.siteName) return;
+  const name=String(A.siteName).trim(); if(!name) return;
+  document.title = A.tagline ? name+' - '+String(A.tagline) : name;
+  const setText=(el)=>{ if(!el) return; const t=(el.textContent||'').trim(); if(t.length>40) return; el.textContent=name; };
+  const logo=document.getElementById('siteLogo'); if(logo){ const a=logo.querySelector('a'); if(a) setText(a); else setText(logo); }
+  document.querySelectorAll('.navbar-brand, .logo h1, .logo h2, .brand, [data-brand]').forEach(el=>{
+    if(el.children.length===0) setText(el);
+    else { const a=el.querySelector('a'); if(a && a.children.length===0) setText(a); }
+  });
+  document.querySelectorAll('a.navbar-brand').forEach(a=>{ if(a.children.length===0) setText(a); });
+  const meta=document.querySelector('meta[name="description"]'); if(meta && A.description) meta.setAttribute('content', String(A.description).slice(0,160));
+}catch(e){}})();
+</script>
+
+</body></html>

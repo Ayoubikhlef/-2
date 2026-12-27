@@ -1,0 +1,188 @@
+dialog.sabq-bag {
+  --bag-gap: clamp(17px, 5vw, 32px);
+  --bag-rule: 1px solid #dfe3e9;
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: min(100%, 478px);
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: start;
+  overscroll-behavior: contain;
+}
+.sabq-bag, .sabq-bag * {box-sizing: border-box}
+.sabq-bag .bag-message > svg {margin-inline:auto}
+.sabq-bag[open] {display: flex; flex-direction: column}
+.sabq-bag::backdrop {background: rgb(4 12 32 / .56)}
+@keyframes bag-enter {from {transform: translateX(-100%)} to {transform: translateX(0)}}
+@keyframes bag-dim {from {opacity: 0} to {opacity: 1}}
+@media (prefers-reduced-motion: no-preference) {
+  .sabq-bag[open] {animation: bag-enter .28s cubic-bezier(.2,.7,.2,1)}
+  .sabq-bag[open]::backdrop {animation: bag-dim .25s}
+}
+.sabq-bag :is(p, h2, h3) {margin: 0; color: inherit; letter-spacing: normal; line-height: 1.65}
+.sabq-bag h2 {font-size: 21px; font-weight: 800; outline: none}
+.sabq-bag h3 {font-size: 15px; font-weight: 700}
+.sabq-bag small {font-size: 14px; font-weight: 500}
+.sabq-bag svg {
+  width: 21px;
+  height: 21px;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+}
+.sabq-bag :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  min-width: 38px;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  text-decoration: none;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.sabq-bag :is(button, a, input, textarea):focus-visible {outline: 2px solid #2452b1; outline-offset: 1px}
+.sabq-bag .bag-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 17px var(--bag-gap);
+  border-bottom: var(--bag-rule);
+}
+.sabq-bag .bag-head [data-bag="close"] {
+  border-radius: 50%;
+  background: var(--mist);
+  margin-inline-start: auto;
+}
+.sabq-bag .bag-content {
+  padding: 0 var(--bag-gap) 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+}
+.sabq-bag .bag-shipping {padding-block: 24px 12px}
+.sabq-bag .bag-shipping p {display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 13px}
+.sabq-bag .bag-shipping svg {margin-inline-end: 5px}
+.sabq-bag progress {
+  display: block;
+  background: var(--mist);
+  width: 100%;
+  height: 4px;
+  margin-top: 12px;
+  appearance: none;
+  border: 0;
+  accent-color: var(--orange);
+}
+.sabq-bag progress::-webkit-progress-bar {background: var(--mist)}
+.sabq-bag progress::-webkit-progress-value {background: var(--orange)}
+.sabq-bag progress::-moz-progress-bar {background: var(--orange)}
+.sabq-bag .bag-line {
+  display: grid;
+  grid-template-columns: 26% 1fr auto;
+  gap: clamp(10px, 3vw, 18px);
+  padding-block: 24px;
+  align-items: center;
+}
+.sabq-bag .bag-line + .bag-line {border-top: var(--bag-rule)}
+.sabq-bag .bag-line img {
+  width: 100%;
+  aspect-ratio: .9;
+  padding: 5%;
+  object-fit: contain;
+  background: white;
+  border: 1px solid var(--mist);
+  border-radius: 8px;
+}
+.sabq-bag .bag-line p {font-size: 12px; color: #526074; margin: 5px 0 12px}
+.sabq-bag .bag-stepper {display: inline-flex; gap: 2px; align-items: center; border: var(--bag-rule); border-radius: 32px}
+.sabq-bag .bag-stepper button {min-width: 35px; min-height: 34px; border-radius: 50%}
+.sabq-bag .bag-stepper svg {width: 16px; height: 16px}
+.sabq-bag .bag-stepper output {min-width: 18px; text-align: center; font-weight: 600; font-size: 13px}
+.sabq-bag .bag-end {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  justify-content: space-between;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.sabq-bag .bag-end button {margin-inline-end: -8px; color: #526074}
+.sabq-bag .bag-end svg {width: 18px; height: 18px}
+.sabq-bag .bag-foot {flex: none; padding: 16px var(--bag-gap) 8px; border-top: var(--bag-rule)}
+.sabq-bag .bag-totals {width: 100%; margin-bottom: 18px}
+.sabq-bag .bag-totals p {display: flex; justify-content: space-between; margin-bottom: 6px; color: #526074}
+.sabq-bag .bag-totals p:last-child {
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 13px;
+  padding-top: 13px;
+  border-top: var(--bag-rule);
+  color: var(--ink);
+}
+.sabq-bag .bag-cta {
+  display: flex;
+  width: 100%;
+  min-height: 54px;
+  border-radius: 40px;
+  gap: 14px;
+  background: var(--orange);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+.sabq-bag .bag-more {display: flex; margin: 4px auto 0; font-size: 13px; text-decoration: underline; text-underline-offset: 4px}
+.sabq-bag .bag-message {text-align: center; padding-top: min(20vh, 145px)}
+.sabq-bag .bag-message > svg {width: 50px; height: 50px; stroke-width: 1.3}
+.sabq-bag .bag-message h3 {font-size: 23px; margin-block: 16px 7px}
+.sabq-bag .bag-message > p {color: #526074; margin-bottom: 32px}
+.sabq-bag .bag-notice {background: var(--mist); padding: 14px 17px; margin-top: 20px; font-size: 13px; border-radius: 8px}
+.sabq-bag .bag-form label {display: block; font-size: 13px; font-weight: 600; margin-top: 18px}
+.sabq-bag .bag-form :is(input, textarea) {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 5px;
+  border: 1px solid #b5bfcb;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 400;
+  font-size: 16px;
+  color: inherit;
+  background: white;
+  resize: vertical;
+}
+.sabq-bag .bag-form [aria-invalid="true"] {border-color: #a4210c}
+.sabq-bag .bag-error {margin-block: 18px; color: #a4210c; font-size: 13px}
+@media (hover: hover) {
+  .sabq-bag .bag-cta:hover {background: var(--ink); color: white}
+  .sabq-bag .bag-stepper button:hover, .sabq-bag .bag-head button:hover {background: #dfe3e9}
+  .sabq-bag .bag-end button:hover {color: #a4210c}
+}
+@media (max-width: 380px) {
+  .sabq-bag .bag-line {grid-template-columns: 23% 1fr auto; font-size: 12px}
+  .sabq-bag h3 {font-size: 13px}
+}
+@media (max-height: 570px) {
+  .sabq-bag .bag-head {padding-block: 6px}
+  .sabq-bag .bag-content {overflow-y: visible; flex: auto}
+}

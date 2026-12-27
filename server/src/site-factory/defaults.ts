@@ -1846,6 +1846,58 @@ export const TEMPLATES: TemplateSeed[] = [
 
 
   {
+    slug: 'mohbuild-orbit',
+    category: 'portfolio',
+    accent: '#ab81ff',
+    sortOrder: -49,
+    name: { ar: 'AOS Tech Store - بورتفوليو مدار المشاريع', fr: 'AOS Tech Store - Portfolio Orbite des projets', en: 'AOS Tech Store - Projects Orbit Portfolio' },
+    description: {
+      ar: 'قالب بورتفوليو عربي تفاعلي بجولة ثلاثية الأبعاد حول المشاريع، مع معرض أعمال وفلاتر وتفاصيل المشروع.',
+      fr: 'Portfolio interactif arabe avec une orbite 3D de projets, galerie filtrable et fiches détaillées.',
+      en: 'Arabic interactive portfolio template with a 3D project orbit, filterable gallery, and project detail dialog.',
+    },
+  },
+
+  {
+    slug: 'sabq-running',
+    category: 'fashion',
+    accent: '#ff601e',
+    sortOrder: -48,
+    name: { ar: 'AOS Tech Store - متجر أزياء الجري', fr: 'AOS Tech Store - Boutique de running', en: 'AOS Tech Store - Running Store' },
+    description: {
+      ar: 'قالب متجر عربي لأحذية وملابس الجري مع سلة تسوق ومفضلة وبحث ودليل أحذية وحاسبة وتيرة.',
+      fr: 'Boutique arabe de chaussures et vêtements de running avec panier, favoris, recherche et guide de course.',
+      en: 'Arabic running shoes and apparel store template with cart, favorites, search, shoe finder, and pace calculator.',
+    },
+  },
+
+  {
+    slug: 'finlo-ar-glass',
+    category: 'saas',
+    accent: '#9b8079',
+    sortOrder: -47,
+    name: { ar: 'AOS Tech Store - لوحة مالية زجاجية', fr: 'AOS Tech Store - Tableau financier Glass', en: 'AOS Tech Store - Glass Finance Dashboard' },
+    description: {
+      ar: 'قالب لوحة مالية عربية بتصميم زجاجي دافئ يعرض المؤشرات والشركات والمستندات والحاسبة والمساعد التجريبي.',
+      fr: 'Tableau de bord financier arabe au design glass chaleureux : indicateurs, entreprises, documents, calculateur et assistant de démonstration.',
+      en: 'Arabic warm glass finance dashboard template with metrics, companies, documents, calculator, and a demo assistant.',
+    },
+  },
+
+  {
+    slug: 'nabd',
+    category: 'medical',
+    accent: '#7147eb',
+    sortOrder: -46,
+    name: { ar: 'AOS Tech Store - مركز القلب والأوعية الدموية', fr: 'AOS Tech Store - Centre de cardiologie', en: 'AOS Tech Store - Heart & Vascular Center' },
+    description: {
+      ar: 'قالب مركز طبي عربي/إنجليزي للقلب والأوعية الدموية مع الخدمات والأطباء والأسئلة الشائعة ونافذة حجز تجريبية.',
+      fr: 'Template de centre médical bilingue arabe/anglais en cardiologie : services, médecins, FAQ et réservation de démonstration.',
+      en: 'Bilingual Arabic/English cardiology center template with services, doctors, FAQ, and a demo booking dialog.',
+    },
+  },
+
+  {
     slug: 'templatemo-588-ebook-landing',
     category: 'landing',
     accent: '#E76F51',

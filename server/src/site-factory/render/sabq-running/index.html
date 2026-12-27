@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071732">
+  <title>AOS Tech Store | أحذية وملابس الجري</title>
+  <meta name="description" content="اكتشف تشكيلة AOS Tech Store للجري. أحذية للتدريب والسباق والمسارات الجبلية، وملابس وإكسسوارات للعدّائين في الأردن.">
+  <meta property="og:image" content="assets/sprint.webp">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/alexandria.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/sprint.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="bag.css">
+  <script defer src="bag.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 43 32"><path stroke="none" fill="currentColor" d="M0 31 16 1h11L11 31zm16 0L32 1h11L27 31z"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M21 12H3m8 8-8-8 8-8"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18m-8 8 8-8-8-8"/></symbol>
+  <symbol id="angle" viewBox="0 0 24 24"><path d="M19 19 5 5M5 18V5h13"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M20.2 5.3C18 3 14.7 3 12 6 9.3 3 6 3 3.8 5.3c-2.4 2.4-2.2 6.1.5 8.9L12 21l7.7-6.8c2.7-2.8 2.9-6.5.5-8.9Z"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M5.2 6.7h13.6c.7 0 1.1.4 1.2 1.1l1 12.1c.1 1.1-.6 1.8-1.6 1.8H4.6c-1 0-1.7-.7-1.6-1.8L4 7.8c.1-.7.5-1.1 1.2-1.1Z"/><path d="M8.6 9V5.6a3.4 3.4 0 0 1 6.8 0V9"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="7.9"/><path d="m16.4 16.4 5.1 5.1"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M8 18h14"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="ruler" viewBox="0 0 24 24"><path d="M2 7h20v10H2zm4 0v4m4-4v2m4-2v4m4-4v2"/></symbol>
+  <symbol id="truck" viewBox="0 0 24 24"><path d="M3 17H1V5h13v12H8m6-9h5l4 5v4h-2m-7 0h2"/><circle cx="5.5" cy="17.5" r="2.3"/><circle cx="18.5" cy="17.5" r="2.3"/></symbol>
+  <symbol id="zoom" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+  <symbol id="drop" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+</svg>
+<a href="#release" class="skip">انتقل إلى المنتج</a>
+<header class="top" id="top">
+  <div class="top-inner">
+    <a class="logo" href="#top" aria-label="AOS Tech Store، الرئيسية"><svg aria-hidden="true"><use href="#mark"/></svg><span>AOS Tech Store</span></a>
+    <nav class="main-nav" aria-label="أقسام المتجر">
+      <a href="#top" aria-current="page">الرئيسية</a>
+      <a href="#collection" data-group="shoes">الأحذية</a>
+      <a href="#collection" data-group="gear">الملابس</a>
+      <a href="#collection" data-group="extras">الإكسسوارات</a>
+      <a href="#finder">دليل الجري</a>
+      <a href="#about">عن AOS Tech Store</a>
+    </nav>
+    <div class="utilities">
+      <button aria-label="البحث" data-open="search"><svg><use href="#search"/></svg></button>
+      <button aria-label="المفضلة" data-open="saved"><svg><use href="#heart"/></svg><i hidden id="saved-indicator"></i></button>
+      <button aria-label="سلة التسوق" data-open="cart"><svg><use href="#bag"/></svg><span id="count">0</span></button>
+    </div>
+    <button aria-label="فتح القائمة" data-open="nav"><svg><use href="#menu"/></svg></button>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-label="حملات AOS Tech Store" aria-roledescription="عرض شرائح">
+    <div class="hero-art">
+      <img class="active" width="1881" height="836" src="assets/sprint.webp" fetchpriority="high" alt="عدّاء بنظارات برتقالية يركض على المضمار عند الغروب">
+      <img width="1881" height="836" src="assets/track.webp" fetchpriority="low" alt="حذاء AOS Tech Store على مضمار مبلل" aria-hidden="true">
+      <img width="1881" height="836" src="assets/dusk.webp" fetchpriority="low" alt="عدّاء بجاكيت AOS Tech Store في وادي رم" aria-hidden="true">
+    </div>
+    <div class="hero-copy" aria-live="polite" aria-atomic="true">
+      <p class="kicker">مجموعة الجري 2026</p>
+      <h1>اسبق نفسك<span>.</span></h1>
+      <p class="intro">أحذية وملابس جري مصمّمة لتتحرّك بخفّة، من أول تمرين حتى خطّ النهاية.</p>
+      <a class="cta" href="#collection" data-group="all">تسوّق الآن <svg><use href="#left"/></svg></a>
+    </div>
+    <div class="hero-bottom">
+      <div class="slide-controls" dir="ltr">
+        <button aria-label="الشريحة التالية" data-step="1"><svg><use href="#left"/></svg></button>
+        <button aria-label="الشريحة السابقة" data-step="-1"><svg><use href="#right"/></svg></button>
+        <div class="numbers"><b>01</b><span></span>03</div>
+      </div>
+      <button class="hero-item" data-product="pace" aria-label="تسوّق حذاء AOS Tech Store R1">
+        <span class="hero-item-img"><img src="assets/pace.webp" alt=""></span>
+        <span class="hero-item-text"><strong>AOS Tech Store <bdi>R1</bdi></strong><small>حذاء الجري</small></span>
+        <span class="out"><svg><use href="#angle"/></svg></span>
+      </button>
+    </div>
+  </section>
+
+  <section id="release" class="release" aria-label="الحذاء المميز">
+    <div class="showcase">
+      <div class="shoe-stage">
+        <span class="shoe-type" aria-hidden="true">R1</span>
+        <img class="featured-shoe" src="assets/pace.webp" width="1774" height="887" alt="حذاء AOS Tech Store R1 باللون الأبيض والبرتقالي">
+        <button class="pin" data-tech="upper" aria-label="تعرّف على نسيج الحذاء" aria-expanded="false"><svg><use href="#plus"/></svg></button>
+        <button class="pin" data-tech="base" aria-label="تعرّف على نعل الحذاء" aria-expanded="false"><svg><use href="#plus"/></svg></button>
+        <button class="pin" data-tech="heel" aria-label="تعرّف على دعامة الكعب" aria-expanded="false"><svg><use href="#plus"/></svg></button>
+        <div class="tech-note" hidden role="status"></div>
+        <button class="zoom circle" aria-label="تكبير صورة الحذاء"><svg><use href="#zoom"/></svg></button>
+      </div>
+    </div>
+    <div class="feature-info">
+      <p class="eyeline"><svg><use href="#mark"/></svg> الإصدار الجديد</p>
+      <h2>AOS Tech Store <bdi>R1</bdi></h2>
+      <p class="product-line">حذاء جري للرجال</p>
+      <div id="featured-buy"></div>
+    </div>
+  </section>
+
+  <section id="collection" class="collection">
+    <div class="collection-head">
+      <h2>تسوّق المجموعة</h2>
+      <div class="filters" role="group" aria-label="تصفية المنتجات">
+        <button data-filter="all" aria-pressed="true">الكل</button>
+        <button data-filter="shoes" aria-pressed="false">الأحذية</button>
+        <button data-filter="gear" aria-pressed="false">الملابس</button>
+        <button data-filter="extras" aria-pressed="false">الإكسسوارات</button>
+      </div>
+    </div>
+    <div class="grid" id="catalog"></div>
+  </section>
+
+  <section id="finder" class="finder">
+    <div class="finder-art"><img src="assets/dusk.webp" loading="lazy" alt="جري في وادي رم"></div>
+    <div class="finder-info">
+      <p class="eyeline"><svg><use href="#mark"/></svg> دليل اختيار الحذاء</p>
+      <h2>وين بتركض؟</h2>
+      <div class="routes" role="group" aria-label="نوع الجري">
+        <button aria-pressed="true" data-run="trail">الدروب الجبلية</button>
+        <button aria-pressed="false" data-run="daily">شوارع المدينة</button>
+        <button aria-pressed="false" data-run="pace">المضمار</button>
+      </div>
+      <div id="suggestion" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="pace-calc" id="pace-calc" aria-labelledby="pace-title">
+    <div class="pace-form">
+      <h2 id="pace-title">احسب وتيرتك</h2>
+      <p>اختَر مسافة السباق وحدّد الوقت اللي بدّك توصل فيه لخط النهاية.</p>
+      <div class="distance" role="group" aria-label="مسافة السباق">
+        <button data-km="5" aria-pressed="true">5 كم</button>
+        <button data-km="10" aria-pressed="false">10 كم</button>
+        <button data-km="21.0975" aria-pressed="false">نصف ماراثون</button>
+        <button data-km="42.195" aria-pressed="false">ماراثون</button>
+      </div>
+      <div class="time-fields" role="group" aria-label="وقت السباق المستهدف" dir="ltr">
+        <label>ساعة<input type="text" inputmode="numeric" maxlength="2" value="00" aria-label="الساعات"></label>
+        <span>:</span>
+        <label>دقيقة<input type="text" inputmode="numeric" maxlength="2" value="25" aria-label="الدقائق"></label>
+        <span>:</span>
+        <label>ثانية<input type="text" inputmode="numeric" maxlength="2" value="00" aria-label="الثواني"></label>
+      </div>
+    </div>
+    <div class="readout" aria-live="polite" aria-atomic="true">
+      <svg viewBox="0 0 460 290" aria-hidden="true" preserveAspectRatio="xMaxYMid slice">
+        <g transform="rotate(-36 300 140)">
+          <rect x="-200" y="100" width="576" height="228" rx="114"/>
+          <rect x="-220" y="82" width="614" height="264" rx="132"/>
+          <rect x="-240" y="64" width="652" height="300" rx="150"/>
+          <rect x="-260" y="46" width="690" height="336" rx="168"/>
+          <rect x="-280" y="28" width="728" height="372" rx="186"/>
+          <rect x="-300" y="10" width="766" height="408" rx="204"/>
+        </g>
+      </svg>
+      <span>وتيرتك لكل كيلومتر</span>
+      <output dir="ltr">05:00</output>
+      <p>السرعة المتوسّطة <bdi>12 كم/س</bdi></p>
+    </div>
+  </section>
+  <section id="about" aria-labelledby="about-title">
+    <img class="amman" src="assets/amman.webp" width="1942" height="809" loading="lazy" alt="ثلاثة عدّائين يصعدون درجًا حجريًا في عمّان وقت الشروق">
+    <div class="about">
+    <div>
+      <p class="eyeline"><svg><use href="#mark"/></svg> عن AOS Tech Store</p>
+      <h2 id="about-title">البداية من عمّان<span>.</span></h2>
+      <p>بدأت AOS Tech Store بين طلعات عمّان ونزلاتها. كنا ندور على حذاء يريحنا بآخر كيلومتر قد ما يريحنا بأوّله. من هون صمّمنا أول حذاء إلنا، وكملنا التشكيلة بقطع خفيفة تناسب جَرْية الصبح وسباق آخر الأسبوع.</p>
+    </div>
+    <div class="help" id="help">
+      <h3>أسئلة متكرّرة</h3>
+      <details>
+        <summary>كيف أختار مقاس الحذاء؟<svg><use href="#plus"/></svg></summary>
+        <p>قِس طول القدم من الكعب لأطول إصبع وأنت واقف. إذا اختلف طول القدمين، اعتمد القياس الأكبر.</p>
+        <button data-guide="shoes">شوف دليل المقاسات</button>
+      </details>
+      <details>
+        <summary>كم تكلفة التوصيل؟<svg><use href="#plus"/></svg></summary>
+        <p>التوصيل لكل محافظات الأردن بـ 3 د.أ، ومجاني للطلبات بقيمة 100 د.أ أو أكثر. المدة المتوقّعة من يومين لأربعة أيام عمل.</p>
+      </details>
+      <details>
+        <summary>بقدر أبدّل المقاس؟<svg><use href="#plus"/></svg></summary>
+        <p>بتقدر تبدّل القطعة خلال 14 يوم من استلامها، بشرط تكون بحالتها الأصلية ومعها التغليف والفاتورة. جرّب الحذاء داخل البيت وعلى أرضية نظيفة.</p>
+      </details>
+    </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <a class="logo" href="#top" aria-label="AOS Tech Store، الرئيسية"><svg aria-hidden="true"><use href="#mark"/></svg><span>AOS Tech Store</span></a>
+  <nav aria-label="روابط إضافية">
+    <a href="#collection" data-group="all">المجموعة</a>
+    <a href="#finder">اختيار الحذاء</a>
+    <a href="#pace-calc">حاسبة الوتيرة</a>
+    <a href="#help">المساعدة</a>
+    <button data-open="saved">المفضلة</button>
+    <button data-open="cart">سلّة التسوّق</button>
+  </nav>
+  <small>© AOS Tech Store 2026</small>
+  <a class="back-top circle" href="#top" aria-label="العودة للأعلى"><svg><use href="#right"/></svg></a>
+</footer>
+
+<dialog class="side-panel" aria-labelledby="panel-title">
+  <div class="panel-head">
+    <h2 id="panel-title"></h2>
+    <button data-close aria-label="إغلاق"><svg><use href="#cross"/></svg></button>
+  </div>
+  <div class="panel-content"></div>
+</dialog>
+<dialog class="product-modal" aria-labelledby="product-title">
+  <button data-close class="circle" aria-label="إغلاق"><svg><use href="#cross"/></svg></button>
+  <div class="modal-inner"></div>
+</dialog>
+<dialog class="size-guide" aria-labelledby="guide-title">
+  <div class="panel-head">
+    <h2 id="guide-title">دليل المقاسات</h2>
+    <button data-close aria-label="إغلاق"><svg><use href="#cross"/></svg></button>
+  </div>
+  <div class="guide-table"></div>
+</dialog>
+<dialog class="image-modal" aria-label="عرض الحذاء">
+  <button data-close class="circle" aria-label="إغلاق"><svg><use href="#cross"/></svg></button>
+  <img alt="">
+</dialog>
+
+<script>
+(()=>{try{
+  const A=window.__AOS_SITE__; if(!A||!A.siteName) return;
+  const name=String(A.siteName).trim(); if(!name) return;
+  document.title = A.tagline ? name+' - '+String(A.tagline) : name;
+  const setText=(el)=>{ if(!el) return; const t=(el.textContent||'').trim(); if(t.length>40) return; el.textContent=name; };
+  const logo=document.getElementById('siteLogo'); if(logo){ const a=logo.querySelector('a'); if(a) setText(a); else setText(logo); }
+  document.querySelectorAll('.navbar-brand, .logo h1, .logo h2, .brand, [data-brand]').forEach(el=>{
+    if(el.children.length===0) setText(el);
+    else { const a=el.querySelector('a'); if(a && a.children.length===0) setText(a); }
+  });
+  document.querySelectorAll('a.navbar-brand').forEach(a=>{ if(a.children.length===0) setText(a); });
+  const meta=document.querySelector('meta[name="description"]'); if(meta && A.description) meta.setAttribute('content', String(A.description).slice(0,160));
+}catch(e){}})();
+</script>
+
+</body>
+</html>

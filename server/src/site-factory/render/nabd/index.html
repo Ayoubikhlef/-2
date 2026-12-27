@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c0921">
+  <meta name="description" content="AOS Tech Store — مركز القلب والأوعية الدموية في عمّان. تعرّف على فريقنا، واستكشف خدمات القلب، وجرّب اختيار موعدك.">
+  <title>AOS Tech Store | مركز القلب والأوعية الدموية</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/nabd.webp" media="(min-width: 761px)">
+  <link rel="preload" as="image" href="assets/nabd-small.webp" media="(max-width: 760px)">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="booking.css">
+  <script src="booking.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body id="home">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="calendar" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7.5 2.5V7m9-4.5V7M3 10h18m-12.2 5.2 2 2 4.5-4.2"/>
+    </symbol>
+    <symbol id="globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 12h18.4"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="pulse" viewBox="0 0 54 28"><path d="M1 15h11l4-5 5.5 10L28 2l5 24 4-11h4l2.5-4 3 4H53"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h3l5-5v16l-5-5H3Z"/><path d="M15 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+    <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h3l5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.1-8 12-8 12S4 15.1 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15"/></symbol>
+  </svg>
+  <a class="skip" href="#services" data-en="Skip to services">انتقل للخدمات</a>
+  <div class="intro">
+    <header class="wrap site-head">
+      <a class="brand" href="#home"><img src="mark.svg" alt="" width="52" height="48"><span data-en="AOS Tech Store">AOS Tech Store</span></a>
+      <nav id="nav" aria-label="القائمة الرئيسية" data-label="Main navigation">
+        <a href="#home" aria-current="page" data-en="Home">الرئيسية</a>
+        <a href="#services" data-en="Services">خدماتنا</a>
+        <a href="#doctors" data-en="Doctors">أطباؤنا</a>
+        <a href="#clinic" data-en="Our center">عن المركز</a>
+        <a href="#faq" data-en="FAQ">الأسئلة الشائعة</a>
+      </nav>
+      <div class="head-actions">
+        <button class="language" type="button" aria-label="English" lang="en"><svg><use href="#globe"/></svg><span>EN</span></button>
+        <button class="pill light head-book" data-book><svg><use href="#calendar"/></svg><span data-en="Book a visit">احجز موعدك</span></button>
+        <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="القائمة" data-label="Menu"><svg><use href="#menu"/></svg></button>
+      </div>
+    </header>
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="hero-text">
+        <p class="kicker"><svg><use href="#pulse"/></svg><span data-en="AOS Tech Store — Heart &amp; Vascular Center">AOS Tech Store — مركز القلب والأوعية الدموية</span></p>
+        <h1 id="headline"><span data-en="Heart care for">رعاية تليق</span> <span data-en="every beat">بكل نبضة</span></h1>
+        <p class="lead" data-en="Meet your cardiologist in Amman for a consultation, testing and follow-up care, all in one place.">استشارات وفحوصات متقدّمة مع نخبة من أطباء القلب في عمّان، من زيارتك الأولى وحتى المتابعة.</p>
+        <div class="hero-actions">
+          <button class="pill primary" data-book><svg><use href="#calendar"/></svg><span data-en="Book a visit">احجز موعدك</span></button>
+          <a class="meet" href="#doctors">
+            <span class="faces" aria-hidden="true">
+              <img src="assets/doctor-1.webp" alt="" width="42" height="42">
+              <img src="assets/doctor-2.webp" alt="" width="42" height="42">
+              <img src="assets/doctor-3.webp" alt="" width="42" height="42">
+            </span>
+            <span data-en="Meet our doctors">تعرّف على أطبائنا</span>
+            <svg class="forward"><use href="#arrow"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="anatomy">
+        <div class="field" aria-hidden="true"></div>
+        <svg class="trace" viewBox="0 0 1000 250" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="voltage">
+              <stop stop-color="#7548ec" stop-opacity="0"/><stop offset=".19" stop-color="#ac89fe"/>
+              <stop offset=".28" stop-color="#ecdcff"/><stop offset=".4" stop-color="#b58dff" stop-opacity="0"/>
+              <stop offset=".605" stop-color="#986cff" stop-opacity="0"/><stop offset=".73" stop-color="#c29aff"/>
+              <stop offset=".814" stop-color="#eee2ff"/><stop offset="1" stop-color="#9e73fd" stop-opacity="0"/>
+            </linearGradient>
+            <path id="signal" d="M0 131H61q6 0 10-5t10 0l6 5h43l8 7 8-19 7 13h40c8 0 11-26 23-26s11 25 20 25h19l9 19 13-99 15 145 13-65h20c11 0 14-31 28-31 16 0 18 31 32 31H650q10 0 15-6t9 0l6 6h23c10 0 12-27 26-27s14 27 25 27h21l8 19 15-115 16 176 14-80h22c14 0 15-32 32-32s21 32 37 32H1000"/>
+          </defs>
+          <use href="#signal" stroke="url(#voltage)" class="aura"/>
+          <use href="#signal" stroke="url(#voltage)" class="line"/>
+          <use href="#signal" stroke="url(#voltage)" class="sweep"/>
+        </svg>
+        <picture>
+          <source media="(max-width:760px)" srcset="assets/nabd-small.webp">
+          <img src="assets/nabd.webp" alt="مجسّم زجاجي لقلب بشري باللون البنفسجي" data-alt="Violet glass model of a human heart" class="heart" fetchpriority="high" width="1254" height="1254">
+        </picture>
+        <button class="listen" type="button" aria-pressed="false" aria-label="استمع إلى محاكاة النبض" data-label="Play simulated heartbeat">
+          <svg class="volume"><use href="#muted"/></svg>
+          <span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="bpm" dir="ltr">72 <small>BPM</small></span>
+        </button>
+      </div>
+    </section>
+  </div>
+  <main>
+    <section class="services wrap" id="services" aria-labelledby="services-title">
+      <div class="section-top">
+        <h2 id="services-title"><span data-en="Our services">خدماتنا الطبية</span><svg class="flourish"><use href="#pulse"/></svg></h2>
+        <div class="controls">
+          <button class="circle previous" aria-label="الخدمات السابقة" data-label="Previous services" aria-controls="services-list"><svg class="back"><use href="#arrow"/></svg></button>
+          <button class="circle next" aria-label="الخدمات التالية" data-label="Next services" aria-controls="services-list"><svg class="forward"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="rail" id="services-list"></div>
+    </section>
+    <section id="doctors" class="doctors wrap" aria-labelledby="doctors-title">
+      <div class="section-top">
+        <h2 id="doctors-title"><span data-en="Meet our doctors">تعرّف على أطبائنا</span><svg class="flourish"><use href="#pulse"/></svg></h2>
+      </div>
+      <div class="team"></div>
+    </section>
+    <section class="clinic wrap" id="clinic" aria-labelledby="clinic-title">
+      <img src="assets/lobby.webp" loading="lazy" alt="ردهة الاستقبال في AOS Tech Store" data-alt="The reception at AOS Tech Store" width="1344" height="896">
+      <div class="about">
+        <h2 id="clinic-title" data-en="Visit AOS Tech Store">زيارتك إلى AOS Tech Store</h2>
+        <p data-en="Our consultation rooms and cardiac testing suites share one floor. When you arrive, the reception team will guide you to your first appointment and help you plan your next visit.">جمعنا عيادات القلب وغرف الفحوصات في طابق واحد. عند وصولك، يرافقك فريق الاستقبال إلى عيادتك ويساعدك في ترتيب مواعيد المتابعة قبل المغادرة.</p>
+        <div class="info"><svg><use href="#pin"/></svg><span data-en="Shmeisani, Amman, Jordan">الشميساني، عمّان، الأردن</span></div>
+        <div class="info"><svg><use href="#clock"/></svg><span data-en="Saturday to Thursday, 9 am – 6 pm">السبت إلى الخميس، 9 صباحًا حتى 6 مساءً</span></div>
+        <button class="pill light" data-book><svg><use href="#calendar"/></svg><span data-en="Book a visit">احجز موعدك</span></button>
+      </div>
+    </section>
+    <section id="faq" class="faq wrap" aria-labelledby="faq-title">
+      <h2 id="faq-title"><span data-en="Common questions">الأسئلة الشائعة</span><svg class="flourish"><use href="#pulse"/></svg></h2>
+      <div id="questions"></div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot-row">
+      <a href="#home" class="brand"><img src="mark.svg" alt="" width="52" height="48"><span data-en="AOS Tech Store">AOS Tech Store</span></a>
+      <p data-en="AOS Tech Store — Heart &amp; Vascular Center · A fictional clinic for demonstration only">AOS Tech Store — مركز القلب والأوعية الدموية · نموذج تجريبي لمركز افتراضي</p>
+      <a class="circle" href="#home" aria-label="العودة للأعلى" data-label="Back to top"><svg><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="detail-wrap">
+      <button class="circle close" aria-label="إغلاق" data-label="Close"><svg><use href="#cross"/></svg></button>
+      <div class="detail-body"></div>
+      <button class="primary pill detail-book"><svg><use href="#calendar"/></svg><span data-en="Book a visit">احجز موعدك</span></button>
+    </div>
+  </dialog>
+
+<script>
+(()=>{try{
+  const A=window.__AOS_SITE__; if(!A||!A.siteName) return;
+  const name=String(A.siteName).trim(); if(!name) return;
+  document.title = A.tagline ? name+' - '+String(A.tagline) : name;
+  const setText=(el)=>{ if(!el) return; const t=(el.textContent||'').trim(); if(t.length>40) return; el.textContent=name; };
+  const logo=document.getElementById('siteLogo'); if(logo){ const a=logo.querySelector('a'); if(a) setText(a); else setText(logo); }
+  document.querySelectorAll('.navbar-brand, .logo h1, .logo h2, .brand, [data-brand]').forEach(el=>{
+    if(el.children.length===0) setText(el);
+    else { const a=el.querySelector('a'); if(a && a.children.length===0) setText(a); }
+  });
+  document.querySelectorAll('a.navbar-brand').forEach(a=>{ if(a.children.length===0) setText(a); });
+  const meta=document.querySelector('meta[name="description"]'); if(meta && A.description) meta.setAttribute('content', String(A.description).slice(0,160));
+}catch(e){}})();
+</script>
+
+</body>
+</html>
