@@ -5,7 +5,7 @@ import { getStoredProducts, initializeProducts, pullProductsFromServer } from '.
 import { type Product } from '../data/products';
 import { getStoredServices, initializeServices } from '../utils/serviceStorage';
 import { defaultServices, type ServiceCategory } from '../data/services';
-import { RefreshCw, Trash2, ChevronDown, Phone, MapPin, Mail, DollarSign, Package, Eye, EyeOff, Lock, Lightbulb, Wrench, FileText, Globe, Settings, Star, MailOpen, Download, Shield, ArrowRight, Sparkles, MessageCircle, PhoneCall } from 'lucide-react';
+import { RefreshCw, Trash2, ChevronDown, Phone, MapPin, Mail, DollarSign, Package, Eye, EyeOff, Lock, Lightbulb, Wrench, FileText, Globe, Settings, Star, MailOpen, Download, Shield, ArrowRight, Sparkles, MessageCircle, PhoneCall, BarChart3, ShoppingBag, Boxes, Users, TicketPercent, Newspaper, MessageSquareText, Bot } from 'lucide-react';
 import { toast } from 'sonner';
 import { isMaintenanceMode, setMaintenanceMode, getMaintenanceMessage, setMaintenanceMessage } from '../utils/maintenanceStorage';
 import { syncAllFromServer, getSyncStatus, getLastSyncTime } from '../utils/globalSync';
@@ -15,6 +15,7 @@ import { brand } from '../config/brand';
 import { getPaymentLabel } from '../utils/paymentProvider';
 import { api } from '../utils/api';
 import { subscribeAdminRealtime } from '../utils/adminRealtime';
+import { AdminGlassShell, GlassStat, type AdminNavItem } from './AdminGlass';
 
 // Pulling never falls back to a bundled demo catalogue.
 const defaults: Product[] = [];
@@ -60,6 +61,27 @@ const statusConfig: Record<OrderStatus, { label: Record<string, string>; color: 
 };
 
 type FilterMode = 'all' | OrderStatus;
+type AdminTab =
+  | 'dashboard'
+  | 'orders'
+  | 'products'
+  | 'services'
+  | 'manage-products'
+  | 'manage-services'
+  | 'digital-catalog'
+  | 'customers'
+  | 'coupons'
+  | 'content'
+  | 'settings'
+  | 'reviews'
+  | 'newsletter'
+  | 'messages'
+  | 'security'
+  | 'factory'
+  | 'subscriptions'
+  | 'auto-confirm';
+
+const formatCount = (value: number) => Math.round(value).toLocaleString('en-US');
 
 function TabLoading() {
   return (
@@ -97,7 +119,7 @@ export function Admin() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const [tab, setTab] = useState<'dashboard' | 'orders' | 'products' | 'services' | 'manage-products' | 'manage-services' | 'digital-catalog' | 'customers' | 'coupons' | 'content' | 'settings' | 'reviews' | 'newsletter' | 'messages' | 'security' | 'factory' | 'subscriptions' | 'auto-confirm'>('orders');
+  const [tab, setTab] = useState<AdminTab>('orders');
   const [manageProducts, setManageProducts] = useState<Product[]>([]);
   const [manageServices, setManageServices] = useState<ServiceCategory[]>([]);
   const [syncStatus, setSyncStatus] = useState<'idle' | 'syncing' | 'success' | 'error'>(getSyncStatus());
@@ -490,40 +512,201 @@ export function Admin() {
   const statCards = [
     {
       key: 'total',
-      value: stats.total,
+      raw: stats.total,
+      format: formatCount,
       label: t({ ar: 'الكل', fr: 'Total', en: 'Total' }),
-      color: 'from-slate-600 to-slate-700',
+      accent: 'var(--ga-accent)',
       icon: Package,
     },
     {
       key: 'pending',
-      value: stats.pending,
+      raw: stats.pending,
+      format: formatCount,
       label: t({ ar: 'جديد', fr: 'Nouveau', en: 'New' }),
-      color: 'from-blue-600 to-blue-700',
+      accent: 'var(--ga-accent2)',
       icon: Eye,
     },
     {
       key: 'processing',
-      value: stats.processing,
+      raw: stats.processing,
+      format: formatCount,
       label: t({ ar: 'مؤكد - قيد المعالجة', fr: 'Confirmé - En cours', en: 'Confirmed - Processing' }),
-      color: 'from-amber-600 to-amber-700',
+      accent: 'var(--ga-accent4)',
       icon: RefreshCw,
     },
     {
       key: 'completed',
-      value: stats.completed,
+      raw: stats.completed,
+      format: formatCount,
       label: t({ ar: 'مكتمل', fr: 'Terminé', en: 'Completed' }),
-      color: 'from-emerald-600 to-emerald-700',
+      accent: 'var(--ga-up)',
       icon: DollarSign,
     },
     {
       key: 'revenue',
-      value: stats.revenue.toLocaleString(),
+      raw: stats.revenue,
+      format: formatCount,
       label: t({ ar: 'الإيرادات (د.ج)', fr: 'Revenu (DZD)', en: 'Revenue (DZD)' }),
-      color: 'from-purple-600 to-purple-700',
+      accent: 'var(--ga-accent3)',
       icon: DollarSign,
     },
   ];
+
+  const navItems: AdminNavItem[] = [
+    {
+      id: 'dashboard',
+      group: 'overview',
+      label: t({ ar: 'الإحصائيات', fr: 'Statistiques', en: 'Statistics' }),
+      title: t({ ar: 'الإحصائيات', fr: 'Statistiques', en: 'Statistics' }),
+      subtitle: t({ ar: 'نظرة شاملة على الأداء والمبيعات', fr: 'Vue globale des performances et des ventes', en: 'A full view of performance and sales' }),
+      icon: BarChart3,
+    },
+    {
+      id: 'orders',
+      group: 'overview',
+      label: t({ ar: 'الطلبات', fr: 'Commandes', en: 'Orders' }),
+      title: t({ ar: 'إدارة الطلبات', fr: 'Gestion des commandes', en: 'Order Management' }),
+      subtitle: t({ ar: 'استعرض وقم بإدارة طلبات العملاء', fr: 'Consultez et gérez les commandes clients', en: 'View and manage customer orders' }),
+      icon: ShoppingBag,
+      count: stats.pending,
+    },
+    {
+      id: 'products',
+      group: 'overview',
+      label: t({ ar: 'طلبات المنتجات', fr: 'Commandes produits', en: 'Product Orders' }),
+      title: t({ ar: 'طلبات المنتجات', fr: 'Commandes produits', en: 'Product Orders' }),
+      subtitle: t({ ar: 'الطلبات الواردة من منتجات المتجر', fr: 'Commandes passées depuis la boutique', en: 'Orders placed from the storefront' }),
+      icon: Package,
+    },
+    {
+      id: 'services',
+      group: 'overview',
+      label: t({ ar: 'حجوزات الخدمات', fr: 'Réservations services', en: 'Service Bookings' }),
+      title: t({ ar: 'حجوزات الخدمات', fr: 'Réservations de services', en: 'Service Bookings' }),
+      subtitle: t({ ar: 'حجوزات الخدمات الواردة من الموقع', fr: 'Réservations reçues depuis le site', en: 'Service bookings received from the site' }),
+      icon: Wrench,
+    },
+    {
+      id: 'manage-products',
+      group: 'store',
+      label: t({ ar: 'إدارة المنتجات', fr: 'Gérer produits', en: 'Manage Products' }),
+      title: t({ ar: 'إدارة المنتجات', fr: 'Gestion des produits', en: 'Product Management' }),
+      subtitle: t({ ar: 'أضف منتجاتك وعدّل الأسعار والمخزون', fr: 'Ajoutez des produits et ajustez prix et stock', en: 'Add products and adjust prices and stock' }),
+      icon: Boxes,
+    },
+    {
+      id: 'manage-services',
+      group: 'store',
+      label: t({ ar: 'إدارة الخدمات', fr: 'Gérer services', en: 'Manage Services' }),
+      title: t({ ar: 'إدارة الخدمات', fr: 'Gestion des services', en: 'Service Management' }),
+      subtitle: t({ ar: 'أضف الخدمات وعدّل تفاصيلها', fr: 'Ajoutez et modifiez vos services', en: 'Add and edit your services' }),
+      icon: Lightbulb,
+    },
+    {
+      id: 'digital-catalog',
+      group: 'store',
+      label: t({ ar: 'الكتالوج الرقمي', fr: 'Catalogue digital', en: 'Digital Catalogue' }),
+      title: t({ ar: 'الكتالوج الرقمي', fr: 'Catalogue digital', en: 'Digital Catalogue' }),
+      subtitle: t({ ar: 'إدارة المنتجات والخدمات الرقمية', fr: 'Gérez les produits et services numériques', en: 'Manage digital products and services' }),
+      icon: Sparkles,
+    },
+    {
+      id: 'coupons',
+      group: 'store',
+      label: t({ ar: 'أكواد الخصم', fr: 'Coupons', en: 'Coupons' }),
+      title: t({ ar: 'أكواد الخصم', fr: 'Codes promo', en: 'Coupons' }),
+      subtitle: t({ ar: 'أنشئ أكواد الخصم وتابع استعمالها', fr: 'Créez des codes promo et suivez leur utilisation', en: 'Create discount codes and track their use' }),
+      icon: TicketPercent,
+    },
+    {
+      id: 'customers',
+      group: 'store',
+      label: t({ ar: 'العملاء', fr: 'Clients', en: 'Customers' }),
+      title: t({ ar: 'العملاء', fr: 'Clients', en: 'Customers' }),
+      subtitle: t({ ar: 'قائمة العملاء وسجل الطلبات', fr: 'Liste des clients et historique des commandes', en: 'Customer list and order history' }),
+      icon: Users,
+    },
+    {
+      id: 'content',
+      group: 'content',
+      label: t({ ar: 'المحتوى', fr: 'Contenu', en: 'Content' }),
+      title: t({ ar: 'إدارة المحتوى', fr: 'Gestion du contenu', en: 'Content Management' }),
+      subtitle: t({ ar: 'عدّل نصوص ووسائط الموقع', fr: 'Modifiez les textes et médias du site', en: 'Edit site copy and media' }),
+      icon: FileText,
+    },
+    {
+      id: 'reviews',
+      group: 'content',
+      label: t({ ar: 'التقييمات', fr: 'Avis', en: 'Reviews' }),
+      title: t({ ar: 'التقييمات', fr: 'Avis clients', en: 'Reviews' }),
+      subtitle: t({ ar: 'راجع تقييمات العملاء واعتمدها', fr: 'Consultez et validez les avis clients', en: 'Review and approve customer reviews' }),
+      icon: Star,
+    },
+    {
+      id: 'newsletter',
+      group: 'content',
+      label: t({ ar: 'النشرة', fr: 'Newsletter', en: 'Newsletter' }),
+      title: t({ ar: 'النشرة البريدية', fr: 'Newsletter', en: 'Newsletter' }),
+      subtitle: t({ ar: 'إدارة المشتركين والرسائل', fr: 'Gérez les abonnés et les campagnes', en: 'Manage subscribers and campaigns' }),
+      icon: Newspaper,
+    },
+    {
+      id: 'messages',
+      group: 'content',
+      label: t({ ar: 'الرسائل', fr: 'Messages', en: 'Messages' }),
+      title: t({ ar: 'الرسائل', fr: 'Messages', en: 'Messages' }),
+      subtitle: t({ ar: 'رسائل العملاء الواردة', fr: 'Messages reçus des clients', en: 'Incoming customer messages' }),
+      icon: MessageSquareText,
+    },
+    {
+      id: 'auto-confirm',
+      group: 'system',
+      label: t({ ar: 'التأكيد التلقائي', fr: 'Confirmation auto', en: 'Auto Confirmation' }),
+      title: t({ ar: 'التأكيد التلقائي', fr: 'Confirmation automatique', en: 'Auto Confirmation' }),
+      subtitle: t({ ar: 'إعدادات تأكيد الطلبات تلقائياً', fr: 'Paramètres de confirmation automatique des commandes', en: 'Automatic order confirmation settings' }),
+      icon: PhoneCall,
+    },
+    {
+      id: 'security',
+      group: 'system',
+      label: t({ ar: 'الأمان', fr: 'Sécurité', en: 'Security' }),
+      title: t({ ar: 'الأمان', fr: 'Sécurité', en: 'Security' }),
+      subtitle: t({ ar: 'سجل النشاط وصلاحيات الوصول', fr: "Journal d'activité et accès", en: 'Activity log and access controls' }),
+      icon: Shield,
+    },
+    {
+      id: 'settings',
+      group: 'system',
+      label: t({ ar: 'الإعدادات', fr: 'Paramètres', en: 'Settings' }),
+      title: t({ ar: 'إعدادات الموقع', fr: 'Paramètres du site', en: 'Site Settings' }),
+      subtitle: t({ ar: 'اضبط إعدادات المتجر وطرق التواصل', fr: 'Configurez la boutique et les moyens de contact', en: 'Configure the store and contact details' }),
+      icon: Settings,
+    },
+    {
+      id: 'factory',
+      group: 'system',
+      label: t({ ar: 'مصنع المواقع', fr: 'Usine à sites', en: 'Website Factory' }),
+      title: t({ ar: 'مصنع المواقع', fr: 'Usine à sites', en: 'Website Factory' }),
+      subtitle: t({ ar: 'أنشئ وأدر قوالب المواقع', fr: 'Créez et gérez les modèles de sites', en: 'Create and manage website templates' }),
+      icon: Globe,
+    },
+    {
+      id: 'subscriptions',
+      group: 'system',
+      label: t({ ar: 'اشتراكات AI', fr: 'Abonnements IA', en: 'AI Subscriptions' }),
+      title: t({ ar: 'اشتراكات الذكاء الاصطناعي', fr: 'Abonnements IA', en: 'AI Subscriptions' }),
+      subtitle: t({ ar: 'تابع اشتراكات وأدوات الذكاء الاصطناعي', fr: 'Suivez les abonnements et outils IA', en: 'Track AI subscriptions and tools' }),
+      icon: Bot,
+    },
+  ];
+
+  const handleTabChange = (nextId: string) => {
+    const next = nextId as AdminTab;
+    if (next === 'orders' || next === 'products' || next === 'services') {
+      setFilter('all');
+    }
+    setTab(next);
+  };
 
   const filters: { key: FilterMode; label: Record<string, string> }[] = [
     { key: 'all', label: { ar: 'الكل', fr: 'Tous', en: 'All' } },
@@ -923,277 +1106,36 @@ export function Admin() {
   }
 
   return (
-    <section id="admin" className="py-20 bg-slate-950/90 backdrop-blur-sm text-white min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="mb-8">
-          <div className="flex items-center justify-between mb-2">
-            <p className="text-sm uppercase tracking-[0.35em] text-primary font-semibold">
-              {t({ ar: 'لوحة الأدمين', fr: 'Tableau d\'administration', en: 'Admin Dashboard' })}
-            </p>
-            <button
-              onClick={handleLogout}
-              className="inline-flex items-center gap-2 rounded-full bg-red-500/20 text-red-400 px-5 py-2.5 text-sm font-semibold hover:bg-red-500/30 transition-all"
-            >
-              {t({ ar: 'تسجيل الخروج', fr: 'Déconnexion', en: 'Logout' })}
-            </button>
-          </div>
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div>
-              <h2>
-                {t({ ar: 'إدارة الطلبات', fr: 'Gestion des commandes', en: 'Order Management' })}
-              </h2>
-              <p className="text-muted-foreground mt-1">
-                {t({
-                  ar: 'استعرض وقم بإدارة طلبات العملاء',
-                  fr: 'Consultez et gérez les commandes clients',
-                  en: 'View and manage customer orders',
-                })}
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-2 text-xs text-white/40">
-                <span className={`w-2 h-2 rounded-full ${
-                  syncStatus === 'syncing' ? 'bg-amber-400 animate-pulse' :
-                  syncStatus === 'success' ? 'bg-emerald-400' :
-                  syncStatus === 'error' ? 'bg-red-400' : 'bg-white/20'
-                }`} />
-                {lastSyncTime > 0 && (
-                  <span>{t({ ar: 'آخر مزامنة', fr: 'Dernière synchro', en: 'Last sync' })}: {new Date(lastSyncTime).toLocaleTimeString()}</span>
-                )}
-              </div>
-              <button
-                onClick={exportOrdersCsv}
-                className="inline-flex items-center gap-2 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-5 py-3 text-sm font-semibold hover:bg-emerald-500/30 transition-all"
-              >
-                <Download className="w-4 h-4" />
-                {t({ ar: 'تصدير CSV', fr: 'Exporter CSV', en: 'Export CSV' })}
-              </button>
-              <button
-                onClick={handleRefresh}
-                disabled={isRefreshing}
-                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-slate-900 px-5 py-3 text-sm font-semibold hover:bg-slate-800 transition-all disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin' : ''}`} />
-                {isRefreshing
-                  ? t({ ar: 'جاري التحديث...', fr: 'Actualisation...', en: 'Refreshing...' })
-                  : t({ ar: 'تحديث', fr: 'Actualiser', en: 'Refresh' })}
-              </button>
-              <button
-                onClick={handleClear}
-                className="inline-flex items-center gap-2 rounded-full bg-red-500/20 text-red-400 px-5 py-3 text-sm font-semibold hover:bg-red-500/30 transition-all"
-              >
-                <Trash2 className="w-4 h-4" />
-                {t({ ar: 'مسح الكل', fr: 'Tout effacer', en: 'Clear all' })}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
+    <section id="admin" className="ag-root">
+      <AdminGlassShell
+        activeTab={tab}
+        onTabChange={handleTabChange}
+        items={navItems}
+        userName={user?.name || t({ ar: "المدير", fr: "Administrateur", en: "Administrator" })}
+        userRole={user?.role || t({ ar: "مسؤول", fr: "Admin", en: "Admin" })}
+        avatar={user?.avatar}
+        onLogout={handleLogout}
+        syncStatus={syncStatus}
+        lastSyncTime={lastSyncTime}
+        onExport={exportOrdersCsv}
+        onRefresh={handleRefresh}
+        isRefreshing={isRefreshing}
+        onClear={handleClear}
+      >
+        <div className="ag-stats">
           {statCards.map((card) => (
-            <div
+            <GlassStat
               key={card.key}
-              className={`rounded-2xl bg-gradient-to-br ${card.color} p-5 shadow-lg border border-white/10`}
-            >
-              <card.icon className="w-5 h-5 text-white/60 mb-2" />
-              <p className="text-2xl font-bold">{card.value}</p>
-              <p className="text-xs text-white/70 mt-1">{card.label}</p>
-            </div>
+              icon={card.icon}
+              accent={card.accent}
+              value={card.raw}
+              format={card.format}
+              label={card.label}
+            />
           ))}
         </div>
 
-        {/* Tabs: Products / Services */}
-        <div className="flex gap-2 mb-6 overflow-x-auto pb-1 -mx-1 px-1">
-          <button
-            onClick={() => { setTab('orders'); setFilter('all'); }}
-            className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all border ${
-              tab === 'orders'
-                ? 'bg-primary text-slate-950 border-primary'
-                : 'bg-slate-900 text-white/70 border-white/10 hover:bg-slate-800'
-            }`}
-          >
-            {t({ ar: 'جميع الطلبات', fr: 'Toutes les commandes', en: 'All Orders' })}
-          </button>
-          <button
-            onClick={() => { setTab('products'); setFilter('all'); }}
-            className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all border ${
-              tab === 'products'
-                ? 'bg-primary text-slate-950 border-primary'
-                : 'bg-slate-900 text-white/70 border-white/10 hover:bg-slate-800'
-            }`}
-          >
-            {t({ ar: 'طلبات المنتجات', fr: 'Commandes produits', en: 'Product Orders' })}
-          </button>
-          <button
-            onClick={() => { setTab('services'); setFilter('all'); }}
-            className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all border ${
-              tab === 'services'
-                ? 'bg-primary text-slate-950 border-primary'
-                : 'bg-slate-900 text-white/70 border-white/10 hover:bg-slate-800'
-            }`}
-          >
-            {t({ ar: 'حجوزات الخدمات', fr: 'Réservations services', en: 'Service Bookings' })}
-          </button>
-          <button
-            onClick={() => setTab('manage-products')}
-            className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all border ${
-              tab === 'manage-products'
-                ? 'bg-primary text-slate-950 border-primary'
-                : 'bg-slate-900 text-white/70 border-white/10 hover:bg-slate-800'
-            }`}
-          >
-            {t({ ar: 'إدارة المنتجات', fr: 'Gérer produits', en: 'Manage Products' })}
-          </button>
-          <button
-            onClick={() => setTab('manage-services')}
-            className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all border ${
-              tab === 'manage-services'
-                ? 'bg-primary text-slate-950 border-primary'
-                : 'bg-slate-900 text-white/70 border-white/10 hover:bg-slate-800'
-            }`}
-          >
-            {t({ ar: 'إدارة الخدمات', fr: 'Gérer services', en: 'Manage Services' })}
-          </button>
-          <button
-            onClick={() => setTab('digital-catalog')}
-            className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all border flex items-center gap-2 ${
-              tab === 'digital-catalog'
-                ? 'bg-primary text-slate-950 border-primary'
-                : 'bg-slate-900 text-white/70 border-white/10 hover:bg-slate-800'
-            }`}
-          >
-            <Sparkles className="w-4 h-4" />
-            {t({ ar: 'الكتالوج الرقمي', fr: 'Catalogue digital', en: 'Digital Catalogue' })}
-          </button>
-          <button
-            onClick={() => setTab('customers')}
-            className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all border ${
-              tab === 'customers'
-                ? 'bg-primary text-slate-950 border-primary'
-                : 'bg-slate-900 text-white/70 border-white/10 hover:bg-slate-800'
-            }`}
-          >
-            {t({ ar: 'العملاء', fr: 'Clients', en: 'Customers' })}
-          </button>
-          <button
-            onClick={() => setTab('coupons')}
-            className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all border ${
-              tab === 'coupons'
-                ? 'bg-primary text-slate-950 border-primary'
-                : 'bg-slate-900 text-white/70 border-white/10 hover:bg-slate-800'
-            }`}
-          >
-            {t({ ar: 'أكواد الخصم', fr: 'Coupons', en: 'Coupons' })}
-          </button>
-          <button
-            onClick={() => setTab('content')}
-            className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all border ${
-              tab === 'content'
-                ? 'bg-primary text-slate-950 border-primary'
-                : 'bg-slate-900 text-white/70 border-white/10 hover:bg-slate-800'
-            }`}
-          >
-            {t({ ar: 'المحتوى', fr: 'Contenu', en: 'Content' })}
-          </button>
-          <button
-            onClick={() => setTab('settings')}
-            className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all border ${
-              tab === 'settings'
-                ? 'bg-primary text-slate-950 border-primary'
-                : 'bg-slate-900 text-white/70 border-white/10 hover:bg-slate-800'
-            }`}
-          >
-            {t({ ar: 'الإعدادات', fr: 'Paramètres', en: 'Settings' })}
-          </button>
-          <button
-            onClick={() => setTab('auto-confirm')}
-            className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all border flex items-center gap-2 ${
-              tab === 'auto-confirm'
-                ? 'bg-primary text-slate-950 border-primary'
-                : 'bg-slate-900 text-white/70 border-white/10 hover:bg-slate-800'
-            }`}
-          >
-            <PhoneCall className="w-4 h-4" />
-            {t({ ar: 'التأكيد التلقائي', fr: 'Confirmation auto', en: 'Auto Confirmation' })}
-          </button>
-          <button
-            onClick={() => setTab('reviews')}
-            className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all border ${
-              tab === 'reviews'
-                ? 'bg-primary text-slate-950 border-primary'
-                : 'bg-slate-900 text-white/70 border-white/10 hover:bg-slate-800'
-            }`}
-          >
-            {t({ ar: 'التقييمات', fr: 'Avis', en: 'Reviews' })}
-          </button>
-          <button
-            onClick={() => setTab('newsletter')}
-            className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all border ${
-              tab === 'newsletter'
-                ? 'bg-primary text-slate-950 border-primary'
-                : 'bg-slate-900 text-white/70 border-white/10 hover:bg-slate-800'
-            }`}
-          >
-            {t({ ar: 'النشرة', fr: 'Newsletter', en: 'Newsletter' })}
-          </button>
-          <button
-            onClick={() => setTab('messages')}
-            className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all border flex items-center gap-2 ${
-              tab === 'messages'
-                ? 'bg-primary text-slate-950 border-primary'
-                : 'bg-slate-900 text-white/70 border-white/10 hover:bg-slate-800'
-            }`}
-          >
-            <MailOpen className="w-4 h-4" />
-            {t({ ar: 'الرسائل', fr: 'Messages', en: 'Messages' })}
-          </button>
-          <button
-            onClick={() => setTab('security')}
-            className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all border flex items-center gap-2 ${
-              tab === 'security'
-                ? 'bg-primary text-slate-950 border-primary'
-                : 'bg-slate-900 text-white/70 border-white/10 hover:bg-slate-800'
-            }`}
-          >
-            <Shield className="w-4 h-4" />
-            {t({ ar: 'الأمان', fr: 'Sécurité', en: 'Security' })}
-          </button>
-          <button
-            onClick={() => setTab('dashboard')}
-            className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all border ${
-              tab === 'dashboard'
-                ? 'bg-primary text-slate-950 border-primary'
-                : 'bg-slate-900 text-white/70 border-white/10 hover:bg-slate-800'
-            }`}
-          >
-            {t({ ar: 'الإحصائيات', fr: 'Statistiques', en: 'Dashboard' })}
-          </button>
-          <button
-            onClick={() => setTab('factory')}
-            className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all border flex items-center gap-2 ${
-              tab === 'factory'
-                ? 'bg-primary text-slate-950 border-primary'
-                : 'bg-slate-900 text-white/70 border-white/10 hover:bg-slate-800'
-            }`}
-          >
-            <Globe className="w-4 h-4" />
-            {t({ ar: 'مصنع المواقع', fr: 'Usine à sites', en: 'Website Factory' })}
-          </button>
-          <button
-            onClick={() => setTab('subscriptions')}
-            className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all border flex items-center gap-2 ${
-              tab === 'subscriptions'
-                ? 'bg-primary text-slate-950 border-primary'
-                : 'bg-slate-900 text-white/70 border-white/10 hover:bg-slate-800'
-            }`}
-          >
-            <Sparkles className="w-4 h-4" />
-            {t({ ar: 'اشتراكات AI', fr: 'Abonnements IA', en: 'AI Subscriptions' })}
-          </button>
-        </div>
-
+        <div className="ag-pane ag-content-pane" key={tab}>
         {/* Manage Products */}
         <Suspense fallback={<TabLoading />}>
         {tab === 'manage-products' ? (
@@ -1576,8 +1518,9 @@ export function Admin() {
           </div>
         )
       )}
-      </Suspense>
-      </div>
+        </Suspense>
+        </div>
+      </AdminGlassShell>
     </section>
   );
 }
