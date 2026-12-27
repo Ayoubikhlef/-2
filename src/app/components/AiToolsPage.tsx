@@ -281,7 +281,7 @@ export function AiToolsPage() {
     meta?: LandingMeta;
   } | null>(null);
   const [resultView, setResultView] = useState<'preview' | 'text'>('preview');
-  const [landingTheme, setLandingTheme] = useState<LandingThemeChoice>('aos');
+  const [landingTheme, setLandingTheme] = useState<LandingThemeChoice>('auto');
   const [videoFormat, setVideoFormat] = useState<ProductVideoFormatId>('reel');
   const [videoStyle, setVideoStyle] = useState<ProductVideoStyleId>('atelier');
   const [videoDuration, setVideoDuration] = useState(15);
@@ -832,7 +832,7 @@ export function AiToolsPage() {
     );
     setResultView('preview');
     if (tool.id === 'landing-page') {
-      setLandingTheme(record?.meta?.theme || 'aos');
+      setLandingTheme(record?.meta?.theme || 'auto');
     }
     if (tool.id === 'product-video') {
       setVideoExport(null);
@@ -1809,45 +1809,22 @@ export function AiToolsPage() {
                       </div>
                     )}
 
-                    {activeTool.id === 'landing-page' && (
-                      <div className="mb-5">
-                        <p className={labelClass}>
+                                        {activeTool.id === 'landing-page' && (
+                      <div className="mb-5 rounded-2xl border border-primary/20 bg-primary/5 p-4">
+                        <p className="text-sm font-bold text-foreground">
                           {t({
-                            ar: 'شكل الصفحة',
-                            fr: 'Style de la page',
-                            en: 'Page style',
+                            ar: 'التصميم يتولّد تلقائياً',
+                            fr: 'Design généré automatiquement',
+                            en: 'Design generated automatically',
                           })}
                         </p>
-                        <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                          {LANDING_THEMES.map((theme) => {
-                            const selected = landingTheme === theme.id;
-                            return (
-                              <button
-                                key={theme.id}
-                                type="button"
-                                aria-pressed={selected}
-                                onClick={() => selectLandingTheme(theme.id)}
-                                className={`rounded-xl border p-3 text-start transition ${
-                                  selected
-                                    ? 'border-primary bg-primary/10 ring-1 ring-primary/30'
-                                    : 'border-border bg-background/50 hover:border-primary/40'
-                                }`}
-                              >
-                                <span className="flex items-center gap-2 text-xs font-bold">
-                                  <span
-                                    className="h-3 w-3 shrink-0 rounded-full"
-                                    style={{ background: theme.tone }}
-                                    aria-hidden="true"
-                                  />
-                                  {t(theme.name)}
-                                </span>
-                                <span className="mt-1 block text-[11px] leading-snug text-muted-foreground">
-                                  {t(theme.hint)}
-                                </span>
-                              </button>
-                            );
+                        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                          {t({
+                            ar: 'ارفع صور المنتج وأدخل معلوماته، وسيختار الذكاء الاصطناعي أفضل تصميم وصفحة هبوط كاملة تلقائياً بدون اختيار قالب.',
+                            fr: 'Ajoutez les photos du produit et ses informations : l’IA choisira automatiquement le meilleur design et générera une landing page complète, sans choix de modèle.',
+                            en: 'Upload product photos and details. AI will automatically pick the best design and generate a full landing page, with no template picking.',
                           })}
-                        </div>
+                        </p>
                       </div>
                     )}
 
@@ -2414,26 +2391,6 @@ export function AiToolsPage() {
                               {t({ ar: 'تنزيل النص', fr: 'Télécharger le texte', en: 'Download text' })}
                             </button>
                           )}
-                        </div>
-                        <div className="mb-3 flex flex-wrap items-center gap-1.5">
-                          <span className="me-1 text-[11px] font-bold text-muted-foreground">
-                            {t({ ar: 'الشكل:', fr: 'Style :', en: 'Style:' })}
-                          </span>
-                          {LANDING_THEMES.map((theme) => (
-                            <button
-                              key={theme.id}
-                              type="button"
-                              aria-pressed={landingTheme === theme.id}
-                              onClick={() => selectLandingTheme(theme.id)}
-                              className={`rounded-full border px-2.5 py-1 text-[11px] font-bold transition ${
-                                landingTheme === theme.id
-                                  ? 'border-primary bg-primary text-primary-foreground'
-                                  : 'border-border text-muted-foreground hover:border-primary/40'
-                              }`}
-                            >
-                              {t(theme.name)}
-                            </button>
-                          ))}
                         </div>
                         {resultView === 'preview' ? (
                           <iframe

@@ -597,7 +597,7 @@ Do not invent certifications, warranty terms, stock or specifications.`,
     case 'landing-page':
       return {
         system,
-        prompt: `Task: write a complete, ready-to-publish e-commerce landing page for the product below.
+        prompt: `Task: write a complete, ready-to-publish e-commerce landing page for the product below. The page must feel bespoke and premium for this exact product (not generic, not template-like). Choose the strongest selling angle automatically from the product photo/details.
 
 ${base}
 
