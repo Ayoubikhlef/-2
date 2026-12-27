@@ -11,6 +11,7 @@ const EXEMPT_PATHS = new Set([
   '/api/subscription/paypal/webhook',
   '/api/subscription/chargily/webhook',
   '/api/subscription/lemonsqueezy/webhook',
+  '/api/subscription/paddle/webhook',
   '/api/whatsapp/webhook',
   '/api/whatsapp/decision',
   // HTML form POSTs protected by one-time tokens (no SPA header available).

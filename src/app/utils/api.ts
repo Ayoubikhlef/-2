@@ -422,7 +422,7 @@ export type VideoSpeech = {
 /* ------------------------------------------------------------------ */
 
 export type SubscriptionPlanId = 'monthly' | 'quarterly' | 'yearly';
-export type SubscriptionPaymentMethod = 'chargily' | 'paypal' | 'slickpay' | 'lemonsqueezy' | 'ccp' | 'baridimob';
+export type SubscriptionPaymentMethod = 'chargily' | 'paypal' | 'slickpay' | 'lemonsqueezy' | 'paddle' | 'ccp' | 'baridimob';
 export type LocalizedText = { ar: string; fr: string; en: string };
 
 export type SubscriptionPlan = {

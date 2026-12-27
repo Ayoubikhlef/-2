@@ -117,6 +117,7 @@ const METHOD_LABEL: Record<string, { ar: string; fr: string; en: string }> = {
   paypal: { ar: 'PayPal', fr: 'PayPal', en: 'PayPal' },
   slickpay: { ar: 'SlickPay', fr: 'SlickPay', en: 'SlickPay' },
   lemonsqueezy: { ar: 'بطاقة دولية (Lemon Squeezy)', fr: 'Carte internationale (Lemon Squeezy)', en: 'International card (Lemon Squeezy)' },
+  paddle: { ar: 'بطاقة دولية (Paddle)', fr: 'Carte internationale (Paddle)', en: 'International card (Paddle)' },
   ccp: { ar: 'تحويل CCP', fr: 'Virement CCP', en: 'CCP transfer' },
   baridimob: { ar: 'BaridiMob', fr: 'BaridiMob', en: 'BaridiMob' },
   admin: { ar: 'تفعيل من الإدارة', fr: 'Activé par l’admin', en: 'Activated by admin' },
@@ -164,6 +165,15 @@ const PAYMENT_VISUAL: Record<
       ar: 'بطاقة دولية (Visa/Mastercard) عبر Lemon Squeezy — تفعيل تلقائي بعد الدفع.',
       fr: 'Carte internationale (Visa/Mastercard) via Lemon Squeezy — activation automatique.',
       en: 'International card (Visa/Mastercard) via Lemon Squeezy — activated automatically after payment.',
+    },
+  },
+  paddle: {
+    colors: ['#0b1f17', '#1f9d73'],
+    tag: 'Paddle',
+    description: {
+      ar: 'بطاقة دولية (Visa/Mastercard) عبر Paddle — تفعيل تلقائي بعد الدفع.',
+      fr: 'Carte internationale (Visa/Mastercard) via Paddle — activation automatique.',
+      en: 'International card (Visa/Mastercard) via Paddle — activated automatically after payment.',
     },
   },
   ccp: {
@@ -223,6 +233,7 @@ export function SubscriptionPage() {
   const [paypal, setPaypal] = useState(false);
   const [slickpay, setSlickpay] = useState(false);
   const [lemonsqueezy, setLemonsqueezy] = useState(false);
+  const [paddle, setPaddle] = useState(false);
   const [me, setMe] = useState<SubscriptionMe | null>(null);
   const [loading, setLoading] = useState(true);
   const [plansError, setPlansError] = useState(false);
@@ -252,6 +263,7 @@ export function SubscriptionPage() {
       setPaypal(Boolean(data.paypal));
       setSlickpay(Boolean((data as any).slickpay));
       setLemonsqueezy(Boolean((data as any).lemonsqueezy));
+      setPaddle(Boolean((data as any).paddle));
     } catch {
       // The public plans still render; the account card is optional.
     }
@@ -267,6 +279,7 @@ export function SubscriptionPage() {
       setPaypal(Boolean(data.paypal));
       setSlickpay(Boolean((data as any).slickpay));
       setLemonsqueezy(Boolean((data as any).lemonsqueezy));
+      setPaddle(Boolean((data as any).paddle));
     } catch {
       setPlans([]);
       setPlansError(true);
@@ -304,9 +317,10 @@ export function SubscriptionPage() {
     if (paypal) available.push('paypal');
     if (slickpay) available.push('slickpay');
     if (lemonsqueezy) available.push('lemonsqueezy');
+    if (paddle) available.push('paddle');
     available.push('ccp', 'baridimob');
     if (!available.includes(method)) setMethod(available[0]);
-  }, [chargily, paypal, slickpay, lemonsqueezy, method]);
+  }, [chargily, paypal, slickpay, lemonsqueezy, paddle, method]);
 
   const active = me?.subscription || null;
   const previews = me?.previews || null;
@@ -363,7 +377,7 @@ export function SubscriptionPage() {
             ? t({ ar: 'تعذر بدء الدفع بالبطاقة. جرّب CCP أو BaridiMob.', fr: 'Impossible de démarrer le paiement carte. Essayez CCP ou BaridiMob.', en: 'Could not start the card payment. Try CCP or BaridiMob.' })
             : code === 'paypal_not_configured' || code === 'paypal_rate_invalid'
               ? t({ ar: 'PayPal غير مفعّل حالياً. اختر CCP أو BaridiMob.', fr: 'PayPal n’est pas actif. Choisissez CCP ou BaridiMob.', en: 'PayPal is not enabled. Choose CCP or BaridiMob.' })
-              : code === 'paypal_error' || code === 'lemonsqueezy_error' || code === 'lemonsqueezy_not_configured'
+              : code === 'paypal_error' || code === 'lemonsqueezy_error' || code === 'lemonsqueezy_not_configured' || code === 'paddle_error' || code === 'paddle_not_configured'
                 ? t({ ar: 'تعذر بدء الدفع عبر PayPal. جرّب طريقة أخرى.', fr: 'Impossible de démarrer PayPal. Essayez une autre méthode.', en: 'Could not start PayPal checkout. Try another method.' })
                 : t({ ar: 'تعذر إنشاء طلب الاشتراك. حاول مرة أخرى.', fr: 'Impossible de créer la demande. Réessayez.', en: 'Could not create the subscription request. Try again.' }),
       );
@@ -403,6 +417,7 @@ export function SubscriptionPage() {
   if (paypal) availableMethods.push('paypal');
   if (slickpay) availableMethods.push('slickpay');
   if (lemonsqueezy) availableMethods.push('lemonsqueezy');
+  if (paddle) availableMethods.push('paddle');
   availableMethods.push('ccp', 'baridimob');
   const paymentOptions: PaymentMethodOption<SubscriptionPaymentMethod>[] = availableMethods.map((id) => {
     const visual = PAYMENT_VISUAL[id];

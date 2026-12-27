@@ -39,11 +39,19 @@ import {
   lemonSqueezyCustomData,
   verifyLemonSqueezySignature,
 } from '../services/lemonsqueezy';
+import {
+  createPaddleCheckout,
+  isPaddleConfigured,
+  isPaddleFailed,
+  isPaddlePaid,
+  paddleCustomData,
+  verifyPaddleSignature,
+} from '../services/paddle';
 
 export const subscriptionRouter = Router();
 
 const planSchema = z.enum(['monthly', 'quarterly', 'yearly']);
-const methodSchema = z.enum(['chargily', 'paypal', 'slickpay', 'lemonsqueezy', 'ccp', 'baridimob']);
+const methodSchema = z.enum(['chargily', 'paypal', 'slickpay', 'lemonsqueezy', 'paddle', 'ccp', 'baridimob']);
 
 function paymentView(payment: any) {
   return {
@@ -104,6 +112,7 @@ subscriptionRouter.get('/plans', (_req, res: Response) => {
     paypal: isPaypalConfigured(),
     slickpay: isSlickpayConfigured(),
     lemonsqueezy: isLemonSqueezyConfigured(),
+    paddle: isPaddleConfigured(),
     previews: { limit: ACCOUNT_FREE_PREVIEWS },
   });
 });
@@ -138,6 +147,7 @@ subscriptionRouter.get('/me', requireAuth, async (req: AuthRequest, res: Respons
     paypal: isPaypalConfigured(),
     slickpay: isSlickpayConfigured(),
     lemonsqueezy: isLemonSqueezyConfigured(),
+    paddle: isPaddleConfigured(),
     plans: planList(),
   });
 });
@@ -185,9 +195,16 @@ subscriptionRouter.post('/checkout', requireAuth, async (req: AuthRequest, res: 
     });
   }
 
+  if (method === 'paddle' && !isPaddleConfigured()) {
+    return res.status(400).json({
+      error: 'Paddle is not configured yet',
+      code: 'paddle_not_configured',
+    });
+  }
+
   // Reuse a recent pending manual payment so refreshing the page does not
   // create a new reference every time.
-  if (method !== 'chargily' && method !== 'paypal' && method !== 'lemonsqueezy') {
+  if (method !== 'chargily' && method !== 'paypal' && method !== 'lemonsqueezy' && method !== 'paddle') {
     const existing = await prisma.subscriptionPayment.findFirst({
       where: {
         userId,
@@ -350,6 +367,34 @@ subscriptionRouter.post('/checkout', requireAuth, async (req: AuthRequest, res: 
     }
   }
 
+  if (method === 'paddle') {
+    try {
+      const user = await prisma.user.findUnique({ where: { id: userId }, select: { name: true, email: true } });
+      const checkout = await createPaddleCheckout({
+        plan: planId,
+        reference,
+        paymentId: payment.id,
+        userId,
+        email: user?.email || undefined,
+      });
+      const updated = await prisma.subscriptionPayment.update({
+        where: { id: payment.id },
+        data: { providerRef: checkout.id, checkoutUrl: checkout.checkoutUrl },
+      });
+      return res.json({
+        mode: 'redirect',
+        checkoutUrl: checkout.checkoutUrl,
+        payment: paymentView(updated),
+      });
+    } catch (err: any) {
+      await prisma.subscriptionPayment
+        .update({ where: { id: payment.id }, data: { status: 'failed', note: String(err?.message || err).slice(0, 300) } })
+        .catch(() => null);
+      console.error('[Subscription] Paddle checkout failed:', err?.message || err);
+      return res.status(502).json({ error: 'Paddle checkout could not be started', code: 'paddle_error' });
+    }
+  }
+
   res.json({
     mode: 'manual',
     payment: paymentView(payment),
@@ -455,6 +500,58 @@ subscriptionRouter.post('/lemonsqueezy/webhook', async (req, res: Response) => {
     await prisma.subscriptionPayment.update({ where: { id: payment.id }, data: { status: 'failed', note: `Lemon Squeezy: ${name || 'failed'}` } }).catch(() => null);
   }
   return res.json({ ok: true, ignored: name || 'event' });
+});
+
+/* -------------------------------------------------------------------------
+ * Paddle return + webhook
+ * ---------------------------------------------------------------------- */
+
+subscriptionRouter.get('/paddle/return', async (req, res: Response) => {
+  const reference = String(req.query.reference || '');
+  const payment = reference
+    ? await prisma.subscriptionPayment.findUnique({ where: { reference } })
+    : null;
+  if (!payment || payment.method !== 'paddle') {
+    return res.redirect(303, `${publicBaseUrl()}/subscription?status=failed&payment=paddle_invalid`);
+  }
+  const status = payment.status === 'paid' ? 'success' : 'pending';
+  return res.redirect(303, `${publicBaseUrl()}/subscription?status=${status}&payment=${encodeURIComponent(payment.reference)}&provider=paddle`);
+});
+
+subscriptionRouter.post('/paddle/webhook', async (req, res: Response) => {
+  const signature = Array.isArray(req.headers['paddle-signature']) ? req.headers['paddle-signature'][0] : req.headers['paddle-signature'];
+  const raw = (req as any).rawBody;
+  if (!verifyPaddleSignature(raw, signature as string | undefined)) {
+    return res.status(401).json({ error: 'Invalid signature' });
+  }
+
+  const event = req.body || {};
+  const custom = paddleCustomData(event);
+  const providerRef = String(event?.data?.id || '');
+
+  const payment = custom.paymentId
+    ? await prisma.subscriptionPayment.findUnique({ where: { id: custom.paymentId } })
+    : custom.reference
+      ? await prisma.subscriptionPayment.findUnique({ where: { reference: custom.reference } })
+      : providerRef
+        ? await prisma.subscriptionPayment.findFirst({ where: { providerRef, method: 'paddle' } })
+        : null;
+
+  if (!payment) return res.json({ ok: true, ignored: 'unknown_payment' });
+  if (payment.status === 'paid') return res.json({ ok: true, duplicate: true });
+
+  if (isPaddlePaid(event)) {
+    const plan = planOf(payment.plan);
+    if (!plan) return res.status(400).json({ error: 'Unknown plan' });
+    await prisma.subscriptionPayment.update({ where: { id: payment.id }, data: { providerRef: providerRef || payment.providerRef } });
+    await activateSubscription({ userId: payment.userId, plan: plan.id, paymentId: payment.id, price: payment.amount });
+    return res.json({ ok: true, activated: true });
+  }
+
+  if (isPaddleFailed(event)) {
+    await prisma.subscriptionPayment.update({ where: { id: payment.id }, data: { status: 'failed', note: `Paddle: ${String(event?.event_type || 'failed')}` } }).catch(() => null);
+  }
+  return res.json({ ok: true, ignored: String(event?.event_type || 'event') });
 });
 
 /* -------------------------------------------------------------------------
@@ -573,7 +670,7 @@ subscriptionRouter.post('/payments/:id/proof', requireAuth, async (req: AuthRequ
     where: { id: req.params.id, userId: req.userId },
   });
   if (!payment) return res.status(404).json({ error: 'Payment not found', code: 'not_found' });
-  if (['chargily', 'paypal', 'slickpay', 'lemonsqueezy'].includes(payment.method)) {
+  if (['chargily', 'paypal', 'slickpay', 'lemonsqueezy', 'paddle'].includes(payment.method)) {
     return res.status(400).json({ error: 'Online payments confirm automatically', code: 'auto_payment' });
   }
   if (payment.status === 'paid') {
