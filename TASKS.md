@@ -239,3 +239,11 @@ enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still incl
 - [x] `Admin.tsx`: kept all 18 existing tabs, handlers, realtime/sync, login gate and stats logic; replaced old header/stat row/horizontal tab pills with `AdminGlassShell` + glass stats grid + glass pane wrapping the existing `<Suspense>` tab branches; all 18 tabs now reachable from grouped sidebar (Overview / Store / Content / System), with ar/fr/en titles/subtitles.
 - [x] Verified: `npx vite build` pass; no TS errors in Admin/AdminGlass; Playwright preview checks AR (RTL), FR (LTR), EN, mobile 390px (drawer opens above scrim, nav click works), search filter + clear, Ctrl/Cmd+K search shortcut, reduced-motion (content visible, nav interactive), login gate still shown when signed out; sidebar fits all 18 items at 900px height; no page errors.
 - [ ] Owner: review live `#hqpanel` after Vercel deploy; optional follow-up — match more admin tab internals to glass cards if desired.
+
+## 2026-12-27 - mohbuild-orbit gallery: all site templates, no duplicates with the rotating circle
+- [x] `mohbuild-orbit/app.js`: the bottom gallery now loads all site templates from `/api/site-factory/public/config` and excludes the 16 wall projects (already shown in the rotating circle), so no template is repeated between the circle and the gallery.
+- [x] Filter buttons now use the site gallery category buckets (10 Arabic labels) via mappings copied from `src/app/components/site-factory/templateCategories.ts`; the 3D bucket is derived from the same `THREE_D_SLUGS` list.
+- [x] `mohbuild-orbit/index.html` asset versions bumped to `?v=6` (style.css/app.js); `style.css` fixed grid/mobile overflow (min-width, max-width, object-fit) and long card titles (ellipsis).
+- [x] Added `public/thumbs/oat-ember.webp` (was missing) so its card image resolves; dialog for it falls back to the thumb because its poster is still missing.
+- [x] Verified: build pass; Playwright: 16 wall projects + 151 grid tiles (live 163 minus 12 shared), no duplicate names, all tile thumbnails return 200, orbit screenshots differ over time, mobile 390px has no horizontal overflow, oat-ember dialog uses the thumb.
+- [ ] Confirm on live after deploy that the circle and gallery show each template exactly once.

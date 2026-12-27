@@ -1,7 +1,59 @@
 'use strict';
 const $=s=>document.querySelector(s);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const categories=['الكل','تجارة','تقنية','خدمات','إبداع'];
+const categories=[
+ ['all','الكل'],
+ ['trade','التجارة والأزياء'],
+ ['food','المطاعم والحلويات'],
+ ['health','الصحة'],
+ ['business','الأعمال'],
+ ['auto','السيارات'],
+ ['property','سياحة وعقارية'],
+ ['education','التعليم والرياضة'],
+ ['creative','الإبداع والتسويق'],
+ ['3d','مواقع 3D'],
+ ['services','الخدمات والعناية']
+];
+const categoryLabel=Object.fromEntries(categories);
+const threeD=new Set([
+ 'ascend','nova','mercury','voltrix','aeris','prism','portale','slhtte','oat-ember','vestra',
+ 'harlow-barbershop','copperline-gym','krung-travel','jack-3d-portfolio','aero-drift-sneaker',
+ 'lumen-wick-candle','maison-verrel-rail','perle-dress-rail','virtualfit-tryon','velia-creative-ai',
+ 'rovin-chrome-footer','harborlux-summit','cave-ostara-cheese','maison-levain-bakery','halden-peaks-alpine',
+ 'ember-bun-burger','seoul-street-menu','ember-wick-scents','haven-smart-home','kerbside-streetwear',
+ 'aperture-row-camera','orvel-fragrance-store','bloom-ai-hero','nexova-404-planet','atelia-spatial-closet',
+ 'n07-parka-3d-dashboard','volta-haus','aos-devices-orbit','aos-circuit-city','aos-delivery-globe',
+ 'aos-neural','aos-paper-to-pixels','aos-workshop-diorama'
+]);
+const bySlug={
+ 'vibrant-commerce':'trade','premium-lifestyle':'trade','ecommerce-dz':'trade','fashion-boutique':'trade',
+ 'jewelry-showroom':'trade',handcrafts:'trade','digital-products':'trade','gradient-corporate':'business',
+ 'translation-company':'business','lawyer-corporate':'business','accounting-office':'business',
+ 'financial-advisor':'business','insurance-company':'auto','automotive-service':'auto','auto-tuning':'auto',
+ 'car-wash':'auto','tire-service':'auto','online-courses':'education','language-school':'education',
+ 'tutoring-service':'education','personal-trainer':'education','dance-studio':'education','yoga-studio':'education',
+ 'hotel-resort':'property','travel-tourism':'property','airbnb-property':'property','bakery-patisserie':'food',
+ pizzeria:'food','coffee-cafe':'food','restaurant-mediterranean':'food','delivery-service':'food',
+ 'private-clinic':'health','dental-center':'health','mental-health':'health',hospital:'health',
+ 'web-development':'creative','digital-marketing':'creative','seo-services':'creative','graphic-design':'creative',
+ 'content-writer':'creative','video-production':'creative','photography-studio':'creative','dark-gallery':'creative',
+ 'minimalist-portfolio':'creative','bold-branding':'creative',neumorphic:'creative','elegant-portfolio':'creative',
+ 'tech-dashboard':'creative',storyteller:'creative','bold-portfolio':'creative','cleaning-service':'services',
+ 'plumbing-service':'services','electrician-service':'services','pest-control':'services','moving-service':'services',
+ landscaping:'services'
+};
+const byCategory={
+ store:'trade',boutique:'trade',fashion:'trade',electronics:'trade',digital:'trade',agriculture:'trade',
+ restaurant:'food',food:'food',bakery:'food',bistro:'food',
+ medical:'health',pharmacy:'health',clinic:'health',
+ company:'business',card:'business',lawyer:'business',construction:'business',saas:'business',
+ nonprofit:'business',showroom:'auto',automotive:'auto',carrental:'auto',
+ realestate:'property',travel:'property',hotel:'property',
+ education:'education',fitness:'education',gym:'education',
+ portfolio:'creative',landing:'creative',visual:'creative',agency:'creative',photography:'creative',
+ beauty:'services',wedding:'services',cleaning:'services',service:'services',events:'services'
+};
+const bucketOf=template=>threeD.has(template.slug)?'3d':bySlug[template.slug]||byCategory[template.category]||'services';
 const data=[
  ['aos-circuit-city','AOS Circuit City','مدينة الدوائر — تجربة تفاعلية',2],
  ['aos-delivery-globe','AOS Delivery Globe','كرة التوصيل — تجربة تفاعلية',2],
@@ -20,43 +72,129 @@ const data=[
  ['aos-paper-to-pixels','AOS Paper to Pixels','من الورق إلى الرقمي',4],
  ['aos-workshop-diorama','AOS Workshop','ورشة تقنية ثلاثية الأبعاد',4]
 ];
+// The 16 projects above drive the 3D orbit wall. Kept untouched.
 const projects=data.map(([slug,name,kind,category],id)=>{
- const tile=document.createElement('button');
- tile.className='tile';
- tile.innerHTML='<span class="thumb"><img alt="" width="1440" height="810" style="height:auto"></span><span class="meta"><strong>'+name+'</strong><small>'+kind+'</small></span>';
- const img=tile.querySelector('img');
+ const img=new Image();
+ img.width=1440;img.height=810;
  img.src='screens/'+slug+'.webp?v=5';
- tile.onclick=()=>show(id);
- $('#grid').append(tile);
- return {img,name,kind,category,id,tile};
+ return {slug,name,kind,category,id,img};
 });
-let selection=projects, active=0;
-categories.forEach((name,idx)=>{
- const b=document.createElement('button');
- b.textContent=name;
- b.setAttribute('aria-pressed',idx===0);
- b.onclick=()=>{
-  for(const el of b.parentNode.children)el.setAttribute('aria-pressed',el===b);
-  selection=projects.filter(p=>!idx||p.category===idx);
-  projects.forEach(p=>p.tile.hidden=!selection.includes(p));
+const wallBySlug=new Map(projects.map(p=>[p.slug,p]));
+const wallBuckets=['','trade','business','services','creative'];
+const dialog=$('dialog'),large=$('#large'),grid=$('#grid'),filterBox=$('.filters');
+let list=projects,active=0,nextGalleryId=0;
+let gallery=[],selection=[],activeCategory='all';
+function makeTile(item){
+ const tile=document.createElement('button');
+ tile.type='button';
+ tile.className='tile';
+ tile.innerHTML='<span class="thumb"><img alt="" width="800" height="500" loading="lazy" decoding="async"></span><span class="meta"><strong></strong><small></small></span>';
+ const img=tile.querySelector('img');
+ img.src=item.thumb;
+ img.alt=item.name;
+ const strong=tile.querySelector('strong');strong.textContent=item.name;strong.title=item.name;
+ const small=tile.querySelector('small');small.textContent=item.kind;small.title=item.kind;
+ if(item.accent)tile.querySelector('.thumb').style.backgroundColor=item.accent;
+ tile.onclick=()=>show(item.id);
+ item.tile=tile;
+ return tile;
+}
+function applyFilter(key){
+ activeCategory=key;
+ for(const b of filterBox.children)b.setAttribute('aria-pressed',b.dataset.category===key);
+ selection=key==='all'?gallery:gallery.filter(p=>p.category===key);
+ for(const p of gallery)p.tile.hidden=!selection.includes(p);
+}
+function setGallery(items){
+ gallery=items;
+ grid.replaceChildren(...gallery.map(makeTile));
+ activeCategory='all';
+ selection=gallery;
+ for(const b of filterBox.children)b.setAttribute('aria-pressed',b.dataset.category==='all');
+ for(const p of gallery)p.tile.hidden=false;
+}
+function wallItem(p){
+ return {
+  id:nextGalleryId++,
+  slug:p.slug,
+  name:p.name,
+  kind:p.kind,
+  category:wallBuckets[p.category]||'services',
+  accent:'',
+  thumb:p.img.src,
+  large:p.img.src,
+  fallback:''
  };
- $('.filters').append(b);
+}
+function catalogItem(t){
+ const wall=wallBySlug.get(t.slug);
+ const slug=String(t.slug);
+ const name=String(t.nameAr||t.nameFr||t.nameEn||slug);
+ const bucket=bucketOf(t);
+ const thumb=wall?wall.img.src:'/thumbs/'+encodeURIComponent(slug)+'.webp?v=6';
+ const poster=wall?wall.img.src:'/previews/'+encodeURIComponent(slug)+'/poster.webp?v=6';
+ return {
+  id:nextGalleryId++,
+  slug,
+  name,
+  kind:categoryLabel[bucket],
+  category:bucket,
+  accent:t.accent?String(t.accent):'',
+  thumb,
+  large:poster,
+  fallback:thumb
+ };
+}
+async function loadCatalog(){
+ try{
+  const res=await fetch('/api/site-factory/public/config',{headers:{Accept:'application/json'}});
+  if(!res.ok)return;
+  const payload=await res.json();
+  const templates=Array.isArray(payload&&payload.templates)?payload.templates.filter(t=>t&&t.slug):[];
+  if(!templates.length)return;
+  templates.sort((a,b)=>(Number(a.sortOrder)||0)-(Number(b.sortOrder)||0));
+  // The 16 wall projects are already shown in the rotating circle, so they
+  // are excluded here to avoid repeating any template.
+  const list=templates.filter(t=>!wallBySlug.has(String(t.slug)));
+  if(list.length)setGallery(list.map(catalogItem));
+ }catch{/* keep the 16 wall projects as the fallback list */}
+}
+categories.forEach(([key,label])=>{
+ const b=document.createElement('button');
+ b.type='button';
+ b.dataset.category=key;
+ b.textContent=label;
+ b.setAttribute('aria-pressed',key==='all');
+ b.onclick=()=>applyFilter(key);
+ filterBox.append(b);
 });
-const dialog=$('dialog'), large=$('#large');
-let list=projects;
-function show(id,fromWall=false){
- if(!dialog.open) list=fromWall?projects:selection;
- active=list.findIndex(p=>p.id===id);
- const {name,kind,img}=projects[id];
+setGallery(projects.map(wallItem));
+loadCatalog();
+function show(idOrItem,fromWall=false){
+ if(!dialog.open)list=fromWall?projects:selection;
+ const id=typeof idOrItem==='object'?idOrItem.id:idOrItem;
+ const item=list.find(p=>p.id===id);
+ if(!item)return;
+ active=list.indexOf(item);
+ const largeSrc=item.large||(item.img&&item.img.src)||item.thumb;
+ const fallback=item.fallback||'';
+ let triedFallback=false;
+ large.onerror=()=>{
+  if(!triedFallback&&fallback&&largeSrc!==fallback){triedFallback=true;large.src=fallback;}
+  else large.onerror=null;
+ };
  large.classList.remove('zoom');
- large.src=img.src;
- large.alt='معاينة مشروع '+name;
- $('#project-name').textContent=name;
- $('#kind').textContent=kind;
+ large.src=largeSrc;
+ large.alt='معاينة مشروع '+item.name;
+ $('#project-name').textContent=item.name;
+ $('#kind').textContent=item.kind;
  $('#counter').textContent=(active+1)+' / '+list.length;
  if(!dialog.open)dialog.showModal();
 }
-function step(delta){show(list[(active+delta+list.length)%list.length].id)}
+function step(delta){
+ const next=list[(active+delta+list.length)%list.length];
+ if(next)show(next.id);
+}
 $('#prev').onclick=()=>step(-1);
 $('#next').onclick=()=>step(1);
 $('#close').onclick=()=>dialog.close();

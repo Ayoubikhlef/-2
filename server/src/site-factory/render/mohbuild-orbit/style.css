@@ -54,12 +54,13 @@ h2{font-size:clamp(2rem,3.4vw,4.25rem);font-weight:650;outline:none}
 .filters button,.pager button{color:#d4cbdf;font-size:.92rem;padding:9px 18px;border-radius:30px;border:1px solid #453c50}
 .filters button[aria-pressed=true],.filters button:hover,.pager button:hover{color:#180e27;background:#decaff;border-color:transparent}
 #grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px}
-.tile{text-align:right}
-.thumb{overflow:hidden;border-radius:14px;display:block;aspect-ratio:16/9;background:#170d22}
-.thumb img{display:block;width:100%;transition:transform .5s}
+.tile{min-width:0;text-align:right}
+.thumb{overflow:hidden;border-radius:14px;display:block;width:100%;aspect-ratio:16/9;background:#170d22}
+.thumb img{display:block;width:100%;max-width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s}
 .tile:hover img{transform:scale(1.045)}
-.meta{margin-top:12px;gap:10px}
-.meta strong{font-size:1.15rem;font-weight:550}
+.meta{min-width:0;margin-top:12px;gap:10px}
+.meta strong{flex:1;min-width:0;font-size:1.15rem;font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta small{flex-shrink:0;white-space:nowrap}
 .meta small,#kind,#counter{font-size:.9rem;color:#bfb6cd}
 footer{border-top:1px solid #332c3b;margin-top:60px;padding:30px 0 42px}
 footer a{color:var(--pale)}
@@ -80,7 +81,7 @@ html:has(dialog[open]){overflow:hidden}
  .jump{font-size:.875rem;min-height:41px;padding-inline:13px;gap:7px}
  .jump svg{width:16px}
  .round{height:41px;width:41px}
- #grid{grid-template-columns:1fr;gap:30px}
+ #grid{grid-template-columns:minmax(0,1fr);gap:30px}
  .intro{bottom:6%}
  h1{font-size:clamp(2rem,9.8vw,3rem)}
  #begin{font-size:.875rem}

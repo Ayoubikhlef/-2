@@ -245,3 +245,12 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - Tailwind token remap scoped to `.ag-root` (`--primary`, `--ring`, `--color-white`, slate 700/800/900, slate 300/400/500, `--muted-foreground`) so existing tab components pick up glass palette without markup edits; `--color-slate-950` intentionally left dark for primary-button text.
 - Verification: `npx vite build` pass; root `tsc --noEmit` retains only pre-existing `src/lib/capture-error.ts` errors (no Admin/AdminGlass errors). Playwright preview (dist, mocked offline API + localStorage admin user): AR RTL, FR LTR, EN all render with correct titles/nav; search filter works; mobile 390px drawer opens above scrim and navigates; reduced-motion shows content with nav working; unauthenticated view still shows the existing login gate; sidebar fits all 18 items at 1440x900; 0 page errors.
 - Note: `package.json`/`package-lock.json` remain uncommitted per owner instruction (gsap already in HEAD dependencies). Only admin files + memory docs committed this session.
+
+## Session notes (2026-12-27) - mohbuild-orbit gallery: all site templates, no duplicates with the rotating circle
+- User clarified: the rotating circle must keep the strong projects only (3D and non-3D), and no template may be repeated between the circle and the bottom gallery list.
+- `mohbuild-orbit/app.js`: the bottom gallery now loads all site templates from `/api/site-factory/public/config` and excludes the 16 wall projects (already shown in the rotating circle), so no template is repeated between the circle and the gallery.
+- Filter buttons now use the site gallery category buckets (10 Arabic labels) via mappings copied from `src/app/components/site-factory/templateCategories.ts`; the 3D bucket is derived from the same `THREE_D_SLUGS` list.
+- `mohbuild-orbit/index.html` asset versions bumped to `?v=6` (style.css/app.js); `style.css` fixed grid/mobile overflow (min-width, max-width, object-fit) and long card titles (ellipsis).
+- Added `public/thumbs/oat-ember.webp` (was missing) so its card image resolves; dialog for it falls back to the thumb because its poster is still missing.
+- Verified: build pass; Playwright: 16 wall projects + 151 grid tiles (live 163 minus 12 shared), no duplicate names, all tile thumbnails return 200, orbit screenshots differ over time, mobile 390px has no horizontal overflow, oat-ember dialog uses the thumb.
+- Confirm on live after deploy that the circle and gallery show each template exactly once.
