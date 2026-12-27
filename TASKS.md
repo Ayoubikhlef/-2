@@ -247,3 +247,10 @@ enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still incl
 - [x] Added `public/thumbs/oat-ember.webp` (was missing) so its card image resolves; dialog for it falls back to the thumb because its poster is still missing.
 - [x] Verified: build pass; Playwright: 16 wall projects + 151 grid tiles (live 163 minus 12 shared), no duplicate names, all tile thumbnails return 200, orbit screenshots differ over time, mobile 390px has no horizontal overflow, oat-ember dialog uses the thumb.
 - [ ] Confirm on live after deploy that the circle and gallery show each template exactly once.
+
+## 2026-12-27 - github-profile-studio skill installed + minimal profile output
+- [x] Installed skill `github-profile-studio` from `abdelali-01/github-profile-studio` (also linked for Claude Code).
+- [x] Created working folder `github-profile/` with `work/facts.md` (name `AOS Tech Store`, email `ayoubikhlef112@gmail.com`, image path, site link corrected to `https://aos-tech.store/`).
+- [x] Created minimal profile output: `github-profile/repo/README.md` + `github-profile/repo/assets/cover.jpg` (the provided image as cover).
+- [x] Committed/pushed the skill files and profile output.
+- [x] Added sketch output: `github-profile/work/sketches/cover.svg` (single SVG embedding the cover image) plus `ideas.json` and the `svgkit.py`/`make_cover.py` generators.
