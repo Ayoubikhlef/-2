@@ -15,6 +15,19 @@ import type { AiStudioLanguage, VideoScenario, VideoScenarioScene } from './api'
 
 export type ProductVideoFormatId = 'reel' | 'square' | 'wide';
 export type ProductVideoStyleId = 'atelier' | 'noir' | 'paper' | 'azure' | 'terra';
+export type ProductVideoStyleChoice = ProductVideoStyleId | 'auto';
+
+const VIDEO_STYLE_IDS: ProductVideoStyleId[] = ['atelier', 'noir', 'paper', 'azure', 'terra'];
+
+export function resolveProductVideoStyle(choice: string | undefined, seed: string): ProductVideoStyleId {
+  if (choice && (VIDEO_STYLE_IDS as string[]).includes(choice)) return choice as ProductVideoStyleId;
+  let hash = 2166136261;
+  for (let index = 0; index < seed.length; index += 1) {
+    hash ^= seed.charCodeAt(index);
+    hash = Math.imul(hash, 16777619);
+  }
+  return VIDEO_STYLE_IDS[(hash >>> 0) % VIDEO_STYLE_IDS.length];
+}
 
 type LangText = { ar: string; fr: string; en: string };
 

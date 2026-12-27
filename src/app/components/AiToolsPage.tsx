@@ -54,10 +54,11 @@ import {
   exportProductVideo,
   parseProductVideoCopy,
   parseProductVideoScenario,
+  resolveProductVideoStyle,
   videoFileName,
   type ProductVideoContent,
   type ProductVideoFormatId,
-  type ProductVideoStyleId,
+  type ProductVideoStyleChoice,
 } from '../utils/productVideo';
 
 type LandingMeta = {
@@ -283,7 +284,7 @@ export function AiToolsPage() {
   const [resultView, setResultView] = useState<'preview' | 'text'>('preview');
   const [landingTheme, setLandingTheme] = useState<LandingThemeChoice>('auto');
   const [videoFormat, setVideoFormat] = useState<ProductVideoFormatId>('reel');
-  const [videoStyle, setVideoStyle] = useState<ProductVideoStyleId>('atelier');
+  const [videoStyle, setVideoStyle] = useState<ProductVideoStyleChoice>('auto');
   const [videoDuration, setVideoDuration] = useState(15);
   const [videoImage, setVideoImage] = useState<HTMLImageElement | null>(null);
   const [videoFontsReady, setVideoFontsReady] = useState(false);
@@ -431,7 +432,7 @@ export function AiToolsPage() {
     try {
       renderer = createProductVideoRenderer(canvas, {
         format: videoFormat,
-        style: videoStyle,
+        style: resolveProductVideoStyle(videoStyle, (videoValues?.name || '') + (videoValues?.product || '')),
         duration: videoDuration,
         content: videoContent,
         image: videoImage,
@@ -460,7 +461,7 @@ export function AiToolsPage() {
       const data = await exportProductVideo(
         {
           format: videoFormat,
-          style: videoStyle,
+          style: resolveProductVideoStyle(videoStyle, (videoValues?.name || '') + (videoValues?.product || '')),
           duration: videoDuration,
           content: videoContent,
           image: videoImage,
@@ -536,7 +537,7 @@ export function AiToolsPage() {
     const data = await exportProductVideo(
       {
         format: videoFormat,
-        style: videoStyle,
+        style: resolveProductVideoStyle(videoStyle, (videoValues?.name || '') + (videoValues?.product || '')),
         duration: videoDuration,
         content,
         image: videoImage,
