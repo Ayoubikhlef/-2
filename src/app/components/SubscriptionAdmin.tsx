@@ -17,7 +17,7 @@ type AdminPayment = {
   id: string;
   plan: SubscriptionPlanId;
   amount: number;
-  method: 'chargily' | 'ccp' | 'baridimob' | 'admin';
+  method: 'chargily' | 'paypal' | 'slickpay' | 'lemonsqueezy' | 'ccp' | 'baridimob' | 'admin' | string;
   status: string;
   reference: string;
   note: string | null;

@@ -32,11 +32,18 @@ import {
 } from '../services/paypalCheckout';
 
 import { isSlickpayConfigured, createSlickpayInvoice, getSlickpayInvoice, slickpayPaidStatus } from '../services/slickpay';
+import {
+  createLemonSqueezyCheckout,
+  isLemonSqueezyConfigured,
+  isLemonSqueezyPaid,
+  lemonSqueezyCustomData,
+  verifyLemonSqueezySignature,
+} from '../services/lemonsqueezy';
 
 export const subscriptionRouter = Router();
 
 const planSchema = z.enum(['monthly', 'quarterly', 'yearly']);
-const methodSchema = z.enum(['chargily', 'paypal', 'slickpay', 'ccp', 'baridimob']);
+const methodSchema = z.enum(['chargily', 'paypal', 'slickpay', 'lemonsqueezy', 'ccp', 'baridimob']);
 
 function paymentView(payment: any) {
   return {
@@ -96,6 +103,7 @@ subscriptionRouter.get('/plans', (_req, res: Response) => {
     chargily: isChargilyConfigured(),
     paypal: isPaypalConfigured(),
     slickpay: isSlickpayConfigured(),
+    lemonsqueezy: isLemonSqueezyConfigured(),
     previews: { limit: ACCOUNT_FREE_PREVIEWS },
   });
 });
@@ -129,6 +137,7 @@ subscriptionRouter.get('/me', requireAuth, async (req: AuthRequest, res: Respons
     // signed-in customer would lose the PayPal option after the plans request.
     paypal: isPaypalConfigured(),
     slickpay: isSlickpayConfigured(),
+    lemonsqueezy: isLemonSqueezyConfigured(),
     plans: planList(),
   });
 });
@@ -169,9 +178,16 @@ subscriptionRouter.post('/checkout', requireAuth, async (req: AuthRequest, res: 
     });
   }
 
+  if (method === 'lemonsqueezy' && !isLemonSqueezyConfigured()) {
+    return res.status(400).json({
+      error: 'Lemon Squeezy is not configured yet',
+      code: 'lemonsqueezy_not_configured',
+    });
+  }
+
   // Reuse a recent pending manual payment so refreshing the page does not
   // create a new reference every time.
-  if (method !== 'chargily' && method !== 'paypal') {
+  if (method !== 'chargily' && method !== 'paypal' && method !== 'lemonsqueezy') {
     const existing = await prisma.subscriptionPayment.findFirst({
       where: {
         userId,
@@ -304,6 +320,36 @@ subscriptionRouter.post('/checkout', requireAuth, async (req: AuthRequest, res: 
     }
   }
 
+  if (method === 'lemonsqueezy') {
+    try {
+      const user = await prisma.user.findUnique({ where: { id: userId }, select: { name: true, email: true } });
+      const checkout = await createLemonSqueezyCheckout({
+        plan: planId,
+        reference,
+        paymentId: payment.id,
+        userId,
+        email: user?.email || undefined,
+        name: user?.name || undefined,
+        redirectUrl: `${publicBaseUrl()}/api/subscription/lemonsqueezy/return?reference=${encodeURIComponent(reference)}`,
+      });
+      const updated = await prisma.subscriptionPayment.update({
+        where: { id: payment.id },
+        data: { providerRef: checkout.id, checkoutUrl: checkout.checkoutUrl },
+      });
+      return res.json({
+        mode: 'redirect',
+        checkoutUrl: checkout.checkoutUrl,
+        payment: paymentView(updated),
+      });
+    } catch (err: any) {
+      await prisma.subscriptionPayment
+        .update({ where: { id: payment.id }, data: { status: 'failed', note: String(err?.message || err).slice(0, 300) } })
+        .catch(() => null);
+      console.error('[Subscription] Lemon Squeezy checkout failed:', err?.message || err);
+      return res.status(502).json({ error: 'Lemon Squeezy checkout could not be started', code: 'lemonsqueezy_error' });
+    }
+  }
+
   res.json({
     mode: 'manual',
     payment: paymentView(payment),
@@ -354,6 +400,61 @@ subscriptionRouter.get('/slickpay/return', async (req, res: Response) => {
     console.error('[Subscription] SlickPay return failed:', err?.message || err);
     return res.redirect(303, `${publicBaseUrl()}/subscription?status=failed&payment=${encodeURIComponent(payment.reference)}&provider=slickpay`);
   }
+});
+
+/* -------------------------------------------------------------------------
+ * Lemon Squeezy return + webhook
+ * ---------------------------------------------------------------------- */
+
+subscriptionRouter.get('/lemonsqueezy/return', async (req, res: Response) => {
+  const reference = String(req.query.reference || '');
+  const payment = reference
+    ? await prisma.subscriptionPayment.findUnique({ where: { reference } })
+    : null;
+  if (!payment || payment.method !== 'lemonsqueezy') {
+    return res.redirect(303, `${publicBaseUrl()}/subscription?status=failed&payment=lemonsqueezy_invalid`);
+  }
+  // Activation is finalized by webhook; return just brings the user back.
+  const status = payment.status === 'paid' ? 'success' : 'pending';
+  return res.redirect(303, `${publicBaseUrl()}/subscription?status=${status}&payment=${encodeURIComponent(payment.reference)}&provider=lemonsqueezy`);
+});
+
+subscriptionRouter.post('/lemonsqueezy/webhook', async (req, res: Response) => {
+  const signature = Array.isArray(req.headers['x-signature']) ? req.headers['x-signature'][0] : req.headers['x-signature'];
+  const raw = (req as any).rawBody;
+  if (!verifyLemonSqueezySignature(raw, signature as string | undefined)) {
+    return res.status(401).json({ error: 'Invalid signature' });
+  }
+
+  const event = req.body || {};
+  const custom = lemonSqueezyCustomData(event);
+  const providerRef = String(event?.data?.id || '');
+
+  const payment = custom.paymentId
+    ? await prisma.subscriptionPayment.findUnique({ where: { id: custom.paymentId } })
+    : custom.reference
+      ? await prisma.subscriptionPayment.findUnique({ where: { reference: custom.reference } })
+      : providerRef
+        ? await prisma.subscriptionPayment.findFirst({ where: { providerRef, method: 'lemonsqueezy' } })
+        : null;
+
+  if (!payment) return res.json({ ok: true, ignored: 'unknown_payment' });
+  if (payment.status === 'paid') return res.json({ ok: true, duplicate: true });
+
+  if (isLemonSqueezyPaid(event)) {
+    const plan = planOf(payment.plan);
+    if (!plan) return res.status(400).json({ error: 'Unknown plan' });
+    await prisma.subscriptionPayment.update({ where: { id: payment.id }, data: { providerRef: providerRef || payment.providerRef } });
+    await activateSubscription({ userId: payment.userId, plan: plan.id, paymentId: payment.id, price: payment.amount });
+    return res.json({ ok: true, activated: true });
+  }
+
+  // For non-paid events (e.g. refunded/failed) mark as failed when pending.
+  const name = String(event?.meta?.event_name || '').toLowerCase();
+  if (name.includes('refunded') || name.includes('failed') || name.includes('expired')) {
+    await prisma.subscriptionPayment.update({ where: { id: payment.id }, data: { status: 'failed', note: `Lemon Squeezy: ${name || 'failed'}` } }).catch(() => null);
+  }
+  return res.json({ ok: true, ignored: name || 'event' });
 });
 
 /* -------------------------------------------------------------------------
@@ -472,8 +573,8 @@ subscriptionRouter.post('/payments/:id/proof', requireAuth, async (req: AuthRequ
     where: { id: req.params.id, userId: req.userId },
   });
   if (!payment) return res.status(404).json({ error: 'Payment not found', code: 'not_found' });
-  if (payment.method === 'chargily') {
-    return res.status(400).json({ error: 'Card payments confirm automatically', code: 'auto_payment' });
+  if (['chargily', 'paypal', 'slickpay', 'lemonsqueezy'].includes(payment.method)) {
+    return res.status(400).json({ error: 'Online payments confirm automatically', code: 'auto_payment' });
   }
   if (payment.status === 'paid') {
     return res.status(409).json({ error: 'Payment already confirmed', code: 'already_paid' });

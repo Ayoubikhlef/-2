@@ -116,6 +116,7 @@ const METHOD_LABEL: Record<string, { ar: string; fr: string; en: string }> = {
   chargily: { ar: 'بطاقة CIB / الذهبية', fr: 'Carte CIB / Edahabia', en: 'CIB / Edahabia card' },
   paypal: { ar: 'PayPal', fr: 'PayPal', en: 'PayPal' },
   slickpay: { ar: 'SlickPay', fr: 'SlickPay', en: 'SlickPay' },
+  lemonsqueezy: { ar: 'بطاقة دولية (Lemon Squeezy)', fr: 'Carte internationale (Lemon Squeezy)', en: 'International card (Lemon Squeezy)' },
   ccp: { ar: 'تحويل CCP', fr: 'Virement CCP', en: 'CCP transfer' },
   baridimob: { ar: 'BaridiMob', fr: 'BaridiMob', en: 'BaridiMob' },
   admin: { ar: 'تفعيل من الإدارة', fr: 'Activé par l’admin', en: 'Activated by admin' },
@@ -154,6 +155,15 @@ const PAYMENT_VISUAL: Record<
       ar: 'دفع آمن عبر SlickPay (CIB/Edahabia) مع تفعيل بعد التأكيد.',
       fr: 'Paiement sécurisé via SlickPay (CIB/Edahabia) avec activation après confirmation.',
       en: 'Secure SlickPay checkout (CIB/Edahabia) with activation after confirmation.',
+    },
+  },
+  lemonsqueezy: {
+    colors: ['#2b1d63', '#7c5cff'],
+    tag: 'CARD',
+    description: {
+      ar: 'بطاقة دولية (Visa/Mastercard) عبر Lemon Squeezy — تفعيل تلقائي بعد الدفع.',
+      fr: 'Carte internationale (Visa/Mastercard) via Lemon Squeezy — activation automatique.',
+      en: 'International card (Visa/Mastercard) via Lemon Squeezy — activated automatically after payment.',
     },
   },
   ccp: {
@@ -212,6 +222,7 @@ export function SubscriptionPage() {
   const [chargily, setChargily] = useState(false);
   const [paypal, setPaypal] = useState(false);
   const [slickpay, setSlickpay] = useState(false);
+  const [lemonsqueezy, setLemonsqueezy] = useState(false);
   const [me, setMe] = useState<SubscriptionMe | null>(null);
   const [loading, setLoading] = useState(true);
   const [plansError, setPlansError] = useState(false);
@@ -240,6 +251,7 @@ export function SubscriptionPage() {
       setChargily(Boolean(data.chargily));
       setPaypal(Boolean(data.paypal));
       setSlickpay(Boolean((data as any).slickpay));
+      setLemonsqueezy(Boolean((data as any).lemonsqueezy));
     } catch {
       // The public plans still render; the account card is optional.
     }
@@ -254,6 +266,7 @@ export function SubscriptionPage() {
       setChargily(Boolean(data.chargily));
       setPaypal(Boolean(data.paypal));
       setSlickpay(Boolean((data as any).slickpay));
+      setLemonsqueezy(Boolean((data as any).lemonsqueezy));
     } catch {
       setPlans([]);
       setPlansError(true);
@@ -290,9 +303,10 @@ export function SubscriptionPage() {
     if (chargily) available.push('chargily');
     if (paypal) available.push('paypal');
     if (slickpay) available.push('slickpay');
+    if (lemonsqueezy) available.push('lemonsqueezy');
     available.push('ccp', 'baridimob');
     if (!available.includes(method)) setMethod(available[0]);
-  }, [chargily, paypal, slickpay, method]);
+  }, [chargily, paypal, slickpay, lemonsqueezy, method]);
 
   const active = me?.subscription || null;
   const previews = me?.previews || null;
@@ -349,7 +363,7 @@ export function SubscriptionPage() {
             ? t({ ar: 'تعذر بدء الدفع بالبطاقة. جرّب CCP أو BaridiMob.', fr: 'Impossible de démarrer le paiement carte. Essayez CCP ou BaridiMob.', en: 'Could not start the card payment. Try CCP or BaridiMob.' })
             : code === 'paypal_not_configured' || code === 'paypal_rate_invalid'
               ? t({ ar: 'PayPal غير مفعّل حالياً. اختر CCP أو BaridiMob.', fr: 'PayPal n’est pas actif. Choisissez CCP ou BaridiMob.', en: 'PayPal is not enabled. Choose CCP or BaridiMob.' })
-              : code === 'paypal_error'
+              : code === 'paypal_error' || code === 'lemonsqueezy_error' || code === 'lemonsqueezy_not_configured'
                 ? t({ ar: 'تعذر بدء الدفع عبر PayPal. جرّب طريقة أخرى.', fr: 'Impossible de démarrer PayPal. Essayez une autre méthode.', en: 'Could not start PayPal checkout. Try another method.' })
                 : t({ ar: 'تعذر إنشاء طلب الاشتراك. حاول مرة أخرى.', fr: 'Impossible de créer la demande. Réessayez.', en: 'Could not create the subscription request. Try again.' }),
       );
@@ -388,6 +402,7 @@ export function SubscriptionPage() {
   if (chargily) availableMethods.push('chargily');
   if (paypal) availableMethods.push('paypal');
   if (slickpay) availableMethods.push('slickpay');
+  if (lemonsqueezy) availableMethods.push('lemonsqueezy');
   availableMethods.push('ccp', 'baridimob');
   const paymentOptions: PaymentMethodOption<SubscriptionPaymentMethod>[] = availableMethods.map((id) => {
     const visual = PAYMENT_VISUAL[id];

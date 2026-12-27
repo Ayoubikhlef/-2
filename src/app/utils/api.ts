@@ -422,7 +422,7 @@ export type VideoSpeech = {
 /* ------------------------------------------------------------------ */
 
 export type SubscriptionPlanId = 'monthly' | 'quarterly' | 'yearly';
-export type SubscriptionPaymentMethod = 'chargily' | 'paypal' | 'slickpay' | 'ccp' | 'baridimob';
+export type SubscriptionPaymentMethod = 'chargily' | 'paypal' | 'slickpay' | 'lemonsqueezy' | 'ccp' | 'baridimob';
 export type LocalizedText = { ar: string; fr: string; en: string };
 
 export type SubscriptionPlan = {
@@ -465,6 +465,7 @@ export type SubscriptionMe = {
   chargily: boolean;
   paypal: boolean;
   slickpay?: boolean;
+  lemonsqueezy?: boolean;
   plans: SubscriptionPlan[];
 };
 
@@ -646,6 +647,7 @@ export const api = {
         chargily: boolean;
         paypal: boolean;
         slickpay?: boolean;
+        lemonsqueezy?: boolean;
         previews: { limit: number };
       }>('/subscription/plans'),
     me: () => request<SubscriptionMe>('/subscription/me', {}, true, 25000),
