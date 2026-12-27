@@ -220,3 +220,9 @@ enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still incl
 - [x] Generated thumbs (`public/thumbs/<slug>.webp`) and previews (`public/previews/<slug>/` + `manifest.json`) for all 4.
 - [x] Verified: server `npx tsc --noEmit` pass; root `npx vite build` pass (168 templates, 3525 files); Playwright smoke on dist: 0 errors, orbit WebGL canvas animates + project dialog opens, sabq hero slider switches + bag button, finlo theme toggle, nabd language + heartbeat controls, brand = AOS Tech Store, no old brand names visible.
 - [ ] Confirm on live `/site-factory` after deploy that the 4 templates appear first in the gallery with previews.
+
+## 2026-12-27 - mohbuild-orbit: AOS-owned projects + auto-rotating orbit ring
+- [x] Replaced all 16 owner/client projects (azm-racing, naseem, etc.) in `mohbuild-orbit` with AOS Tech Store projects: AOS Circuit City, AOS Delivery Globe, AOS Neural, Nova AI, Prism, AOS Store, N07 Parka, AOS Devices Orbit, Aeris, AOS Restaurant, Voltrix, Portale, Mercury Studio, Fivefold, AOS Paper to Pixels, AOS Workshop.
+- [x] Captured fresh 1440x810 WebP screenshots for each AOS project from the built templates into `screens/`; removed old owner screenshots.
+- [x] Updated orbit filter categories (`الكل/تجارة/تقنية/خدمات/إبداع`) and made the ring panels auto-rotate continuously via `autoSpin` in `orbit.js` (pauses when leaving scene / with prefers-reduced-motion; scroll + pointer interactions preserved).
+- [x] Verified: `vite build` pass; Playwright check: ring auto-rotates (screenshots differ over time), 16 tiles, category filter works, dialog opens with AOS project, no page errors; regenerated mohbuild-orbit thumb + preview video/poster.

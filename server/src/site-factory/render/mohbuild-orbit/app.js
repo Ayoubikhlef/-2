@@ -1,24 +1,24 @@
 'use strict';
 const $=s=>document.querySelector(s);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const categories=['الكل','تجارة','مطاعم','خدمات','رياضة'];
+const categories=['الكل','تجارة','تقنية','خدمات','إبداع'];
 const data=[
- ['azm-racing','عزم','سباقات الدراجات',4],
- ['naseem','نسيم','فوّاحات عطرية',1],
- ['firefly-jordan','فايرفلاي','برجر',2],
- ['blaban-jordan','بـ لبن','حلويات',2],
- ['sadda-interiors','صدى','تصميم داخلي',3],
- ['tayf-optics','طيف','نظارات',1],
- ['hive-fit-nation','هايف','نادي لياقة',4],
- ['ruwa-skincare','رُواء','عناية بالبشرة',1],
- ['habibah','حبيبة','حلويات شرقية',2],
- ['luxestate','لوكس إستيت','عقارات',3],
- ['rawan','روان كيك','كيك وحلويات',2],
- ['bayad-dental','بياض','طب الأسنان',3],
- ['dimitris','ديميتريز','قهوة',2],
- ['wahaj-energy','وهج','إدارة الطاقة',3],
- ['maisam','ميسم','هندسة معمارية',3],
- ['nofal-dental','نوفل','طب الأسنان',3]
+ ['aos-circuit-city','AOS Circuit City','مدينة الدوائر — تجربة تفاعلية',2],
+ ['aos-delivery-globe','AOS Delivery Globe','كرة التوصيل — تجربة تفاعلية',2],
+ ['aos-neural','AOS Neural','الشبكة الذكية — واجهة ذكاء اصطناعي',2],
+ ['nova','Nova AI','مساعد ذكاء اصطناعي',2],
+ ['prism','Prism','منصة مالية B2B',2],
+ ['store','AOS Store','متجر إلكتروني',1],
+ ['n07-parka-3d-dashboard','N07 Parka','متجر ملابس ثلاثي الأبعاد',1],
+ ['aos-devices-orbit','AOS Devices Orbit','مدار الأجهزة — عرض منتجات',1],
+ ['aeris','Aeris','منتجع وسفر',3],
+ ['restaurant','AOS Restaurant','مطعم ومقهى',3],
+ ['voltrix','Voltrix','مهرجان ومسابقة ألعاب',3],
+ ['portale','Portale','بطاقة الانتقال — خدمة رقمية',3],
+ ['mercury','Mercury Studio','استوديو إبداعي',4],
+ ['fivefold','Fivefold','وكالة إبداعية',4],
+ ['aos-paper-to-pixels','AOS Paper to Pixels','من الورق إلى الرقمي',4],
+ ['aos-workshop-diorama','AOS Workshop','ورشة تقنية ثلاثية الأبعاد',4]
 ];
 const projects=data.map(([slug,name,kind,category],id)=>{
  const tile=document.createElement('button');

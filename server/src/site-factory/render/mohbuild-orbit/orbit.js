@@ -6,6 +6,7 @@ const {sin,cos,abs,min,max,PI}=Math;
 const clamp=x=>min(1,max(0,x));
 const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
 let W,H,ratio,portrait,frame=0,pos=0,target=0,previous=0,hover=null,panels=[];
+let autoSpin=0;
 let mx=0,my=0,px=0,py=0;
 let gl=canvas.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true,depth:false});
 let ctx;
@@ -220,7 +221,7 @@ function render(){
  panels=[];
  clear();
  for(let d=turns.length-1;d>=0;d--){
-  const spin=rotation+(-.035+.105*d)*tilt+(2.32+.54*d)*landing+px*.025;
+  const spin=rotation+autoSpin+(-.035+.105*d)*tilt+(2.32+.54*d)*landing+px*.025;
   const fade=1-smooth(.84-d*.32,1.18-d*.32,landing);
   if(d<3&&fade<=0)continue;
   for(let i=0;i<8;i++){
@@ -257,8 +258,11 @@ function tick(now){
  if(abs(target-pos)<.000025)pos=target;
  if(abs(mx-px)<.001)px=mx;
  if(abs(my-py)<.001)py=my;
+ // Keep the project ring slowly orbiting on its own like a carousel.
+ const auto=!reduced.matches&&pos<.99;
+ if(auto)autoSpin+=delta*.00016;
  render();
- if(pos!==target||px!==mx||py!==my)request();
+ if(pos!==target||px!==mx||py!==my||auto)request();
 }
 function onScroll(){
  target=reduced.matches?0:clamp(scrollY/max(1,orbit.offsetHeight-H));
