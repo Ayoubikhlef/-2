@@ -1,9 +1,18 @@
 # AOS Tech Store
 
-🚀 Modern cloud-based project built with clean architecture, scalable features, and optimized performance. Designed for simplicity, reliability, and easy deploy
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/cover-phone-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/cover-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/cover-dark.svg">
+  <img src="assets/cover-light.svg" width="100%" alt="AOS Tech Store — Build. Ship. Improve.">
+</picture>
 
-![AOS Tech Store](assets/cover.jpg)
+Modern web & software products, built with clean architecture and reliable delivery.
 
-## Pinned
+- Website: https://aos-tech.store/
+- Email: ayoubikhlef112@gmail.com
 
-- `-2` — HTML, بيع مستلزمات الإعلام الآلي, https://aos-tech.store/
+## Featured project
+
+**-2** — بيع مستلزمات الإعلام الآلي  
+https://aos-tech.store/
