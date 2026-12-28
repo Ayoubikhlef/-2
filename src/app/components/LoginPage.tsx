@@ -8,7 +8,6 @@ import {
   Eye,
   EyeOff,
   Globe,
-  Headphones,
   KeyRound,
   Loader2,
   Lock,
@@ -18,7 +17,6 @@ import {
   ShieldCheck,
   TimerReset,
   User,
-  Zap,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { TURNSTILE_ENABLED, TurnstileWidget, preloadTurnstile } from './TurnstileWidget';
@@ -34,18 +32,7 @@ type Mode =
 
 const REMEMBER_KEY = 'aos_remember_email';
 
-const FEATURES = [
-  { icon: ShieldCheck, ar: 'أمان عالي', fr: 'Sécurité élevée', en: 'High security' },
-  { icon: Zap, ar: 'خدمة سريعة', fr: 'Service rapide', en: 'Fast service' },
-  { icon: Headphones, ar: 'دعم فني متوفر', fr: 'Support technique disponible', en: 'Technical support' },
-];
 
-const SERVICES = [
-  { ar: 'إنشاء المواقع', fr: 'Création de sites', en: 'Website creation' },
-  { ar: 'بيع الإعلام الآلي', fr: 'Vente informatique', en: 'IT products' },
-  { ar: 'التكوين', fr: 'Formation', en: 'Training' },
-  { ar: 'الصيانة', fr: 'Maintenance', en: 'Maintenance' },
-];
 
 /**
  * Only claims that are actually implemented server-side. Keeping this list
@@ -109,6 +96,11 @@ function GitHubMark() {
   );
 }
 
+/*
+  From Uiverse.io by D3OXY - https://uiverse.io/D3OXY/short-panther-37
+  MIT License, Copyright (c) https://uiverse.io/andrew-demchenk0/little-treefrog-9, D3OXY (Ishan)
+  Adapted to AOS dark theme; look/animation/behaviour preserved.
+*/
 const AUTH_STYLES = `
   @keyframes aosAuthUp {
     from { opacity: 0; transform: translate3d(0, 22px, 0); }
@@ -167,6 +159,80 @@ const AUTH_STYLES = `
     caret-color: #e2e8f0;
     transition: background-color 9999s ease-out;
   }
+  /* Uiverse.io by D3OXY - adapted look (hard border/shadow + hover fill) */
+  .aos-uiverse-card {
+    --uv-bg: #d3d3d3;
+    --uv-main: #323232;
+    --uv-sub: #666;
+    --uv-white: #fff;
+    background: var(--uv-bg);
+    border: 2px solid var(--uv-main);
+    box-shadow: 4px 4px var(--uv-main);
+    border-radius: 5px;
+  }
+  .aos-uiverse-title { color: #323232; font-weight: 700; }
+  .aos-uiverse-sub { color: #666; font-weight: 600; }
+  .aos-uiverse-sep { width: 100%; display: flex; align-items: center; justify-content: center; gap: 5px; }
+  .aos-uiverse-sep > div { width: 100px; height: 3px; border-radius: 5px; background-color: #666; }
+  .aos-uiverse-sep > span { color: #323232; font-weight: 600; font-size: 14px; }
+  .aos-uiverse-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 15px;
+    border-radius: 5px;
+    border: 2px solid #323232;
+    background-color: #fff;
+    box-shadow: 4px 4px #323232;
+    font-size: 15px;
+    font-weight: 600;
+    color: #323232;
+    cursor: pointer;
+    transition: all 250ms;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+  }
+  .aos-uiverse-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0;
+    background-color: #212121;
+    z-index: -1;
+    box-shadow: 4px 8px 19px -3px rgba(0, 0, 0, 0.27);
+    transition: all 250ms;
+  }
+  .aos-uiverse-btn:hover { color: #e8e8e8; }
+  .aos-uiverse-btn:hover::before { width: 100%; }
+  .aos-uiverse-btn:disabled { opacity: .6; cursor: not-allowed; }
+  .aos-uiverse-btn:disabled:hover { color: #323232; }
+  .aos-uiverse-btn:disabled:hover::before { width: 0; }
+  .aos-uiverse-input {
+    width: 100%;
+    height: 40px;
+    border-radius: 5px;
+    border: 2px solid #323232;
+    background-color: #fff;
+    box-shadow: 4px 4px #323232;
+    font-size: 15px;
+    font-weight: 600;
+    color: #323232;
+    padding: 5px 10px;
+    outline: none;
+  }
+  .aos-uiverse-input::placeholder { color: #666; font-weight: 500; }
+  .aos-uiverse-input:focus { border-color: #2d8cf0; }
+  .aos-uiverse-icon { width: 1.5rem; height: 1.5rem; flex-shrink: 0; }
+  /* keep existing form content readable on the light Uiverse card */
+  .aos-uiverse-card :where(.text-white) { color: #323232; }
+  .aos-uiverse-card :where(.text-slate-100,.text-slate-200,.text-slate-300) { color: #444; }
+  .aos-uiverse-card :where(.text-slate-400,.text-slate-500,.text-slate-600) { color: #666; }
+  .aos-uiverse-card :where(.border-white\/\[0\.07\],.border-white\/10,.border-white\/\[0\.08\]) { border-color: #323232; }
   @media (prefers-reduced-motion: reduce) {
     .aos-auth-card,
     .aos-auth-brand,
@@ -176,6 +242,7 @@ const AUTH_STYLES = `
     .aos-auth-logo,
     .aos-auth-orb { animation: none !important; }
     .aos-auth-sweep::after { display: none; }
+    .aos-uiverse-btn, .aos-uiverse-btn::before { transition: none !important; }
   }
 
   /* Touch / coarse-pointer devices: freeze decorative animations so inputs stay responsive. */
@@ -194,16 +261,16 @@ const AUTH_STYLES = `
 `;
 
 const inputClass =
-  'aos-auth-input h-[54px] w-full rounded-2xl border border-white/[0.08] bg-[#101010]/90 px-5 text-[15px] text-slate-100 outline-none transition duration-300 placeholder:text-slate-500 hover:border-white/[0.14] focus:border-sky-500/70 focus:bg-[#1a1a1a] focus:ring-4 focus:ring-sky-500/10 touch-manipulation';
+  'aos-uiverse-input aos-auth-input touch-manipulation';
 
 const primaryClass =
-  'aos-auth-sweep flex h-[54px] w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 text-[16px] font-bold text-white shadow-[0_18px_40px_-14px_rgba(37,99,235,.95)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-14px_rgba(56,189,248,.8)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0';
+  'aos-uiverse-btn w-full';
 
 const linkClass =
-  'text-[13px] font-medium text-slate-400 underline-offset-4 transition hover:text-sky-300 hover:underline disabled:opacity-60';
+  'text-[13px] font-semibold text-[#323232] underline-offset-4 transition hover:text-[#2d8cf0] hover:underline disabled:opacity-60';
 
 const eyeButtonClass =
-  'absolute right-2.5 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-xl text-slate-500 transition hover:bg-white/[0.06] hover:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/50';
+  'absolute right-2.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded text-[#666] transition hover:bg-black/5 hover:text-[#323232] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2d8cf0]/40';
 
 function readRememberedEmail(): string {
   if (typeof window === 'undefined') return '';
@@ -232,6 +299,7 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
   const [unverifiedEmail, setUnverifiedEmail] = useState('');
   const [twoFactorCode, setTwoFactorCode] = useState('');
   const [forgotEmail, setForgotEmail] = useState(() => readRememberedEmail());
+  const [loginStep, setLoginStep] = useState<'email' | 'password'>('email');
   const [resetForm, setResetForm] = useState({ password: '', confirmPassword: '' });
   const [token, setToken] = useState<string | null>(null);
   const [showLoginPassword, setShowLoginPassword] = useState(false);
@@ -630,139 +698,35 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
 
   return (
     <div
-      className="fixed inset-0 z-[var(--z-overlay)] overflow-y-auto bg-[#0a0a0a]"
-      onClick={onClose}
+      className="fixed inset-0 z-[var(--z-overlay)] overflow-y-auto bg-[#ececec]"
       dir={dir}
     >
       <style>{AUTH_STYLES}</style>
 
-      {/* Ambient background: navy gradient, faint grid and slow blue light. */}
+      {/* Subtle light background. */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_15%_0%,#171717_0%,#0a0a0a_42%,#050505_100%)]" />
-        <div
-          className="absolute inset-0 opacity-25"
-          style={{
-            backgroundImage:
-              'linear-gradient(rgba(148,163,184,.14) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.14) 1px, transparent 1px)',
-            backgroundSize: '54px 54px',
-            maskImage: 'radial-gradient(85% 70% at 50% 40%, black 0%, transparent 78%)',
-            WebkitMaskImage: 'radial-gradient(85% 70% at 50% 40%, black 0%, transparent 78%)',
-          }}
-        />
-        <div className="aos-auth-orb absolute -left-24 top-10 h-[420px] w-[420px] rounded-full bg-blue-600/20 blur-[120px]" />
-        <div
-          className="aos-auth-orb absolute -right-20 bottom-0 h-[460px] w-[460px] rounded-full bg-sky-500/15 blur-[130px]"
-          style={{ animationDelay: '-6s' }}
-        />
-        <div className="absolute -top-40 left-1/3 h-[520px] w-[220px] rotate-[24deg] bg-gradient-to-b from-sky-400/15 via-blue-500/5 to-transparent blur-3xl" />
-        <div className="absolute -top-52 right-1/4 h-[620px] w-[160px] rotate-[24deg] bg-gradient-to-b from-white/10 via-sky-400/5 to-transparent blur-3xl" />
+        <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,#f7f7f7_0%,#ececec_55%,#e2e2e2_100%)]" />
       </div>
 
       <div
         role="dialog"
         aria-modal="true"
         aria-label={title()}
-        onClick={(event) => event.stopPropagation()}
         dir="ltr"
-        className="relative mx-auto flex min-h-full w-full max-w-[1120px] flex-col justify-center gap-7 px-4 py-8 sm:px-6 lg:flex-row lg:items-center lg:gap-12 lg:py-12"
+        className="relative mx-auto flex min-h-full w-full max-w-[520px] flex-col justify-center px-4 py-10 sm:px-6 pointer-events-none"
       >
-        {/* Compact brand lockup on phones and tablets. */}
-        <div className="aos-auth-brand mx-auto text-center lg:hidden" dir="ltr">
-          <img
-            src="/aos-logo-white.webp"
-            alt="AOS Tech Store"
-            width="908"
-            height="520"
-            className="mx-auto w-[150px] drop-shadow-[0_0_28px_rgba(56,189,248,.25)]"
-          />
-          <p className="mt-2 text-[15px] font-semibold tracking-[0.32em] text-white">TECH STORE</p>
-          <p className="mt-1 text-[8px] font-semibold tracking-[0.38em] text-sky-300/80">AYOUB OFFICE SERVICES</p>
-        </div>
-
-        {/* Brand panel, matching the reference art direction. */}
-        <section
-          className="aos-auth-brand relative hidden min-h-[600px] flex-1 flex-col justify-between py-2 lg:flex"
-          dir={dir}
-          aria-label={t({ ar: 'هوية المتجر', fr: 'Identité de la boutique', en: 'Store identity' })}
-        >
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-[-16%] bottom-[-6%] h-[54%]">
-            <img
-              src="/hero-bg.png"
-              alt=""
-              className="h-full w-full object-cover object-center opacity-60"
-              style={{
-                maskImage:
-                  'linear-gradient(to top, rgba(0,0,0,1) 10%, rgba(0,0,0,.85) 45%, rgba(0,0,0,.25) 75%, transparent 100%)',
-                WebkitMaskImage:
-                  'linear-gradient(to top, rgba(0,0,0,1) 10%, rgba(0,0,0,.85) 45%, rgba(0,0,0,.25) 75%, transparent 100%)',
-              }}
-            />
-            <div className="absolute inset-0 bg-[linear-gradient(90deg,#0a0a0a_0%,rgba(5,11,24,.6)_38%,rgba(5,11,24,0)_75%)]" />
-            <div className="absolute inset-0 bg-[linear-gradient(0deg,#0a0a0a_0%,rgba(5,11,24,.25)_38%,transparent_72%)]" />
-          </div>
-
-          <div className="relative z-10">
-            <div className="text-center" dir="ltr">
-              <img
-                src="/aos-logo-white.webp"
-                alt="AOS Tech Store"
-                width="908"
-                height="520"
-                className="aos-auth-logo mx-auto w-[238px]"
-              />
-              <p className="mt-4 text-[27px] font-semibold tracking-[0.36em] text-white">TECH STORE</p>
-              <p className="mt-2 text-[9.5px] font-semibold tracking-normal text-sky-300/85">
-                AYOUB OFFICE SERVICES
-              </p>
-            </div>
-
-            <div className="mt-9 max-w-[440px]">
-              <p className="text-[10.5px] font-bold tracking-normal text-sky-300/80">
-                {t({ ar: 'خدماتنا', fr: 'Nos services', en: 'Our services' })}
-              </p>
-              <ul className="mt-3.5 flex flex-wrap gap-2">
-                {SERVICES.map((service) => (
-                  <li
-                    key={service.en}
-                    className="rounded-full border border-sky-400/25 bg-sky-500/10 px-3.5 py-1.5 text-[12.5px] font-bold text-sky-100 shadow-[inset_0_1px_0_rgba(255,255,255,.06)]"
-                  >
-                    {t(service)}
-                  </li>
-                ))}
-              </ul>
-              <span className="mt-4 block h-[3px] w-16 rounded-full bg-gradient-to-r from-sky-400 via-blue-500 to-blue-700 shadow-[0_0_18px_rgba(56,189,248,.7)]" />
-            </div>
-
-            <ul className="mt-8 space-y-3">
-              {FEATURES.map(({ icon: Icon, ...label }) => (
-                <li key={label.en} className="flex items-center gap-3">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-sky-400/25 bg-sky-500/10 text-sky-300 shadow-[inset_0_1px_0_rgba(255,255,255,.08)]">
-                    <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
-                  </span>
-                  <span className="text-[15px] font-bold text-slate-100">{t(label)}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="relative z-10 mt-10 flex items-end justify-between gap-6" dir="ltr">
-            <p className="aos-auth-signature text-[23px] text-sky-300/90">Your Technology Partner</p>
-            <span className="mb-2 hidden h-px flex-1 bg-gradient-to-r from-sky-400/40 to-transparent sm:block" />
-          </div>
-        </section>
-
         {/* Form card. */}
-        <div className="aos-auth-card relative mx-auto w-full max-w-full shrink-0 overflow-hidden rounded-[30px] border border-sky-400/20 bg-[linear-gradient(155deg,rgba(15,32,58,0.98),rgba(7,17,33,0.99))] px-5 py-7 shadow-[0_36px_90px_-24px_rgba(2,8,23,.95),0_0_70px_-20px_rgba(37,99,235,.55)] sm:px-8 sm:py-8 lg:max-w-[446px]" dir={dir}>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-sky-400/70 to-transparent"
-          />
+        <div
+          className="aos-auth-card aos-uiverse-card pointer-events-auto relative mx-auto w-full max-w-full shrink-0 px-5 py-7 sm:px-8 sm:py-8 lg:max-w-[446px]"
+          dir={dir}
+          onClick={(event) => event.stopPropagation()}
+        >
 
           {showTabs && (
             <div
               role="tablist"
               aria-label={t({ ar: 'نوع الحساب', fr: 'Type de compte', en: 'Account type' })}
-              className="grid grid-cols-2 gap-1.5 rounded-2xl border border-white/[0.07] bg-[#0d0d0d]/80 p-1.5"
+              className="grid grid-cols-2 gap-2"
             >
               <button
                 type="button"
@@ -772,11 +736,7 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                   setMode('login');
                   setError('');
                 }}
-                className={`h-10 rounded-xl text-[13.5px] font-bold transition-all duration-300 ${
-                  mode === 'login'
-                    ? 'bg-gradient-to-r from-blue-600 to-sky-500 text-white shadow-[0_10px_26px_-10px_rgba(37,99,235,.95)]'
-                    : 'text-slate-400 hover:text-white'
-                }`}
+                className={`aos-uiverse-btn !h-10 !min-h-0 !px-3 !text-[13.5px] ${mode === 'login' ? '!bg-[#323232] !text-[#e8e8e8] before:!w-full' : ''}`}
               >
                 {t({ ar: 'دخول', fr: 'Connexion', en: 'Sign in' })}
               </button>
@@ -788,21 +748,19 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                   setMode('register');
                   setError('');
                 }}
-                className={`h-10 rounded-xl text-[13.5px] font-bold transition-all duration-300 ${
-                  mode === 'register'
-                    ? 'bg-gradient-to-r from-blue-600 to-sky-500 text-white shadow-[0_10px_26px_-10px_rgba(37,99,235,.95)]'
-                    : 'text-slate-400 hover:text-white'
-                }`}
+                className={`aos-uiverse-btn !h-10 !min-h-0 !px-3 !text-[13.5px] ${mode === 'register' ? '!bg-[#323232] !text-[#e8e8e8] before:!w-full' : ''}`}
               >
                 {t({ ar: 'إنشاء حساب', fr: 'Créer un compte', en: 'Create account' })}
               </button>
             </div>
           )}
 
-          <h1 className="mt-6 text-[26px] font-semibold tracking-tight text-white sm:text-[28px]">{title()}</h1>
+          <div className="mt-6">
+            <h1 className="aos-uiverse-title text-[26px] tracking-tight sm:text-[28px]">{title()}</h1>
+          </div>
 
           {mode === 'login' && (
-            <p className="mt-1.5 text-[13.5px] leading-6 text-slate-400">
+            <p className="aos-uiverse-sub mt-1.5 text-[13.5px] leading-6">
               {t({
                 ar: 'سجل الدخول ليصلك كل جديد',
                 fr: 'Connectez-vous pour recevoir toutes les nouveautés',
@@ -823,7 +781,7 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                     type="button"
                     onClick={() => handleOAuthStart('google')}
                     disabled={Boolean(oauthProvider)}
-                    className="group flex h-[52px] items-center justify-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.035] px-4 text-[13.5px] font-bold text-slate-200 transition duration-300 hover:-translate-y-0.5 hover:border-sky-400/45 hover:bg-white/[0.07] hover:text-white disabled:cursor-wait disabled:opacity-60"
+                    className="aos-uiverse-btn w-full"
                   >
                     {oauthProvider === 'google' ? (
                       <Loader2 className="h-[18px] w-[18px] animate-spin" aria-hidden="true" />
@@ -838,7 +796,7 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                     type="button"
                     onClick={() => handleOAuthStart('github')}
                     disabled={Boolean(oauthProvider)}
-                    className="group flex h-[52px] items-center justify-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.035] px-4 text-[13.5px] font-bold text-slate-200 transition duration-300 hover:-translate-y-0.5 hover:border-sky-400/45 hover:bg-white/[0.07] hover:text-white disabled:cursor-wait disabled:opacity-60"
+                    className="aos-uiverse-btn w-full"
                   >
                     {oauthProvider === 'github' ? (
                       <Loader2 className="h-[18px] w-[18px] animate-spin" aria-hidden="true" />
@@ -850,18 +808,18 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                 )}
               </div>
 
-              <div className="my-5 flex items-center gap-3">
-                <span aria-hidden="true" className="h-px flex-1 bg-white/10" />
-                <span className="text-[10.5px] font-bold tracking-normal text-slate-600">
+                            <div className="aos-uiverse-sep my-5">
+                <div></div>
+                <span>
                   {t({ ar: 'أو', fr: 'ou', en: 'or' })}
                 </span>
-                <span aria-hidden="true" className="h-px flex-1 bg-white/10" />
+                <div></div>
               </div>
             </div>
           )}
 
           {mode === 'login' && (
-            <form onSubmit={handleLogin} className="aos-auth-panel mt-6 space-y-3.5">
+            <form onSubmit={loginStep === 'password' ? handleLogin : (e) => { e.preventDefault(); const email = form.email.trim(); if (!email) { setError(t({ ar: 'أدخل البريد الإلكتروني', fr: 'Entrez votre e-mail', en: 'Enter your email' })); return; } setError(''); setLoginStep('password'); }} className="aos-auth-panel mt-6 space-y-3.5">
               <div className="group relative">
                 <Mail className="pointer-events-none absolute left-[18px] top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-slate-500 transition-colors group-focus-within:text-sky-400" aria-hidden="true" />
                 <input
@@ -875,80 +833,104 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                   aria-label={t({ ar: 'البريد الإلكتروني', fr: 'E-mail', en: 'Email' })}
                   autoComplete="email"
                   required
-                  className={`${inputClass} pl-[50px]`}
+                  readOnly={loginStep === 'password'}
+                  className={`${inputClass} pl-[50px] ${loginStep === 'password' ? 'opacity-80' : ''}`}
                 />
               </div>
 
-              <div className="group relative">
-                <Lock className="pointer-events-none absolute left-[18px] top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-slate-500 transition-colors group-focus-within:text-sky-400" aria-hidden="true" />
-                <input
-                  type={showLoginPassword ? 'text' : 'password'}
-                  value={form.password}
-                  onChange={(event) => setForm({ ...form, password: event.target.value })}
-                  placeholder={t({ ar: 'كلمة المرور', fr: 'Mot de passe', en: 'Password' })}
-                  aria-label={t({ ar: 'كلمة المرور', fr: 'Mot de passe', en: 'Password' })}
-                  autoComplete="current-password"
-                  required
-                  className={`${inputClass} pl-[50px] pr-[52px]`}
-                />
-                {passwordToggle(showLoginPassword, () => setShowLoginPassword((value) => !value), {
-                  show: t({ ar: 'إظهار كلمة المرور', fr: 'Afficher le mot de passe', en: 'Show password' }),
-                  hide: t({ ar: 'إخفاء كلمة المرور', fr: 'Masquer le mot de passe', en: 'Hide password' }),
-                })}
-              </div>
+              {loginStep === 'password' && (
+                <>
+                  <div className="group relative">
+                    <Lock className="pointer-events-none absolute left-[18px] top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-slate-500 transition-colors group-focus-within:text-sky-400" aria-hidden="true" />
+                    <input
+                      type={showLoginPassword ? 'text' : 'password'}
+                      value={form.password}
+                      onChange={(event) => setForm({ ...form, password: event.target.value })}
+                      placeholder={t({ ar: 'كلمة المرور', fr: 'Mot de passe', en: 'Password' })}
+                      aria-label={t({ ar: 'كلمة المرور', fr: 'Mot de passe', en: 'Password' })}
+                      autoComplete="current-password"
+                      required
+                      autoFocus
+                      className={`${inputClass} pl-[50px] pr-[52px]`}
+                    />
+                    {passwordToggle(showLoginPassword, () => setShowLoginPassword((value) => !value), {
+                      show: t({ ar: 'إظهار كلمة المرور', fr: 'Afficher le mot de passe', en: 'Show password' }),
+                      hide: t({ ar: 'إخفاء كلمة المرور', fr: 'Masquer le mot de passe', en: 'Hide password' }),
+                    })}
+                  </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMode('forgot');
-                    setError('');
-                  }}
-                  className="text-[13px] font-semibold text-sky-400 underline-offset-4 transition hover:text-sky-300 hover:underline"
-                >
-                  {t({ ar: 'نسيت كلمة المرور؟', fr: 'Mot de passe oublié ?', en: 'Forgot password?' })}
-                </button>
+                  <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMode('forgot');
+                        setError('');
+                      }}
+                      className="text-[13px] font-semibold text-[#2d8cf0] underline-offset-4 transition hover:text-[#1a73d8] hover:underline"
+                    >
+                      {t({ ar: 'نسيت كلمة المرور؟', fr: 'Mot de passe oublié ?', en: 'Forgot password?' })}
+                    </button>
 
-                <label className="flex cursor-pointer select-none items-center gap-2 text-[13px] text-slate-400">
-                  <input
-                    type="checkbox"
-                    checked={remember}
-                    onChange={(event) => setRemember(event.target.checked)}
-                    className="peer sr-only"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className={`grid h-[18px] w-[18px] place-items-center rounded-[6px] border transition peer-focus-visible:ring-2 peer-focus-visible:ring-sky-400/70 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-[#0f203a] ${
-                      remember
-                        ? 'border-sky-400 bg-sky-500 shadow-[0_0_12px_rgba(56,189,248,.55)]'
-                        : 'border-white/15 bg-white/5'
-                    }`}
-                  >
-                    {remember && <Check className="h-3 w-3 text-white" strokeWidth={3} />}
-                  </span>
-                  {t({ ar: 'تذكرني', fr: 'Se souvenir de moi', en: 'Remember me' })}
-                </label>
-              </div>
+                    <label className="flex cursor-pointer select-none items-center gap-2 text-[13px] font-semibold text-[#555]">
+                      <input
+                        type="checkbox"
+                        checked={remember}
+                        onChange={(event) => setRemember(event.target.checked)}
+                        className="peer sr-only"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className={`grid h-[18px] w-[18px] place-items-center rounded-[4px] border-2 transition peer-focus-visible:ring-2 peer-focus-visible:ring-[#2d8cf0]/40 ${
+                          remember
+                            ? 'border-[#323232] bg-[#323232]'
+                            : 'border-[#323232] bg-white'
+                        }`}
+                      >
+                        {remember && <Check className="h-3 w-3 text-white" strokeWidth={3} />}
+                      </span>
+                      {t({ ar: 'تذكرني', fr: 'Se souvenir de moi', en: 'Remember me' })}
+                    </label>
+                  </div>
+                </>
+              )}
 
               {errorBlock}
 
-              <TurnstileWidget
-                language={language}
-                onToken={setCaptchaToken}
-                resetKey={captchaReset}
-                className="pt-1"
-              />
+              {loginStep === 'password' && (
+                <TurnstileWidget
+                  language={language}
+                  onToken={setCaptchaToken}
+                  resetKey={captchaReset}
+                  className="pt-1"
+                />
+              )}
 
-              <button type="submit" disabled={loading} className={primaryClass}>
-                {loading ? (
-                  <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
-                ) : (
-                  <LogIn className="h-5 w-5" aria-hidden="true" />
-                )}
-                <span>{t({ ar: 'دخول', fr: 'Se connecter', en: 'Sign in' })}</span>
-              </button>
+              {loginStep === 'email' ? (
+                <button type="submit" className={primaryClass}>
+                  <span>{t({ ar: 'متابعة', fr: 'Continuer', en: 'Continue' })}</span>
+                  <svg className="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 17 5-5-5-5"></path><path d="m13 17 5-5-5-5"></path></svg>
+                </button>
+              ) : (
+                <>
+                  <button type="submit" disabled={loading} className={primaryClass}>
+                    {loading ? (
+                      <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+                    ) : (
+                      <LogIn className="h-5 w-5" aria-hidden="true" />
+                    )}
+                    <span>{t({ ar: 'دخول', fr: 'Se connecter', en: 'Sign in' })}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setLoginStep('email'); setError(''); }}
+                    className="mx-auto block text-[13px] font-semibold text-[#555] underline-offset-4 transition hover:text-[#323232] hover:underline"
+                  >
+                    {t({ ar: 'تغيير البريد الإلكتروني', fr: "Changer l'e-mail", en: 'Change email' })}
+                  </button>
+                </>
+              )}
 
-              {unverifiedEmail && (
+              {unverifiedEmail && loginStep === 'password' && (
                 <button
                   type="button"
                   onClick={() => handleResend(unverifiedEmail)}
@@ -1298,27 +1280,19 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
 
           {(mode === 'login' || mode === 'register') && (
             <section
-              className="aos-auth-security relative mt-6 overflow-hidden rounded-2xl border border-sky-400/20 bg-[linear-gradient(155deg,rgba(13,38,72,.9),rgba(5,14,29,.95))] p-4"
+              className="aos-auth-security relative mt-6 rounded-[5px] border-2 border-[#323232] bg-white p-4 shadow-[4px_4px_#323232]"
               aria-labelledby="aos-account-security"
             >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-sky-400/80 to-transparent"
-              />
-              <span
-                aria-hidden="true"
-                className="aos-auth-security-scan pointer-events-none absolute inset-x-0 top-0 h-16 bg-[linear-gradient(180deg,transparent,rgba(56,189,248,.10),transparent)]"
-              />
 
               <div className="relative flex items-center gap-2.5">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-sky-400/30 bg-sky-500/10 text-sky-300 shadow-[0_0_22px_rgba(56,189,248,.22)]">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[5px] border-2 border-[#323232] bg-[#d3d3d3] text-[#323232]">
                   <ShieldCheck className="h-[18px] w-[18px]" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <h2 id="aos-account-security" className="text-[13.5px] font-semibold text-white">
+                  <h2 id="aos-account-security" className="text-[13.5px] font-bold text-[#323232]">
                     {t({ ar: 'حسابك محمي كيف؟', fr: 'Comment votre compte est protégé', en: 'How your account is protected' })}
                   </h2>
-                  <p className="truncate text-[10.5px] text-sky-300/75">
+                  <p className="truncate text-[10.5px] font-semibold text-[#666]">
                     {t({
                       ar: 'حماية متعددة الطبقات بأحدث المعايير',
                       fr: 'Protection multicouche aux standards actuels',
@@ -1326,24 +1300,24 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                     })}
                   </p>
                 </div>
-                <span className="ms-auto flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2 py-1 text-[9.5px] font-bold text-emerald-300">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" aria-hidden="true" />
+                <span className="ms-auto flex shrink-0 items-center gap-1.5 rounded-full border-2 border-[#323232] bg-[#e8f7ee] px-2 py-1 text-[9.5px] font-bold text-[#1f7a45]">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#1f7a45]" aria-hidden="true" />
                   {t({ ar: 'نشط', fr: 'Actif', en: 'Active' })}
                 </span>
               </div>
 
               <ul className="relative mt-3.5 grid grid-cols-2 gap-2">
                 {SECURITY_POINTS.map(({ icon: Icon, title, body }) => (
-                  <li key={title.en} className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-2.5">
-                    <Icon className="h-4 w-4 text-sky-300" aria-hidden="true" />
-                    <p className="mt-1.5 text-[11px] font-bold text-slate-100">{t(title)}</p>
-                    <p className="mt-0.5 text-[9.5px] leading-4 text-slate-500">{t(body)}</p>
+                  <li key={title.en} className="rounded-[5px] border-2 border-[#323232] bg-[#f3f3f3] p-2.5 shadow-[2px_2px_#323232]">
+                    <Icon className="h-4 w-4 text-[#323232]" aria-hidden="true" />
+                    <p className="mt-1.5 text-[11px] font-bold text-[#323232]">{t(title)}</p>
+                    <p className="mt-0.5 text-[9.5px] leading-4 text-[#666]">{t(body)}</p>
                   </li>
                 ))}
               </ul>
 
               {(oauthProviders.google || oauthProviders.github) && (
-                <p className="relative mt-3 text-[10px] leading-5 text-slate-500">
+                <p className="relative mt-3 text-[10px] leading-5 text-[#666]">
                   {t({
                     ar: 'الدخول عبر Google أو GitHub يتم دون مشاركة كلمة مرورك معنا.',
                     fr: 'La connexion Google ou GitHub se fait sans partager votre mot de passe.',
