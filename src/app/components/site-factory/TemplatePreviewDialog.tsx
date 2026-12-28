@@ -271,36 +271,72 @@ export function TemplatePreviewDialog({
 
       <div className="border-t border-border bg-muted/30 px-4 py-3">
         <style>{`
-          .tpl-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}
-          .tpl-btn{position:relative;display:block;flex:1 1 240px;height:66px;padding:0;border:0;border-radius:99px;background:#0b1328;color:#fff;font:inherit;cursor:pointer;box-shadow:0 16px 26px -16px #0b1328;transition:transform .25s;text-align:inherit}
-          .tpl-btn:hover{transform:translateY(-2px)}
-          .tpl-btn:active{transform:scale(.96)}
-          .tpl-btn:focus-visible{outline:3px solid #19bfb0;outline-offset:4px}
-          .tpl-btn:disabled{cursor:not-allowed}
-          .tpl-btn .fill{position:absolute;top:6px;bottom:6px;inset-inline-start:6px;inset-inline-end:calc(100% - 60px);border-radius:99px;overflow:hidden;background:var(--a);transition:inset-inline-end var(--move),inset-inline-start var(--move),background .3s}
-          .tpl-btn[data-state=locked] .fill{background:#35446a}
-          .tpl-btn[data-state=busy] .fill{inset-inline-end:6px;background:var(--dim)}
-          .tpl-btn[data-state=done] .fill{inset-inline-end:6px;inset-inline-start:calc(100% - 60px);background:#0c9c62;animation:tpl-ring .8s .5s}
-          .tpl-btn .bar{position:absolute;top:0;bottom:0;inset-inline-start:0;width:0;background:var(--a);opacity:0}
-          .tpl-btn[data-state=busy] .bar{opacity:1}
-          .tpl-btn .icon{position:absolute;top:6px;inset-inline-start:6px;width:54px;height:54px;display:grid;place-items:center;transition:inset-inline-start var(--move)}
-          .tpl-btn[data-state=done] .icon{inset-inline-start:calc(100% - 60px)}
-          .tpl-btn svg{grid-area:1/1;width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;opacity:0;scale:.3;rotate:-90deg;transition:.35s}
-          .tpl-btn[data-state=locked] .lock,.tpl-btn[data-state=opening] .lock,.tpl-btn[data-state=ready] .act,.tpl-btn[data-state=error] .act,.tpl-btn[data-action=copy][data-state=busy] .act,.tpl-btn[data-action=file][data-state=busy] .stop,.tpl-btn[data-state=done] .ok{opacity:1;scale:1;rotate:0deg}
-          .tpl-btn .shackle{transform-origin:16px 11px;transition:transform .35s}
-          .tpl-btn[data-state=opening] .shackle{transform:translateY(-2px) rotate(34deg)}
-          .tpl-btn[data-state=ready]:hover .act{translate:0 3px}
-          .tpl-btn .ok path{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .4s .55s}
-          .tpl-btn[data-state=done] .ok path{stroke-dashoffset:0}
-          .tpl-btn .label{position:absolute;top:0;bottom:0;inset-inline-start:64px;inset-inline-end:14px;display:grid;align-content:center;line-height:1.45;text-align:center;transition:inset-inline-start var(--move),inset-inline-end var(--move)}
-          .tpl-btn[data-state=busy] .label{inset-inline-end:64px}
-          .tpl-btn[data-state=done] .label{inset-inline-start:14px;inset-inline-end:64px}
-          .tpl-btn b{font-size:16px}
-          .tpl-btn small{font-size:12px;opacity:.8}
-          .tpl-btn .pct{position:absolute;inset-inline-end:22px;top:22px;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .2s;direction:ltr}
-          .tpl-btn[data-state=busy] .pct{opacity:1;transition-delay:.3s}
-          @keyframes tpl-ring{from{box-shadow:0 0 0 0 #1fd995cc}to{box-shadow:0 0 0 18px #1fd99500}}
-          @media (prefers-reduced-motion:reduce){.tpl-btn,.tpl-btn *{transition:none!important;animation:none!important}}
+          .tpl-actions{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;padding-bottom:18px}
+          .button-40 {
+            --glow-color: rgb(217, 176, 255);
+            --glow-spread-color: rgba(191, 123, 255, 0.781);
+            --enhanced-glow-color: rgb(231, 206, 255);
+            --btn-color: rgb(100, 61, 136);
+            flex:1 1 220px;
+            border: .25em solid var(--glow-color);
+            padding: 0.9em 1.4em;
+            color: var(--glow-color);
+            font-size: 14px;
+            font-weight: bold;
+            background-color: var(--btn-color);
+            border-radius: 1em;
+            outline: none;
+            box-shadow: 0 0 1em .25em var(--glow-color),
+                  0 0 4em 1em var(--glow-spread-color),
+                  inset 0 0 .75em .25em var(--glow-color);
+            text-shadow: 0 0 .5em var(--glow-color);
+            position: relative;
+            transition: all 0.3s;
+            cursor: pointer;
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            gap:10px;
+            min-height:56px;
+            text-align:center;
+          }
+          .button-40::after {
+            pointer-events: none;
+            content: "";
+            position: absolute;
+            top: 120%;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            background-color: var(--glow-spread-color);
+            filter: blur(2em);
+            opacity: .7;
+            transform: perspective(1.5em) rotateX(35deg) scale(1, .6);
+          }
+          .button-40:hover:not(:disabled) {
+            color: var(--btn-color);
+            background-color: var(--glow-color);
+            box-shadow: 0 0 1em .25em var(--glow-color),
+                  0 0 4em 2em var(--glow-spread-color),
+                  inset 0 0 .75em .25em var(--glow-color);
+          }
+          .button-40:active:not(:disabled) {
+            box-shadow: 0 0 0.6em .25em var(--glow-color),
+                  0 0 2.5em 2em var(--glow-spread-color),
+                  inset 0 0 .5em .25em var(--glow-color);
+          }
+          .button-40:focus-visible{outline:3px solid #fff;outline-offset:4px}
+          .button-40:disabled{cursor:not-allowed;opacity:.75;filter:saturate(.7)}
+          .button-40 .btn-icon{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+          .button-40 .btn-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+          .button-40 .btn-label{display:flex;flex-direction:column;line-height:1.2}
+          .button-40 .btn-label b{font-size:14px}
+          .button-40 .btn-label small{font-size:11px;opacity:.88;font-weight:600}
+          .button-40[data-state=busy] .btn-icon svg{animation:tpl-spin .9s linear infinite}
+          .button-40[data-state=done]{--glow-color: rgb(176,255,219);--glow-spread-color: rgba(123,255,191,0.55);--btn-color: rgb(30, 90, 72);}
+          .button-40[data-state=error]{--glow-color: rgb(255, 176, 190);--glow-spread-color: rgba(255, 123, 150,0.45);--btn-color: rgb(110, 45, 60);}
+          @keyframes tpl-spin{to{transform:rotate(360deg)}}
+          @media (prefers-reduced-motion:reduce){.button-40,.button-40 *{transition:none!important;animation:none!important}}
         `}</style>
         <div>
           <div className="flex items-center justify-between gap-3">
@@ -340,16 +376,21 @@ export function TemplatePreviewDialog({
               const [title, sub] = labels[key];
               const pct = isBusy ? (isPrompt ? 72 : 55) : isDone ? 100 : 0;
               return (
-                <button key={action} type="button" data-action={isPrompt ? 'copy' : 'file'} data-state={state} className="tpl-btn" style={{ ['--a' as string]: isPrompt ? '#0b8f84' : '#1f6fff', ['--dim' as string]: isPrompt ? '#083f3c' : '#0c2a66', ['--move' as string]: '.65s cubic-bezier(.65,-.25,.25,1.3)' } as React.CSSProperties} onClick={() => void handleAsset(action)} disabled={busyAction !== null && !isBusy}>
-                  <span className="fill"><span className="bar" style={{ width: isBusy || isDone ? pct + '%' : '0%' }} /></span>
-                  <span className="icon" aria-hidden="true">
-                    <svg className="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path className="shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-                    <svg className="act" viewBox="0 0 24 24">{isPrompt ? <><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V6a2 2 0 0 1 2-2h9v1"/></> : <path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/>}</svg>
-                    <svg className="stop" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></svg>
-                    <svg className="ok" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                <button key={action} type="button" data-action={isPrompt ? 'copy' : 'file'} data-state={state} className="button-40" onClick={() => void handleAsset(action)} disabled={busyAction !== null && !isBusy}>
+                  <span className="btn-icon" aria-hidden="true">
+                    {isBusy ? (
+                      <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+                    ) : isDone ? (
+                      <svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                    ) : isError ? (
+                      <svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></svg>
+                    ) : isPrompt ? (
+                      <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V6a2 2 0 0 1 2-2h9v1"/></svg>
+                    ) : (
+                      <svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>
+                    )}
                   </span>
-                  <span className="label" aria-live="polite"><b>{title}</b><small>{sub}</small></span>
-                  <span className="pct" aria-hidden="true">{pct}%</span>
+                  <span className="btn-label" aria-live="polite"><b>{title}</b><small>{sub}</small></span>
                 </button>
               );
             };
