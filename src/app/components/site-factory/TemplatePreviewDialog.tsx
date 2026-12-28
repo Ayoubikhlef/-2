@@ -357,6 +357,34 @@ export function TemplatePreviewDialog({
           })()}
         </div>
         {msg && <p className="mt-2 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">{msg}</p>}
+
+        <details className="mt-3 rounded-xl border border-border bg-background/70 px-3 py-2">
+          <summary className="cursor-pointer select-none text-[11px] font-bold text-foreground">
+            {t({ ar: 'كيفية تحميل المشروع واستخدامه في OpenCode / Claude Code', fr: 'Comment télécharger et utiliser le projet dans OpenCode / Claude Code', en: 'How to download and use the project in OpenCode / Claude Code' })}
+          </summary>
+          <div className="mt-2 space-y-1.5 text-[11px] leading-5 text-muted-foreground">
+            <p>{t({
+              ar: '1) حمّل ملف القالب (ZIP) ثم فك الضغط عن المجلد.',
+              fr: '1) Téléchargez le fichier du template (ZIP) puis décompressez le dossier.',
+              en: '1) Download the template file (ZIP), then unzip the folder.',
+            })}</p>
+            <p>{t({
+              ar: '2) افتح المجلد في OpenCode أو Claude Code (أو VS Code): File → Open Folder واختر مجلد المشروع.',
+              fr: '2) Ouvrez le dossier dans OpenCode ou Claude Code (ou VS Code) : File → Open Folder, puis choisissez le dossier du projet.',
+              en: '2) Open the folder in OpenCode or Claude Code (or VS Code): File → Open Folder, then select the project folder.',
+            })}</p>
+            <p>{t({
+              ar: '3) للمعاينة: افتح index.html مباشرة، أو شغّل سيرفر محلي داخل المجلد (مثال: npx serve .).',
+              fr: '3) Pour l’aperçu : ouvrez index.html directement, ou lancez un serveur local dans le dossier (ex. : npx serve .).',
+              en: '3) To preview: open index.html directly, or run a local server inside the folder (e.g. npx serve .).',
+            })}</p>
+            <p>{t({
+              ar: '4) للتعديل بالذكاء الاصطناعي: انسخ البرومبت والصقه في OpenCode/Claude Code داخل نفس المجلد، ثم اطلب التغييرات التي تريدها.',
+              fr: '4) Pour modifier avec l’IA : copiez le prompt et collez-le dans OpenCode/Claude Code dans le même dossier, puis demandez les changements souhaités.',
+              en: '4) To customize with AI: copy the prompt and paste it into OpenCode/Claude Code inside the same folder, then ask for the changes you want.',
+            })}</p>
+          </div>
+        </details>
       </div>
     </dialog>
   );
