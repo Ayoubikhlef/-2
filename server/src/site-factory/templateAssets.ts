@@ -5,7 +5,7 @@
 import crypto from 'node:crypto';
 import { prisma } from '../utils/prisma';
 import { BadRequest, NotFound } from '../utils/errors';
-import { TEMPLATES } from './defaults';
+import { DEFAULT_FACTORY_SETTINGS, TEMPLATES } from './defaults';
 import { CUI_TEMPLATE_DETAILS } from './cuiTemplates';
 import { hasStaticDemo, readStaticDemoFiles } from './render/static-demo';
 import { createZip } from './zip';
@@ -36,20 +36,30 @@ export function normalizeAction(value: unknown): Action {
 }
 
 export async function getTemplateAssetPrice(slug?: string): Promise<number> {
+  const cleanSlug = String(slug || '').trim().toLowerCase();
+  const fromMap = (map: unknown): number | null => {
+    if (!cleanSlug || !map || typeof map !== 'object') return null;
+    const v = Number((map as Record<string, unknown>)[cleanSlug]);
+    return Number.isFinite(v) && v >= 0 ? Math.round(v) : null;
+  };
+  const fromDefault = (): number => {
+    const n = Number((DEFAULT_FACTORY_SETTINGS as any).templateAssetPrice);
+    return Number.isFinite(n) && n >= 0 ? Math.round(n) : 500;
+  };
   try {
     const row = await prisma.setting.findUnique({ where: { key: 'site_factory_settings' } });
-    if (!row) return 500;
+    if (!row) return fromMap((DEFAULT_FACTORY_SETTINGS as any).templateAssetPrices) ?? fromDefault();
     const parsed = JSON.parse(row.value || '{}');
-    const cleanSlug = String(slug || '').trim().toLowerCase();
-    if (cleanSlug && parsed.templateAssetPrices && typeof parsed.templateAssetPrices === 'object') {
-      const v = Number((parsed.templateAssetPrices as any)[cleanSlug]);
-      if (Number.isFinite(v) && v >= 0) return Math.round(v);
-    }
-    const n = Number(parsed.templateAssetPrice);
-    if (Number.isFinite(n) && n >= 0) return Math.round(n);
-    return 500;
+    const dbSlug = fromMap(parsed.templateAssetPrices);
+    if (dbSlug != null) return dbSlug;
+    const dbDefault = Number(parsed.templateAssetPrice);
+    // If DB has an explicit per-slug map but not this slug, prefer the code default map over the DB flat default.
+    const codeSlug = fromMap((DEFAULT_FACTORY_SETTINGS as any).templateAssetPrices);
+    if (codeSlug != null) return codeSlug;
+    if (Number.isFinite(dbDefault) && dbDefault >= 0) return Math.round(dbDefault);
+    return fromDefault();
   } catch {
-    return 500;
+    return fromMap((DEFAULT_FACTORY_SETTINGS as any).templateAssetPrices) ?? fromDefault();
   }
 }
 

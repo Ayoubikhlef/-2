@@ -17,6 +17,12 @@
 - [ ] Keep existing content, functionality, desktop design, and CSV products/images intact.
 - Exact next step: screenshots from the owner.
 
+
+## P2 - Template asset pricing (done 2026-12-28)
+- [x] Set per-template `templateAssetPrices` in `server/src/site-factory/defaults.ts` (521 slugs) by kind: sections/heroes 1000-1500, landing/pricing 2000-3000, dashboards 3000-5000, games 4000-6000, complex/showcase or >=20 files 5000-6500.
+- [x] `getTemplateAssetPrice` and `getFactorySettings` fall back to code-default per-slug prices (DB per-slug override wins).
+- [x] Server tsc clean; root tsc only pre-existing `src/lib/capture-error.ts` errors.
+- [ ] Re-run `vite build` + Playwright smoke to confirm prices show in UI and no regressions.
 ## P2 — Missing products decision (resolved 2026-12-19)
 - [x] Owner confirmed IDs `742-757`, `759` (17 products) belong to customers, not the store catalogue. Do not restore.
 - Note: catalog is 452 visible (455 total, 3 hidden); `POST /api/data/save` shrink guard is active.

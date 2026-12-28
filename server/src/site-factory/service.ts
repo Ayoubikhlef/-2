@@ -145,18 +145,21 @@ function sanitizeTemplateAssetPrices(input: unknown): Record<string, number> {
 export async function getFactorySettings(): Promise<FactorySettings> {
   try {
     const row = await prisma.setting.findUnique({ where: { key: 'site_factory_settings' } });
-    if (!row) return { ...DEFAULT_FACTORY_SETTINGS, templateAssetPrices: {} };
+    if (!row) return { ...DEFAULT_FACTORY_SETTINGS };
     const parsed = JSON.parse(row.value);
     return {
       ...DEFAULT_FACTORY_SETTINGS,
       ...parsed,
       templateAssetPrice: Math.round(Number(parsed.templateAssetPrice ?? DEFAULT_FACTORY_SETTINGS.templateAssetPrice)) || DEFAULT_FACTORY_SETTINGS.templateAssetPrice,
-      templateAssetPrices: sanitizeTemplateAssetPrices(parsed.templateAssetPrices),
+      templateAssetPrices: {
+        ...(DEFAULT_FACTORY_SETTINGS.templateAssetPrices || {}),
+        ...sanitizeTemplateAssetPrices(parsed.templateAssetPrices),
+      },
       paymentNote: { ...DEFAULT_FACTORY_SETTINGS.paymentNote, ...(parsed.paymentNote || {}) },
       customDomainNote: { ...DEFAULT_FACTORY_SETTINGS.customDomainNote, ...(parsed.customDomainNote || {}) },
     };
   } catch {
-    return { ...DEFAULT_FACTORY_SETTINGS, templateAssetPrices: {} };
+    return { ...DEFAULT_FACTORY_SETTINGS };
   }
 }
 
