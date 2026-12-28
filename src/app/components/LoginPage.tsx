@@ -109,6 +109,11 @@ function GitHubMark() {
   );
 }
 
+/*
+  From Uiverse.io by D3OXY - https://uiverse.io/D3OXY/short-panther-37
+  MIT License, Copyright (c) https://uiverse.io/andrew-demchenk0/little-treefrog-9, D3OXY (Ishan)
+  Adapted to AOS dark theme; look/animation/behaviour preserved.
+*/
 const AUTH_STYLES = `
   @keyframes aosAuthUp {
     from { opacity: 0; transform: translate3d(0, 22px, 0); }
@@ -167,6 +172,80 @@ const AUTH_STYLES = `
     caret-color: #e2e8f0;
     transition: background-color 9999s ease-out;
   }
+  /* Uiverse.io by D3OXY - adapted look (hard border/shadow + hover fill) */
+  .aos-uiverse-card {
+    --uv-bg: #d3d3d3;
+    --uv-main: #323232;
+    --uv-sub: #666;
+    --uv-white: #fff;
+    background: var(--uv-bg);
+    border: 2px solid var(--uv-main);
+    box-shadow: 4px 4px var(--uv-main);
+    border-radius: 5px;
+  }
+  .aos-uiverse-title { color: #323232; font-weight: 700; }
+  .aos-uiverse-sub { color: #666; font-weight: 600; }
+  .aos-uiverse-sep { width: 100%; display: flex; align-items: center; justify-content: center; gap: 5px; }
+  .aos-uiverse-sep > div { width: 100px; height: 3px; border-radius: 5px; background-color: #666; }
+  .aos-uiverse-sep > span { color: #323232; font-weight: 600; font-size: 14px; }
+  .aos-uiverse-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 15px;
+    border-radius: 5px;
+    border: 2px solid #323232;
+    background-color: #fff;
+    box-shadow: 4px 4px #323232;
+    font-size: 15px;
+    font-weight: 600;
+    color: #323232;
+    cursor: pointer;
+    transition: all 250ms;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+  }
+  .aos-uiverse-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0;
+    background-color: #212121;
+    z-index: -1;
+    box-shadow: 4px 8px 19px -3px rgba(0, 0, 0, 0.27);
+    transition: all 250ms;
+  }
+  .aos-uiverse-btn:hover { color: #e8e8e8; }
+  .aos-uiverse-btn:hover::before { width: 100%; }
+  .aos-uiverse-btn:disabled { opacity: .6; cursor: not-allowed; }
+  .aos-uiverse-btn:disabled:hover { color: #323232; }
+  .aos-uiverse-btn:disabled:hover::before { width: 0; }
+  .aos-uiverse-input {
+    width: 100%;
+    height: 40px;
+    border-radius: 5px;
+    border: 2px solid #323232;
+    background-color: #fff;
+    box-shadow: 4px 4px #323232;
+    font-size: 15px;
+    font-weight: 600;
+    color: #323232;
+    padding: 5px 10px;
+    outline: none;
+  }
+  .aos-uiverse-input::placeholder { color: #666; font-weight: 500; }
+  .aos-uiverse-input:focus { border-color: #2d8cf0; }
+  .aos-uiverse-icon { width: 1.5rem; height: 1.5rem; flex-shrink: 0; }
+  /* keep existing form content readable on the light Uiverse card */
+  .aos-uiverse-card :where(.text-white) { color: #323232; }
+  .aos-uiverse-card :where(.text-slate-100,.text-slate-200,.text-slate-300) { color: #444; }
+  .aos-uiverse-card :where(.text-slate-400,.text-slate-500,.text-slate-600) { color: #666; }
+  .aos-uiverse-card :where(.border-white\/\[0\.07\],.border-white\/10,.border-white\/\[0\.08\]) { border-color: #323232; }
   @media (prefers-reduced-motion: reduce) {
     .aos-auth-card,
     .aos-auth-brand,
@@ -176,6 +255,7 @@ const AUTH_STYLES = `
     .aos-auth-logo,
     .aos-auth-orb { animation: none !important; }
     .aos-auth-sweep::after { display: none; }
+    .aos-uiverse-btn, .aos-uiverse-btn::before { transition: none !important; }
   }
 
   /* Touch / coarse-pointer devices: freeze decorative animations so inputs stay responsive. */
@@ -194,16 +274,16 @@ const AUTH_STYLES = `
 `;
 
 const inputClass =
-  'aos-auth-input h-[54px] w-full rounded-2xl border border-white/[0.08] bg-[#101010]/90 px-5 text-[15px] text-slate-100 outline-none transition duration-300 placeholder:text-slate-500 hover:border-white/[0.14] focus:border-sky-500/70 focus:bg-[#1a1a1a] focus:ring-4 focus:ring-sky-500/10 touch-manipulation';
+  'aos-uiverse-input aos-auth-input touch-manipulation';
 
 const primaryClass =
-  'aos-auth-sweep flex h-[54px] w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 text-[16px] font-bold text-white shadow-[0_18px_40px_-14px_rgba(37,99,235,.95)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-14px_rgba(56,189,248,.8)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0';
+  'aos-uiverse-btn w-full';
 
 const linkClass =
-  'text-[13px] font-medium text-slate-400 underline-offset-4 transition hover:text-sky-300 hover:underline disabled:opacity-60';
+  'text-[13px] font-semibold text-[#323232] underline-offset-4 transition hover:text-[#2d8cf0] hover:underline disabled:opacity-60';
 
 const eyeButtonClass =
-  'absolute right-2.5 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-xl text-slate-500 transition hover:bg-white/[0.06] hover:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/50';
+  'absolute right-2.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded text-[#666] transition hover:bg-black/5 hover:text-[#323232] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2d8cf0]/40';
 
 function readRememberedEmail(): string {
   if (typeof window === 'undefined') return '';
@@ -752,17 +832,13 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
         </section>
 
         {/* Form card. */}
-        <div className="aos-auth-card relative mx-auto w-full max-w-full shrink-0 overflow-hidden rounded-[30px] border border-sky-400/20 bg-[linear-gradient(155deg,rgba(15,32,58,0.98),rgba(7,17,33,0.99))] px-5 py-7 shadow-[0_36px_90px_-24px_rgba(2,8,23,.95),0_0_70px_-20px_rgba(37,99,235,.55)] sm:px-8 sm:py-8 lg:max-w-[446px]" dir={dir}>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-sky-400/70 to-transparent"
-          />
+        <div className="aos-auth-card aos-uiverse-card relative mx-auto w-full max-w-full shrink-0 px-5 py-7 sm:px-8 sm:py-8 lg:max-w-[446px]" dir={dir}>
 
           {showTabs && (
             <div
               role="tablist"
               aria-label={t({ ar: 'نوع الحساب', fr: 'Type de compte', en: 'Account type' })}
-              className="grid grid-cols-2 gap-1.5 rounded-2xl border border-white/[0.07] bg-[#0d0d0d]/80 p-1.5"
+              className="grid grid-cols-2 gap-2"
             >
               <button
                 type="button"
@@ -772,11 +848,7 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                   setMode('login');
                   setError('');
                 }}
-                className={`h-10 rounded-xl text-[13.5px] font-bold transition-all duration-300 ${
-                  mode === 'login'
-                    ? 'bg-gradient-to-r from-blue-600 to-sky-500 text-white shadow-[0_10px_26px_-10px_rgba(37,99,235,.95)]'
-                    : 'text-slate-400 hover:text-white'
-                }`}
+                className={`aos-uiverse-btn !h-10 !min-h-0 !px-3 !text-[13.5px] ${mode === 'login' ? '!bg-[#323232] !text-[#e8e8e8] before:!w-full' : ''}`}
               >
                 {t({ ar: 'دخول', fr: 'Connexion', en: 'Sign in' })}
               </button>
@@ -788,21 +860,19 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                   setMode('register');
                   setError('');
                 }}
-                className={`h-10 rounded-xl text-[13.5px] font-bold transition-all duration-300 ${
-                  mode === 'register'
-                    ? 'bg-gradient-to-r from-blue-600 to-sky-500 text-white shadow-[0_10px_26px_-10px_rgba(37,99,235,.95)]'
-                    : 'text-slate-400 hover:text-white'
-                }`}
+                className={`aos-uiverse-btn !h-10 !min-h-0 !px-3 !text-[13.5px] ${mode === 'register' ? '!bg-[#323232] !text-[#e8e8e8] before:!w-full' : ''}`}
               >
                 {t({ ar: 'إنشاء حساب', fr: 'Créer un compte', en: 'Create account' })}
               </button>
             </div>
           )}
 
-          <h1 className="mt-6 text-[26px] font-semibold tracking-tight text-white sm:text-[28px]">{title()}</h1>
+          <div className="mt-6">
+            <h1 className="aos-uiverse-title text-[26px] tracking-tight sm:text-[28px]">{title()}</h1>
+          </div>
 
           {mode === 'login' && (
-            <p className="mt-1.5 text-[13.5px] leading-6 text-slate-400">
+            <p className="aos-uiverse-sub mt-1.5 text-[13.5px] leading-6">
               {t({
                 ar: 'سجل الدخول ليصلك كل جديد',
                 fr: 'Connectez-vous pour recevoir toutes les nouveautés',
@@ -823,7 +893,7 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                     type="button"
                     onClick={() => handleOAuthStart('google')}
                     disabled={Boolean(oauthProvider)}
-                    className="group flex h-[52px] items-center justify-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.035] px-4 text-[13.5px] font-bold text-slate-200 transition duration-300 hover:-translate-y-0.5 hover:border-sky-400/45 hover:bg-white/[0.07] hover:text-white disabled:cursor-wait disabled:opacity-60"
+                    className="aos-uiverse-btn w-full"
                   >
                     {oauthProvider === 'google' ? (
                       <Loader2 className="h-[18px] w-[18px] animate-spin" aria-hidden="true" />
@@ -838,7 +908,7 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                     type="button"
                     onClick={() => handleOAuthStart('github')}
                     disabled={Boolean(oauthProvider)}
-                    className="group flex h-[52px] items-center justify-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.035] px-4 text-[13.5px] font-bold text-slate-200 transition duration-300 hover:-translate-y-0.5 hover:border-sky-400/45 hover:bg-white/[0.07] hover:text-white disabled:cursor-wait disabled:opacity-60"
+                    className="aos-uiverse-btn w-full"
                   >
                     {oauthProvider === 'github' ? (
                       <Loader2 className="h-[18px] w-[18px] animate-spin" aria-hidden="true" />
@@ -850,12 +920,12 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                 )}
               </div>
 
-              <div className="my-5 flex items-center gap-3">
-                <span aria-hidden="true" className="h-px flex-1 bg-white/10" />
-                <span className="text-[10.5px] font-bold tracking-normal text-slate-600">
+                            <div className="aos-uiverse-sep my-5">
+                <div></div>
+                <span>
                   {t({ ar: 'أو', fr: 'ou', en: 'or' })}
                 </span>
-                <span aria-hidden="true" className="h-px flex-1 bg-white/10" />
+                <div></div>
               </div>
             </div>
           )}
@@ -904,12 +974,12 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                     setMode('forgot');
                     setError('');
                   }}
-                  className="text-[13px] font-semibold text-sky-400 underline-offset-4 transition hover:text-sky-300 hover:underline"
+                  className="text-[13px] font-semibold text-[#2d8cf0] underline-offset-4 transition hover:text-[#1a73d8] hover:underline"
                 >
                   {t({ ar: 'نسيت كلمة المرور؟', fr: 'Mot de passe oublié ?', en: 'Forgot password?' })}
                 </button>
 
-                <label className="flex cursor-pointer select-none items-center gap-2 text-[13px] text-slate-400">
+                <label className="flex cursor-pointer select-none items-center gap-2 text-[13px] font-semibold text-[#555]">
                   <input
                     type="checkbox"
                     checked={remember}
@@ -918,10 +988,10 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                   />
                   <span
                     aria-hidden="true"
-                    className={`grid h-[18px] w-[18px] place-items-center rounded-[6px] border transition peer-focus-visible:ring-2 peer-focus-visible:ring-sky-400/70 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-[#0f203a] ${
+                    className={`grid h-[18px] w-[18px] place-items-center rounded-[4px] border-2 transition peer-focus-visible:ring-2 peer-focus-visible:ring-[#2d8cf0]/40 ${
                       remember
-                        ? 'border-sky-400 bg-sky-500 shadow-[0_0_12px_rgba(56,189,248,.55)]'
-                        : 'border-white/15 bg-white/5'
+                        ? 'border-[#323232] bg-[#323232]'
+                        : 'border-[#323232] bg-white'
                     }`}
                   >
                     {remember && <Check className="h-3 w-3 text-white" strokeWidth={3} />}
