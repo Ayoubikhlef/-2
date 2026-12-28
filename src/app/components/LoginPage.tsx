@@ -697,44 +697,29 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
 
   return (
     <div
-      className="fixed inset-0 z-[var(--z-overlay)] overflow-y-auto bg-[#0a0a0a]"
-      onClick={onClose}
+      className="fixed inset-0 z-[var(--z-overlay)] overflow-y-auto bg-[#ececec]"
       dir={dir}
     >
       <style>{AUTH_STYLES}</style>
 
-      {/* Ambient background: navy gradient, faint grid and slow blue light. */}
+      {/* Subtle light background. */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_15%_0%,#171717_0%,#0a0a0a_42%,#050505_100%)]" />
-        <div
-          className="absolute inset-0 opacity-25"
-          style={{
-            backgroundImage:
-              'linear-gradient(rgba(148,163,184,.14) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.14) 1px, transparent 1px)',
-            backgroundSize: '54px 54px',
-            maskImage: 'radial-gradient(85% 70% at 50% 40%, black 0%, transparent 78%)',
-            WebkitMaskImage: 'radial-gradient(85% 70% at 50% 40%, black 0%, transparent 78%)',
-          }}
-        />
-        <div className="aos-auth-orb absolute -left-24 top-10 h-[420px] w-[420px] rounded-full bg-blue-600/20 blur-[120px]" />
-        <div
-          className="aos-auth-orb absolute -right-20 bottom-0 h-[460px] w-[460px] rounded-full bg-sky-500/15 blur-[130px]"
-          style={{ animationDelay: '-6s' }}
-        />
-        <div className="absolute -top-40 left-1/3 h-[520px] w-[220px] rotate-[24deg] bg-gradient-to-b from-sky-400/15 via-blue-500/5 to-transparent blur-3xl" />
-        <div className="absolute -top-52 right-1/4 h-[620px] w-[160px] rotate-[24deg] bg-gradient-to-b from-white/10 via-sky-400/5 to-transparent blur-3xl" />
+        <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,#f7f7f7_0%,#ececec_55%,#e2e2e2_100%)]" />
       </div>
 
       <div
         role="dialog"
         aria-modal="true"
         aria-label={title()}
-        onClick={(event) => event.stopPropagation()}
         dir="ltr"
-        className="relative mx-auto flex min-h-full w-full max-w-[520px] flex-col justify-center px-4 py-10 sm:px-6"
+        className="relative mx-auto flex min-h-full w-full max-w-[520px] flex-col justify-center px-4 py-10 sm:px-6 pointer-events-none"
       >
         {/* Form card. */}
-        <div className="aos-auth-card aos-uiverse-card relative mx-auto w-full max-w-full shrink-0 px-5 py-7 sm:px-8 sm:py-8 lg:max-w-[446px]" dir={dir}>
+        <div
+          className="aos-auth-card aos-uiverse-card pointer-events-auto relative mx-auto w-full max-w-full shrink-0 px-5 py-7 sm:px-8 sm:py-8 lg:max-w-[446px]"
+          dir={dir}
+          onClick={(event) => event.stopPropagation()}
+        >
 
           {showTabs && (
             <div
