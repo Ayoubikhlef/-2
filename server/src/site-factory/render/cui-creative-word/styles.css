@@ -1,0 +1,115 @@
+html,body{margin:0;padding:0;} html{-webkit-text-size-adjust:100%;overflow-x:clip;} body{min-height:100vh;overflow-x:clip;}
+/*
+ * The base styles this block was written on top of, for a project without Tailwind CSS. They only
+ * reach what is inside the block, and anything you write yourself wins over them.
+ */
+@layer base {
+  .reset {
+    display: contents;
+    line-height: 1.5;
+  }
+
+  :where(.reset) *,
+  :where(.reset) *::before,
+  :where(.reset) *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+
+  :where(.reset) :is(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  :where(.reset) a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  :where(.reset) :is(ol, ul, menu) {
+    list-style: none;
+  }
+
+  :where(.reset) :is(img, svg, video, canvas, audio, iframe, embed, object) {
+    display: block;
+    vertical-align: middle;
+  }
+
+  :where(.reset) :is(img, video) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  :where(.reset) :is(button, input, select, optgroup, textarea) {
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  :where(.reset) :is(button, input:is([type="button"], [type="reset"], [type="submit"])) {
+    appearance: button;
+  }
+
+  :where(.reset) ::placeholder {
+    color: color-mix(in oklab, currentcolor 50%, transparent);
+    opacity: 1;
+  }
+
+  :where(.reset) textarea {
+    resize: vertical;
+  }
+
+  :where(.reset) table {
+    border-color: inherit;
+    border-collapse: collapse;
+    text-indent: 0;
+  }
+
+  :where(.reset) :is(b, strong) {
+    font-weight: bolder;
+  }
+
+  :where(.reset) :is(code, kbd, samp, pre) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1em;
+  }
+
+  :where(.reset) small {
+    font-size: 80%;
+  }
+
+  :where(.reset) :is(sub, sup) {
+    position: relative;
+    font-size: 75%;
+    line-height: 0;
+    vertical-align: baseline;
+  }
+
+  :where(.reset) sub {
+    bottom: -0.25em;
+  }
+
+  :where(.reset) sup {
+    top: -0.5em;
+  }
+
+  :where(.reset) hr {
+    height: 0;
+    border-top-width: 1px;
+    color: inherit;
+  }
+
+  :where(.reset) summary {
+    display: list-item;
+  }
+
+  :where(.reset) [hidden]:not([hidden="until-found"]) {
+    display: none !important;
+  }
+}
+
+.b{position:relative;isolation:isolate;overflow:hidden;height:100svh;min-height:640px;background:var(--hero-bg);color:var(--hero-fg);font-family:var(--font-body)}.e{position:absolute;inset:0;z-index:-2;pointer-events:none}.e span{position:absolute;top:0;bottom:0;width:1px;background:var(--hero-line)}.e span:nth-child(1){left:2.6%}.e span:nth-child(2){left:10.5%}.e span:nth-child(3){left:18.4%}.e span:nth-child(4){left:26.3%}.e span:nth-child(5){left:34.2%}.e span:nth-child(6){left:42.1%}.e span:nth-child(7){left:50%}.e span:nth-child(8){left:57.9%}.e span:nth-child(9){left:65.8%}.e span:nth-child(10){left:73.7%}.e span:nth-child(11){left:81.6%}.e span:nth-child(12){left:89.5%}.e span:nth-child(13){left:97.4%}.a{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:26px 3.3vw 0;animation:i .8s ease-out both}.u{display:inline-flex}.h{width:38px;height:38px}.t{position:absolute;left:50%;translate:-50% 0;top:33px;display:flex;gap:30px;font-size:14.5px;font-weight:500;letter-spacing:-.01em}.t a{color:var(--hero-fg);text-decoration:none;transition:color .2s}.t a[aria-current=page],.t a:hover{color:var(--hero-muted)}.r{display:inline-flex;align-items:center;gap:10px;height:38px;padding:0 4px 0 16px;border:1px solid var(--hero-fg);border-radius:999px;background:var(--hero-bg);color:var(--hero-fg);font-size:12.5px;font-weight:600;text-decoration:none;transition:background .2s}.r:hover{background:var(--hero-accent)}.d{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;background:var(--hero-accent);color:var(--hero-accent-fg)}.d svg{width:14px;height:14px}.s{display:none}.n{position:absolute;z-index:3;right:3.9vw;top:50%;translate:50% -50%;rotate:90deg;display:flex;gap:26px;margin:0;padding:0;list-style:none;font-size:12px;font-weight:500;white-space:nowrap;animation:i 1s .5s ease-out both}.y{display:inline-flex;align-items:center;gap:6px;color:var(--hero-fg);text-decoration:none}.n svg{width:13px;height:13px}.c{position:absolute;left:50%;top:56%;width:0;height:0}.l{position:absolute;z-index:-1;width:43vw;height:43vw;left:-21.5vw;top:-21.5vw;stroke:var(--hero-accent);stroke-width:.8;animation:f 1.4s .1s cubic-bezier(.2,.7,.2,1) both,g 160s linear 1.5s infinite}.p{position:absolute;z-index:-1;left:0;top:-19.8vw;translate:-50% 0;font-family:var(--font-display);font-size:34vw;font-weight:500;line-height:1;letter-spacing:-.055em;color:var(--hero-accent);white-space:nowrap;user-select:none;animation:x 1.3s cubic-bezier(.2,.7,.2,1) both}.v{position:absolute;left:0;top:-2.5vw;translate:-50% -50%;margin:0;display:flex;flex-direction:column;align-items:center;font-family:var(--font-display);font-size:6.6vw;font-weight:600;line-height:1;letter-spacing:-.055em;text-align:center;white-space:nowrap}.o{display:block;animation:m .9s cubic-bezier(.2,.7,.2,1) both}.o:nth-child(1){animation-delay:.25s}.o:nth-child(2){animation-delay:.4s}.w{position:absolute;z-index:-1;width:4px;height:4px;border-radius:50%;background:var(--hero-fg);animation:i 1s .8s both}.k{background:var(--hero-accent)}@keyframes i{0%{opacity:0}}@keyframes m{0%{opacity:0;transform:translateY(.4em)}}@keyframes x{0%{opacity:0;transform:translateY(6%) scale(.97)}}@keyframes f{0%{opacity:0;transform:scale(.8) rotate(-12deg)}}@keyframes g{to{transform:rotate(360deg)}}@media(max-width:767px){.a{padding:20px 20px 0}.h{width:34px;height:34px}.t{display:none}.r{margin-left:auto;margin-right:10px}.s{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--hero-line);border-radius:999px;background:var(--hero-bg);color:var(--hero-fg);cursor:pointer}.s svg{width:18px;height:18px}.e span:nth-child(2n){display:none}.c{top:50%}.l{width:92vw;height:92vw;left:-46vw;top:-46vw}.p{font-size:42vw;top:-19vw}.v{top:-4vw;font-size:11.4vw;line-height:1}.n{inset:auto auto 88px 50%;translate:-50% 0;rotate:none;gap:18px;font-size:11.5px}}@media(prefers-reduced-motion:reduce){.a,.n,.l,.p,.o,.w{animation:none}}

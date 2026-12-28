@@ -1,0 +1,115 @@
+html,body{margin:0;padding:0;} html{-webkit-text-size-adjust:100%;overflow-x:clip;} body{min-height:100vh;overflow-x:clip;}
+/*
+ * The base styles this block was written on top of, for a project without Tailwind CSS. They only
+ * reach what is inside the block, and anything you write yourself wins over them.
+ */
+@layer base {
+  .reset {
+    display: contents;
+    line-height: 1.5;
+  }
+
+  :where(.reset) *,
+  :where(.reset) *::before,
+  :where(.reset) *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+
+  :where(.reset) :is(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  :where(.reset) a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  :where(.reset) :is(ol, ul, menu) {
+    list-style: none;
+  }
+
+  :where(.reset) :is(img, svg, video, canvas, audio, iframe, embed, object) {
+    display: block;
+    vertical-align: middle;
+  }
+
+  :where(.reset) :is(img, video) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  :where(.reset) :is(button, input, select, optgroup, textarea) {
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  :where(.reset) :is(button, input:is([type="button"], [type="reset"], [type="submit"])) {
+    appearance: button;
+  }
+
+  :where(.reset) ::placeholder {
+    color: color-mix(in oklab, currentcolor 50%, transparent);
+    opacity: 1;
+  }
+
+  :where(.reset) textarea {
+    resize: vertical;
+  }
+
+  :where(.reset) table {
+    border-color: inherit;
+    border-collapse: collapse;
+    text-indent: 0;
+  }
+
+  :where(.reset) :is(b, strong) {
+    font-weight: bolder;
+  }
+
+  :where(.reset) :is(code, kbd, samp, pre) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1em;
+  }
+
+  :where(.reset) small {
+    font-size: 80%;
+  }
+
+  :where(.reset) :is(sub, sup) {
+    position: relative;
+    font-size: 75%;
+    line-height: 0;
+    vertical-align: baseline;
+  }
+
+  :where(.reset) sub {
+    bottom: -0.25em;
+  }
+
+  :where(.reset) sup {
+    top: -0.5em;
+  }
+
+  :where(.reset) hr {
+    height: 0;
+    border-top-width: 1px;
+    color: inherit;
+  }
+
+  :where(.reset) summary {
+    display: list-item;
+  }
+
+  :where(.reset) [hidden]:not([hidden="until-found"]) {
+    display: none !important;
+  }
+}
+
+.e{--side: clamp(1.25rem, 3.6vw, 5rem);--u: min((100vw - 2 * var(--side) - 27rem) / 975, (100svh - 3.5rem) / 836, 1.5px);box-sizing:border-box;min-height:100svh;overflow:clip;background:var(--sec-bg);color:var(--sec-fg);font-family:var(--font-body);font-size:1.0625rem;line-height:1.5}.e *,.e *:before,.e *:after{box-sizing:border-box}.e :is(h1,p,fieldset,legend){min-width:0;margin:0;padding:0;border:0}.e :is(button,input){margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}.e button{cursor:pointer}.e :focus-visible{outline:3px solid var(--sec-accent);outline-offset:3px}.e .u{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.l{display:grid;grid-template-areas:"intro machine" "shelf machine" "tools machine";grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;column-gap:clamp(2rem,4.5vw,6rem);min-height:100svh;max-width:130rem;margin:0 auto;padding:1.75rem var(--side)}.n{grid-area:intro;padding-top:clamp(.5rem,3svh,2rem)}.n h1{font-family:var(--font-display);font-size:clamp(2.75rem,5vw,6rem);font-weight:400;letter-spacing:-.045em;line-height:1}.e .n p{max-width:24rem;margin-top:1.25rem;color:var(--sec-muted);font-size:1.125rem;font-weight:500}.p{grid-area:shelf;align-self:center;padding:1.5rem 0}.t{display:grid}.e .t button{position:relative;min-height:3rem;padding:.3rem 0;border-bottom:1px solid var(--sec-line);font-size:1.25rem;font-weight:500;letter-spacing:-.02em;text-align:left;transition:padding .35s cubic-bezier(.3,1.4,.5,1)}.e .t button:first-of-type{border-top:1px solid var(--sec-line)}.t button:before{content:"";position:absolute;top:calc(50% - .4rem);left:0;width:.8rem;height:.8rem;border-radius:50%;background:var(--sec-accent);transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.e .t button[aria-pressed=true]{padding-left:1.5rem}.e .t button:hover:not([aria-pressed=true]){padding-left:.5rem}.t button[aria-pressed=true]:before{transform:none}.i{display:flex;gap:.25rem;margin-top:1.5rem;padding:.25rem;border-radius:1.75rem;background:var(--sec-field)}.i label{flex:1;min-width:0}.e .i input{width:100%;height:2.75rem;padding:0 .5rem 0 1.1rem;border-radius:1.375rem;color:var(--sec-muted);font-size:1rem;text-overflow:ellipsis}.e .i button{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-width:8.25rem;height:2.75rem;padding:0 1.1rem 0 .9rem;border-radius:1.375rem;background:var(--sec-soft);font-weight:700;white-space:nowrap}.e button:disabled{opacity:.4;cursor:default}.e :is(.i,.r) svg{flex:none;width:1.15rem;height:1.15rem;stroke-width:2.1}.r{grid-area:tools;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding-bottom:.5rem}.e .r button{display:inline-flex;align-items:center;gap:.5rem;height:3rem;padding:0 1.1rem 0 .9rem;border-radius:1.5rem;background:var(--sec-soft);font-weight:700;white-space:nowrap;transition:background .2s}.e .r button:hover:not(:disabled){background:var(--sec-line)}.e .r .a{flex:1 1 100%;justify-content:center;background:var(--sec-accent);color:var(--sec-accent-fg)}.e .r .a:hover{background:var(--sec-muted)}.a svg{fill:currentColor}.e .s{flex:1;color:var(--sec-muted);font-weight:500;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}.s b{color:var(--sec-fg);font-size:1.375rem;font-weight:500}.d{grid-area:machine;position:relative;align-self:center;display:flex;width:calc(var(--u) * 975)}.c{position:relative;z-index:1;flex:none}.g{position:relative;width:calc(var(--u) * 742);height:calc(var(--u) * 836)}.v{display:block;width:100%;height:100%;overflow:visible;cursor:pointer;user-select:none;-webkit-user-select:none}.b{fill:none;stroke:var(--dimple);stroke-width:7;stroke-linecap:round}.w{fill:var(--cast);opacity:.35}.x{fill:#b9763f}.y{fill:none;stroke:var(--sec-accent-fg);stroke-width:1.5;opacity:.6}.f{fill:var(--sec-accent-fg);opacity:.4}.f[data-typed=true]{fill:#fff6d859;stroke:var(--sec-accent);stroke-width:3.5;opacity:1}.k{fill:var(--cast);opacity:.42}.z{stroke:var(--steel);stroke-width:1.2}.h{fill:var(--steel-light);font-family:var(--font-display);font-size:19px;font-weight:500;text-anchor:middle}.h[data-c=true]{fill:#fff;font-weight:700}.m{position:absolute;inset:32.05% 3.5% 2.9%;display:grid;grid-template-rows:repeat(16,1fr);pointer-events:none}.m>div{display:grid;grid-template-columns:repeat(15,1fr)}.e .m div:focus{outline:none}.e .o{position:relative;flex:none;width:calc(var(--u) * 230);height:calc(var(--u) * 330);margin-top:calc(var(--u) * 103);margin-left:calc(var(--u) * -8);border-radius:1.5rem;cursor:grab;touch-action:none}.e .o:active{cursor:grabbing}.o svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}.j{fill:none;stroke:#5c7ba6;stroke-width:19;stroke-linecap:round}.C{fill:#a9c3df;stroke:var(--steel);stroke-width:1.5}.q{fill:var(--steel)}@media(max-width:1199px){.e{--u: min((100vw - 2 * var(--side)) / 975, 1px)}.l{grid-template-areas:"intro" "machine" "tools" "shelf";grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:2rem;padding-bottom:5rem}.e .n p{max-width:34rem}.d{justify-self:center}.e .r .a{flex:none;min-width:11.4rem}.p{width:100%;padding:0}}@media(max-width:700px){.e{--u: .9px}.l{row-gap:1.5rem}.d{width:calc(100% + 2 * var(--side));margin:0 calc(-1 * var(--side))}.c{flex:1 1 0;min-width:0;overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none}.c::-webkit-scrollbar{display:none}.g{margin-left:var(--side)}.e .o{--u: .66px;width:8rem;margin-top:8.25rem;margin-left:0}.o svg{width:calc(var(--u) * 230);margin-left:calc(var(--u) * -62)}.r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.e .r button{justify-content:center}.e .r .a{grid-column:1 / -1}.e .s{grid-column:1 / -1;text-align:center}}@media(prefers-reduced-motion:reduce){.e *,.e *:before{transition:none}}

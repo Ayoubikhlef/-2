@@ -1,0 +1,115 @@
+html,body{margin:0;padding:0;} html{-webkit-text-size-adjust:100%;overflow-x:clip;} body{min-height:100vh;overflow-x:clip;}
+/*
+ * The base styles this block was written on top of, for a project without Tailwind CSS. They only
+ * reach what is inside the block, and anything you write yourself wins over them.
+ */
+@layer base {
+  .reset {
+    display: contents;
+    line-height: 1.5;
+  }
+
+  :where(.reset) *,
+  :where(.reset) *::before,
+  :where(.reset) *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+
+  :where(.reset) :is(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  :where(.reset) a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  :where(.reset) :is(ol, ul, menu) {
+    list-style: none;
+  }
+
+  :where(.reset) :is(img, svg, video, canvas, audio, iframe, embed, object) {
+    display: block;
+    vertical-align: middle;
+  }
+
+  :where(.reset) :is(img, video) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  :where(.reset) :is(button, input, select, optgroup, textarea) {
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  :where(.reset) :is(button, input:is([type="button"], [type="reset"], [type="submit"])) {
+    appearance: button;
+  }
+
+  :where(.reset) ::placeholder {
+    color: color-mix(in oklab, currentcolor 50%, transparent);
+    opacity: 1;
+  }
+
+  :where(.reset) textarea {
+    resize: vertical;
+  }
+
+  :where(.reset) table {
+    border-color: inherit;
+    border-collapse: collapse;
+    text-indent: 0;
+  }
+
+  :where(.reset) :is(b, strong) {
+    font-weight: bolder;
+  }
+
+  :where(.reset) :is(code, kbd, samp, pre) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1em;
+  }
+
+  :where(.reset) small {
+    font-size: 80%;
+  }
+
+  :where(.reset) :is(sub, sup) {
+    position: relative;
+    font-size: 75%;
+    line-height: 0;
+    vertical-align: baseline;
+  }
+
+  :where(.reset) sub {
+    bottom: -0.25em;
+  }
+
+  :where(.reset) sup {
+    top: -0.5em;
+  }
+
+  :where(.reset) hr {
+    height: 0;
+    border-top-width: 1px;
+    color: inherit;
+  }
+
+  :where(.reset) summary {
+    display: list-item;
+  }
+
+  :where(.reset) [hidden]:not([hidden="until-found"]) {
+    display: none !important;
+  }
+}
+
+.a{--sec-bg: #ffc6de;--sec-fg: #0c3b2c;--sec-muted: #2f5245;--sec-accent: #ff4a1c;--sec-accent-fg: #0c2a20;--font-display: var(--font-tiles), sans-serif;--font-body: var(--font-tiles), sans-serif;background:var(--sec-bg);color:var(--sec-fg);font:500 17px / 1.4 var(--font-body)}.a,.a *{box-sizing:border-box}.a :is(h1,p){margin:0}.a :is(a,button):focus-visible{outline:4px solid var(--sec-fg);outline-offset:3px}.n{--tile: min(22vw, 37svh);--gap: clamp(8px, 1.15vw, 26px);position:relative;height:100svh;min-height:420px;overflow:clip}.v{position:absolute;width:0;height:0}.g{position:absolute;inset:0;touch-action:manipulation;user-select:none;-webkit-user-select:none}.r{position:absolute;top:50%;left:50%;display:grid;grid-template-columns:repeat(8,var(--tile));grid-auto-rows:var(--tile);gap:var(--gap);transform:translate(-50%,calc(-50% + (var(--tile) + var(--gap)) / 2))}.c{--turn: var(--wide);--line: var(--wide-line);position:relative}.o,.e,.t{position:absolute;inset:0}.o[data-turning]{transform-style:preserve-3d}.o[data-turning] .e{backface-visibility:hidden}.o:not([data-turning],[data-back]) .e+.e,.o[data-back]:not([data-turning]) .e:first-child{visibility:hidden}.e+.e{transform:rotateY(180deg)}.e svg,.t svg{display:block;width:100%;height:100%;overflow:visible;transform:rotate(calc(var(--turn) * 90deg));transition:transform .6s var(--wait, 0ms) cubic-bezier(.3,1.5,.45,1)}.t svg{transform:rotate(calc(var(--line) * 90deg))}.e svg{fill:var(--sec-fg)}.e[data-red] svg{fill:var(--sec-accent)}.t{padding:0;border:0;background:none;transition:opacity .15s var(--wait, 0ms)}button.t{cursor:pointer}.t[data-mode=tall]{display:none}.t path{fill:none;stroke:var(--sec-accent);stroke-width:7;transition:stroke-width .35s .2s cubic-bezier(.3,1.6,.5,1)}.t .f{fill:var(--sec-accent);stroke-width:5;stroke-linejoin:round}.t[data-flow] path{stroke-width:13}@media(hover:hover){button.t:hover path{stroke-width:10}button.t[data-flow]:hover path{stroke-width:15}}.n[data-home] .t{opacity:0;pointer-events:none}.s{position:absolute;z-index:1;inset:clamp(12px,1.4vw,28px) clamp(12px,1.4vw,28px) auto;display:grid;grid-template-columns:1fr auto;align-items:center;pointer-events:none}.s>*{pointer-events:auto}.l,.p,.i{border-radius:999px;font-weight:700;text-decoration:none}.l{display:inline-flex;align-items:center;height:46px;padding:0 20px;border:0;background:var(--sec-fg);color:var(--sec-bg);font:700 17px / 1 var(--font-body);cursor:pointer;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.s .x{background:var(--sec-accent);color:var(--sec-accent-fg)}.l:active{transform:scale(.95)}.p{justify-self:start;display:inline-flex;align-items:center;height:46px;padding:0 20px;background:var(--sec-bg);color:var(--sec-fg);font-size:22px;letter-spacing:-.04em}.i{position:absolute;z-index:1;bottom:clamp(12px,1.4vw,28px);left:clamp(12px,1.4vw,28px);padding:22px 24px 24px;border-radius:34px;background:var(--sec-bg)}.i h1{font-size:22px;line-height:1.25;letter-spacing:-.025em}.i p{color:var(--sec-muted)}.d{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.d .m{background:none;box-shadow:inset 0 0 0 2px var(--sec-fg);color:var(--sec-fg)}@media(orientation:portrait){.n{--tile: min(41vw, 25svh);--gap: clamp(8px, 1.8vw, 20px)}.r{transform:translate(-50%,-50%)}.c{--turn: var(--tall);--line: var(--tall-line)}.t[data-mode=wide]{display:none}.t[data-mode=tall]{display:block}}@media(max-width:560px){.r{transform:translate(-50%,calc(-50% - 12svh))}.i{right:12px;bottom:68px;padding:14px 18px}.i h1{font-size:20px}}@media(max-width:560px)and (max-height:740px){.r{transform:translate(-50%,calc(-50% - 23svh))}}@media(min-width:1900px){.a{font-size:21px}.i h1{font-size:28px}}@media(prefers-reduced-motion:reduce){.a *{transition:none!important}}

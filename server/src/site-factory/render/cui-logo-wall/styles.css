@@ -1,0 +1,115 @@
+html,body{margin:0;padding:0;} html{-webkit-text-size-adjust:100%;overflow-x:clip;} body{min-height:100vh;overflow-x:clip;}
+/*
+ * The base styles this block was written on top of, for a project without Tailwind CSS. They only
+ * reach what is inside the block, and anything you write yourself wins over them.
+ */
+@layer base {
+  .reset {
+    display: contents;
+    line-height: 1.5;
+  }
+
+  :where(.reset) *,
+  :where(.reset) *::before,
+  :where(.reset) *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+
+  :where(.reset) :is(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  :where(.reset) a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  :where(.reset) :is(ol, ul, menu) {
+    list-style: none;
+  }
+
+  :where(.reset) :is(img, svg, video, canvas, audio, iframe, embed, object) {
+    display: block;
+    vertical-align: middle;
+  }
+
+  :where(.reset) :is(img, video) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  :where(.reset) :is(button, input, select, optgroup, textarea) {
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  :where(.reset) :is(button, input:is([type="button"], [type="reset"], [type="submit"])) {
+    appearance: button;
+  }
+
+  :where(.reset) ::placeholder {
+    color: color-mix(in oklab, currentcolor 50%, transparent);
+    opacity: 1;
+  }
+
+  :where(.reset) textarea {
+    resize: vertical;
+  }
+
+  :where(.reset) table {
+    border-color: inherit;
+    border-collapse: collapse;
+    text-indent: 0;
+  }
+
+  :where(.reset) :is(b, strong) {
+    font-weight: bolder;
+  }
+
+  :where(.reset) :is(code, kbd, samp, pre) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1em;
+  }
+
+  :where(.reset) small {
+    font-size: 80%;
+  }
+
+  :where(.reset) :is(sub, sup) {
+    position: relative;
+    font-size: 75%;
+    line-height: 0;
+    vertical-align: baseline;
+  }
+
+  :where(.reset) sub {
+    bottom: -0.25em;
+  }
+
+  :where(.reset) sup {
+    top: -0.5em;
+  }
+
+  :where(.reset) hr {
+    height: 0;
+    border-top-width: 1px;
+    color: inherit;
+  }
+
+  :where(.reset) summary {
+    display: list-item;
+  }
+
+  :where(.reset) [hidden]:not([hidden="until-found"]) {
+    display: none !important;
+  }
+}
+
+.n{background:var(--sec-bg);color:var(--sec-fg);font-family:var(--font-body)}.o{position:relative;height:100svh;min-height:620px;max-height:1100px;overflow:hidden;user-select:none}.t{position:absolute;top:17%;left:50%;transform:translate(-50%);pointer-events:none}.t h2{margin:0;font-family:var(--font-display);font-optical-sizing:auto;font-weight:400;font-size:clamp(56px,7.1vw,116px);line-height:.98;letter-spacing:-.035em;text-align:center;white-space:nowrap}.i{margin:0;padding:0;list-style:none;visibility:hidden}.i[data-ready]{visibility:visible}.e{position:absolute;top:0;left:0;display:grid;place-items:center;border-radius:50%;background:var(--sec-disc);color:var(--sec-fg);cursor:grab;touch-action:pan-y;will-change:transform;transition:background-color .25s ease}.e:hover,.e[data-held]{background:var(--sec-disc-hover)}.e[data-held]{z-index:1;cursor:grabbing}.e[data-light]{background:var(--sec-accent);color:var(--sec-accent-fg)}.a{display:inline-flex;align-items:center;gap:.28em;font-size:var(--size);line-height:1;white-space:nowrap}.a svg{width:1.25em;height:1.25em;flex:none}.a[data-stack]{flex-direction:column;gap:.3em}.a[data-stack] svg{width:1.9em;height:1.9em}.a[data-face=wide]{font-family:var(--font-wide);font-weight:700}.a[data-face=round]{font-family:var(--font-round);font-weight:700;letter-spacing:-.03em}.a[data-face=slab]{font-family:var(--font-slab);font-weight:700;letter-spacing:-.02em}.a[data-face=tall]{font-family:var(--font-tall);letter-spacing:.04em}.a[data-face=tall][data-stack] svg{width:1.1em;height:1.1em}.a[data-face=mono]{font-family:var(--font-mono-mark);font-weight:500;letter-spacing:-.03em}.a[data-face=serif]{font-family:var(--font-display);letter-spacing:-.02em}.a[data-face=serif] svg{width:.8em;height:.8em}

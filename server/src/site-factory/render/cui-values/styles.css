@@ -1,0 +1,115 @@
+html,body{margin:0;padding:0;} html{-webkit-text-size-adjust:100%;overflow-x:clip;} body{min-height:100vh;overflow-x:clip;}
+/*
+ * The base styles this block was written on top of, for a project without Tailwind CSS. They only
+ * reach what is inside the block, and anything you write yourself wins over them.
+ */
+@layer base {
+  .reset {
+    display: contents;
+    line-height: 1.5;
+  }
+
+  :where(.reset) *,
+  :where(.reset) *::before,
+  :where(.reset) *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+
+  :where(.reset) :is(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  :where(.reset) a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  :where(.reset) :is(ol, ul, menu) {
+    list-style: none;
+  }
+
+  :where(.reset) :is(img, svg, video, canvas, audio, iframe, embed, object) {
+    display: block;
+    vertical-align: middle;
+  }
+
+  :where(.reset) :is(img, video) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  :where(.reset) :is(button, input, select, optgroup, textarea) {
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  :where(.reset) :is(button, input:is([type="button"], [type="reset"], [type="submit"])) {
+    appearance: button;
+  }
+
+  :where(.reset) ::placeholder {
+    color: color-mix(in oklab, currentcolor 50%, transparent);
+    opacity: 1;
+  }
+
+  :where(.reset) textarea {
+    resize: vertical;
+  }
+
+  :where(.reset) table {
+    border-color: inherit;
+    border-collapse: collapse;
+    text-indent: 0;
+  }
+
+  :where(.reset) :is(b, strong) {
+    font-weight: bolder;
+  }
+
+  :where(.reset) :is(code, kbd, samp, pre) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1em;
+  }
+
+  :where(.reset) small {
+    font-size: 80%;
+  }
+
+  :where(.reset) :is(sub, sup) {
+    position: relative;
+    font-size: 75%;
+    line-height: 0;
+    vertical-align: baseline;
+  }
+
+  :where(.reset) sub {
+    bottom: -0.25em;
+  }
+
+  :where(.reset) sup {
+    top: -0.5em;
+  }
+
+  :where(.reset) hr {
+    height: 0;
+    border-top-width: 1px;
+    color: inherit;
+  }
+
+  :where(.reset) summary {
+    display: list-item;
+  }
+
+  :where(.reset) [hidden]:not([hidden="until-found"]) {
+    display: none !important;
+  }
+}
+
+.l{--sec-bg: #fbf8d6;--sec-fg: #14493c;--sec-muted: #5d6b58;--sec-accent: #14493c;--sec-accent-fg: #fbf8d6;--sec-line: rgb(20 73 60 / 28%);--sec-tint-1: #eef6d2;--sec-tint-2: #fdeed8;--sec-tint-3: #fcf1bf;--sec-tint-4: #e8f3dc;--sec-tint-5: #f6f3c4;--sec-tint-6: #e9f4ea;--font-display: var(--font-values-round), sans-serif;--font-body: var(--font-values-body), sans-serif;color:var(--sec-fg);font-family:var(--font-body)}.a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:5vw;min-height:100svh;padding:64px clamp(32px,5vw,96px) 72px;background:var(--sec-bg);transition:background-color .9s ease}.a[data-tint="0"]{background:var(--sec-tint-1)}.a[data-tint="1"]{background:var(--sec-tint-2)}.a[data-tint="2"]{background:var(--sec-tint-3)}.a[data-tint="3"]{background:var(--sec-tint-4)}.a[data-tint="4"]{background:var(--sec-tint-5)}.a[data-tint="5"]{background:var(--sec-tint-6)}.p{display:flex;flex-direction:column;justify-content:space-between;gap:32px}.s{max-width:5em;margin:0 0 0 -.04em;font-family:var(--font-display);font-size:clamp(60px,9.9vw,186px);font-weight:600;line-height:.94;letter-spacing:-.055em}.c{margin:0;font-size:17px;font-weight:600}.r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,3.6vw,64px);align-content:space-between;margin:0;padding:0;list-style:none}.t{position:relative;padding-top:100px;transition:opacity .5s ease}.t[data-back]{opacity:.38}.e{margin:0;border-bottom:1.5px solid var(--sec-line);font-family:var(--font-display);font-size:clamp(28px,2.3vw,42px);font-weight:700;line-height:1;letter-spacing:-.035em}.e button{padding:0 0 12px;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer}.e button:after{position:absolute;z-index:1;inset:0 -12px -12px;border-radius:16px;content:""}.e button:focus-visible{outline:none}.e button:focus-visible:after{outline:2px solid var(--sec-fg)}.d{max-width:270px;min-height:4.5em;margin:14px 0 0;color:var(--sec-muted);font-size:16.5px;line-height:1.5}.m{position:absolute;top:calc(-91px + clamp(28px,2.3vw,42px));right:-10px;width:150px;height:204px;overflow:visible;fill:none;stroke:var(--sec-accent);stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6;pointer-events:none}.i{animation:i .9s cubic-bezier(.2,1.3,.4,1) backwards;transform-origin:70px 190px;transition:transform .7s cubic-bezier(.3,0,.2,1)}.t[data-up] .i{transform:scale(.8,.62)}.t:nth-child(2) .i{animation-delay:80ms}.t:nth-child(3) .i{animation-delay:.16s}.t:nth-child(4) .i{animation-delay:.24s}.t:nth-child(5) .i{animation-delay:.32s}.t:nth-child(6) .i{animation-delay:.4s}@keyframes i{0%{transform:scale(0)}}.n{opacity:0;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .42s cubic-bezier(.5,0,.7,.4),opacity 60ms linear .38s}.o{opacity:0;transform:scale(0) rotate(-24deg);transition:transform .3s ease-in,opacity .26s ease-in}.t[data-up] .n{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.1s cubic-bezier(.3,.1,.3,1),opacity 60ms linear}.t[data-up] .o{opacity:1;transform:none;transition:transform .9s cubic-bezier(.2,1.25,.4,1) calc(60ms + var(--when) * .76s),opacity .16s linear calc(60ms + var(--when) * .76s)}@media(max-width:1100px){.a{grid-template-columns:minmax(0,1fr);gap:24px;min-height:0}.s{font-size:clamp(60px,15.5vw,130px)}.r{row-gap:12px}}@media(max-width:760px){.a{gap:4px;padding:40px 20px 96px}.p{gap:14px}.s{font-size:18vw}.c{font-size:16px}.r{grid-template-columns:minmax(0,1fr);row-gap:0}.t{padding-top:112px}.m{top:-5px;right:0;width:116px;height:158px}.d{max-width:260px;min-height:0}}@media(prefers-reduced-motion:reduce){.a,.t,.t .n,.t .o,.t .i,.t[data-up] .n,.t[data-up] .o{animation:none;transition:none}}

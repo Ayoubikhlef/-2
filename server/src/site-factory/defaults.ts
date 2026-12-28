@@ -5,6 +5,8 @@
  * upserted on boot, but existing admin edits are never overwritten.
  */
 
+import { CUI_TEMPLATES } from './cuiTemplates';
+
 export type Lang = 'ar' | 'fr' | 'en';
 
 export interface Localized {
@@ -52,6 +54,7 @@ export interface FactorySettings {
 }
 
 export const TEMPLATES: TemplateSeed[] = [
+  ...CUI_TEMPLATES,
   {
     slug: 'aos-devices-orbit',
     category: 'business',

@@ -3,6 +3,9 @@ import path from 'node:path';
 import type { RenderConfig, RenderedFile, RenderedSite } from './types';
 import { attr, esc, mimeFor } from './types';
 import type { Lang } from '../defaults';
+import { CUI_TEMPLATES } from '../cuiTemplates';
+
+const CUI_SLUGS = new Set(CUI_TEMPLATES.map((template) => template.slug));
 
 const SLUG_TO_FILE: Record<string, string> = {
   portale: 'portale-demo.html',
@@ -85,6 +88,7 @@ const SLUG_TO_DIR: Record<string, string> = {
   'templatemo-572': 'templatemo-572',
   'templatemo-631': 'templatemo-631',
   timezone: 'timezone',
+  ...Object.fromEntries(CUI_TEMPLATES.map((template) => [template.slug, template.slug])),
 };
 
 function resolveCandidates(rel: string): string[] {
@@ -143,19 +147,38 @@ const AOS_DEMO_SITE = {
   tagline: 'Digital services, AI tools, and web solutions',
   description: 'AOS Tech Store helps businesses with websites, AI tools, digital services, and technical support.',
   category: 'business',
-  phone: '+213770000000',
-  whatsapp: '+213770000000',
-  email: 'contact@aos-tech.store',
+  phone: '0674113290',
+  whatsapp: '213674113290',
+  email: 'ayoub.office.services@gmail.com',
   address: 'Algeria',
   city: 'Algeria',
   hours: '',
   currency: 'DA ',
-  language: 'ar',
+  language: 'en',
   products: [],
   services: [],
 };
 
+function readSharedVendor(): RenderedFile | null {
+  for (const file of resolveCandidates('_shared/vendor/runtime.production.min.js')) {
+    if (fs.existsSync(file)) {
+      return { content: fs.readFileSync(file, 'utf8'), encoding: 'utf8', type: 'text/javascript; charset=utf-8' };
+    }
+  }
+  return null;
+}
+
+/** Downloaded/published copies must run offline, so expose the shared runtime under vendor/. */
+function makeCuiFilesStandalone(files: Record<string, RenderedFile>): Record<string, RenderedFile> {
+  const vendor = readSharedVendor();
+  if (vendor) files['vendor/runtime.production.min.js'] = vendor;
+  return files;
+}
+
 function injectDemoBranding(html: string, slug: string): string {
+  // The imported copy-any-ui templates already carry their own AOS title, metadata
+  // and window.__AOS_SITE__ hook, so keep them intact.
+  if (html.includes('window.__AOS_SITE__') && html.includes('window.__AOS_TEMPLATE_SLUG__')) return html;
   const aosScript = `<script>window.__AOS_SITE__=${JSON.stringify(AOS_DEMO_SITE).replace(/</g, '\\u003c')};window.__AOS_TEMPLATE_SLUG__=${JSON.stringify(slug)};</script>`;
   let out = html;
   const title = `AOS Tech Store - ${slug.replace(/[-_]+/g, ' ')}`;
@@ -173,6 +196,7 @@ export function renderStaticDemo(slug: string, _lang: Lang): RenderedSite {
         file.content = injectDemoBranding(file.content, slug);
       }
     }
+    if (CUI_SLUGS.has(slug)) makeCuiFilesStandalone(files);
     const size = Object.values(files).reduce((n, f) => n + (f.encoding === 'base64' ? Math.ceil(f.content.length * 0.75) : Buffer.byteLength(f.content, 'utf8')), 0);
     return { files, defaultPage: 'index.html', pages: { ar: 'index.html', fr: 'index.html', en: 'index.html' }, siteUrl: `/templates/${slug}`, previewUrl: `/templates/${slug}`, size };
   }
@@ -186,7 +210,10 @@ export function hasStaticDemo(slug: string): boolean {
   return Object.prototype.hasOwnProperty.call(SLUG_TO_FILE, slug) || Object.prototype.hasOwnProperty.call(SLUG_TO_DIR, slug);
 }
 export function readStaticDemoFiles(slug: string): Record<string, RenderedFile> {
-  if (SLUG_TO_DIR[slug]) return readDirFiles(slug);
+  if (SLUG_TO_DIR[slug]) {
+    const files = readDirFiles(slug);
+    return CUI_SLUGS.has(slug) ? makeCuiFilesStandalone(files) : files;
+  }
   const html = readHtml(slug);
   return { 'index.html': { content: html, encoding: 'utf8' as const, type: 'text/html; charset=utf-8' } };
 }
@@ -214,6 +241,7 @@ function injectBranding(html: string, config: RenderConfig): string {
 }
 
 export function renderStaticSite(config: RenderConfig): RenderedSite {
+  const isCui = CUI_SLUGS.has(config.templateSlug);
   const rawHtml = readHtml(config.templateSlug);
   const html = injectBranding(rawHtml, config);
   const domain = (config.customDomain || `${config.subdomain}.pages.dev`).replace(/^https?:\/\//i, '').replace(/\/+$/, '');
@@ -236,6 +264,7 @@ export function renderStaticSite(config: RenderConfig): RenderedSite {
   ].join('\n');
 
   const files: Record<string, RenderedFile> = SLUG_TO_DIR[config.templateSlug] ? readDirFiles(config.templateSlug) : {};
+  if (isCui) makeCuiFilesStandalone(files);
   files['index.html'] = { content: html, encoding: 'utf8', type: 'text/html; charset=utf-8' };
   files['README.txt'] = { content: readme, encoding: 'utf8', type: 'text/plain; charset=utf-8' };
   files['site-data.json'] = { content: JSON.stringify(reference, null, 2), encoding: 'utf8', type: 'application/json; charset=utf-8' };

@@ -1,0 +1,115 @@
+html,body{margin:0;padding:0;} html{-webkit-text-size-adjust:100%;overflow-x:clip;} body{min-height:100vh;overflow-x:clip;}
+/*
+ * The base styles this block was written on top of, for a project without Tailwind CSS. They only
+ * reach what is inside the block, and anything you write yourself wins over them.
+ */
+@layer base {
+  .reset {
+    display: contents;
+    line-height: 1.5;
+  }
+
+  :where(.reset) *,
+  :where(.reset) *::before,
+  :where(.reset) *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+
+  :where(.reset) :is(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  :where(.reset) a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  :where(.reset) :is(ol, ul, menu) {
+    list-style: none;
+  }
+
+  :where(.reset) :is(img, svg, video, canvas, audio, iframe, embed, object) {
+    display: block;
+    vertical-align: middle;
+  }
+
+  :where(.reset) :is(img, video) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  :where(.reset) :is(button, input, select, optgroup, textarea) {
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  :where(.reset) :is(button, input:is([type="button"], [type="reset"], [type="submit"])) {
+    appearance: button;
+  }
+
+  :where(.reset) ::placeholder {
+    color: color-mix(in oklab, currentcolor 50%, transparent);
+    opacity: 1;
+  }
+
+  :where(.reset) textarea {
+    resize: vertical;
+  }
+
+  :where(.reset) table {
+    border-color: inherit;
+    border-collapse: collapse;
+    text-indent: 0;
+  }
+
+  :where(.reset) :is(b, strong) {
+    font-weight: bolder;
+  }
+
+  :where(.reset) :is(code, kbd, samp, pre) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1em;
+  }
+
+  :where(.reset) small {
+    font-size: 80%;
+  }
+
+  :where(.reset) :is(sub, sup) {
+    position: relative;
+    font-size: 75%;
+    line-height: 0;
+    vertical-align: baseline;
+  }
+
+  :where(.reset) sub {
+    bottom: -0.25em;
+  }
+
+  :where(.reset) sup {
+    top: -0.5em;
+  }
+
+  :where(.reset) hr {
+    height: 0;
+    border-top-width: 1px;
+    color: inherit;
+  }
+
+  :where(.reset) summary {
+    display: list-item;
+  }
+
+  :where(.reset) [hidden]:not([hidden="until-found"]) {
+    display: none !important;
+  }
+}
+
+.i{--sec-bg: #0d0b0a;--sec-fg: #f6f1ea;--sec-muted: #cdc5bd;--sec-accent: #ffcf94;--sec-accent-fg: #1d1710;--sec-tile: #2e2a28;--sec-lamp: #ffdab0;--font-display: var(--font-tools), sans-serif;--font-body: var(--font-tools), sans-serif;--gap: 10px;min-height:100svh;background:var(--sec-bg);color:var(--sec-fg);font:400 17px / 1.4 var(--font-body)}.i,.i *{box-sizing:border-box}.i :where(h1,h2,p){margin:0}.e{position:relative;display:grid;grid-template:repeat(3,minmax(0,1fr)) / repeat(4,minmax(0,1fr));grid-template-areas:"head head bell target" "plumb dial bell lock" "plumb bricks bricks lock";gap:var(--gap);max-width:2200px;height:100svh;min-height:760px;max-height:1400px;margin:0 auto;padding:var(--gap)}.e canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}.e[data-live] canvas{opacity:1}.o{position:relative;display:flex;grid-area:head;flex-direction:column;justify-content:space-between;padding:22px 24px 20px}.o h1{max-width:11.5em;font:200 clamp(44px,4.5vw,92px) / 1 var(--font-display);letter-spacing:-.035em;text-wrap:balance}.o p{color:var(--sec-muted)}.a{--x: 50;--y: 40;--size: 30;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;padding:22px 24px;border-radius:20px}.t{--warm: color-mix(in srgb, var(--sec-lamp) 24%, var(--sec-tile));--dim: color-mix(in srgb, var(--sec-tile) 56%, var(--sec-bg));--from: 0% 0%;--glow: var(--sec-tile);position:absolute;z-index:-1;inset:0;overflow:hidden;border-radius:inherit;background:radial-gradient(circle at var(--from),var(--glow),var(--dim) 85%);pointer-events:none;transition:opacity .7s;container-type:size}.e[data-live] .t{opacity:0}.t svg{position:absolute;top:calc(var(--y) * 1%);left:calc(var(--x) * 1%);width:calc(min(100cqw,125cqh) * var(--size) * .04);aspect-ratio:1;overflow:visible;filter:drop-shadow(10px 12px 14px rgba(0,0,0,.45));transform:translate(-50%,-50%)}.a[data-tool=bell] .t{--glow: var(--warm);--from: 5% 28%}.a[data-tool=bell] svg{filter:drop-shadow(34px -8px 16px rgba(0,0,0,.4))}.a[data-tool=dial] .t{--glow: var(--warm);--from: 108% -12%}.a[data-tool=plumb] .t,.a[data-tool=bricks] .t{--from: 100% 0%}.a[data-tool=bricks] .t{--from: 55% -10%}.a h2{font:300 clamp(26px,2.1vw,40px) / 1.08 var(--font-display);letter-spacing:-.02em}.a p{max-width:22em;margin-top:6px;color:var(--sec-muted);text-wrap:pretty}.a button{padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}.a button:after{position:absolute;inset:0;border-radius:inherit;content:""}.a button:focus-visible{outline:none}.a:has(button:focus-visible){outline:2px solid var(--sec-accent);outline-offset:-4px}.a[data-tool=bell]{--x: 50;--y: 38;--size: 38;grid-area:bell}.a[data-tool=target]{--x: 60;--y: 35;--size: 21.5;grid-area:target}.a[data-tool=plumb]{--x: 50;--y: 44;--size: 38;grid-area:plumb}.a[data-tool=dial]{--x: 66;--y: 35;--size: 21.5;grid-area:dial}.a[data-tool=lock]{--x: 50;--y: 38;--size: 33;grid-area:lock}.a[data-tool=bricks]{--x: 71;--y: 50;--size: 27;grid-area:bricks}.a[data-tool=bricks] p{max-width:17em}@media(max-width:1099px){.e{grid-template:auto / repeat(2,minmax(0,1fr));grid-template-areas:"head head" "bell target" "bell lock" "plumb lock" "plumb dial" "bricks bricks";height:auto;max-height:none;grid-template-rows:auto 310px 310px 310px 310px 330px}.o{gap:36px;padding:36px 22px 32px}.o h1{font-size:clamp(42px,8.6vw,88px)}.a h2{font-size:30px}}@media(max-width:559px){.e{grid-template:auto / minmax(0,1fr);grid-template-areas:"head" "bell" "target" "plumb" "dial" "lock" "bricks";grid-template-rows:auto 470px 310px 500px 310px 480px 420px;padding-bottom:72px}.a[data-tool=bell]{--size: 33}.a[data-tool=plumb]{--size: 35}.a[data-tool=target],.a[data-tool=dial]{--x: 62;--y: 37;--size: 24}.a[data-tool=bricks]{--x: 52;--y: 37;--size: 25}}@media(min-width:1100px)and (max-height:820px){.a[data-tool=target],.a[data-tool=dial]{--y: 31;--size: 17.5}}@media(min-width:1900px){.i{font-size:20px}}@media(prefers-reduced-motion:reduce){.t{transition:none}}

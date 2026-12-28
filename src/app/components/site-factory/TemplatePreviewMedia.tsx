@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { getPreviewVersion } from './previewManifest';
+import { getPreviewInfo } from './previewManifest';
 import './TemplatePreviewMedia.css';
 
 type Props = {
@@ -65,8 +65,10 @@ export function TemplatePreviewMedia({ slug, name, accent, fallback, overlay }: 
   const boxRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [posterOk, setPosterOk] = useState(true);
+  const [thumbOk, setThumbOk] = useState(true);
   const [fullOk, setFullOk] = useState(true);
   const [videoOk, setVideoOk] = useState(true);
+  const [staticOnly, setStaticOnly] = useState(true);
   const [videoMounted, setVideoMounted] = useState(false);
   const [wantsPlay, setWantsPlay] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -80,7 +82,16 @@ export function TemplatePreviewMedia({ slug, name, accent, fallback, overlay }: 
   useEffect(() => {
     let alive = true;
     setVersion('');
-    getPreviewVersion(slug).then((v) => { if (alive) setVersion(v); });
+    setStaticOnly(true);
+    setPosterOk(true);
+    setThumbOk(true);
+    setFullOk(true);
+    setVideoOk(true);
+    getPreviewInfo(slug).then((info) => {
+      if (!alive) return;
+      setVersion(info.version);
+      setStaticOnly(info.staticOnly);
+    });
     return () => { alive = false; };
   }, [slug]);
 
@@ -113,8 +124,8 @@ export function TemplatePreviewMedia({ slug, name, accent, fallback, overlay }: 
 
   // Mount video sources once we first want playback (lazy-load).
   useEffect(() => {
-    if (wantsPlay && videoOk && !reducedMotion) setVideoMounted(true);
-  }, [wantsPlay, videoOk, reducedMotion]);
+    if (wantsPlay && videoOk && !reducedMotion && !staticOnly) setVideoMounted(true);
+  }, [wantsPlay, videoOk, reducedMotion, staticOnly]);
 
   // Drive actual video playback.
   useEffect(() => {
@@ -157,8 +168,8 @@ export function TemplatePreviewMedia({ slug, name, accent, fallback, overlay }: 
   const onEnter = () => { if (!reducedMotion && !isTouch) setWantsPlay(true); };
   const onLeave = () => { if (!isTouch) setWantsPlay(false); };
 
-  const showVideo = videoOk && !reducedMotion;
-  const showFullpageFallback = !videoOk && fullOk;
+  const showVideo = videoOk && !reducedMotion && !staticOnly;
+  const showFullpageFallback = !staticOnly && !videoOk && fullOk;
   const staticThumb = `/thumbs/${slug}.webp${suffix}`;
 
   return (
@@ -180,6 +191,7 @@ export function TemplatePreviewMedia({ slug, name, accent, fallback, overlay }: 
         decoding="async"
         onError={(e) => {
           if (posterOk) { setPosterOk(false); return; }
+          if (thumbOk) { setThumbOk(false); return; }
           e.currentTarget.style.display = 'none';
         }}
         className={`absolute inset-0 h-full w-full object-cover object-top transition-[opacity,transform] duration-300 group-hover/media:scale-[1.02] ${isPlaying ? 'opacity-0' : 'opacity-100 scale-100'}`}
@@ -227,7 +239,7 @@ export function TemplatePreviewMedia({ slug, name, accent, fallback, overlay }: 
       )}
 
       {/* Ultimate fallback when nothing loads. */}
-      {!posterOk && !fullOk && !videoOk && (
+      {!posterOk && !thumbOk && (staticOnly || (!fullOk && !videoOk)) && (
         <div className="absolute inset-0">{fallback}</div>
       )}
 

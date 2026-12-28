@@ -6,6 +6,7 @@ import crypto from 'node:crypto';
 import { prisma } from '../utils/prisma';
 import { BadRequest, NotFound } from '../utils/errors';
 import { TEMPLATES } from './defaults';
+import { CUI_TEMPLATE_DETAILS } from './cuiTemplates';
 import { hasStaticDemo, readStaticDemoFiles } from './render/static-demo';
 import { createZip } from './zip';
 
@@ -132,8 +133,101 @@ const CATEGORY_EN: Record<string, string> = {
   blog: 'blog', news: 'news', nonprofit: 'nonprofit', dashboard: 'dashboard', '3d': '3D interactive',
 };
 
+const CUI_KIND_LABEL: Record<string, string> = {
+  pages: 'landing page',
+  pricing: 'pricing page',
+  dashboards: 'dashboard / app screen',
+  games: 'interactive game',
+  heroes: 'hero section',
+  sections: 'website section',
+};
+
+const CUI_KIND_REQUIREMENTS: Record<string, string[]> = {
+  pages: [
+    'Reproduce every section of the landing page in order: navigation, hero, all content blocks, social proof, CTA and footer.',
+    'Keep the exact section count, pacing and interactions (menus, tabs, sliders, forms, filters, modals, scroll/sticky effects).',
+  ],
+  pricing: [
+    'Reproduce the full pricing page: headline, billing toggle, all plan cards with prices and features, comparison table, FAQ and CTA.',
+    'Keep the billing-toggle behaviour and plan highlighting/hover interactions.',
+  ],
+  dashboards: [
+    'Reproduce the complete dashboard/app screen: sidebar, top bar, metric cards, charts/tables/lists and any detail panels.',
+    'Keep the data visualizations, filters, sorting, tabs, drawers and simulated interactions responsive.',
+  ],
+  games: [
+    'Reproduce the full game screen: board/arena, score, timer, controls, instructions and win/lose or result states.',
+    'Keep the game loop and input handling working (mouse/touch/keyboard as in the original design) with smooth animation.',
+  ],
+  heroes: [
+    'Reproduce the hero section exactly: navigation/eyebrow, headline, supporting copy, CTAs, visual/media and any decorative motion.',
+    'Keep entrance animations, hover effects and scroll or pointer interactions contained to the hero.',
+  ],
+  sections: [
+    'Reproduce the complete standalone section: layout, typography, cards/media, controls and CTA within the section.',
+    'Keep all hover, scroll, filter, form or interactive behaviours and make the section responsive.',
+  ],
+};
+
+function buildCuiTemplatePrompt(slug: string, meta: (typeof TEMPLATES)[number] | undefined): string {
+  const detail = CUI_TEMPLATE_DETAILS[slug];
+  const name = meta?.name.en || slug;
+  const nameAr = meta?.name.ar || name;
+  const nameFr = meta?.name.fr || name;
+  const accent = meta?.accent || '#0b5ed7';
+  const kindLabel = CUI_KIND_LABEL[detail?.kind || 'sections'] || 'website';
+  const title = detail?.title || name;
+  const about = detail?.about || meta?.description.en || '';
+  const design = detail?.design || title;
+  const fonts = detail?.fonts?.length
+    ? detail.fonts.map((font) => font.replace(/_/g, ' ')).join(', ')
+    : 'the original font pairing';
+  const requirements = CUI_KIND_REQUIREMENTS[detail?.kind || 'sections'] || CUI_KIND_REQUIREMENTS.sections;
+
+  return [
+    `# ${title} — Website Template Prompt`,
+    '',
+    `Build a premium, production-ready ${kindLabel} template for AOS Tech Store, faithfully recreating the layout, motion and visual details of the "${design}" design.`,
+    `Arabic name: ${nameAr}`,
+    `French name: ${nameFr}`,
+    '',
+    '## Concept',
+    about,
+    '',
+    '## Visual Direction',
+    `- Preserve the original design's composition, grid, spacing, colour palette, imagery treatment and micro-interactions; do not flatten it into a generic template.`,
+    `- Primary accent color: ${accent}; use it for CTAs, highlights and key accents the same way the reference does.`,
+    `- Typography: load ${fonts} from Google Fonts, keeping the original type scale, weights, italic styles and variable width/optical-size settings where used.`,
+    `- Detailed, intentional visual polish: layered backgrounds, crisp borders/shadows, custom icons and smooth motion that serves the layout.`,
+    `- Fully responsive on mobile, tablet and desktop; no horizontal overflow, accessible contrast, focus states and touch targets.`,
+    '',
+    '## Required Sections & Behaviour',
+    ...requirements.map((line) => `- ${line}`),
+    `- Respect prefers-reduced-motion while keeping reduced-motion state fully usable.`,
+    `- Structure content in one editable data/config object so text, prices, links and images are easy to customize.`,
+    '',
+    '## AOS Tech Store Branding',
+    `- Site name: AOS Tech Store — "Digital services, AI tools, and web solutions".`,
+    `- Page title: "AOS Tech Store - ${title}".`,
+    `- Replace all sample contact details with AOS Tech Store: phone 0674113290, WhatsApp 213674113290, email ayoub.office.services@gmail.com, Algeria.`,
+    `- Keep the design's original English content, or localize cleanly to Arabic (RTL) / French (LTR) when asked.`,
+    `- Expose window.__AOS_SITE__ = { siteName, tagline, description, category, phone, whatsapp, email, address, city, language, products: [], services: [] } for AOS branding injection.`,
+    '',
+    '## Tech',
+    `- HTML5 + CSS (CSS Modules or clean scoped CSS) + React 18/19 (or minimal JS) for interactions.`,
+    `- Self-contained static package: index.html, styles.css, app.js, fonts setup, local pictures/ and LICENSE.txt for any MIT-adapted design.`,
+    `- Include AOS contact block and keep all required images local/optimized.`,
+    '',
+    '## Deliverable',
+    `Return complete, working code for the full ${kindLabel} with realistic, polished sample content, ready to customize and deploy on any static host.`,
+  ].join('\n');
+}
+
 export function buildTemplatePrompt(slug: string): string {
   const meta = TEMPLATES.find((t) => t.slug === slug);
+  if (slug.startsWith('cui-') && CUI_TEMPLATE_DETAILS[slug]) {
+    return buildCuiTemplatePrompt(slug, meta);
+  }
   const name = meta?.name.en || slug;
   const nameAr = meta?.name.ar || name;
   const nameFr = meta?.name.fr || name;

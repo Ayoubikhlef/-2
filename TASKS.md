@@ -254,3 +254,19 @@ enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still incl
 - [x] Created minimal profile output: `github-profile/repo/README.md` + `github-profile/repo/assets/cover.jpg` (the provided image as cover).
 - [x] Committed/pushed the skill files and profile output.
 - [x] Added sketch output: `github-profile/work/sketches/cover.svg` (single SVG embedding the cover image) plus `ideas.json` and the `svgkit.py`/`make_cover.py` generators.
+
+## 2026-12-27 - International subscription card payments (Paddle)
+- [x] Added Lemon Squeezy subscription integration (code pushed `4636744`), but Lemon Squeezy is closed to new signups (owner-reported) so it cannot be used for a new account.
+- [x] Added Paddle Billing integration as alternative (`262b028`): `server/src/services/paddle.ts`, checkout/return/webhook routes in `server/src/routes/subscription.ts`, CSRF exemption, frontend method/state in `SubscriptionPage.tsx` + `api.ts`, env examples updated.
+- [x] Paddle configured in dashboard (live): webhook destination `https://aos-tech.store/api/subscription/paddle/webhook` (event `transaction.completed`, active), product `AOS Tech Store Subscription` (`pro_01mavz47qey5wx9z35ffkjhy14`) + USD prices monthly $9.99 (`pri_01mavz47xvm6nbs7zgr985z6jf`), quarterly $24.99 (`pri_01mavz484v3x8x75j97v854ahn`), yearly $79.99 (`pri_01mavz48bpcpdw6h0jsqr5wtqa`).
+- [x] Render env vars added: `PADDLE_ENV=live`, `PADDLE_API_KEY`, `PADDLE_WEBHOOK_SECRET`, `PADDLE_PRICE_MONTHLY/QUARTERLY/YEARLY`; Render deploy triggered (commit deployed).
+- [ ] Verify Render deploy is live and Paddle checkout works end-to-end (real test transaction).
+- [ ] Clean up unused extra Paddle API keys created during setup if desired.
+- [ ] Decide whether to keep Lemon Squeezy code/UI or hide it until an account is available.
+- [x] Landing page AI tool UX: removed template/style picker, defaulted to automatic AI design (`auto`), added clear "auto generation from product images" note, and strengthened landing-page prompt for bespoke premium output (`725dccd`). Needs live verification after deploy.
+
+## 2026-12-28 - copy-any-ui import (351 templates)
+- [x] Imported all 351 copy-any-ui designs as AOS Tech Store templates with prompt/download support.
+- [x] Registered CUI templates in defaults/demo/static-demo/categories; virtual vendor runtime; axis-aware fonts; staticOnly previews.
+- [ ] Commit/push relevant files only after owner confirms; verify live gallery 351 CUI entries.
+- [ ] Paddle/SlickPay live payment tests; GitHub profile page; Neon data merge.

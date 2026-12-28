@@ -1,0 +1,115 @@
+html,body{margin:0;padding:0;} html{-webkit-text-size-adjust:100%;overflow-x:clip;} body{min-height:100vh;overflow-x:clip;}
+/*
+ * The base styles this block was written on top of, for a project without Tailwind CSS. They only
+ * reach what is inside the block, and anything you write yourself wins over them.
+ */
+@layer base {
+  .reset {
+    display: contents;
+    line-height: 1.5;
+  }
+
+  :where(.reset) *,
+  :where(.reset) *::before,
+  :where(.reset) *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+
+  :where(.reset) :is(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  :where(.reset) a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  :where(.reset) :is(ol, ul, menu) {
+    list-style: none;
+  }
+
+  :where(.reset) :is(img, svg, video, canvas, audio, iframe, embed, object) {
+    display: block;
+    vertical-align: middle;
+  }
+
+  :where(.reset) :is(img, video) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  :where(.reset) :is(button, input, select, optgroup, textarea) {
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  :where(.reset) :is(button, input:is([type="button"], [type="reset"], [type="submit"])) {
+    appearance: button;
+  }
+
+  :where(.reset) ::placeholder {
+    color: color-mix(in oklab, currentcolor 50%, transparent);
+    opacity: 1;
+  }
+
+  :where(.reset) textarea {
+    resize: vertical;
+  }
+
+  :where(.reset) table {
+    border-color: inherit;
+    border-collapse: collapse;
+    text-indent: 0;
+  }
+
+  :where(.reset) :is(b, strong) {
+    font-weight: bolder;
+  }
+
+  :where(.reset) :is(code, kbd, samp, pre) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1em;
+  }
+
+  :where(.reset) small {
+    font-size: 80%;
+  }
+
+  :where(.reset) :is(sub, sup) {
+    position: relative;
+    font-size: 75%;
+    line-height: 0;
+    vertical-align: baseline;
+  }
+
+  :where(.reset) sub {
+    bottom: -0.25em;
+  }
+
+  :where(.reset) sup {
+    top: -0.5em;
+  }
+
+  :where(.reset) hr {
+    height: 0;
+    border-top-width: 1px;
+    color: inherit;
+  }
+
+  :where(.reset) summary {
+    display: list-item;
+  }
+
+  :where(.reset) [hidden]:not([hidden="until-found"]) {
+    display: none !important;
+  }
+}
+
+.r{--sec-bg: #060607;--sec-fg: #fffaf1;--sec-muted: #85827c;--sec-accent: #fff6e6;--sec-accent-fg: #17140f;--sec-beam: #dfd3bd;--font-display: var(--font-cta-display), "Arial Black", sans-serif;--font-body: var(--font-cta-body), system-ui, sans-serif;background:var(--sec-bg);color:var(--sec-fg);font-family:var(--font-body)}.n{--angle: 0rad;--power: 1;position:relative;min-height:100svh;overflow:hidden;display:grid;place-items:center}.t{position:absolute;inset:0;width:100%;height:100%}.t:not([data-on]){visibility:hidden}.i{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(30px,4.6svh,46px);padding:0 20px;margin-top:1svh}.a,.e{--on: color-mix(in srgb, var(--lit) calc(var(--power) * 100%), var(--unlit));--edge: var(--half, 3rad);--cone: conic-gradient( from calc(180deg - var(--angle) - var(--edge)) at var(--lx, 50%) var(--ly, -200px), var(--unlit) 0rad, var(--on) calc(var(--edge) * .24), var(--on) calc(var(--edge) * 1.76), var(--unlit) calc(var(--edge) * 2) )}.a{--lit: var(--sec-fg);--unlit: var(--sec-muted);margin:0;font-family:var(--font-display);font-weight:750;font-stretch:112%;font-size:clamp(38px,4.8vw,80px);line-height:.98;letter-spacing:-.035em;text-align:center;text-transform:uppercase;color:transparent;background:var(--cone);background-clip:text}.e{--lit: var(--sec-accent);--unlit: var(--sec-muted);display:inline-flex;align-items:center;height:56px;padding:0 28px;border-radius:999px;background:var(--cone);color:var(--sec-accent-fg);font-size:17px;font-weight:600;letter-spacing:-.01em;text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.2,1)}.e:hover{transform:scale(1.04)}.e:active{transform:scale(.97)}.e:focus-visible{outline:2px solid var(--sec-fg);outline-offset:4px}@media(forced-colors:active){.a{color:CanvasText;background:none}}@media(prefers-reduced-motion:reduce){.e{transition:none}}

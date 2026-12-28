@@ -1,0 +1,115 @@
+html,body{margin:0;padding:0;} html{-webkit-text-size-adjust:100%;overflow-x:clip;} body{min-height:100vh;overflow-x:clip;}
+/*
+ * The base styles this block was written on top of, for a project without Tailwind CSS. They only
+ * reach what is inside the block, and anything you write yourself wins over them.
+ */
+@layer base {
+  .reset {
+    display: contents;
+    line-height: 1.5;
+  }
+
+  :where(.reset) *,
+  :where(.reset) *::before,
+  :where(.reset) *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+
+  :where(.reset) :is(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  :where(.reset) a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  :where(.reset) :is(ol, ul, menu) {
+    list-style: none;
+  }
+
+  :where(.reset) :is(img, svg, video, canvas, audio, iframe, embed, object) {
+    display: block;
+    vertical-align: middle;
+  }
+
+  :where(.reset) :is(img, video) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  :where(.reset) :is(button, input, select, optgroup, textarea) {
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  :where(.reset) :is(button, input:is([type="button"], [type="reset"], [type="submit"])) {
+    appearance: button;
+  }
+
+  :where(.reset) ::placeholder {
+    color: color-mix(in oklab, currentcolor 50%, transparent);
+    opacity: 1;
+  }
+
+  :where(.reset) textarea {
+    resize: vertical;
+  }
+
+  :where(.reset) table {
+    border-color: inherit;
+    border-collapse: collapse;
+    text-indent: 0;
+  }
+
+  :where(.reset) :is(b, strong) {
+    font-weight: bolder;
+  }
+
+  :where(.reset) :is(code, kbd, samp, pre) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1em;
+  }
+
+  :where(.reset) small {
+    font-size: 80%;
+  }
+
+  :where(.reset) :is(sub, sup) {
+    position: relative;
+    font-size: 75%;
+    line-height: 0;
+    vertical-align: baseline;
+  }
+
+  :where(.reset) sub {
+    bottom: -0.25em;
+  }
+
+  :where(.reset) sup {
+    top: -0.5em;
+  }
+
+  :where(.reset) hr {
+    height: 0;
+    border-top-width: 1px;
+    color: inherit;
+  }
+
+  :where(.reset) summary {
+    display: list-item;
+  }
+
+  :where(.reset) [hidden]:not([hidden="until-found"]) {
+    display: none !important;
+  }
+}
+
+.i{--sec-bg: #17110d;--sec-fg: #17110d;--sec-muted: #2b1a10;--sec-accent: #ff6a1f;--sec-accent-fg: #17110d;--font-display: var(--font-poster), Impact, sans-serif;--font-body: var(--font-fire), sans-serif;background:var(--sec-accent);color:var(--sec-fg);font-family:var(--font-body);font-size:18px;line-height:1.4}.i :is(h1,h2,p){margin:0}.i :is(a,button,input):focus-visible{outline:3px solid var(--sec-fg);outline-offset:3px}.d{--side: clamp(20px, 1.9vw, 52px);display:flex;flex-direction:column;min-height:100svh;overflow:clip;container-type:inline-size}.n{position:relative;z-index:1;flex:1;min-height:24cqw;background:var(--sec-bg);touch-action:pan-y;user-select:none}.a{position:absolute;bottom:0;left:50%;width:100%;overflow:visible;transform:translate(-50%);pointer-events:none}.f{fill:var(--sec-accent)}.x{fill:var(--sec-bg)}.o,.s,.p,.c,.h,.r,.l{fill:none;stroke:var(--sec-accent);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.o{opacity:0}.o[opacity="1"]{opacity:1}.s{stroke:var(--sec-bg);stroke-width:6}.p,.c,.r,.l{stroke-width:5}.r{stroke:var(--sec-bg)}.g{fill:var(--sec-accent)}.m{fill:var(--sec-bg);stroke:var(--sec-accent);stroke-width:7}.u{fill:var(--sec-bg);stroke:var(--sec-accent);stroke-width:5}.e{position:relative;display:grid;grid-template-columns:1fr auto 1fr;gap:32px;padding:clamp(40px,6.4svh,92px) var(--side) 0}.e h2{margin-bottom:6px;font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.2}.e nav,.e address{display:grid;align-content:start;justify-items:start}.e address{justify-items:end;font-style:normal;text-align:right}.e a{color:inherit;line-height:40px;text-decoration:none;text-decoration-thickness:2px;text-underline-offset:5px}.e address p{padding:7px 0}.e small{font-size:16px;line-height:40px}.t{display:grid;justify-items:center;text-align:center}.t h1{font-size:clamp(30px,2.8cqw,62px);font-weight:800;letter-spacing:-.045em;line-height:1.05;text-wrap:balance}.t p{max-width:30em;margin-top:12px;text-wrap:balance}.t form{display:flex;gap:8px;margin-top:24px}.t input,.t button{height:60px;border:3px solid var(--sec-fg);border-radius:30px;font:700 18px / 1 var(--font-body)}.t input{width:244px;padding:0 24px;background:transparent;color:var(--sec-fg);font-weight:500}.t input::placeholder{color:var(--sec-muted);opacity:1}.t button{padding:0 26px;background:var(--sec-bg);color:var(--sec-accent);cursor:pointer;transition:transform .3s cubic-bezier(.2,.9,.3,1.4)}.t button:active{transform:scale(.95)}.v{padding:clamp(14px,3svh,44px) 0 clamp(14px,1.6cqw,34px);font-family:var(--font-display);font-size:16.5cqw;font-weight:900;letter-spacing:-.01em;line-height:.66;text-align:center;text-transform:uppercase;white-space:nowrap}.w{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}@media(hover:hover){.e a:hover{text-decoration-line:underline}.t button:hover{transform:translateY(-3px) rotate(-1.5deg)}}@media(min-width:1900px){.i{font-size:23px}.e h2{font-size:31px}.e a,.e small{font-size:23px;line-height:48px}.t input,.t button{height:74px;border-radius:37px;font-size:23px}.t input{width:320px}}@media(max-width:1080px){.n{min-height:44cqw}.a{width:max(118%,780px)}.e{grid-template-columns:1fr 1fr;gap:40px 24px}.t{grid-row:1;grid-column:1 / -1}.t h1{font-size:clamp(34px,6cqw,60px)}}@media(max-width:560px){.n{min-height:270px}.a{width:max(118%,530px)}.e{padding-top:52px}.t form{flex-direction:column;align-self:stretch;justify-self:stretch}.t input{width:100%}.e address{justify-items:start;text-align:left}.e{grid-template-columns:1fr;gap:34px}.e nav{grid-template-columns:1fr 1fr;column-gap:24px;justify-items:start}.e nav h2{grid-column:1 / -1}}@media(prefers-reduced-motion:reduce){.t button{transition:none}}

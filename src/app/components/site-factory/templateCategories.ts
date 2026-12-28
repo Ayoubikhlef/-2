@@ -89,6 +89,12 @@ const BY_CATEGORY: Record<string, DisplayCategory> = {
   cleaning: 'services',
   service: 'services',
   events: 'services',
+  // copy-any-ui collections: pricing/dashboards/heroes/sections/games.
+  pricing: 'business',
+  dashboard: 'business',
+  game: 'creative',
+  hero: 'creative',
+  section: 'creative',
 };
 
 export const THREE_D_SLUGS = new Set([
@@ -139,6 +145,11 @@ export const THREE_D_SLUGS = new Set([
 
 export function isThreeDTemplate(slug: string): boolean {
   return THREE_D_SLUGS.has(slug);
+}
+
+/* Imported copy-any-ui templates that have a live preview page under /templates/<slug>/. */
+export function isCuiTemplate(slug: string): boolean {
+  return slug.startsWith('cui-');
 }
 
 /* A few slugs need a more precise bucket than their coarse server category. */

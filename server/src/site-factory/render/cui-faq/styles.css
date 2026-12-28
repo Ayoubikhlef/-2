@@ -1,0 +1,115 @@
+html,body{margin:0;padding:0;} html{-webkit-text-size-adjust:100%;overflow-x:clip;} body{min-height:100vh;overflow-x:clip;}
+/*
+ * The base styles this block was written on top of, for a project without Tailwind CSS. They only
+ * reach what is inside the block, and anything you write yourself wins over them.
+ */
+@layer base {
+  .reset {
+    display: contents;
+    line-height: 1.5;
+  }
+
+  :where(.reset) *,
+  :where(.reset) *::before,
+  :where(.reset) *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+
+  :where(.reset) :is(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  :where(.reset) a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  :where(.reset) :is(ol, ul, menu) {
+    list-style: none;
+  }
+
+  :where(.reset) :is(img, svg, video, canvas, audio, iframe, embed, object) {
+    display: block;
+    vertical-align: middle;
+  }
+
+  :where(.reset) :is(img, video) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  :where(.reset) :is(button, input, select, optgroup, textarea) {
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  :where(.reset) :is(button, input:is([type="button"], [type="reset"], [type="submit"])) {
+    appearance: button;
+  }
+
+  :where(.reset) ::placeholder {
+    color: color-mix(in oklab, currentcolor 50%, transparent);
+    opacity: 1;
+  }
+
+  :where(.reset) textarea {
+    resize: vertical;
+  }
+
+  :where(.reset) table {
+    border-color: inherit;
+    border-collapse: collapse;
+    text-indent: 0;
+  }
+
+  :where(.reset) :is(b, strong) {
+    font-weight: bolder;
+  }
+
+  :where(.reset) :is(code, kbd, samp, pre) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1em;
+  }
+
+  :where(.reset) small {
+    font-size: 80%;
+  }
+
+  :where(.reset) :is(sub, sup) {
+    position: relative;
+    font-size: 75%;
+    line-height: 0;
+    vertical-align: baseline;
+  }
+
+  :where(.reset) sub {
+    bottom: -0.25em;
+  }
+
+  :where(.reset) sup {
+    top: -0.5em;
+  }
+
+  :where(.reset) hr {
+    height: 0;
+    border-top-width: 1px;
+    color: inherit;
+  }
+
+  :where(.reset) summary {
+    display: list-item;
+  }
+
+  :where(.reset) [hidden]:not([hidden="until-found"]) {
+    display: none !important;
+  }
+}
+
+.c{--sec-bg: #0c0709;--sec-fg: #fdf4f1;--sec-muted: #c7b1ae;--sec-accent: #ff6f50;--sec-accent-fg: #ffffff;--sec-row: #150e10;--sec-ember-core: #ff7f52;--sec-ember-mid: #cf2a3d;--sec-ember-deep: #760f26;--font-display: var(--font-faq), "Helvetica Neue", sans-serif;--font-body: var(--font-faq), "Helvetica Neue", sans-serif;--pad: clamp(20px, 2.8vw, 48px);min-height:100svh;overflow:hidden;padding:clamp(40px,6svh,60px) clamp(16px,3vw,56px) clamp(48px,5.4svh,72px);background:var(--sec-bg);color:var(--sec-fg);font-family:var(--font-body)}.d{margin:0 0 0 -.06em;font-family:var(--font-display);font-weight:200;font-size:clamp(104px,13vw,210px);line-height:.86;letter-spacing:-.04em}.o{display:grid;gap:12px;margin-top:clamp(36px,5.4svh,60px)}.e{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;background:var(--sec-row)}.e:after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid color-mix(in srgb,var(--sec-accent) 26%,transparent);pointer-events:none}.n{position:absolute;inset:0;z-index:-1;pointer-events:none;animation:s 1.3s cubic-bezier(.2,.7,.2,1) calc(.15s + var(--i) * .13s) backwards;transform-origin:0 50%}.n>span{position:absolute;will-change:transform}.m{inset:0;transform:scaleX(.5);transform-origin:0 50%;background:radial-gradient(ellipse 100% 165% at 0% 118%,var(--sec-ember-deep) 0%,color-mix(in srgb,var(--sec-ember-deep) 82%,transparent) 30%,color-mix(in srgb,var(--sec-ember-deep) 42%,transparent) 58%,color-mix(in srgb,var(--sec-ember-deep) 12%,transparent) 82%,transparent 100%)}.i,.p{bottom:-150px;height:300px;background:radial-gradient(closest-side,var(--sec-ember-core) 0%,color-mix(in srgb,var(--sec-ember-core) 45%,var(--sec-ember-mid)) 18%,var(--sec-ember-mid) 36%,color-mix(in srgb,var(--sec-ember-mid) 62%,transparent) 54%,color-mix(in srgb,var(--sec-ember-mid) 24%,transparent) 74%,color-mix(in srgb,var(--sec-ember-mid) 6%,transparent) 90%,transparent 100%)}.i{left:-150px;width:440px;transform-origin:34% 50%;transition:transform .9s cubic-bezier(.2,.8,.2,1)}.e[data-open] .i{transform:scale(1.5,1.25)}.p{left:-360px;width:720px;opacity:0}@keyframes s{0%{opacity:0;transform:scaleX(.12)}}.t{margin:0;font:inherit}.t button{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;min-height:92px;padding:20px var(--pad);border:0;border-radius:20px;background:none;color:inherit;font-family:var(--font-body);font-size:clamp(18px,1.75vw,29px);font-weight:350;line-height:1.15;letter-spacing:-.025em;text-align:left;text-transform:uppercase;cursor:pointer;transition:min-height .5s cubic-bezier(.3,.8,.2,1)}.t button:focus-visible{outline:2px solid var(--sec-fg);outline-offset:-5px}.e[data-open] .t button{min-height:78px}.a{position:relative;flex:none;width:clamp(26px,2.8vw,44px);aspect-ratio:1;color:var(--sec-accent);transition:transform .6s cubic-bezier(.3,.8,.2,1)}.a:before,.a:after{content:"";position:absolute;top:50%;left:0;right:0;height:1.5px;margin-top:-.75px;background:currentColor}.a:after{transform:rotate(90deg);transition:transform .6s cubic-bezier(.3,.8,.2,1)}.e[data-open] .a:after{transform:rotate(0)}.r{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.3,.8,.2,1)}.e[data-open] .r{grid-template-rows:1fr}.f{min-height:0;overflow:hidden}.r p{margin:0;max-width:47em;padding:0 var(--pad) 26px;font-size:17px;line-height:1.5;text-wrap:pretty;opacity:0;transform:translateY(-8px);transition:opacity .2s ease,transform .5s ease}.e[data-open] .r p{opacity:1;transform:none;transition:opacity .45s ease .14s,transform .55s cubic-bezier(.3,.8,.2,1) .06s}@media(max-width:680px){.o{gap:10px}.e,.t button{border-radius:16px}.t button{min-height:84px;padding-block:16px}.i{left:-110px;width:320px}.r p{padding-bottom:22px;font-size:16px}}@media(prefers-reduced-motion:reduce){.n{animation:none}.i,.t button,.a,.a:after,.r,.r p,.e[data-open] .r p{transition:none}}

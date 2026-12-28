@@ -1,0 +1,115 @@
+html,body{margin:0;padding:0;} html{-webkit-text-size-adjust:100%;overflow-x:clip;} body{min-height:100vh;overflow-x:clip;}
+/*
+ * The base styles this block was written on top of, for a project without Tailwind CSS. They only
+ * reach what is inside the block, and anything you write yourself wins over them.
+ */
+@layer base {
+  .reset {
+    display: contents;
+    line-height: 1.5;
+  }
+
+  :where(.reset) *,
+  :where(.reset) *::before,
+  :where(.reset) *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+
+  :where(.reset) :is(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  :where(.reset) a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  :where(.reset) :is(ol, ul, menu) {
+    list-style: none;
+  }
+
+  :where(.reset) :is(img, svg, video, canvas, audio, iframe, embed, object) {
+    display: block;
+    vertical-align: middle;
+  }
+
+  :where(.reset) :is(img, video) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  :where(.reset) :is(button, input, select, optgroup, textarea) {
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  :where(.reset) :is(button, input:is([type="button"], [type="reset"], [type="submit"])) {
+    appearance: button;
+  }
+
+  :where(.reset) ::placeholder {
+    color: color-mix(in oklab, currentcolor 50%, transparent);
+    opacity: 1;
+  }
+
+  :where(.reset) textarea {
+    resize: vertical;
+  }
+
+  :where(.reset) table {
+    border-color: inherit;
+    border-collapse: collapse;
+    text-indent: 0;
+  }
+
+  :where(.reset) :is(b, strong) {
+    font-weight: bolder;
+  }
+
+  :where(.reset) :is(code, kbd, samp, pre) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1em;
+  }
+
+  :where(.reset) small {
+    font-size: 80%;
+  }
+
+  :where(.reset) :is(sub, sup) {
+    position: relative;
+    font-size: 75%;
+    line-height: 0;
+    vertical-align: baseline;
+  }
+
+  :where(.reset) sub {
+    bottom: -0.25em;
+  }
+
+  :where(.reset) sup {
+    top: -0.5em;
+  }
+
+  :where(.reset) hr {
+    height: 0;
+    border-top-width: 1px;
+    color: inherit;
+  }
+
+  :where(.reset) summary {
+    display: list-item;
+  }
+
+  :where(.reset) [hidden]:not([hidden="until-found"]) {
+    display: none !important;
+  }
+}
+
+.f{--hero-bg: #d6d8cf;--hero-fg: #232620;--hero-muted: #4a4e45;--hero-accent: #232620;--hero-accent-fg: #eef0e8;--hero-line: rgba(35, 38, 32, .14);--hero-word: #c9ccc1;--font-display: var(--font-profile-display), "Arial Narrow", sans-serif;--font-body: var(--font-profile-body), system-ui, sans-serif;--pad: clamp(1.25rem, 2.6vw, 2.75rem);--nav-h: clamp(3.5rem, 7.4vh, 4.5rem);position:relative;isolation:isolate;display:flex;flex-direction:column;height:100svh;min-height:34rem;overflow:hidden;background:var(--hero-bg);color:var(--hero-fg);font-family:var(--font-body)}.a{position:relative;z-index:3;display:flex;align-items:center;gap:clamp(1.5rem,4.2vw,4rem);height:var(--nav-h);flex-shrink:0;padding:0 calc(var(--pad) + .4rem) 0 var(--pad);border-bottom:1px solid var(--hero-line);animation:o .9s ease-out both}.t{font-family:var(--font-display);font-size:clamp(1.45rem,2.05vw,1.9rem);line-height:1;letter-spacing:-.005em;text-transform:uppercase;color:var(--hero-fg);text-decoration:none}.i{display:flex;gap:clamp(1.75rem,4.1vw,3.9rem)}.e,.r{color:var(--hero-muted);font-size:.8125rem;letter-spacing:.02em;text-transform:uppercase;text-decoration:none;transition:color .2s ease}.e[aria-current=page]{color:var(--hero-fg);font-weight:600}.r{margin-left:auto;padding:.55rem .9rem .55rem 1.32rem;border:1px solid var(--hero-fg);border-radius:999px;color:var(--hero-fg);font-size:.75rem;font-weight:600;letter-spacing:.42em;transition:background-color .2s ease,color .2s ease}.e:hover{color:var(--hero-fg)}.r:hover{background:var(--hero-accent);color:var(--hero-accent-fg)}.e:focus-visible,.r:focus-visible,.t:focus-visible{outline:2px solid var(--hero-fg);outline-offset:4px}.n{--ph: 112cqh;--pw: calc(var(--ph) * 1328 / 1760);--pc: 55cqw;--pl: calc(var(--pc) - var(--pw) / 2);--pt: 1cqh;--photo: url(./pictures/profile.jpg);position:relative;flex:1;overflow:hidden;container-type:size}.c{position:absolute;z-index:1;top:var(--pt);left:var(--pl);width:var(--pw);height:var(--ph);max-width:none;mix-blend-mode:multiply;filter:brightness(1.08) contrast(1.08);-webkit-mask-image:linear-gradient(90deg,transparent 1%,#000 9%,#000 91%,transparent 99%);mask-image:linear-gradient(90deg,transparent 1%,#000 9%,#000 91%,transparent 99%);animation:l 1.8s cubic-bezier(.2,.7,.2,1) both}.d{position:absolute;inset:0;z-index:2;mix-blend-mode:darken;pointer-events:none;--m: var(--photo) var(--pl) var(--pt) / var(--pw) var(--ph) no-repeat;mask:linear-gradient(180deg,#fff calc(var(--pt) + .5cqh),transparent calc(var(--pt) + 1.5cqh)) add luminance,linear-gradient(90deg,#fff calc(var(--pl) + var(--pw) * .08),transparent calc(var(--pl) + var(--pw) * .12) calc(var(--pl) + var(--pw) * .9),#fff calc(var(--pl) + var(--pw) * .94)) add luminance,var(--m) intersect luminance,var(--m) intersect luminance,var(--m) add luminance}.p{position:absolute;top:25%;left:0;right:0;margin:0;display:flex;justify-content:center;font-size:min(33.4cqw,58cqh)}.s{display:block;margin-top:-.06em;font-family:var(--font-display);font-weight:400;font-size:1em;line-height:.86;letter-spacing:.035em;text-transform:uppercase;white-space:nowrap;color:var(--hero-word);animation:m 1.4s cubic-bezier(.2,.7,.2,1) .15s both}.h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@keyframes o{0%{opacity:0}}@keyframes m{0%{opacity:0;transform:translateY(6%)}}@keyframes l{0%{opacity:0;transform:scale(1.035)}}@media(max-width:640px){.a{gap:1.1rem}.i{gap:1rem}.r{padding:.45rem .7rem .45rem 1.05rem;font-size:.6875rem}.e{font-size:.6875rem}.e:not([aria-current]){display:none}.n{--ph: 80cqh;--pc: 50cqw;--pt: 21cqh}.p{top:12%;font-size:47cqw}}@media(prefers-reduced-motion:reduce){.a,.s,.c{animation:none}}

@@ -1,0 +1,115 @@
+html,body{margin:0;padding:0;} html{-webkit-text-size-adjust:100%;overflow-x:clip;} body{min-height:100vh;overflow-x:clip;}
+/*
+ * The base styles this block was written on top of, for a project without Tailwind CSS. They only
+ * reach what is inside the block, and anything you write yourself wins over them.
+ */
+@layer base {
+  .reset {
+    display: contents;
+    line-height: 1.5;
+  }
+
+  :where(.reset) *,
+  :where(.reset) *::before,
+  :where(.reset) *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+
+  :where(.reset) :is(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  :where(.reset) a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  :where(.reset) :is(ol, ul, menu) {
+    list-style: none;
+  }
+
+  :where(.reset) :is(img, svg, video, canvas, audio, iframe, embed, object) {
+    display: block;
+    vertical-align: middle;
+  }
+
+  :where(.reset) :is(img, video) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  :where(.reset) :is(button, input, select, optgroup, textarea) {
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  :where(.reset) :is(button, input:is([type="button"], [type="reset"], [type="submit"])) {
+    appearance: button;
+  }
+
+  :where(.reset) ::placeholder {
+    color: color-mix(in oklab, currentcolor 50%, transparent);
+    opacity: 1;
+  }
+
+  :where(.reset) textarea {
+    resize: vertical;
+  }
+
+  :where(.reset) table {
+    border-color: inherit;
+    border-collapse: collapse;
+    text-indent: 0;
+  }
+
+  :where(.reset) :is(b, strong) {
+    font-weight: bolder;
+  }
+
+  :where(.reset) :is(code, kbd, samp, pre) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1em;
+  }
+
+  :where(.reset) small {
+    font-size: 80%;
+  }
+
+  :where(.reset) :is(sub, sup) {
+    position: relative;
+    font-size: 75%;
+    line-height: 0;
+    vertical-align: baseline;
+  }
+
+  :where(.reset) sub {
+    bottom: -0.25em;
+  }
+
+  :where(.reset) sup {
+    top: -0.5em;
+  }
+
+  :where(.reset) hr {
+    height: 0;
+    border-top-width: 1px;
+    color: inherit;
+  }
+
+  :where(.reset) summary {
+    display: list-item;
+  }
+
+  :where(.reset) [hidden]:not([hidden="until-found"]) {
+    display: none !important;
+  }
+}
+
+.r{--sec-bg: #b0a85c;--sec-fg: #20280f;--sec-muted: #3a4220;--sec-accent: #20280f;--sec-accent-fg: #f3eecb;--sec-shadow: rgb(38 42 12 / .42);--font-display: var(--font-menu-display), "Cooper Black", serif;--font-body: var(--font-menu-body), "Hanken Grotesk", sans-serif;--plate: min(64svh, 40vw, 720px);--plate-y: 67%;position:relative;height:100svh;min-height:680px;overflow:hidden;background:var(--sec-bg);color:var(--sec-fg);font-family:var(--font-body)}.p{position:absolute;top:0;right:0;left:0;margin:0;color:var(--sec-fg);font-family:var(--font-display);font-size:min(26.8vw,56svh);font-weight:400;letter-spacing:-.035em;line-height:1;text-align:center;white-space:nowrap}.f{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.o{position:absolute;z-index:1;inset:0;cursor:grab;opacity:0;touch-action:pan-y;transition:opacity .35s;user-select:none}.o[data-ready=true]{opacity:1}.o:active{cursor:grabbing}.s{position:absolute;top:calc(var(--plate-y) - var(--plate) / 2);left:calc(50% - var(--plate) / 2);width:var(--plate);height:var(--plate);border-radius:50%;box-shadow:0 6px 14px -4px var(--sec-shadow),0 34px 60px -14px var(--sec-shadow);will-change:transform}.s img{display:block;width:100%;height:100%;border-radius:50%;pointer-events:none;will-change:transform}.l{pointer-events:none}.t,.i{position:absolute;top:46%;margin:0}.t{left:clamp(32px,4vw,80px);width:280px}.t h3{margin:0;font-family:var(--font-display);font-size:34px;font-weight:400;letter-spacing:-.015em;line-height:1.05}.t p{max-width:250px;margin:10px 0 0;color:var(--sec-muted);font-size:17px;font-weight:500;line-height:1.4}.i{right:clamp(32px,4vw,80px);font-family:var(--font-display);font-size:56px;line-height:.8}.i span{display:inline-block}.n{animation:c .5s cubic-bezier(.2,.8,.2,1) both}.t p.n{animation-delay:.06s}.l[data-way=back] .n{animation-name:h}@keyframes c{0%{opacity:0;transform:translate(36px)}}@keyframes h{0%{opacity:0;transform:translate(-36px)}}.e,.a{position:absolute;z-index:2;top:86%;display:grid;width:56px;height:56px;padding:0;place-items:center;border:0;border-radius:50%;background:var(--sec-accent);color:var(--sec-accent-fg);cursor:pointer;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}.e{right:calc(50% + var(--plate) / 2 + 12px)}.a{left:calc(50% + var(--plate) / 2 + 12px)}.e svg,.a svg{width:22px;height:22px}.e:hover{transform:translate(-4px)}.a:hover{transform:translate(4px)}.e:active,.a:active{transform:scale(.94)}.e:focus-visible,.a:focus-visible{outline:2px solid var(--sec-accent);outline-offset:3px}@media(max-width:860px){.r{--plate: min(84vw, 45svh);--plate-y: 36%}.p{top:48px;font-size:27vw}.t,.i{right:24px;left:24px;width:auto;text-align:center}.t{top:calc(var(--plate-y) + var(--plate) / 2 + 40px)}.t h3{font-size:36px}.t p{max-width:280px;margin-inline:auto}.i{top:auto;bottom:88px;font-size:44px;line-height:56px}.e,.a{top:auto;bottom:88px}.e{right:auto;left:24px}.a{right:24px;left:auto}}@media(prefers-reduced-motion:reduce){.o,.e,.a{transition:none}.n{animation:none}}

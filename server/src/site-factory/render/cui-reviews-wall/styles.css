@@ -1,0 +1,115 @@
+html,body{margin:0;padding:0;} html{-webkit-text-size-adjust:100%;overflow-x:clip;} body{min-height:100vh;overflow-x:clip;}
+/*
+ * The base styles this block was written on top of, for a project without Tailwind CSS. They only
+ * reach what is inside the block, and anything you write yourself wins over them.
+ */
+@layer base {
+  .reset {
+    display: contents;
+    line-height: 1.5;
+  }
+
+  :where(.reset) *,
+  :where(.reset) *::before,
+  :where(.reset) *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+
+  :where(.reset) :is(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  :where(.reset) a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  :where(.reset) :is(ol, ul, menu) {
+    list-style: none;
+  }
+
+  :where(.reset) :is(img, svg, video, canvas, audio, iframe, embed, object) {
+    display: block;
+    vertical-align: middle;
+  }
+
+  :where(.reset) :is(img, video) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  :where(.reset) :is(button, input, select, optgroup, textarea) {
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  :where(.reset) :is(button, input:is([type="button"], [type="reset"], [type="submit"])) {
+    appearance: button;
+  }
+
+  :where(.reset) ::placeholder {
+    color: color-mix(in oklab, currentcolor 50%, transparent);
+    opacity: 1;
+  }
+
+  :where(.reset) textarea {
+    resize: vertical;
+  }
+
+  :where(.reset) table {
+    border-color: inherit;
+    border-collapse: collapse;
+    text-indent: 0;
+  }
+
+  :where(.reset) :is(b, strong) {
+    font-weight: bolder;
+  }
+
+  :where(.reset) :is(code, kbd, samp, pre) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1em;
+  }
+
+  :where(.reset) small {
+    font-size: 80%;
+  }
+
+  :where(.reset) :is(sub, sup) {
+    position: relative;
+    font-size: 75%;
+    line-height: 0;
+    vertical-align: baseline;
+  }
+
+  :where(.reset) sub {
+    bottom: -0.25em;
+  }
+
+  :where(.reset) sup {
+    top: -0.5em;
+  }
+
+  :where(.reset) hr {
+    height: 0;
+    border-top-width: 1px;
+    color: inherit;
+  }
+
+  :where(.reset) summary {
+    display: list-item;
+  }
+
+  :where(.reset) [hidden]:not([hidden="until-found"]) {
+    display: none !important;
+  }
+}
+
+.n{--sec-bg: #fdfdfb;--sec-fg: #17161c;--sec-muted: #5f5e66;--sec-accent: #ffce3a;--sec-accent-fg: #1d1805;--sec-ink: #1a1820;--sec-ink-fg: #f7f5f0;--sec-blue: #8fb4ff;--sec-blue-fg: #0d1a38;--sec-paper: #eff1f0;--sec-paper-fg: #3f4144;--sec-star: #4f7df0;--sec-shadow: #1c1a2b;--font-display: var(--font-reviews), "Helvetica Neue", sans-serif;--font-body: var(--font-reviews), "Helvetica Neue", sans-serif;position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:clamp(64px,10svh,104px) 20px 40px;background:var(--sec-bg);color:var(--sec-fg);font-family:var(--font-body)}.c{margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(38px,4.7vw,72px);line-height:1.02;letter-spacing:-.035em;text-align:center;text-wrap:balance}.r{--note: clamp(260px, 22vw, 326px);container-type:inline-size;isolation:isolate;position:relative;flex:1;width:min(100%,1160px);min-height:560px;margin:0;padding:0;list-style:none}.e{position:absolute;left:50%;top:50%;width:var(--note);min-height:var(--note);display:flex;flex-direction:column;padding:calc(var(--note) * .115);border-radius:20px 20px 4px;background:var(--note-bg);color:var(--note-fg);transform:translate(-50%,-50%) translate(calc(var(--x) * 1cqw),calc(var(--y) * 1cqw)) rotate(var(--r));cursor:grab;user-select:none;touch-action:pan-y;will-change:transform}.e[data-held]{cursor:grabbing}.e:before,.e:after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none}.e:before{box-shadow:0 1px 2px color-mix(in srgb,var(--sec-shadow) 10%,transparent),0 10px 24px -8px color-mix(in srgb,var(--sec-shadow) 20%,transparent);opacity:calc(1 - var(--lift, 0))}.e:after{box-shadow:0 46px 60px -18px color-mix(in srgb,var(--sec-shadow) 34%,transparent);opacity:var(--lift, 0)}.e[data-tone=ink]{--note-bg: var(--sec-ink);--note-fg: var(--sec-ink-fg);--note-star: var(--sec-blue)}.e[data-tone=blue]{--note-bg: var(--sec-blue);--note-fg: var(--sec-blue-fg);--note-star: var(--sec-bg)}.e[data-tone=paper]{--note-bg: var(--sec-paper);--note-fg: var(--sec-paper-fg);--note-star: var(--sec-star)}.e[data-tone=sun]{--note-bg: var(--sec-accent);--note-fg: var(--sec-accent-fg);--note-star: var(--sec-accent-fg)}.t{display:flex;gap:4px;color:var(--note-star)}.t svg{width:21px;height:21px}.t .p{opacity:.22}.o{margin:calc(var(--note) * .08) 0 0;font-size:calc(var(--note) * .063);font-weight:500;line-height:1.32;text-wrap:pretty;letter-spacing:-.012em}.i{margin:auto 0 0;padding-top:20px;font-size:calc(var(--note) * .054);font-weight:700;letter-spacing:-.01em}.a{position:relative;min-height:44px;padding:0 22px;border:0;border-radius:999px;background:var(--sec-paper);color:var(--sec-fg);font:inherit;font-size:15px;font-weight:600;letter-spacing:-.01em;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),background-color .18s ease,color .18s ease}.a:hover{background:var(--sec-ink);color:var(--sec-ink-fg)}.a:active{transform:scale(.95)}.a:focus-visible{outline:2px solid var(--sec-star);outline-offset:3px}.f{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}@media(prefers-reduced-motion:no-preference){.r:not([data-ready]) .e{animation:s .4s ease 2.5s both}}@keyframes s{0%{opacity:0}}@container (max-width: 639.9px){.e{transform:translate(-50%,-50%) translate(calc(var(--mx) * 1cqw),calc(var(--my) * 1cqw)) rotate(var(--mr))}}@media(max-width:680px){.n{padding:64px 16px 28px}.r{--note: min(56vw, 250px);min-height:600px}.e{border-radius:16px 16px 3px}.t svg{width:17px;height:17px}.o{font-size:calc(var(--note) * .068);line-height:1.28}.i{font-size:calc(var(--note) * .06);padding-top:12px}}@media(prefers-reduced-motion:reduce){.a{transition:none}}

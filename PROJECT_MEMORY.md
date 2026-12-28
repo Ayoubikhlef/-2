@@ -261,3 +261,19 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - Created minimal profile output: `github-profile/repo/README.md` + `github-profile/repo/assets/cover.jpg` (the provided image as cover).
 - Committed/pushed the skill files and profile output.
 - Added sketch output: `github-profile/work/sketches/cover.svg` (single SVG embedding the cover image) plus `ideas.json` and the `svgkit.py`/`make_cover.py` generators.
+
+## Session notes (2026-12-27) - International card payments (Paddle)
+- Owner asked to add an international card payment gateway for digital subscriptions (outside Algeria). Lemon Squeezy integration was added and pushed (`4636744`), but Lemon Squeezy is closed to new signups so it could not be activated.
+- Paddle Billing was added as the alternative and pushed (`262b028`): `server/src/services/paddle.ts` (checkout/webhook verification via Paddle API + signature), `server/src/routes/subscription.ts` (`/paddle/checkout`, `/paddle/return`, `/paddle/webhook`), CSRF exemption for Paddle webhook, frontend method `paddle` in `SubscriptionPage.tsx`/`api.ts`, env examples updated.
+- Paddle (live) was configured via browser: webhook destination `https://aos-tech.store/api/subscription/paddle/webhook` (active, `transaction.completed`), product `AOS Tech Store Subscription` (`pro_01mavz47qey5wx9z35ffkjhy14`) with USD prices monthly $9.99 (`pri_01mavz47xvm6nbs7zgr985z6jf`), quarterly $24.99 (`pri_01mavz484v3x8x75j97v854ahn`), yearly $79.99 (`pri_01mavz48bpcpdw6h0jsqr5wtqa`).
+- Render env vars were added (`PADDLE_ENV=live`, `PADDLE_API_KEY`, `PADDLE_WEBHOOK_SECRET`, `PADDLE_PRICE_MONTHLY/QUARTERLY/YEARLY`) and a deploy was triggered ("Updated environment variables for this web service. Triggering a deploy.").
+- Caveats: several extra Paddle API keys were created during browser setup (can be revoked in Paddle dashboard). No real end-to-end Paddle payment test was run. Paddle account/business verification may still be required by Paddle before live payments fully settle.
+
+## Session notes (2026-12-28) - copy-any-ui import (351 templates)
+- Imported all 351 copy-any-ui designs as AOS Tech Store templates: 46 landing pages, 13 pricing, 40 dashboards, 31 games, 60 heroes, 161 sections.
+- Generated server/src/site-factory/cuiTemplates.ts (CUI_TEMPLATES + CUI_TEMPLATE_DETAILS) and registered them in defaults.ts, demo.ts, static-demo.ts, 	emplateCategories.ts; prompt/download support via rich per-template prompts and standalone ZIPs (index.html, styles.css, app.js, fonts.css, pictures/, README.txt, LICENSE.txt, vendor/runtime.production.min.js).
+- All template HTML now references ./vendor/runtime.production.min.js; the shared React 19 runtime is exposed virtually under endor/ for CUI templates, so previews and downloads are self-contained; public/templates-shared was removed.
+- Variable-font axes (wdth/opsz/custom axes) are loaded via axis-aware Google Fonts CSS2 URLs; html,body{overflow-x:clip} was added; cui-team-shapes no longer overflows.
+- CUI thumbnails/posters generated (public/thumbs/cui-*.webp, public/previews/cui-*/poster.webp, manifest entries with staticOnly:true); TemplatePreviewMedia honors staticOnly to skip video/fullpage probes.
+- Verification: server tsc clean; root vite build pass (519 templates, 6977 files); Playwright runtime audit 351/351 OK, 0 broken images, no overflow; extracted ZIP runs standalone; dist preview loads relative vendor.
+- Known issues: root tsc still fails only pre-existing src/lib/capture-error.ts; Paddle/SlickPay live payment tests and GitHub profile page creation are still open; Neon data merge after 2027-01-01.
