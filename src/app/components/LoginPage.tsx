@@ -8,7 +8,6 @@ import {
   Eye,
   EyeOff,
   Globe,
-  Headphones,
   KeyRound,
   Loader2,
   Lock,
@@ -18,7 +17,6 @@ import {
   ShieldCheck,
   TimerReset,
   User,
-  Zap,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { TURNSTILE_ENABLED, TurnstileWidget, preloadTurnstile } from './TurnstileWidget';
@@ -34,18 +32,7 @@ type Mode =
 
 const REMEMBER_KEY = 'aos_remember_email';
 
-const FEATURES = [
-  { icon: ShieldCheck, ar: 'أمان عالي', fr: 'Sécurité élevée', en: 'High security' },
-  { icon: Zap, ar: 'خدمة سريعة', fr: 'Service rapide', en: 'Fast service' },
-  { icon: Headphones, ar: 'دعم فني متوفر', fr: 'Support technique disponible', en: 'Technical support' },
-];
 
-const SERVICES = [
-  { ar: 'إنشاء المواقع', fr: 'Création de sites', en: 'Website creation' },
-  { ar: 'بيع الإعلام الآلي', fr: 'Vente informatique', en: 'IT products' },
-  { ar: 'التكوين', fr: 'Formation', en: 'Training' },
-  { ar: 'الصيانة', fr: 'Maintenance', en: 'Maintenance' },
-];
 
 /**
  * Only claims that are actually implemented server-side. Keeping this list
@@ -744,93 +731,8 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
         aria-label={title()}
         onClick={(event) => event.stopPropagation()}
         dir="ltr"
-        className="relative mx-auto flex min-h-full w-full max-w-[1120px] flex-col justify-center gap-7 px-4 py-8 sm:px-6 lg:flex-row lg:items-center lg:gap-12 lg:py-12"
+        className="relative mx-auto flex min-h-full w-full max-w-[520px] flex-col justify-center px-4 py-10 sm:px-6"
       >
-        {/* Compact brand lockup on phones and tablets. */}
-        <div className="aos-auth-brand mx-auto text-center lg:hidden" dir="ltr">
-          <img
-            src="/aos-logo-white.webp"
-            alt="AOS Tech Store"
-            width="908"
-            height="520"
-            className="mx-auto w-[150px] drop-shadow-[0_0_28px_rgba(56,189,248,.25)]"
-          />
-          <p className="mt-2 text-[15px] font-semibold tracking-[0.32em] text-white">TECH STORE</p>
-          <p className="mt-1 text-[8px] font-semibold tracking-[0.38em] text-sky-300/80">AYOUB OFFICE SERVICES</p>
-        </div>
-
-        {/* Brand panel, matching the reference art direction. */}
-        <section
-          className="aos-auth-brand relative hidden min-h-[600px] flex-1 flex-col justify-between py-2 lg:flex"
-          dir={dir}
-          aria-label={t({ ar: 'هوية المتجر', fr: 'Identité de la boutique', en: 'Store identity' })}
-        >
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-[-16%] bottom-[-6%] h-[54%]">
-            <img
-              src="/hero-bg.png"
-              alt=""
-              className="h-full w-full object-cover object-center opacity-60"
-              style={{
-                maskImage:
-                  'linear-gradient(to top, rgba(0,0,0,1) 10%, rgba(0,0,0,.85) 45%, rgba(0,0,0,.25) 75%, transparent 100%)',
-                WebkitMaskImage:
-                  'linear-gradient(to top, rgba(0,0,0,1) 10%, rgba(0,0,0,.85) 45%, rgba(0,0,0,.25) 75%, transparent 100%)',
-              }}
-            />
-            <div className="absolute inset-0 bg-[linear-gradient(90deg,#0a0a0a_0%,rgba(5,11,24,.6)_38%,rgba(5,11,24,0)_75%)]" />
-            <div className="absolute inset-0 bg-[linear-gradient(0deg,#0a0a0a_0%,rgba(5,11,24,.25)_38%,transparent_72%)]" />
-          </div>
-
-          <div className="relative z-10">
-            <div className="text-center" dir="ltr">
-              <img
-                src="/aos-logo-white.webp"
-                alt="AOS Tech Store"
-                width="908"
-                height="520"
-                className="aos-auth-logo mx-auto w-[238px]"
-              />
-              <p className="mt-4 text-[27px] font-semibold tracking-[0.36em] text-white">TECH STORE</p>
-              <p className="mt-2 text-[9.5px] font-semibold tracking-normal text-sky-300/85">
-                AYOUB OFFICE SERVICES
-              </p>
-            </div>
-
-            <div className="mt-9 max-w-[440px]">
-              <p className="text-[10.5px] font-bold tracking-normal text-sky-300/80">
-                {t({ ar: 'خدماتنا', fr: 'Nos services', en: 'Our services' })}
-              </p>
-              <ul className="mt-3.5 flex flex-wrap gap-2">
-                {SERVICES.map((service) => (
-                  <li
-                    key={service.en}
-                    className="rounded-full border border-sky-400/25 bg-sky-500/10 px-3.5 py-1.5 text-[12.5px] font-bold text-sky-100 shadow-[inset_0_1px_0_rgba(255,255,255,.06)]"
-                  >
-                    {t(service)}
-                  </li>
-                ))}
-              </ul>
-              <span className="mt-4 block h-[3px] w-16 rounded-full bg-gradient-to-r from-sky-400 via-blue-500 to-blue-700 shadow-[0_0_18px_rgba(56,189,248,.7)]" />
-            </div>
-
-            <ul className="mt-8 space-y-3">
-              {FEATURES.map(({ icon: Icon, ...label }) => (
-                <li key={label.en} className="flex items-center gap-3">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-sky-400/25 bg-sky-500/10 text-sky-300 shadow-[inset_0_1px_0_rgba(255,255,255,.08)]">
-                    <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
-                  </span>
-                  <span className="text-[15px] font-bold text-slate-100">{t(label)}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="relative z-10 mt-10 flex items-end justify-between gap-6" dir="ltr">
-            <p className="aos-auth-signature text-[23px] text-sky-300/90">Your Technology Partner</p>
-            <span className="mb-2 hidden h-px flex-1 bg-gradient-to-r from-sky-400/40 to-transparent sm:block" />
-          </div>
-        </section>
-
         {/* Form card. */}
         <div className="aos-auth-card aos-uiverse-card relative mx-auto w-full max-w-full shrink-0 px-5 py-7 sm:px-8 sm:py-8 lg:max-w-[446px]" dir={dir}>
 
