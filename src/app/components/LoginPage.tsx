@@ -1368,27 +1368,19 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
 
           {(mode === 'login' || mode === 'register') && (
             <section
-              className="aos-auth-security relative mt-6 overflow-hidden rounded-2xl border border-sky-400/20 bg-[linear-gradient(155deg,rgba(13,38,72,.9),rgba(5,14,29,.95))] p-4"
+              className="aos-auth-security relative mt-6 rounded-[5px] border-2 border-[#323232] bg-white p-4 shadow-[4px_4px_#323232]"
               aria-labelledby="aos-account-security"
             >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-sky-400/80 to-transparent"
-              />
-              <span
-                aria-hidden="true"
-                className="aos-auth-security-scan pointer-events-none absolute inset-x-0 top-0 h-16 bg-[linear-gradient(180deg,transparent,rgba(56,189,248,.10),transparent)]"
-              />
 
               <div className="relative flex items-center gap-2.5">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-sky-400/30 bg-sky-500/10 text-sky-300 shadow-[0_0_22px_rgba(56,189,248,.22)]">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[5px] border-2 border-[#323232] bg-[#d3d3d3] text-[#323232]">
                   <ShieldCheck className="h-[18px] w-[18px]" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <h2 id="aos-account-security" className="text-[13.5px] font-semibold text-white">
+                  <h2 id="aos-account-security" className="text-[13.5px] font-bold text-[#323232]">
                     {t({ ar: 'حسابك محمي كيف؟', fr: 'Comment votre compte est protégé', en: 'How your account is protected' })}
                   </h2>
-                  <p className="truncate text-[10.5px] text-sky-300/75">
+                  <p className="truncate text-[10.5px] font-semibold text-[#666]">
                     {t({
                       ar: 'حماية متعددة الطبقات بأحدث المعايير',
                       fr: 'Protection multicouche aux standards actuels',
@@ -1396,24 +1388,24 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                     })}
                   </p>
                 </div>
-                <span className="ms-auto flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2 py-1 text-[9.5px] font-bold text-emerald-300">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" aria-hidden="true" />
+                <span className="ms-auto flex shrink-0 items-center gap-1.5 rounded-full border-2 border-[#323232] bg-[#e8f7ee] px-2 py-1 text-[9.5px] font-bold text-[#1f7a45]">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#1f7a45]" aria-hidden="true" />
                   {t({ ar: 'نشط', fr: 'Actif', en: 'Active' })}
                 </span>
               </div>
 
               <ul className="relative mt-3.5 grid grid-cols-2 gap-2">
                 {SECURITY_POINTS.map(({ icon: Icon, title, body }) => (
-                  <li key={title.en} className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-2.5">
-                    <Icon className="h-4 w-4 text-sky-300" aria-hidden="true" />
-                    <p className="mt-1.5 text-[11px] font-bold text-slate-100">{t(title)}</p>
-                    <p className="mt-0.5 text-[9.5px] leading-4 text-slate-500">{t(body)}</p>
+                  <li key={title.en} className="rounded-[5px] border-2 border-[#323232] bg-[#f3f3f3] p-2.5 shadow-[2px_2px_#323232]">
+                    <Icon className="h-4 w-4 text-[#323232]" aria-hidden="true" />
+                    <p className="mt-1.5 text-[11px] font-bold text-[#323232]">{t(title)}</p>
+                    <p className="mt-0.5 text-[9.5px] leading-4 text-[#666]">{t(body)}</p>
                   </li>
                 ))}
               </ul>
 
               {(oauthProviders.google || oauthProviders.github) && (
-                <p className="relative mt-3 text-[10px] leading-5 text-slate-500">
+                <p className="relative mt-3 text-[10px] leading-5 text-[#666]">
                   {t({
                     ar: 'الدخول عبر Google أو GitHub يتم دون مشاركة كلمة مرورك معنا.',
                     fr: 'La connexion Google ou GitHub se fait sans partager votre mot de passe.',
