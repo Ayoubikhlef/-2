@@ -3,8 +3,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { products as defaultProducts, type Product } from '../data/products';
 import { getStoredProducts } from '../utils/productStorage';
 
-interface ProductSuggestionsProps {
-  productId: number;
+interface ProductSuggestionsProps {productId: number;
   onSelect: (product: Product) => void;
   max?: number;
 }

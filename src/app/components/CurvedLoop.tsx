@@ -9,8 +9,7 @@ const CurvedLoop = ({
   direction = 'left',
   interactive = true,
   fill
-}: {
-  marqueeText?: string;
+}: {marqueeText?: string;
   speed?: number;
   className?: string;
   curveAmount?: number;

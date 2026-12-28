@@ -5,11 +5,7 @@ import { getStoredProducts } from '../utils/productStorage';
 import { api } from '../utils/api';
 import { wilayas } from '../data/products';
 import { motion } from 'motion/react';
-import {
-  DollarSign, ShoppingCart, Package, Users, AlertTriangle,
-  TrendingUp, Calendar, Clock, ArrowUp, ArrowDown, Eye,
-  BarChart3, Bell, Activity, Map, Globe
-} from 'lucide-react';
+import { ArrowUp, ArrowDown } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, LabelList } from 'recharts';
 
 const statusBadge: Record<string, string> = {
@@ -155,7 +151,6 @@ export function AdminDashboard() {
           </p>
         </div>
         <div className="flex items-center gap-2 text-sm text-white/40">
-          <Clock className="w-4 h-4" />
           <span>{formatDate(now.toISOString())}</span>
         </div>
       </div>
@@ -164,9 +159,6 @@ export function AdminDashboard() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0 }}
           className="rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900 to-slate-800/80 p-5 shadow-lg">
           <div className="flex items-center gap-2 mb-3">
-            <div className="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center">
-              <DollarSign className="w-4 h-4 text-emerald-400" />
-            </div>
             <span className="text-sm font-semibold text-white/70">{t({ ar: 'الإيرادات', fr: 'Revenus', en: 'Revenue' })}</span>
             {todayRevenue !== yesterdayRevenue && (
               <span className={`flex items-center text-xs ${todayRevenue > yesterdayRevenue ? 'text-emerald-400' : 'text-red-400'}`}>
@@ -193,9 +185,6 @@ export function AdminDashboard() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
           className="rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900 to-slate-800/80 p-5 shadow-lg">
           <div className="flex items-center gap-2 mb-3">
-            <div className="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center">
-              <ShoppingCart className="w-4 h-4 text-blue-400" />
-            </div>
             <span className="text-sm font-semibold text-white/70">{t({ ar: 'الطلبات', fr: 'Commandes', en: 'Orders' })}</span>
             {todayOrders !== yesterdayOrders && (
               <span className={`flex items-center text-xs ${todayOrders > yesterdayOrders ? 'text-emerald-400' : 'text-red-400'}`}>
@@ -222,9 +211,6 @@ export function AdminDashboard() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
           className="rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900 to-slate-800/80 p-5 shadow-lg">
           <div className="flex items-center gap-2 mb-3">
-            <div className="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center">
-              <Users className="w-4 h-4 text-purple-400" />
-            </div>
             <span className="text-sm font-semibold text-white/70">{t({ ar: 'العملاء', fr: 'Clients', en: 'Customers' })}</span>
           </div>
           <div className="flex items-center justify-between text-sm">
@@ -254,9 +240,6 @@ export function AdminDashboard() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
           className="rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900 to-slate-800/80 p-5 shadow-lg">
           <div className="flex items-center gap-2 mb-3">
-            <div className="w-8 h-8 rounded-lg bg-cyan-500/20 flex items-center justify-center">
-              <Package className="w-4 h-4 text-cyan-400" />
-            </div>
             <span className="text-sm font-semibold text-white/70">{t({ ar: 'المنتجات', fr: 'Produits', en: 'Products' })}</span>
           </div>
           <div className="flex items-center justify-between text-sm">
@@ -268,9 +251,6 @@ export function AdminDashboard() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
           className="rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900 to-slate-800/80 p-5 shadow-lg">
           <div className="flex items-center gap-2 mb-3">
-            <div className="w-8 h-8 rounded-lg bg-rose-500/20 flex items-center justify-center">
-              <TrendingUp className="w-4 h-4 text-rose-400" />
-            </div>
             <span className="text-sm font-semibold text-white/70">{t({ ar: 'على التخفيض', fr: 'En solde', en: 'On Sale' })}</span>
           </div>
           <div className="flex items-center justify-between text-sm">
@@ -283,9 +263,6 @@ export function AdminDashboard() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
           className="rounded-2xl border border-blue-500/20 bg-blue-500/5 p-4 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center flex-shrink-0">
-            <Bell className="w-5 h-5 text-blue-400" />
-          </div>
           <div>
             <p className="text-sm font-semibold text-blue-300">{t({ ar: 'طلبات جديدة اليوم', fr: "Nouvelles commandes aujourd'hui", en: 'New orders today' })}</p>
             <p className="text-2xl font-bold text-blue-400">{newOrdersToday}</p>
@@ -293,9 +270,6 @@ export function AdminDashboard() {
         </motion.div>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}
           className="rounded-2xl border border-amber-500/20 bg-amber-500/5 p-4 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center flex-shrink-0">
-            <AlertTriangle className="w-5 h-5 text-amber-400" />
-          </div>
           <div>
             <p className="text-sm font-semibold text-amber-300">{t({ ar: 'تتطلب المعالجة', fr: 'En attente de traitement', en: 'Needs processing' })}</p>
             <p className="text-2xl font-bold text-amber-400">{pendingProcessing}</p>
@@ -303,9 +277,6 @@ export function AdminDashboard() {
         </motion.div>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }}
           className="rounded-2xl border border-rose-500/20 bg-rose-500/5 p-4 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-rose-500/20 flex items-center justify-center flex-shrink-0">
-            <Activity className="w-5 h-5 text-rose-400" />
-          </div>
           <div>
             <p className="text-sm font-semibold text-rose-300">{t({ ar: 'منتجات على التخفيض', fr: 'Produits en solde', en: 'Products on sale' })}</p>
             <p className="text-2xl font-bold text-rose-400">{onSaleCount}</p>
@@ -316,7 +287,6 @@ export function AdminDashboard() {
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 }}
         className="rounded-2xl border border-white/10 bg-slate-900/80 p-6 shadow-lg">
         <div className="flex items-center gap-2 mb-4">
-          <Eye className="w-5 h-5 text-primary" />
           <h3 className="text-lg font-bold text-white">{t({ ar: 'آخر الطلبات', fr: 'Dernières commandes', en: 'Recent Orders' })}</h3>
         </div>
         <div className="overflow-x-auto">
@@ -361,7 +331,6 @@ export function AdminDashboard() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }}
           className="rounded-2xl border border-white/10 bg-slate-900/80 p-6 shadow-lg lg:col-span-2">
           <div className="flex items-center gap-2 mb-6">
-            <BarChart3 className="w-5 h-5 text-primary" />
             <h3 className="text-lg font-bold text-white">{t({ ar: 'الأكثر مبيعاً', fr: 'Meilleures ventes', en: 'Top Selling Products' })}</h3>
           </div>
           {topProducts.length === 0 ? (
@@ -387,7 +356,6 @@ export function AdminDashboard() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1 }}
             className="rounded-2xl border border-white/10 bg-slate-900/80 p-6 shadow-lg">
             <div className="flex items-center gap-2 mb-4">
-              <Calendar className="w-5 h-5 text-primary" />
               <h3 className="text-lg font-bold text-white">{t({ ar: 'المبيعات اليومية (7 أيام)', fr: 'Ventes quotidiennes (7 jours)', en: 'Daily Sales (7 days)' })}</h3>
             </div>
             {days.every(d => d.revenue === 0) ? (
@@ -413,7 +381,6 @@ export function AdminDashboard() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1 }}
             className="rounded-2xl border border-white/10 bg-slate-900/80 p-6 shadow-lg">
             <div className="flex items-center gap-2 mb-4">
-              <TrendingUp className="w-5 h-5 text-primary" />
               <h3 className="text-lg font-bold text-white">{t({ ar: 'المبيعات الشهرية (6 أشهر)', fr: 'Ventes mensuelles (6 mois)', en: 'Monthly Sales (6 months)' })}</h3>
             </div>
             {months.every(m => m.revenue === 0) ? (
@@ -442,7 +409,6 @@ export function AdminDashboard() {
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2 }}
         className="rounded-2xl border border-white/10 bg-slate-900/80 p-6 shadow-lg">
         <div className="flex items-center gap-2 mb-6">
-          <Globe className="w-5 h-5 text-primary" />
           <h3 className="text-lg font-bold text-white">{t({ ar: 'تحليل المبيعات حسب المنطقة', fr: 'Analyse des ventes par région', en: 'Sales by Region' })}</h3>
         </div>
         {topRegions.length === 0 ? (
@@ -495,7 +461,6 @@ export function AdminDashboard() {
       {/* Enhanced Reports Section */}
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.3 }}>
         <div className="flex items-center gap-2 mb-6">
-          <BarChart3 className="w-5 h-5 text-primary" />
           <h3 className="text-lg font-bold text-white">{t({ ar: 'تقارير محسّنة', fr: 'Rapports améliorés', en: 'Enhanced Reports' })}</h3>
         </div>
 
@@ -525,7 +490,6 @@ export function AdminDashboard() {
           {/* Customer Stats Card */}
           <div className="rounded-2xl border border-white/10 bg-slate-900/80 p-6 shadow-lg">
             <h4 className="text-base font-bold text-white mb-4 flex items-center gap-2">
-              <Users className="w-4 h-4 text-purple-400" />
               {t({ ar: 'إحصائيات العملاء', fr: 'Statistiques clients', en: 'Customer Stats' })}
             </h4>
             {orders.length === 0 ? (
@@ -550,21 +514,18 @@ export function AdminDashboard() {
                           <p className="text-sm text-white/50">{t({ ar: 'إجمالي العملاء', fr: 'Total clients', en: 'Total Customers' })}</p>
                           <p className="text-2xl font-bold text-purple-400">{totalCust}</p>
                         </div>
-                        <Users className="w-8 h-8 text-purple-400/40" />
                       </div>
                       <div className="flex items-center justify-between p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
                         <div>
                           <p className="text-sm text-white/50">{t({ ar: 'متوسط قيمة الطلب', fr: 'Panier moyen', en: 'Avg Order Value' })}</p>
                           <p className="text-2xl font-bold text-emerald-400">{avgOrderValue.toLocaleString()} د.ج</p>
                         </div>
-                        <DollarSign className="w-8 h-8 text-emerald-400/40" />
                       </div>
                       <div className="flex items-center justify-between p-4 rounded-xl bg-cyan-500/10 border border-cyan-500/20">
                         <div>
                           <p className="text-sm text-white/50">{t({ ar: 'العملاء المتكررون', fr: 'Clients réguliers', en: 'Repeat Rate' })}</p>
                           <p className="text-2xl font-bold text-cyan-400">{repeatRate}%</p>
                         </div>
-                        <TrendingUp className="w-8 h-8 text-cyan-400/40" />
                       </div>
                     </>
                   );
@@ -577,7 +538,6 @@ export function AdminDashboard() {
         {/* Revenue Timeline - Monthly Recharts */}
         <div className="rounded-2xl border border-white/10 bg-slate-900/80 p-6 shadow-lg">
           <h4 className="text-base font-bold text-white mb-4 flex items-center gap-2">
-            <TrendingUp className="w-4 h-4 text-emerald-400" />
             {t({ ar: 'الإيرادات الشهرية', fr: 'Revenus mensuels', en: 'Revenue Timeline' })}
           </h4>
           {months.every(m => m.revenue === 0) ? (

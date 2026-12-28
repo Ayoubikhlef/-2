@@ -2,7 +2,7 @@ import { useState, useMemo } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { products as defaultProducts, type Product } from '../data/products';
 import { getStoredProducts } from '../utils/productStorage';
-import { X, Plus, Check, Minus } from 'lucide-react';
+import { X } from 'lucide-react';
 
 interface Props {
   onClose: () => void;
@@ -56,7 +56,7 @@ export function ProductComparison({ onClose }: Props) {
             {available.map(p => (
               <button key={p.id} onClick={() => toggleProduct(p)} disabled={selected.length >= 4}
                 className="flex items-center gap-1.5 bg-muted text-foreground/70 px-3 py-1.5 rounded-full text-xs font-medium hover:bg-muted/80 transition border border-border disabled:opacity-40">
-                <Plus className="w-3 h-3" /> {language === 'ar' ? p.nameAr : language === 'fr' ? p.nameFr : p.nameEn}
+                 {language === 'ar' ? p.nameAr : language === 'fr' ? p.nameFr : p.nameEn}
               </button>
             ))}
           </div>

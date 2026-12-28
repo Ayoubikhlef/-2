@@ -1,7 +1,7 @@
 import { ChevronRight, Home } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 
-type Crumb = { label: string; href?: string };
+type Crumb = {label: string; href?: string };
 
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
   const { language } = useLanguage();

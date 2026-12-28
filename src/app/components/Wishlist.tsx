@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Heart, Trash2, ArrowRightCircle } from 'lucide-react';
+
 import { useLanguage } from '../contexts/LanguageContext';
 import type { Product } from '../data/products';
 import { getStoredProducts } from '../utils/productStorage';
@@ -80,7 +80,6 @@ export function Wishlist() {
               onClick={handleClear}
               className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-semibold text-muted-foreground hover:bg-muted transition-all"
             >
-              <Trash2 className="w-4 h-4" />
               {t({ ar: 'مسح المفضلة', fr: 'Vider la liste', en: 'Clear wishlist' })}
             </button>
           )}
@@ -88,7 +87,6 @@ export function Wishlist() {
 
         {wishlistItems.length === 0 ? (
           <div className="rounded-[32px] border border-border bg-card p-12 text-center shadow-lg">
-            <Heart className="mx-auto mb-6 w-12 h-12 text-primary" />
             <h3 className="text-2xl font-bold mb-3">
               {t({ ar: 'لا يوجد عناصر بعد', fr: 'Aucun article pour le moment', en: 'No items yet' })}
             </h3>
@@ -104,7 +102,6 @@ export function Wishlist() {
               className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-all"
             >
               {t({ ar: 'عرض المنتجات', fr: 'Voir les produits', en: 'View products' })}
-              <ArrowRightCircle className="w-4 h-4" />
             </a>
           </div>
         ) : (
@@ -130,7 +127,6 @@ export function Wishlist() {
                         aria-label={t({ ar: 'إزالة من المفضلة', fr: 'Retirer des favoris', en: 'Remove from wishlist' })}
                         className="text-red-500 hover:text-red-600"
                       >
-                        <Heart className="w-5 h-5" />
                       </button>
                     </div>
                   </div>

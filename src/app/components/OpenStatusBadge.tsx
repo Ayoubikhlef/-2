@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Clock } from 'lucide-react';
+
 import { useLanguage } from '../contexts/LanguageContext';
 import { getStoreStatus, nextOpeningDayOffset } from '../utils/storeHours';
 
@@ -9,8 +9,7 @@ const DAY_NAMES: Record<'ar' | 'fr' | 'en', string[]> = {
   en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
 };
 
-interface Props {
-  /** `compact` fits the header pill, `full` adds the closing/opening sentence. */
+interface Props {/** `compact` fits the header pill, `full` adds the closing/opening sentence. */
   variant?: 'compact' | 'full';
   className?: string;
 }
@@ -60,13 +59,6 @@ export function OpenStatusBadge({ variant = 'compact', className = '' }: Props) 
         {status.open && (
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
         )}
-        <span
-          className={`relative inline-flex h-2 w-2 rounded-full ${
-            status.open ? 'bg-emerald-500' : 'bg-slate-400'
-          }`}
-        />
-      </span>
-      <Clock className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
       {label}
     </span>
   );

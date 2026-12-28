@@ -1,21 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import {
-  ArrowUpRight,
-  Check,
-  ExternalLink,
-  Eye,
-  EyeOff,
-  LayoutDashboard,
-  LogOut,
-  Mail,
-  MessageSquare,
-  Package,
-  Palette,
-  Plus,
-  RefreshCw,
-  Rocket,
-  Trash2,
-} from 'lucide-react';
+import { ArrowUpRight, Check, LogOut, MessageSquare, Package, Palette } from 'lucide-react';
 import { toast } from 'sonner';
 import { useLanguage } from '../contexts/LanguageContext';
 import { siteAdminApi, type SiteAdminInfo } from '../utils/api';
@@ -250,7 +234,6 @@ export function SiteAdminPage() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background" dir={language === 'ar' ? 'rtl' : 'ltr'}>
         <div className="flex items-center gap-2 text-sm font-bold text-primary">
-          <RefreshCw className="h-5 w-5 animate-spin" />
           {t({ ar: 'جارٍ التحميل...', fr: 'Chargement...', en: 'Loading...' })}
         </div>
       </div>
@@ -261,9 +244,6 @@ export function SiteAdminPage() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background px-4" dir={language === 'ar' ? 'rtl' : 'ltr'}>
         <div className="max-w-md rounded-3xl border border-border bg-card p-8 text-center">
-          <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-primary/10 text-primary">
-            <LayoutDashboard className="h-6 w-6" />
-          </span>
           <h1 className="mt-5 text-xl font-black">{t({ ar: 'لوحة إدارة الموقع', fr: 'Tableau de bord du site', en: 'Site dashboard' })}</h1>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{error}</p>
           <a href="/" className="mt-6 inline-flex rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground">
@@ -287,7 +267,6 @@ export function SiteAdminPage() {
           </div>
           <div className="flex items-center gap-2">
             <a href={site.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-xl border border-border px-3 py-2 text-xs font-bold transition-colors hover:border-primary/40">
-              <ExternalLink className="h-3.5 w-3.5" />
               {t({ ar: 'عرض الموقع', fr: 'Voir le site', en: 'View site' })}
             </a>
             <button type="button" onClick={signOut} className="inline-flex items-center gap-1.5 rounded-xl border border-border px-3 py-2 text-xs font-bold text-muted-foreground transition-colors hover:text-foreground">
@@ -323,7 +302,6 @@ export function SiteAdminPage() {
             }
             className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-xs font-bold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
           >
-            <Rocket className="h-4 w-4" />
             {t({ ar: 'نشر التغييرات', fr: 'Publier les changements', en: 'Publish changes' })}
           </button>
         </div>
@@ -396,7 +374,7 @@ export function SiteAdminPage() {
                     <p className="mt-2 text-sm leading-relaxed">{lead.message}</p>
                     <div className="mt-3 flex flex-wrap gap-3 border-t border-border pt-3 text-xs font-bold">
                       {lead.phone && <a href={`tel:${lead.phone}`} className="inline-flex items-center gap-1 text-primary" dir="ltr"><ArrowUpRight className="h-3.5 w-3.5" />{lead.phone}</a>}
-                      {lead.email && <a href={`mailto:${lead.email}`} className="inline-flex items-center gap-1 text-primary" dir="ltr"><Mail className="h-3.5 w-3.5" />{lead.email}</a>}
+                      {lead.email && <a href={`mailto:${lead.email}`} className="inline-flex items-center gap-1 text-primary" dir="ltr">{lead.email}</a>}
                     </div>
                   </article>
                 ))}
@@ -431,7 +409,6 @@ export function SiteAdminPage() {
                   disabled={busy}
                   className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-primary-foreground disabled:opacity-60"
                 >
-                  <Plus className="h-4 w-4" />
                   {t({ ar: 'حفظ المنتج', fr: 'Enregistrer', en: 'Save product' })}
                 </button>
                 {editingId && (
@@ -462,7 +439,6 @@ export function SiteAdminPage() {
                         {t({ ar: 'تعديل', fr: 'Modifier', en: 'Edit' })}
                       </button>
                       <button type="button" onClick={() => removeProduct(product.id)} className="inline-flex items-center gap-1 rounded-lg border border-rose-500/30 px-3 py-1.5 text-[11px] font-bold text-rose-600">
-                        <Trash2 className="h-3 w-3" />
                         {t({ ar: 'حذف', fr: 'Supprimer', en: 'Delete' })}
                       </button>
                     </div>
@@ -479,7 +455,7 @@ export function SiteAdminPage() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="flex items-center gap-2 text-sm font-black">
-                  {content.hideProducts ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  {content.hideProducts ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   {t({ ar: 'عرض المنتجات في الموقع', fr: 'Afficher les produits', en: 'Show products on the site' })}
                 </h2>
                 <p className="mt-1 max-w-xl text-xs leading-relaxed text-muted-foreground">
@@ -496,7 +472,7 @@ export function SiteAdminPage() {
                 disabled={busy}
                 className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-xs font-bold text-primary-foreground disabled:opacity-60"
               >
-                {busy ? <RefreshCw className="h-4 w-4 animate-spin" /> : content.hideProducts ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : content.hideProducts ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
                 {content.hideProducts
                   ? t({ ar: 'إظهار المنتجات', fr: 'Afficher', en: 'Show products' })
                   : t({ ar: 'إخفاء المنتجات', fr: 'Masquer', en: 'Hide products' })}
@@ -543,7 +519,7 @@ function Empty({ label }: { label: string }) {
   return <div className="rounded-2xl border border-dashed border-border bg-card p-10 text-center text-sm text-muted-foreground">{label}</div>;
 }
 
-function Field({ label, value, onChange, type = 'text' }: { label: string; value: any; onChange: (value: string) => void; type?: string }) {
+function Field({ label, value, onChange, type = 'text' }: {label: string; value: any; onChange: (value: string) => void; type?: string }) {
   return (
     <label className="block text-xs font-bold">
       {label}

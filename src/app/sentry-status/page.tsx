@@ -1,4 +1,4 @@
-import { CheckCircle2, XCircle, Loader2 } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 
 export default async function SentryStatusPage() {
   // Fetch health check status
@@ -9,11 +9,6 @@ export default async function SentryStatusPage() {
   const isSentryEnabled = healthData.sentry?.enabled ?? false;
   const isConfigured = healthData.sentry?.configured ?? false;
   const statusColor = isConfigured ? 'text-green-500' : 'text-yellow-500';
-  const statusIcon = isConfigured ? (
-    <CheckCircle2 className="h-16 w-16 text-green-500" />
-  ) : (
-    <XCircle className="h-16 w-16 text-yellow-500" />
-  );
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 to-gray-700 flex items-center justify-center p-4">
@@ -30,7 +25,6 @@ export default async function SentryStatusPage() {
             isConfigured ? 'bg-green-500/10 border-green-500/20' : 'bg-yellow-500/10 border-yellow-500/20'
           }`}
         >
-          {statusIcon}
           <div className="flex-1">
             <h2 className={`text-xl font-semibold ${statusColor}`}>
               {isConfigured ? 'Sentry is Configured' : 'Sentry not configured'}
@@ -61,17 +55,7 @@ export default async function SentryStatusPage() {
           <div className="p-4 rounded-lg bg-white/5 border border-white/10">
             <h3 className="text-sm font-medium text-gray-300 mb-2">API Status</h3>
             <p className="flex items-center gap-2 text-white">
-              {isConfigured ? (
-                <>
-                  <CheckCircle2 className="h-4 w-4 text-green-500" />
-                  API Connected
-                </>
-              ) : (
-                <>
-                  <XCircle className="h-4 w-4 text-red-500" />
-                  Not Configured
-                </>
-              )}
+              {isConfigured ? 'API Connected' : 'Not Configured'}
             </p>
           </div>
         </div>
@@ -96,9 +80,7 @@ export default async function SentryStatusPage() {
                 </a>{' '}
                 to create an account
               </li>
-              <li>
-                Create a new project for Next.js application
-              </li>
+              <li>Create a new project for Next.js application</li>
               <li>Copy the DSN from Project Settings &gt; Client SDK Configuration</li>
               <li>
                 Add to{' '}
@@ -109,9 +91,9 @@ export default async function SentryStatusPage() {
               </li>
             </ol>
             <pre className="bg-black/30 p-3 rounded-lg text-xs overflow-x-auto my-4">
-  SENTRY_DSN="https://your-dsn@sentry.io/0"
-SENTRY_ORG="aostech-store"
-SENTRY_PROJECT="nextjs-app"
+  SENTRY_DSN=&quot;https://your-dsn@sentry.io/0&quot;
+SENTRY_ORG=&quot;aostech-store&quot;
+SENTRY_PROJECT=&quot;nextjs-app&quot;
 </pre>
             <p className="text-gray-400 text-sm">
               Then restart your development server and visit this page again.
@@ -122,31 +104,13 @@ SENTRY_PROJECT="nextjs-app"
         {/* Documentation Link */}
         <div className="flex justify-center">
           <a
-            href="https://github.com/AyoubWorkTechStore/SENTRY_SETUP.md"
+            href="https://docs.sentry.io/platforms/javascript/guides/nextjs/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors text-white text-sm"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg text-white font-medium transition-colors"
           >
-            <span>View Full Documentation</span>
-            <svg
-              className="h-4 w-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-              />
-            </svg>
+            View Sentry Documentation
           </a>
-        </div>
-
-        {/* Footer */}
-        <div className="text-center text-gray-500 text-sm">
-          Last checked: {new Date().toLocaleString()}
         </div>
       </div>
     </div>

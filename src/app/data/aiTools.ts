@@ -1,20 +1,3 @@
-import type { LucideIcon } from 'lucide-react';
-import {
-  Activity,
-  BadgePercent,
-  CalendarCheck,
-  Clapperboard,
-  ClipboardCheck,
-  FileSearch,
-  ImageUp,
-  LayoutTemplate,
-  Megaphone,
-  MessagesSquare,
-  PackageCheck,
-  Rocket,
-  Swords,
-  Video,
-} from 'lucide-react';
 import type { AiTool } from '../utils/api';
 
 export type LangText = { ar: string; fr: string; en: string };
@@ -33,7 +16,6 @@ export type AiToolField = {
 
 export type AiSellerTool = {
   id: AiTool;
-  icon: LucideIcon;
   name: LangText;
   tagline: LangText;
   description: LangText;
@@ -45,13 +27,11 @@ export type AiSellerTool = {
 
 export const AI_TOOL_STAGES: Array<{
   id: AiToolStage;
-  icon: LucideIcon;
   label: LangText;
   blurb: LangText;
 }> = [
   {
     id: 'prepare',
-    icon: FileSearch,
     label: { ar: 'قبل أن تبيع', fr: 'Avant de vendre', en: 'Before you sell' },
     blurb: {
       ar: 'افحص المنتج، ابنِ العرض، وحلّل المنافس قبل أن تصرف أي دينار.',
@@ -61,7 +41,6 @@ export const AI_TOOL_STAGES: Array<{
   },
   {
     id: 'create',
-    icon: Megaphone,
     label: { ar: 'ما تكتبه', fr: 'Ce que vous rédigez', en: 'What you write' },
     blurb: {
       ar: 'إعلانات، صفحة منتج، سيناريو فيديو، ورسائل جاهزة للإرسال.',
@@ -71,7 +50,6 @@ export const AI_TOOL_STAGES: Array<{
   },
   {
     id: 'improve',
-    icon: Activity,
     label: { ar: 'ما تحلّله وتصحّحه', fr: 'Ce que vous analysez', en: 'What you analyze' },
     blurb: {
       ar: 'قيّم الإعلان والصفحة والحملة، ثم أصلح ما يكلّفك مبيعات.',
@@ -86,7 +64,6 @@ const J = { ar: 'جديد', fr: 'Nouveau', en: 'New' };
 export const aiSellerTools: AiSellerTool[] = [
   {
     id: 'product-check',
-    icon: FileSearch,
     stage: 'prepare',
     name: { ar: 'فاحص المنتج', fr: 'Analyseur de produit', en: 'Product Checker' },
     tagline: {
@@ -150,7 +127,6 @@ export const aiSellerTools: AiSellerTool[] = [
   },
   {
     id: 'offer-maker',
-    icon: BadgePercent,
     stage: 'prepare',
     badge: J,
     name: { ar: 'صانع العروض', fr: 'Générateur d’offres', en: 'Offer Maker' },
@@ -212,7 +188,6 @@ export const aiSellerTools: AiSellerTool[] = [
   },
   {
     id: 'competitor',
-    icon: Swords,
     stage: 'prepare',
     badge: J,
     name: { ar: 'حلّل منافسك', fr: 'Analysez votre concurrent', en: 'Analyze Your Competitor' },
@@ -269,7 +244,6 @@ export const aiSellerTools: AiSellerTool[] = [
   },
   {
     id: 'plan',
-    icon: CalendarCheck,
     stage: 'prepare',
     name: { ar: 'خطتي', fr: 'Mon plan', en: 'My Plan' },
     tagline: {
@@ -336,7 +310,6 @@ export const aiSellerTools: AiSellerTool[] = [
   },
   {
     id: 'ad-copy',
-    icon: Megaphone,
     stage: 'create',
     name: { ar: 'اكتب لي إعلاناً', fr: 'Rédigez-moi une pub', en: 'Write My Ad' },
     tagline: {
@@ -401,7 +374,6 @@ export const aiSellerTools: AiSellerTool[] = [
   },
   {
     id: 'product-page',
-    icon: LayoutTemplate,
     stage: 'create',
     badge: J,
     name: { ar: 'اكتب صفحة منتجك', fr: 'Rédigez votre page produit', en: 'Write Your Product Page' },
@@ -468,7 +440,6 @@ export const aiSellerTools: AiSellerTool[] = [
   },
   {
     id: 'landing-page',
-    icon: Rocket,
     stage: 'create',
     badge: J,
     needsImage: true,
@@ -553,7 +524,6 @@ export const aiSellerTools: AiSellerTool[] = [
   },
   {
     id: 'video-script',
-    icon: Clapperboard,
     stage: 'create',
     badge: J,
     name: { ar: 'سيناريو فيديو إعلاني', fr: 'Script vidéo publicitaire', en: 'Ad Video Script' },
@@ -607,7 +577,6 @@ export const aiSellerTools: AiSellerTool[] = [
   },
   {
     id: 'product-video',
-    icon: Video,
     stage: 'create',
     badge: J,
     needsImage: true,
@@ -670,7 +639,6 @@ export const aiSellerTools: AiSellerTool[] = [
   },
   {
     id: 'customer-reply',
-    icon: MessagesSquare,
     stage: 'create',
     badge: J,
     name: { ar: 'ردّ على زبائنك', fr: 'Répondez à vos clients', en: 'Reply to Customers' },
@@ -724,7 +692,6 @@ export const aiSellerTools: AiSellerTool[] = [
   },
   {
     id: 'order-confirmation',
-    icon: PackageCheck,
     stage: 'create',
     name: { ar: 'نص تأكيد الطلبية', fr: 'Message de confirmation', en: 'Order Confirmation' },
     tagline: {
@@ -779,7 +746,6 @@ export const aiSellerTools: AiSellerTool[] = [
   },
   {
     id: 'ad-image-review',
-    icon: ImageUp,
     stage: 'improve',
     needsImage: true,
     name: { ar: 'حلّل إعلاني من صورته', fr: 'Analysez ma pub par image', en: 'Analyze My Ad Image' },
@@ -816,7 +782,6 @@ export const aiSellerTools: AiSellerTool[] = [
   },
   {
     id: 'page-review',
-    icon: ClipboardCheck,
     stage: 'improve',
     name: { ar: 'قيّم صفحة منتجك', fr: 'Auditez votre page produit', en: 'Audit Your Product Page' },
     tagline: {
@@ -865,7 +830,6 @@ export const aiSellerTools: AiSellerTool[] = [
   },
   {
     id: 'campaign-doctor',
-    icon: Activity,
     stage: 'improve',
     badge: J,
     name: { ar: 'طبيب الحملة', fr: 'Docteur de campagne', en: 'Campaign Doctor' },
@@ -920,3 +884,4 @@ export const aiSellerTools: AiSellerTool[] = [
     ],
   },
 ];
+

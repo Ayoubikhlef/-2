@@ -6,8 +6,7 @@
 // focus text swap and active glow are kept from the original.
 import './GenerateButton.css';
 
-type GenerateButtonProps = {
-  label?: string;
+type GenerateButtonProps = {label?: string;
   /** Text revealed briefly on focus, as in the original button. */
   altLabel?: string;
   type?: 'button' | 'submit';

@@ -1,17 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import {
-  AlertTriangle,
-  CheckCircle2,
-  Clock,
-  Globe,
-  Loader2,
-  MessageCircle,
-  Package,
-  PhoneCall,
-  RefreshCw,
-  Save,
-  Wrench,
-} from 'lucide-react';
+import { Globe, Loader2, Package, PhoneCall, Save, Wrench } from 'lucide-react';
 import { toast } from 'sonner';
 import { api } from '../utils/api';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -42,8 +30,7 @@ function Toggle({
   onChange,
   disabled,
   label,
-}: {
-  checked: boolean;
+}: {checked: boolean;
   onChange: (next: boolean) => void;
   disabled?: boolean;
   label: string;
@@ -153,14 +140,12 @@ export function AutoConfirmTab() {
   if (error && !data) {
     return (
       <div className="rounded-2xl border border-red-500/25 bg-red-500/10 p-6 text-center">
-        <AlertTriangle className="mx-auto mb-3 h-8 w-8 text-red-400" />
         <p className="text-sm font-bold text-red-200">{error}</p>
         <button
           type="button"
           onClick={() => void load()}
           className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-slate-900 px-5 py-2.5 text-sm font-bold text-white hover:bg-slate-800"
         >
-          <RefreshCw className="h-4 w-4" />
           {t({ ar: 'إعادة المحاولة', fr: 'Réessayer', en: 'Retry' })}
         </button>
       </div>
@@ -252,11 +237,10 @@ export function AutoConfirmTab() {
                   ? 'border-emerald-400/25 bg-emerald-500/15 text-emerald-300'
                   : 'border-amber-400/25 bg-amber-500/15 text-amber-300'
               }`}>
-                {data.config.configured ? <CheckCircle2 className="h-3.5 w-3.5" /> : <AlertTriangle className="h-3.5 w-3.5" />}
+                
                 {providerLabel}
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-slate-950/50 px-3 py-1 text-xs font-semibold text-white/55">
-                <MessageCircle className="h-3.5 w-3.5" />
                 {t({ ar: 'التواصل عبر رقم هاتف الطلب', fr: 'Contact via le téléphone de la commande', en: 'Contact via the order phone number' })}
               </span>
             </div>
@@ -312,7 +296,6 @@ export function AutoConfirmTab() {
 
         <div className="rounded-xl border border-white/10 bg-slate-950/40 p-4">
           <div className="mb-2 flex items-center gap-2">
-            <Clock className="h-4 w-4 text-primary" />
             <label htmlFor="auto-confirm-delay" className="text-sm font-bold text-white">
               {t({ ar: 'المهلة قبل الإرسال التلقائي (بالدقائق)', fr: 'Délai avant envoi automatique (minutes)', en: 'Delay before automatic send (minutes)' })}
             </label>
@@ -372,7 +355,6 @@ export function AutoConfirmTab() {
             disabled={loading || saving}
             className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-slate-900 px-4 py-2.5 text-sm font-bold text-white/75 transition-colors hover:bg-slate-800 disabled:opacity-40"
           >
-            <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
             {t({ ar: 'تحديث', fr: 'Actualiser', en: 'Refresh' })}
           </button>
           <button
@@ -389,7 +371,7 @@ export function AutoConfirmTab() {
             disabled={!dirty || saving}
             className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-slate-950 transition-all hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-40"
           >
-            {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
+            {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
             {t({ ar: 'حفظ الإعدادات', fr: 'Enregistrer', en: 'Save Settings' })}
           </button>
         </div>

@@ -1,128 +1,64 @@
-import { useState, useEffect } from 'react';
-import { useLanguage } from '../contexts/LanguageContext';
-import { motion } from 'motion/react';
-import { ArrowRight, Phone, Globe, Sparkles } from 'lucide-react';
-import { getSiteContent } from '../utils/siteContentStorage';
-import { getSiteSettings } from '../utils/siteSettingsStorage';
-import { TechHeroBackground } from './TechHeroBackground';
+import React from 'react';
 
 export function Hero() {
-  const { t } = useLanguage();
-  const [content, setContent] = useState(() => getSiteContent());
-  const [settings, setSettings] = useState(() => getSiteSettings());
-
-  useEffect(() => {
-    const refresh = () => { setContent(getSiteContent()); setSettings(getSiteSettings()); };
-    window.addEventListener('aos:data-changed', refresh);
-    return () => window.removeEventListener('aos:data-changed', refresh);
-  }, []);
-
   return (
-    <section className="relative min-h-[70vh] md:min-h-[80vh] flex items-center overflow-hidden">
-      {/* Animated technology background (or a custom image set in admin) */}
-      <div className="absolute inset-0">
-        {content.hero.bgImage?.trim() ? (
-          <img
-            src={content.hero.bgImage}
-            alt=""
-            width={1920}
-            height={1080}
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-            className="w-full h-full object-cover"
-          />
-        ) : (
-          <TechHeroBackground />
-        )}
-        {/* Readability gradient follows the page direction: the veil sits
-            behind the text, leaving the open side of the hero fully visible
-            in both themes. */}
-        <div className="hero-readability absolute inset-0" />
-      </div>
+    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+      {/* Modern gradient background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 via-white to-cyan-50/30 dark:from-gray-900 dark:via-gray-950 dark:to-slate-900" />
 
-      {/* Content */}
-      <div className="relative w-full px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
-        <div className="max-w-3xl xl:max-w-4xl">
-          <div>
-            {/* The H1 is the LCP element on mobile: render it immediately
-                instead of fading it in after a delay. */}
-            <h1 className="text-[clamp(3.5rem,10vw,7rem)] mb-6 text-slate-900 leading-[1.05] font-semibold dark:text-white">
-              {t(content.hero.title)}
-              <br />
-              <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                {t(content.hero.brandName)}
-              </span>
-            </h1>
+      {/* Decorative elements */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl px-4">
+        <div className="relative z-10 text-center max-w-5xl mx-auto">
+          <h1 className="heading-hero mb-6 animate-[fade-in-up_0.8s_ease-out]">
+            خدمات رقمية وذكاء اصطناعي
+          </h1>
+          <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-8 leading-relaxed">
+            نقدم حلولاً تقنية مبتكرة لتطوير أعمالك باستخدام أحدث تقنيات الذكاء الاصطناعي والتصميم الحديث
+          </p>
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.6 }}
-              className="text-lg md:text-xl mb-10 text-slate-600 max-w-xl leading-relaxed dark:text-white/80"
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <a
+              href="#products"
+              className="btn-primary group relative overflow-hidden"
             >
-              {t(content.hero.subtitle)}
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.6 }}
-              className="flex flex-wrap items-center gap-4"
+              <span className="relative z-10">تصفح منتجاتنا</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-cyan-500 transform -translate-x-full group-hover:animate-shine" />
+            </a>
+            <a
+              href="#services"
+              className="btn-secondary border-2 border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-400 text-gray-800 dark:text-gray-100 group"
             >
-              <a
-                href="#services"
-                className="inline-flex items-center gap-2 bg-primary text-white px-8 py-4 rounded-xl font-bold hover:bg-primary/90 transition-all  active:scale-95 text-base"
-              >
-                {t({ ar: 'اكتشف خدماتنا', fr: 'Découvrir nos services', en: 'Discover our services' })}
-                <ArrowRight className="w-5 h-5" />
-              </a>
-              <a
-                href="#products"
-                className="inline-flex items-center gap-2 bg-primary/5 text-slate-800 border border-primary/25 px-8 py-4 rounded-xl font-semibold hover:bg-primary/10 transition-all text-base dark:bg-white/10 dark:text-white dark:border-white/20 dark:hover:bg-white/20"
-              >
-                {t({ ar: 'تصفح المنتجات', fr: 'Voir nos produits', en: 'View our products' })}
-              </a>
-              <a
-                href="/create-website"
-                className="inline-flex items-center gap-2 border border-primary/25 bg-primary/5 text-foreground px-8 py-4 rounded-xl font-semibold hover:bg-primary/10 transition-all active:scale-95 text-base dark:border-white/20 dark:bg-white/10 dark:hover:bg-white/15"
-              >
-                <Globe className="w-5 h-5" />
-                {t({ ar: 'أنشئ موقعك الآن', fr: 'Créez votre site', en: 'Create your website' })}
-              </a>
-              <a
-                href={`tel:${settings.contact.phone}`}
-                className="inline-flex items-center gap-2 border border-border bg-background/60 text-foreground px-6 py-4 rounded-xl font-semibold hover:bg-muted transition-all text-base dark:bg-white/10"
-              >
-                <Phone className="w-5 h-5" />
-                {t({ ar: 'اتصل بنا', fr: 'Appelez-nous', en: 'Call us' })}
-              </a>
-            </motion.div>
+              <span className="flex items-center gap-2">
+                استكشف خدماتنا
+                <svg className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </span>
+            </a>
+          </div>
 
-            <motion.a
-              href="/ai-tools"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.65, duration: 0.5 }}
-              className="group card-copy mt-8 flex w-full max-w-xl items-center gap-3 rounded-2xl border border-primary/20 bg-white/95 p-3 shadow-sm transition hover:-translate-y-0.5 hover:shadow-xl dark:border-white/20 dark:bg-slate-900/80"
-            >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <Sparkles className="h-5 w-5" />
-              </span>
-              <span className="min-w-0 flex-1 text-start">
-                <span className="block text-sm font-semibold text-slate-900 dark:text-white">
-                  {t({
-                    ar: 'اكتشف أدوات الذكاء الاصطناعي لتطوير تجارتك الإلكترونية',
-                    fr: 'Découvrez les outils d’IA pour développer votre e-commerce',
-                    en: 'Discover AI tools to grow your e-commerce',
-                  })}
-                </span>
-              </span>
-              <ArrowRight className="h-5 w-5 shrink-0 text-primary transition group-hover:translate-x-1 rtl:rotate-180" />
-            </motion.a>
+          {/* Stats preview */}
+          <div className="mt-12 grid grid-cols-3 gap-8 max-w-2xl mx-auto">
+            <div className="text-center">
+              <div className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">+500+</div>
+              <div className="text-sm text-gray-500 dark:text-gray-400 mt-1">عميل سعيد</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent">+200+</div>
+              <div className="text-sm text-gray-500 dark:text-gray-400 mt-1">مشروع مكتمل</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent">98%</div>
+              <div className="text-sm text-gray-500 dark:text-gray-400 mt-1">معدل الرضا</div>
+            </div>
           </div>
         </div>
       </div>
+
+      {/* Floating decorative shapes */}
+      <div className="absolute top-20 left-10 w-72 h-72 bg-blue-400/10 dark:bg-blue-600/10 rounded-full blur-3xl" />
+      <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-400/10 dark:bg-purple-600/10 rounded-full blur-3xl" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-400/5 dark:bg-cyan-600/5 rounded-full blur-3xl" />
     </section>
   );
 }

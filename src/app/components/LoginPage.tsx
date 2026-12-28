@@ -2,22 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
 import { api, apiUrl } from '../utils/api';
-import {
-  AlertCircle,
-  Check,
-  Eye,
-  EyeOff,
-  Globe,
-  KeyRound,
-  Loader2,
-  Lock,
-  LogIn,
-  Mail,
-  Phone,
-  ShieldCheck,
-  TimerReset,
-  User,
-} from 'lucide-react';
+import { Check, Globe, KeyRound, Loader2, Lock, LogIn, Phone, TimerReset, User } from 'lucide-react';
 import { toast } from 'sonner';
 import { TURNSTILE_ENABLED, TurnstileWidget, preloadTurnstile } from './TurnstileWidget';
 
@@ -285,7 +270,7 @@ function readRememberedEmail(): string {
  * Customer sign-in and registration. The owner's admin login lives in
  * #hqpanel (Admin.tsx); this dialog is the storefront account entry.
  */
-export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; onAuthenticated?: () => void }) {
+export function LoginPage({ onClose, onAuthenticated }: {onClose: () => void; onAuthenticated?: () => void }) {
   const { t, language } = useLanguage();
   const { login, register } = useAuth();
 
@@ -375,7 +360,7 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
   useEffect(() => {
     let active = true;
     api
-      .get<{ google?: boolean; github?: boolean }>('/auth/oauth/providers')
+      .get<{google?: boolean; github?: boolean }>('/auth/oauth/providers')
       .then((data) => {
         if (active) {
           setOauthProviders({ google: Boolean(data?.google), github: Boolean(data?.github) });
@@ -674,7 +659,6 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
       role="alert"
       className="flex items-start gap-2.5 rounded-2xl border border-red-500/25 bg-red-500/[0.08] px-3.5 py-3 text-[12.5px] leading-6 text-red-300"
     >
-      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
       <span>{error}</span>
     </div>
   ) : null;
@@ -691,7 +675,7 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
       aria-pressed={visible}
       className={eyeButtonClass}
     >
-      {visible ? <EyeOff className="h-[17px] w-[17px]" aria-hidden="true" /> : <Eye className="h-[17px] w-[17px]" aria-hidden="true" />}
+      {visible ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
     </button>
   );
 
@@ -704,9 +688,6 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
 
       {/* Subtle light background. */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,#f7f7f7_0%,#ececec_55%,#e2e2e2_100%)]" />
-      </div>
-
       <div
         role="dialog"
         aria-modal="true"
@@ -808,11 +789,9 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
               </div>
 
                             <div className="aos-uiverse-sep my-5">
-                <div></div>
                 <span>
                   {t({ ar: 'أو', fr: 'ou', en: 'or' })}
                 </span>
-                <div></div>
               </div>
             </div>
           )}
@@ -820,7 +799,6 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
           {mode === 'login' && (
             <form onSubmit={handleLogin} className="aos-auth-panel mt-6 space-y-3.5">
               <div className="group relative">
-                <Mail className="pointer-events-none absolute left-[18px] top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-slate-500 transition-colors group-focus-within:text-sky-400" aria-hidden="true" />
                 <input
                   type="email"
                   value={form.email}
@@ -979,7 +957,6 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
               </div>
 
               <div className="group relative">
-                <Mail className="pointer-events-none absolute left-[18px] top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-slate-500 transition-colors group-focus-within:text-sky-400" aria-hidden="true" />
                 <input
                   type="email"
                   value={registerForm.email}
@@ -1013,7 +990,6 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
               </div>
 
               <div className="group relative">
-                <Phone className="pointer-events-none absolute left-[18px] top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-slate-500 transition-colors group-focus-within:text-sky-400" aria-hidden="true" />
                 <input
                   type="tel"
                   value={registerForm.phone}
@@ -1082,7 +1058,6 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
               </p>
 
               <div className="group relative">
-                <Mail className="pointer-events-none absolute left-[18px] top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-slate-500 transition-colors group-focus-within:text-sky-400" aria-hidden="true" />
                 <input
                   type="email"
                   value={forgotEmail}
@@ -1118,9 +1093,6 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
 
           {mode === 'forgot-sent' && (
             <div className="aos-auth-panel mt-5 flex flex-col items-center gap-4 text-center">
-              <span className="grid h-14 w-14 place-items-center rounded-2xl border border-sky-400/30 bg-sky-500/10 text-sky-300 shadow-[0_0_30px_-6px_rgba(56,189,248,.6)]">
-                <Mail className="h-7 w-7" aria-hidden="true" />
-              </span>
               <p className="text-[14px] leading-6 text-sky-200">
                 {t({ ar: 'إذا كان البريد مسجلاً فسيصلك رابط', fr: 'Si l’email est enregistré, un lien arrive', en: 'If the email is registered, a link is on its way' })}
               </p>
@@ -1211,9 +1183,6 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
 
           {mode === 'reset' && !token && (
             <div className="aos-auth-panel mt-5 flex flex-col items-center gap-4 text-center">
-              <span className="grid h-14 w-14 place-items-center rounded-2xl border border-red-400/30 bg-red-500/10 text-red-300">
-                <AlertCircle className="h-7 w-7" aria-hidden="true" />
-              </span>
               <h2 className="text-[18px] font-bold text-white">
                 {t({ ar: 'رابط غير صالح', fr: 'Lien invalide', en: 'Invalid link' })}
               </h2>
@@ -1260,9 +1229,6 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
             >
 
               <div className="relative flex items-center gap-2.5">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[5px] border-2 border-[#323232] bg-[#d3d3d3] text-[#323232]">
-                  <ShieldCheck className="h-[18px] w-[18px]" aria-hidden="true" />
-                </span>
                 <div className="min-w-0">
                   <h2 id="aos-account-security" className="text-[13.5px] font-bold text-[#323232]">
                     {t({ ar: 'حسابك محمي كيف؟', fr: 'Comment votre compte est protégé', en: 'How your account is protected' })}
@@ -1304,6 +1270,7 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
           )}
         </div>
       </div>
+    </div>
     </div>
   );
 }

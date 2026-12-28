@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Mail, Send, CheckCircle } from 'lucide-react';
+
 import { useLanguage } from '../contexts/LanguageContext';
 import { subscribe } from '../utils/newsletterStorage';
 import { api } from '../utils/api';
@@ -60,9 +60,6 @@ export function NewsletterForm() {
           <div className="absolute inset-0 bg-grid-white/5 [mask-image:radial-gradient(ellipse_at_center,white,transparent_70%)]" />
           <div className="relative px-6 py-14 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
             <div className="max-w-xl mx-auto">
-              <div className="flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/15 mb-6 mx-auto">
-                <Mail className="w-7 h-7 sm:w-8 sm:h-8 text-white" />
-              </div>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white text-center mb-3 leading-tight">
                 {t({ ar: 'اشترك في نشرتنا البريدية', fr: 'Abonnez-vous à notre newsletter', en: 'Subscribe to our Newsletter' })}
               </h2>
@@ -75,13 +72,11 @@ export function NewsletterForm() {
               </p>
               {done ? (
                 <div className="flex items-center justify-center gap-3 text-emerald-300 bg-emerald-500/10 rounded-xl px-6 py-4 max-w-md mx-auto">
-                  <CheckCircle className="w-6 h-6 shrink-0" />
                   <span className="font-semibold">{t({ ar: 'تم الاشتراك بنجاح ✅', fr: 'Inscription réussie ✅', en: 'Subscribed successfully ✅' })}</span>
                 </div>
               ) : (
               <form onSubmit={handleSubmit} className={`flex flex-col sm:flex-row gap-3 sm:gap-4 w-full max-w-md mx-auto ${language === 'ar' ? 'sm:flex-row-reverse' : ''}`}>
                 <div className="relative flex-1 w-full">
-                  <Mail className={`absolute top-1/2 -translate-y-1/2 w-5 h-5 text-blue-300 ${language === 'ar' ? 'right-4' : 'left-4'}`} />
                   <input
                     type="email"
                     value={email}
@@ -97,9 +92,7 @@ export function NewsletterForm() {
                 >
                   {loading ? (
                     <span className="w-5 h-5 border-2 border-blue-700 border-t-transparent rounded-full animate-spin" />
-                  ) : (
-                    <Send className="w-5 h-5" />
-                  )}
+                  ) : null}
                   {t({ ar: 'اشتراك', fr: "S'abonner", en: 'Subscribe' })}
                 </button>
               </form>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Loader2, RotateCw } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 
 /**
  * Cloudflare Turnstile widget for the customer sign-in form.
@@ -18,8 +18,7 @@ type TurnstileApi = {
 };
 
 declare global {
-  interface Window {
-    turnstile?: TurnstileApi;
+  interface Window {turnstile?: TurnstileApi;
   }
 }
 
@@ -121,8 +120,7 @@ export function TurnstileWidget({
   resetKey = 0,
   className = '',
   show = true,
-}: {
-  language: TurnstileLanguage;
+}: {language: TurnstileLanguage;
   onToken: (token: string) => void;
   action?: string;
   resetKey?: number;
@@ -212,7 +210,6 @@ export function TurnstileWidget({
               onClick={() => setAttempt((value) => value + 1)}
               className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-[11.5px] font-semibold text-slate-200 transition hover:border-sky-400/45 hover:bg-white/10 hover:text-white"
             >
-              <RotateCw className="h-3 w-3" aria-hidden="true" />
               {copy.retry}
             </button>
           </div>

@@ -1,28 +1,12 @@
 import { useMemo, useState } from 'react';
-import {
-  ArrowRight,
-  Check,
-  Info,
-  MapPin,
-  MessageCircle,
-  Minus,
-  Phone,
-  Plus,
-  ShieldCheck,
-  ShoppingCart,
-  Star,
-  Trash2,
-  Truck,
-  X,
-} from 'lucide-react';
+import { ArrowRight, Check, Phone, ShieldCheck, Truck, X } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { getSiteSettings } from '../utils/siteSettingsStorage';
 import { brand } from '../config/brand';
 
 type LangString = { ar: string; fr: string; en: string };
 
-interface DemoProduct {
-  id: string;
+interface DemoProduct {id: string;
   name: LangString;
   desc: LangString;
   price: number;
@@ -201,7 +185,6 @@ export function DemoStorePage() {
       <div className="bg-slate-950 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-center sm:justify-between gap-2 text-xs sm:text-sm">
           <span className="inline-flex items-center gap-2 font-semibold">
-            <Info className="w-4 h-4 text-amber-400" />
             {t({ ar: 'نسخة تجريبية — منتجات وبيانات وهمية', fr: 'Version démo — produits et données fictifs', en: 'Demo version — fictional products and data' })}
           </span>
           <a href="/create-website" className="inline-flex items-center gap-1.5 font-bold text-amber-400 hover:text-amber-300">
@@ -222,14 +205,12 @@ export function DemoStorePage() {
             </div>
           </div>
           <div className="hidden md:flex items-center gap-2 text-xs text-muted-foreground">
-            <Truck className="w-4 h-4 text-primary" />
             {t({ ar: `توصيل مجاني من ${fmt(FREE_DELIVERY_FROM)} دج`, fr: `Livraison gratuite dès ${fmt(FREE_DELIVERY_FROM)} DZD`, en: `Free delivery from ${fmt(FREE_DELIVERY_FROM)} DZD` })}
           </div>
           <button
             onClick={() => { setStep('cart'); setCartOpen(true); }}
             className="relative inline-flex items-center gap-2 bg-primary text-white px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-primary/90 transition-all"
           >
-            <ShoppingCart className="w-4 h-4" />
             <span className="hidden sm:inline">{t({ ar: 'السلة', fr: 'Panier', en: 'Cart' })}</span>
             {count > 0 && (
               <span className="absolute -top-1.5 -end-1.5 bg-amber-400 text-slate-900 text-[10px] font-semibold w-5 h-5 rounded-full flex items-center justify-center">
@@ -265,7 +246,6 @@ export function DemoStorePage() {
                 <ArrowRight className="w-4 h-4 rtl:rotate-180" />
               </a>
               <div className="inline-flex items-center gap-2 border border-white/20 px-4 py-3 rounded-xl text-xs font-semibold text-blue-100/80">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
                 {t({ ar: 'ضمان سنة كاملة', fr: 'Garantie 1 an', en: '1-year warranty' })}
               </div>
             </div>
@@ -321,7 +301,6 @@ export function DemoStorePage() {
                 </div>
                 <div className="p-3 md:p-4 flex flex-col flex-1">
                   <div className="flex items-center gap-1 mb-1">
-                    <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
                     <span className="text-[10px] font-bold text-muted-foreground">{product.rating}</span>
                   </div>
                   <h3 className="font-bold text-xs sm:text-sm leading-snug mb-1 line-clamp-2">{t(product.name)}</h3>
@@ -337,7 +316,6 @@ export function DemoStorePage() {
                       onClick={() => addToCart(product.id)}
                       className="w-full inline-flex items-center justify-center gap-1.5 bg-primary/10 text-primary hover:bg-primary hover:text-white px-3 py-2 rounded-lg text-xs font-bold transition-all"
                     >
-                      <Plus className="w-3.5 h-3.5" />
                       {t({ ar: 'أضف إلى السلة', fr: 'Ajouter', en: 'Add to cart' })}
                     </button>
                   </div>
@@ -380,7 +358,6 @@ export function DemoStorePage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-3 rounded-xl font-bold text-sm hover:bg-white/90 transition-all shrink-0"
             >
-              <MessageCircle className="w-4 h-4" />
               {t({ ar: 'اطلب متجرك', fr: 'Demander ma boutique', en: 'Request my store' })}
             </a>
           </div>
@@ -410,7 +387,6 @@ export function DemoStorePage() {
                 <div className="flex-1 overflow-y-auto p-4 space-y-3">
                   {items.length === 0 && (
                     <div className="text-center py-16 text-sm text-muted-foreground">
-                      <ShoppingCart className="w-10 h-10 mx-auto mb-3 opacity-30" />
                       {t({ ar: 'السلة فارغة', fr: 'Votre panier est vide', en: 'Your cart is empty' })}
                     </div>
                   )}
@@ -422,14 +398,11 @@ export function DemoStorePage() {
                         <p className="text-[11px] text-muted-foreground">{fmt(product.price)} {currency}</p>
                         <div className="flex items-center gap-2 mt-1.5">
                           <button onClick={() => setQty(product.id, qty - 1)} className="w-6 h-6 rounded-md border border-border flex items-center justify-center hover:bg-muted" aria-label="-">
-                            <Minus className="w-3 h-3" />
                           </button>
                           <span className="text-xs font-bold w-5 text-center">{qty}</span>
                           <button onClick={() => setQty(product.id, qty + 1)} className="w-6 h-6 rounded-md border border-border flex items-center justify-center hover:bg-muted" aria-label="+">
-                            <Plus className="w-3 h-3" />
                           </button>
                           <button onClick={() => setQty(product.id, 0)} className="ms-auto text-muted-foreground hover:text-red-500" aria-label={t({ ar: 'حذف', fr: 'Supprimer', en: 'Remove' })}>
-                            <Trash2 className="w-3.5 h-3.5" />
                           </button>
                         </div>
                       </div>
@@ -566,7 +539,6 @@ export function DemoStorePage() {
       <footer className="border-t border-border bg-gray-50 dark:bg-background/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-2">
-            <MapPin className="w-3.5 h-3.5" />
             {t({ ar: `متجر تجريبي من ${brand.name} — جيجل، الجزائر`, fr: `Boutique démo par ${brand.name} — Jijel, Algérie`, en: `Demo store by ${brand.name} — Jijel, Algeria` })}
           </span>
           <a href="/create-website" className="font-bold text-primary hover:underline">

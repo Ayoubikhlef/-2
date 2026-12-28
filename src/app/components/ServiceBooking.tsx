@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
-import { User, Phone, MessageSquare, CheckCircle } from 'lucide-react';
+import { User, Phone } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { saveOrder } from '../utils/orderStorage';
 import { getStoredServices, initializeServices } from '../utils/serviceStorage';
@@ -196,9 +196,6 @@ export function ServiceBooking() {
             animate={{ opacity: 1, scale: 1 }}
             className="max-w-md mx-auto text-center"
           >
-            <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-2xl shadow-emerald-500/30">
-              <CheckCircle className="w-10 h-10 text-white" />
-            </div>
             <h3 className="text-2xl font-bold mb-2">
               {t({ ar: 'تم الحجز بنجاح!', fr: 'Réservé avec succès!', en: 'Booked successfully!' })}
             </h3>
@@ -281,7 +278,6 @@ export function ServiceBooking() {
                     {t({ ar: 'رقم الهاتف', fr: 'Téléphone', en: 'Phone' })} <span className="text-destructive">*</span>
                   </label>
                   <div className="relative">
-                    <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" aria-hidden="true" />
                     <input
                       id="booking-phone"
                       name="phone"
@@ -335,7 +331,6 @@ export function ServiceBooking() {
                   {t({ ar: 'العنوان الكامل', fr: 'Adresse complète', en: 'Full Address' })}
                 </label>
                 <div className="relative">
-                  <MessageSquare className="absolute left-4 top-4 w-5 h-5 text-muted-foreground" aria-hidden="true" />
                   <textarea
                     id="booking-address"
                     name="address"
@@ -372,7 +367,6 @@ export function ServiceBooking() {
               <div>
                 <label htmlFor="booking-note" className="block text-base font-bold mb-2">{t({ ar: 'ملاحظات', fr: 'Notes', en: 'Notes' })}</label>
                 <div className="relative">
-                  <MessageSquare className="absolute left-4 top-4 w-5 h-5 text-muted-foreground" aria-hidden="true" />
                   <textarea
                     id="booking-note"
                     name="note"

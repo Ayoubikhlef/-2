@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Calculator, CheckCircle2, Lock, Save, Trash2, TrendingDown, TrendingUp, Wallet } from 'lucide-react';
+import { ArrowRight, Calculator, Lock, Save, TrendingDown, TrendingUp, Wallet } from 'lucide-react';
 import { toast } from 'sonner';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
@@ -10,7 +10,7 @@ type Lang = { ar: string; fr: string; en: string };
 type Unit = 'money' | 'percent' | 'count';
 type Tone = 'good' | 'bad' | 'muted';
 
-type Row = { label: Lang; value: number; unit: Unit; tone?: Tone };
+type Row = {label: Lang; value: number; unit: Unit; tone?: Tone };
 type CalcResult = {
   primary: { label: Lang; value: number; unit: Unit };
   rows: Row[];
@@ -774,7 +774,6 @@ export function ProfitCalculatorPage() {
               {user ? (
                 <>
                   <div className="flex items-center gap-2 text-sm font-bold">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                     {t({ ar: 'محفوظ في مساحتك', fr: 'Enregistré dans votre espace', en: 'Saved to your space' })}
                   </div>
                   <p className="mt-1 break-words text-xs text-muted-foreground">
@@ -793,7 +792,6 @@ export function ProfitCalculatorPage() {
                     disabled={saving}
                     className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
                   >
-                    <Save className="h-4 w-4" />
                     {saving
                       ? t({ ar: 'جارٍ الحفظ…', fr: 'Enregistrement…', en: 'Saving…' })
                       : t({ ar: 'احفظ هذه النتيجة في مساحتي', fr: 'Enregistrer ce résultat', en: 'Save this result' })}
@@ -869,7 +867,6 @@ export function ProfitCalculatorPage() {
                         aria-label={t({ ar: 'حذف', fr: 'Supprimer', en: 'Delete' })}
                         className="inline-flex items-center justify-center rounded-lg border border-border px-2.5 py-1.5 text-muted-foreground transition hover:border-destructive/40 hover:text-destructive"
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     </div>
                   </div>
@@ -883,8 +880,6 @@ export function ProfitCalculatorPage() {
         <section className="mt-12 rounded-2xl border border-border bg-card p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              </span>
               <div>
                 <h2 className="text-base font-bold sm:text-lg">
                   {t({ ar: 'جاهز تكتب إعلانك وصفحة منتجك؟', fr: 'Prêt à écrire votre publicité et votre page produit ?', en: 'Ready to write your ad and product page?' })}

@@ -2,18 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { api } from '../utils/api';
 import { toast } from 'sonner';
-import {
-  MessageSquare,
-  Phone,
-  Mail,
-  Trash2,
-  RefreshCw,
-  CheckCheck,
-  Clock,
-  Reply,
-  Loader2,
-  Inbox,
-} from 'lucide-react';
+import { CheckCheck, Reply, Loader2, Inbox } from 'lucide-react';
 
 type ContactStatus = 'new' | 'read' | 'replied';
 
@@ -135,7 +124,6 @@ export function MessagesTab() {
           disabled={loading}
           className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white/80 transition hover:bg-slate-800 disabled:opacity-50"
         >
-          <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
           {t({ ar: 'تحديث', fr: 'Actualiser', en: 'Refresh' })}
         </button>
       </div>
@@ -166,7 +154,6 @@ export function MessagesTab() {
         </div>
       ) : messages.length === 0 ? (
         <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-14 text-center">
-          <MessageSquare className="mx-auto mb-3 h-12 w-12 text-white/20" />
           <p className="text-sm text-white/50">
             {t({ ar: 'لا توجد رسائل في هذا التصنيف.', fr: 'Aucun message dans cette catégorie.', en: 'No messages in this category.' })}
           </p>
@@ -206,15 +193,15 @@ export function MessagesTab() {
                     </div>
                     <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-white/50">
                       <a href={`tel:${message.phone}`} className="inline-flex items-center gap-1.5 hover:text-primary" dir="ltr">
-                        <Phone className="h-3.5 w-3.5" /> {message.phone}
+                         {message.phone}
                       </a>
                       {message.email && (
                         <a href={`mailto:${message.email}`} className="inline-flex items-center gap-1.5 hover:text-primary" dir="ltr">
-                          <Mail className="h-3.5 w-3.5" /> {message.email}
+                           {message.email}
                         </a>
                       )}
                       <span className="inline-flex items-center gap-1.5">
-                        <Clock className="h-3.5 w-3.5" /> {formatDate(message.createdAt)}
+                         {formatDate(message.createdAt)}
                       </span>
                     </div>
                   </div>
@@ -236,7 +223,6 @@ export function MessagesTab() {
                         title={t({ ar: 'تحديد كمقروءة', fr: 'Marquer comme lue', en: 'Mark as read' })}
                         className="rounded-lg p-2 text-amber-400 transition hover:bg-amber-500/10 disabled:opacity-40"
                       >
-                        <Mail className="h-4 w-4" />
                       </button>
                     )}
                     <button
@@ -245,7 +231,6 @@ export function MessagesTab() {
                       title={t({ ar: 'حذف', fr: 'Supprimer', en: 'Delete' })}
                       className="rounded-lg p-2 text-rose-400 transition hover:bg-rose-500/10 disabled:opacity-40"
                     >
-                      <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
                 </div>
@@ -269,7 +254,6 @@ export function MessagesTab() {
                       href={`mailto:${message.email}?subject=${encodeURIComponent('AOS Tech Store')}`}
                       className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-slate-800 px-4 py-2 text-xs font-bold text-white/80 transition hover:bg-slate-700"
                     >
-                      <Mail className="h-4 w-4" />
                       {t({ ar: 'رد بالبريد', fr: 'Répondre par e-mail', en: 'Reply by email' })}
                     </a>
                   )}

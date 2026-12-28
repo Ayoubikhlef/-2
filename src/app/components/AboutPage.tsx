@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
-import { MapPin, Phone, Mail, Clock, CheckCircle } from 'lucide-react';
 import { getSiteContent } from '../utils/siteContentStorage';
 import { getSiteSettings } from '../utils/siteSettingsStorage';
 
@@ -43,7 +42,6 @@ export function AboutPage() {
           <div className="grid grid-cols-2 gap-3">
             {values.map((value, idx) => (
               <div key={idx} className="flex items-center gap-3 p-4 rounded-xl bg-primary/5 border border-primary/10">
-                <CheckCircle className="w-5 h-5 text-primary shrink-0" />
                 <span className="text-sm font-semibold">{t(value)}</span>
               </div>
             ))}
@@ -52,28 +50,24 @@ export function AboutPage() {
           {/* Contact Info */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-border">
             <div className="flex items-start gap-3 p-4 rounded-xl bg-gray-50 dark:bg-muted/60">
-              <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold text-sm">{t({ ar: 'العنوان', fr: 'Adresse', en: 'Address' })}</p>
                 <p className="text-sm text-muted-foreground">{t(settings.contact.address)}</p>
               </div>
             </div>
             <div className="flex items-start gap-3 p-4 rounded-xl bg-gray-50 dark:bg-muted/60">
-              <Phone className="w-5 h-5 text-primary shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold text-sm">{t({ ar: 'الهاتف', fr: 'Téléphone', en: 'Phone' })}</p>
                 <p className="text-sm text-muted-foreground"><bdi dir="ltr">{settings.contact.phoneDisplay}</bdi></p>
               </div>
             </div>
             <div className="flex items-start gap-3 p-4 rounded-xl bg-gray-50 dark:bg-muted/60">
-              <Mail className="w-5 h-5 text-primary shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold text-sm">{t({ ar: 'البريد الإلكتروني', fr: 'Email', en: 'Email' })}</p>
                 <p className="text-sm text-muted-foreground">{settings.contact.email}</p>
               </div>
             </div>
             <div className="flex items-start gap-3 p-4 rounded-xl bg-gray-50 dark:bg-muted/60">
-              <Clock className="w-5 h-5 text-primary shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold text-sm">{t({ ar: 'ساعات العمل', fr: 'Horaires', en: 'Working Hours' })}</p>
                 <p className="text-sm text-muted-foreground">
@@ -87,3 +81,4 @@ export function AboutPage() {
     </section>
   );
 }
+

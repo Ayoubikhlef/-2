@@ -5,8 +5,7 @@
 // original hover/focus treatment. Only the data is driven by props.
 import type { ReactNode } from 'react';
 
-type PricingCardProps = {
-  title: string;
+type PricingCardProps = {title: string;
   tagline: string;
   price: ReactNode;
   period?: string;

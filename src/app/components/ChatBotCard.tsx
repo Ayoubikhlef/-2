@@ -6,8 +6,7 @@
 // chips are kept from the Uiverse original.
 import './ChatBotCard.css';
 
-type ChatBotCardProps = {
-  id?: string;
+type ChatBotCardProps = {id?: string;
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;

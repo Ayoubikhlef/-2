@@ -1,4 +1,4 @@
-import { Star, Quote } from 'lucide-react';
+import { Star } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { brand } from '../config/brand';
@@ -68,7 +68,6 @@ export function Testimonials() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
           <span className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground mb-4">
-            <Quote className="w-4 h-4" />
             {t({ ar: 'آراء عملائنا', fr: 'Avis de nos clients', en: 'Client Reviews' })}
           </span>
           <h2 className="text-3xl sm:text-5xl font-semibold mb-4 text-foreground">
@@ -90,7 +89,6 @@ export function Testimonials() {
               whileHover={{ y: -6 }}
               className="card-copy group relative flex flex-col rounded-3xl border border-border bg-card p-6 shadow-lg hover:shadow-2xl hover:shadow-primary/10 hover:border-primary/40 transition-all duration-300"
             >
-              <Quote className="absolute top-5 left-5 w-8 h-8 text-primary/15 group-hover:text-primary/30 transition-colors" />
               <div className="flex items-center gap-1 mb-4">
                 {Array.from({ length: 5 }).map((_, s) => (
                   <Star key={s} className="w-4 h-4 fill-amber-400 text-amber-400" />

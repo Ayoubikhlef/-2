@@ -1,27 +1,6 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { TemplatePreviewMedia } from './TemplatePreviewMedia';
-import {
-  AlertCircle,
-  BadgeCheck,
-  Box,
-  Check,
-  CheckCircle2,
-  Copy,
-  CreditCard,
-  Eye,
-  Globe,
-  ImagePlus,
-  Loader2,
-  MessageCircle,
-  Receipt,
-  ShoppingBag,
-  Smartphone,
-  Sparkles,
-  Trash2,
-  Upload,
-  Wallet,
-  X,
-} from 'lucide-react';
+import { BadgeCheck, Box, Copy, CreditCard, Eye, Globe, ImagePlus, Loader2, MessageCircle, Receipt, ShoppingBag, Smartphone, Sparkles, Trash2, Upload, Wallet, X } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { api } from '../../utils/api';
 import {
@@ -71,7 +50,7 @@ export function Field({
       {children}
       {error ? (
         <span className="mt-1.5 flex items-center gap-1 text-xs font-medium text-rose-500">
-          <AlertCircle className="h-3 w-3 shrink-0" />
+          
           {error}
         </span>
       ) : hint ? (
@@ -577,7 +556,7 @@ export function TemplateCard({
             <h3 className="min-w-0 flex-1 truncate text-sm font-bold">{name}</h3>
             {active && (
               <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-white">
-                <Check className="h-3 w-3" />
+                
               </span>
             )}
           </div>
@@ -668,9 +647,7 @@ export function ImageField({
         <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-muted">
           {value ? (
             <img src={value} alt="" className="h-full w-full object-cover" />
-          ) : (
-            <ImagePlus className="h-4 w-4 text-muted-foreground" />
-          )}
+          ) : null}
         </div>
         <div className="flex min-w-0 flex-wrap items-center gap-1.5">
           <button
@@ -679,7 +656,7 @@ export function ImageField({
             disabled={busy}
             className="inline-flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-[11px] font-semibold hover:bg-muted disabled:opacity-60"
           >
-            {busy ? <Loader2 className="h-3 w-3 animate-spin" /> : <Upload className="h-3 w-3" />}
+            {busy ? <Loader2 className="h-3 w-3 animate-spin" /> : null}
             {value
               ? t({ ar: 'تغيير', fr: 'Changer', en: 'Change' })
               : t({ ar: 'صورة', fr: 'Image', en: 'Image' })}
@@ -712,9 +689,7 @@ export function ImageField({
         <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-muted">
           {value ? (
             <img src={value} alt="" className="h-full w-full object-cover" />
-          ) : (
-            <ImagePlus className="h-5 w-5 text-muted-foreground" />
-          )}
+          ) : null}
         </div>
         <div className="min-w-0 flex-1">
           <p className="text-[13px] font-semibold">{label}</p>
@@ -733,7 +708,7 @@ export function ImageField({
             disabled={busy}
             className="inline-flex items-center gap-1 rounded-lg border border-border px-2.5 py-1.5 text-[11px] font-bold hover:bg-muted disabled:opacity-60"
           >
-            {busy ? <Loader2 className="h-3 w-3 animate-spin" /> : <Upload className="h-3 w-3" />}
+            {busy ? <Loader2 className="h-3 w-3 animate-spin" /> : null}
             {value ? t({ ar: 'تغيير', fr: 'Changer', en: 'Change' }) : t({ ar: 'رفع', fr: 'Upload', en: 'Upload' })}
           </button>
           {value && (
@@ -784,7 +759,7 @@ export function CopyValue({ label, value }: { label: string; value: string }) {
         aria-label={t({ ar: 'نسخ', fr: 'Copier', en: 'Copy' })}
         className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition hover:text-primary"
       >
-        {copied ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
+        {copied  ? null : <Copy className="h-4 w-4" />}
       </button>
     </div>
   );
@@ -824,7 +799,7 @@ export function PaymentDetails({
           <p className="text-xl font-black text-primary">{money(amount, language)}</p>
         </div>
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
-          <CreditCard className="h-5 w-5" />
+          
         </div>
       </div>
 
@@ -882,7 +857,7 @@ export function PaymentDetails({
           rel="noopener noreferrer"
           className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm font-bold text-emerald-700 transition hover:bg-emerald-500/15 dark:text-emerald-300"
         >
-          <MessageCircle className="h-4 w-4" />
+          
           {t({ ar: 'تواصل عبر واتساب', fr: 'Contacter sur WhatsApp', en: 'Contact on WhatsApp' })}
         </a>
       )}
@@ -999,7 +974,7 @@ export function ReceiptBox({
     <div className="rounded-2xl border border-border bg-background p-4">
       <div className="mb-3 flex items-center gap-2">
         <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
-          <Receipt className="h-4 w-4" />
+          
         </span>
         <div>
           <p className="text-sm font-bold">{t({ ar: 'رفع وصل الدفع', fr: 'Envoyer le reçu', en: 'Upload the receipt' })}</p>
@@ -1030,14 +1005,14 @@ export function ReceiptBox({
             onClick={() => inputRef.current?.click()}
             className="inline-flex items-center gap-2 rounded-xl border border-dashed border-border px-3.5 py-2.5 text-xs font-bold hover:bg-muted"
           >
-            <Upload className="h-4 w-4" />
+            
             {receipt
               ? t({ ar: 'تغيير الملف', fr: 'Changer le fichier', en: 'Change file' })
               : t({ ar: 'اختيار ملف الوصل', fr: 'Choisir le reçu', en: 'Choose receipt' })}
           </button>
           {receipt && (
             <span className="inline-flex min-w-0 items-center gap-1.5 rounded-lg bg-muted px-2.5 py-1.5 text-[11px] font-medium">
-              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+              
               <span className="max-w-[180px] truncate">{receipt.name}</span>
               <button type="button" onClick={() => setReceipt(null)} aria-label="remove">
                 <X className="h-3.5 w-3.5 text-muted-foreground hover:text-rose-500" />
@@ -1055,7 +1030,7 @@ export function ReceiptBox({
 
         {done && (
           <div className="flex items-start gap-2 rounded-xl bg-emerald-500/10 px-3 py-2.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+            
             <span>
               {t({
                 ar: 'تم استلام الوصل بنجاح. سنراجعه ونحدّث حالة الطلب.',
@@ -1067,7 +1042,7 @@ export function ReceiptBox({
         )}
         {error && (
           <p className="flex items-start gap-1.5 text-xs font-medium text-rose-500">
-            <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+            
             {error}
           </p>
         )}
@@ -1078,7 +1053,7 @@ export function ReceiptBox({
           disabled={busy || !receipt}
           className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-white transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
+          {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
           {t({ ar: 'إرسال الوصل', fr: 'Envoyer le reçu', en: 'Send receipt' })}
         </button>
 
@@ -1089,7 +1064,7 @@ export function ReceiptBox({
             rel="noopener noreferrer"
             className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border px-4 py-2.5 text-xs font-bold text-emerald-700 hover:bg-emerald-500/10 dark:text-emerald-300"
           >
-            <MessageCircle className="h-4 w-4" />
+            
             {t({ ar: 'أو أرسله عبر واتساب', fr: 'Ou envoyer sur WhatsApp', en: 'Or send it on WhatsApp' })}
           </a>
         )}
@@ -1113,7 +1088,7 @@ export function PackageFeatures({ features, limit = 4 }: { features: Localized[]
     <ul className="space-y-1.5">
       {features.slice(0, limit).map((feature, index) => (
         <li key={index} className="flex items-start gap-1.5 text-[11px] leading-snug text-muted-foreground">
-          <Check className="mt-0.5 h-3 w-3 shrink-0 text-emerald-500" />
+          
           <span>{pickLocalized(feature, language)}</span>
         </li>
       ))}

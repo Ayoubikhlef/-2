@@ -1,6 +1,6 @@
 import { useCart } from '../contexts/CartContext';
 import { useLanguage } from '../contexts/LanguageContext';
-import { ShoppingCart, X, Trash2 } from 'lucide-react';
+import { Trash2 } from 'lucide-react';
 import { formatPrice } from '../lib/utils';
 import { DeliveryCalculator } from './DeliveryCalculator';
 
@@ -11,9 +11,6 @@ export function Cart() {
   if (items.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-16 text-center">
-        <div className="w-20 h-20 bg-muted rounded-full flex items-center justify-center mb-4">
-          <ShoppingCart className="w-10 h-10 text-muted-foreground" />
-        </div>
         <p className="text-muted-foreground font-medium">
           {t({ ar: 'السلة فارغة', fr: 'Panier vide', en: 'Cart is empty' })}
         </p>

@@ -1,28 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import {
-  AlertCircle,
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  CheckCircle2,
-  CreditCard,
-  Eye,
-  Globe,
-  Languages,
-  LayoutTemplate,
-  Loader2,
-  Lock,
-  MessageCircle,
-  Palette,
-  Plus,
-  Rocket,
-  ShieldCheck,
-  Smartphone,
-  Sparkles,
-  Trash2,
-  Wallet,
-  X,
-} from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, CreditCard, Eye, Globe, LayoutTemplate, Loader2, MessageCircle, Palette, Plus, ShieldCheck, Smartphone, Sparkles, Trash2, Wallet } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { api } from '../../utils/api';
 import { BrutalistCard } from '../BrutalistCard';
@@ -74,7 +51,6 @@ const PAYMENT_ICONS = {
 } as const;
 
 function Section({
-  icon: Icon,
   title,
   description,
   children,
@@ -702,7 +678,7 @@ export function FactoryWizard({
                             : 'border-border text-muted-foreground'
                       }`}
                     >
-                      {done ? <Check className="h-4 w-4" /> : <Icon className="h-3.5 w-3.5" />}
+                      {done  ? null : <Icon className="h-3.5 w-3.5" />}
                     </span>
                     <span
                       className={`text-[10px] font-bold sm:text-xs ${
@@ -720,7 +696,7 @@ export function FactoryWizard({
           <div className="rounded-3xl border border-border bg-card p-4 shadow-sm sm:p-6">
             {formError && (
               <div className="mb-4 flex items-start gap-2 rounded-xl bg-rose-500/10 px-3.5 py-3 text-sm font-semibold text-rose-700 dark:text-rose-300">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                
                 <span className="leading-relaxed">{formError}</span>
               </div>
             )}
@@ -761,7 +737,7 @@ export function FactoryWizard({
                   className="mb-4 flex items-center gap-3 rounded-2xl border border-emerald-500/25 bg-emerald-500/5 p-3.5 transition-colors hover:border-emerald-500/50 hover:bg-emerald-500/10"
                 >
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
-                    <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                    
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm font-black">VIBE CODING — {t({ ar: 'الحماية', fr: 'sécurité', en: 'security' })}</span>
@@ -793,7 +769,7 @@ export function FactoryWizard({
                 )}
                 {errors.templateSlug && (
                   <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-rose-500">
-                    <AlertCircle className="h-3.5 w-3.5" />
+                    
                     {errors.templateSlug}
                   </p>
                 )}
@@ -922,11 +898,7 @@ export function FactoryWizard({
                                 : 'text-muted-foreground'
                           }`}
                         >
-                          {aiState === 'error' ? (
-                            <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                          ) : aiState === 'done' ? (
-                            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                          ) : null}
+                          {aiState === 'error' ? null : aiState === 'done' ? null : null}
                           {aiMessage}
                         </p>
                       )}
@@ -1226,7 +1198,7 @@ export function FactoryWizard({
                     </div>
                     {errors.services && (
                       <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-rose-500">
-                        <AlertCircle className="h-3.5 w-3.5" />
+                        
                         {errors.services}
                       </p>
                     )}
@@ -1350,7 +1322,7 @@ export function FactoryWizard({
                     </div>
                     {errors.products && (
                       <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-rose-500">
-                        <AlertCircle className="h-3.5 w-3.5" />
+                        
                         {errors.products}
                       </p>
                     )}
@@ -1434,7 +1406,7 @@ export function FactoryWizard({
                   <div className="mt-3">
                     {subdomainState.status === 'idle' && (
                       <div className="flex items-start gap-2 rounded-xl bg-muted/60 px-3.5 py-3 text-xs text-muted-foreground">
-                        <Globe className="mt-0.5 h-4 w-4 shrink-0" />
+                        
                         {t({
                           ar: 'اكتب الاسم وسنخبرك فوراً إن كان متاحاً.',
                           fr: 'Saisissez un nom pour vérifier sa disponibilité.',
@@ -1450,7 +1422,7 @@ export function FactoryWizard({
                     )}
                     {subdomainState.status === 'available' && (
                       <div className="flex items-start gap-2 rounded-xl bg-emerald-500/10 px-3.5 py-3 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+                        
                         <span>
                           {t({ ar: 'الاسم متاح! رابطك سيكون:', fr: 'Nom disponible ! Votre adresse :', en: 'Available! Your address will be:' })}{' '}
                           <span className="font-mono" dir="ltr">
@@ -1468,7 +1440,7 @@ export function FactoryWizard({
                         }`}
                       >
                         <div className="flex items-start gap-2 font-semibold">
-                          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                          
                           <span>
                             {subdomainState.status === 'taken'
                               ? t({
@@ -1503,7 +1475,7 @@ export function FactoryWizard({
                     )}
                     {errors.subdomain && (
                       <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-rose-500">
-                        <AlertCircle className="h-3.5 w-3.5" />
+                        
                         {errors.subdomain}
                       </p>
                     )}
@@ -1512,7 +1484,7 @@ export function FactoryWizard({
 
                 <div className="rounded-2xl border border-border bg-muted/20 p-4">
                   <div className="flex items-center gap-2">
-                    <Lock className="h-4 w-4 text-emerald-500" />
+                    
                     <p className="text-sm font-bold">
                       {t({ ar: 'نطاقك الخاص (اختياري)', fr: 'Votre domaine (optionnel)', en: 'Your own domain (optional)' })}
                     </p>
@@ -1537,7 +1509,7 @@ export function FactoryWizard({
                 </div>
 
                 <div className="flex items-start gap-2.5 rounded-xl bg-primary/5 p-4 text-xs leading-relaxed">
-                  <Globe className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                  
                   <p>
                     {t({
                       ar: 'النطاق الفرعي مجاني ومدعوم من Cloudflare Pages. لا تحتاج بطاقة بنكية. يمكنك تغييره قبل النشر فقط.',
@@ -1588,7 +1560,7 @@ export function FactoryWizard({
                             pack.isPopular
                               ? t({ ar: 'الأكثر طلباً', fr: 'Populaire', en: 'Popular' })
                               : active
-                                ? <Check className="h-4 w-4" />
+                                ? undefined
                                 : undefined
                           }
                           active={active}
@@ -1607,7 +1579,7 @@ export function FactoryWizard({
                   </div>
                   {errors.package && (
                     <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-rose-500">
-                      <AlertCircle className="h-3.5 w-3.5" />
+                      
                       {errors.package}
                     </p>
                   )}
@@ -1639,7 +1611,7 @@ export function FactoryWizard({
                   </div>
                   {errors.payment && (
                     <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-rose-500">
-                      <AlertCircle className="h-3.5 w-3.5" />
+                      
                       {errors.payment}
                     </p>
                   )}
@@ -1676,7 +1648,7 @@ export function FactoryWizard({
                 </label>
                 {errors.terms && (
                   <p className="flex items-center gap-1.5 text-xs font-medium text-rose-500">
-                    <AlertCircle className="h-3.5 w-3.5" />
+                    
                     {errors.terms}
                   </p>
                 )}
@@ -1716,7 +1688,7 @@ export function FactoryWizard({
                   disabled={submitting || checkingSubdomain}
                   className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-white shadow-sm shadow-primary/25 transition hover:bg-primary/90 disabled:opacity-60"
                 >
-                  {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Rocket className="h-4 w-4" />}
+                  {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                   {submitting
                     ? t({ ar: 'جاري إرسال الطلب...', fr: 'Envoi en cours...', en: 'Submitting...' })
                     : t({ ar: 'إرسال الطلب وتوليد المعاينة', fr: 'Envoyer et générer l’aperçu', en: 'Submit and generate preview' })}
@@ -1776,19 +1748,19 @@ export function FactoryWizard({
                 <p className="font-bold">{t({ ar: 'لماذا نحن؟', fr: 'Pourquoi nous ?', en: 'Why us?' })}</p>
                 <ul className="mt-2 space-y-2 text-muted-foreground">
                   <li className="flex items-center gap-1.5">
-                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                    
                     {t({ ar: 'معاينة مجانية قبل الدفع', fr: 'Aperçu gratuit avant paiement', en: 'Free preview before payment' })}
                   </li>
                   <li className="flex items-center gap-1.5">
-                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                    
                     {t({ ar: 'نطاق فرعي مجاني', fr: 'Sous-domaine gratuit', en: 'Free subdomain' })}
                   </li>
                   <li className="flex items-center gap-1.5">
-                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                    
                     {t({ ar: 'بدون اشتراك شهري', fr: 'Sans abonnement mensuel', en: 'No monthly subscription' })}
                   </li>
                   <li className="flex items-center gap-1.5">
-                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                    
                     {t({ ar: 'متابعة الطلب برقم مرجعي', fr: 'Suivi par référence', en: 'Track by reference' })}
                   </li>
                 </ul>

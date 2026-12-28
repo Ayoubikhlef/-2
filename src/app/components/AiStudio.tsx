@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AlertCircle, ArrowRight, Check, Clipboard, FileText, Globe2, Loader2, Megaphone, Package, RefreshCw, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, Loader2 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { toast } from 'sonner';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -32,7 +32,6 @@ type ToolDef = {
 const TOOLS: ToolDef[] = [
   {
     id: 'cv',
-    icon: FileText,
     label: { ar: 'السيرة الذاتية', fr: 'CV', en: 'CV' },
     tagline: {
       ar: 'سيرة منظمة حسب الوظيفة المستهدفة',
@@ -106,7 +105,6 @@ const TOOLS: ToolDef[] = [
   },
   {
     id: 'post',
-    icon: Megaphone,
     label: { ar: 'منشور اجتماعي', fr: 'Post social', en: 'Social post' },
     tagline: {
       ar: 'خطاف ونص دعائي وهاشتاغات جاهزة',
@@ -172,7 +170,6 @@ const TOOLS: ToolDef[] = [
   },
   {
     id: 'product',
-    icon: Package,
     label: { ar: 'وصف منتج', fr: 'Description produit', en: 'Product description' },
     tagline: {
       ar: 'وصف بيعي جاهز لمتجرك',
@@ -439,27 +436,23 @@ export function AiStudio({ onRequestService, cvServiceValue, contentServiceValue
     if (!status) {
       return {
         className: 'bg-white/10 text-white/80 ring-white/20',
-        icon: <Loader2 className="h-3 w-3 animate-spin" />,
         label: t({ ar: 'جارٍ التحقق...', fr: 'Vérification…', en: 'Checking…' }),
       };
     }
     if (status.mock) {
       return {
         className: 'bg-amber-400/15 text-amber-200 ring-amber-300/30',
-        icon: <Sparkles className="h-3 w-3" />,
         label: t({ ar: 'وضع تجريبي', fr: 'Mode démo', en: 'Demo mode' }),
       };
     }
     if (status.available) {
       return {
         className: 'bg-emerald-400/15 text-emerald-200 ring-emerald-300/30',
-        icon: <Check className="h-3 w-3" />,
         label: t({ ar: 'متاح الآن', fr: 'Disponible', en: 'Available' }),
       };
     }
     return {
       className: 'bg-amber-400/15 text-amber-200 ring-amber-300/30',
-      icon: <AlertCircle className="h-3 w-3" />,
       label: t({ ar: 'قيد التفعيل', fr: 'En activation', en: 'Being activated' }),
     };
   })();
@@ -496,7 +489,7 @@ export function AiStudio({ onRequestService, cvServiceValue, contentServiceValue
           </div>
 
           <div dir="ltr" className="flex items-center gap-1 rounded-xl bg-white/10 p-1 ring-1 ring-white/20">
-            <Globe2 className="mx-1.5 h-4 w-4 text-white/60" aria-hidden="true" />
+            
             {(['ar', 'fr', 'en'] as const).map((code) => (
               <button
                 key={code}
@@ -586,7 +579,7 @@ export function AiStudio({ onRequestService, cvServiceValue, contentServiceValue
 
           {error && (
             <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-800 dark:text-amber-200">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              
               <div>
                 <p className="leading-relaxed">{error}</p>
                 <button
@@ -626,7 +619,7 @@ export function AiStudio({ onRequestService, cvServiceValue, contentServiceValue
           </button>
 
           <p className="mt-3 flex items-start gap-1.5 text-[11px] leading-relaxed text-muted-foreground">
-            <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
+            
             {t({
               ar: 'لا نخزّن مدخلاتك في قاعدة بياناتنا. تُعالج فقط لتوليد النص. لا تكتب معلومات حساسة.',
               fr: 'Vos saisies ne sont pas stockées dans notre base. Elles servent uniquement à générer le texte. N’écrivez pas de données sensibles.',
@@ -641,7 +634,7 @@ export function AiStudio({ onRequestService, cvServiceValue, contentServiceValue
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
-                    <Check className="h-3 w-3" />
+                    
                     {t({ ar: 'جاهز', fr: 'Prêt', en: 'Ready' })}
                   </span>
                   {result.mock && (
@@ -655,7 +648,7 @@ export function AiStudio({ onRequestService, cvServiceValue, contentServiceValue
                   onClick={copyResult}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-semibold transition hover:border-primary/40 hover:text-primary"
                 >
-                  {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Clipboard className="h-3.5 w-3.5" />}
+                  {null}
                   {copied
                     ? t({ ar: 'تم النسخ', fr: 'Copié', en: 'Copied' })
                     : t({ ar: 'نسخ النص', fr: 'Copier', en: 'Copy text' })}
@@ -684,7 +677,7 @@ export function AiStudio({ onRequestService, cvServiceValue, contentServiceValue
                   disabled={loading}
                   className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border-2 border-border bg-background px-4 py-2.5 text-xs font-semibold transition hover:border-primary/40 hover:text-primary disabled:opacity-60"
                 >
-                  <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+                  
                   {t({ ar: 'إعادة التوليد', fr: 'Régénérer', en: 'Regenerate' })}
                 </button>
                 <button

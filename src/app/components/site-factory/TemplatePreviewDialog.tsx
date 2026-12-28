@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Copy, Download, ExternalLink, Monitor, Smartphone, X, Lock, Loader2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Copy, Download, ExternalLink, Monitor, Smartphone, X } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { templateDescription, templateName, type FactoryTemplate } from './factoryUtils';
 import { CATEGORY_LABELS, CATEGORY_TINT, displayCategory } from './templateCategories';

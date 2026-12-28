@@ -1,4 +1,4 @@
-import { ChevronDown, Check, Globe } from 'lucide-react';
+import { ChevronDown, Check } from 'lucide-react';
 import type { ReactElement } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import {
@@ -8,7 +8,7 @@ import {
   DropdownMenuItem,
 } from './ui/dropdown-menu';
 
-function USFlag({ className }: { className?: string }) {
+function USFlag({ className }: {className?: string }) {
   const star = (
     <path d="M0 -4.6 L1.35 -1.38 L4.86 -1.38 L2.24 0.94 L3.12 4.29 L0 2.1 L-3.12 4.29 L-2.24 0.94 L-4.86 -1.38 L-1.35 -1.38 Z" />
   );
@@ -42,7 +42,7 @@ function USFlag({ className }: { className?: string }) {
   );
 }
 
-function AlgeriaFlag({ className }: { className?: string }) {
+function AlgeriaFlag({ className }: {className?: string }) {
   return (
     <svg viewBox="0 0 640 480" className={className} aria-hidden="true">
       <path fill="#fff" d="M320 0h320v480H320z" />
@@ -52,7 +52,7 @@ function AlgeriaFlag({ className }: { className?: string }) {
   );
 }
 
-function FranceFlag({ className }: { className?: string }) {
+function FranceFlag({ className }: {className?: string }) {
   return (
     <svg viewBox="0 0 640 480" className={className} aria-hidden="true">
       <path fill="#fff" d="M0 0h640v480H0z" />
@@ -62,7 +62,7 @@ function FranceFlag({ className }: { className?: string }) {
   );
 }
 
-const FLAGS: Record<string, (props: { className?: string }) => ReactElement> = {
+const FLAGS: Record<string, (props: {className?: string }) => ReactElement> = {
   en: USFlag,
   ar: AlgeriaFlag,
   fr: FranceFlag,
@@ -86,7 +86,6 @@ export function LanguageSwitcher() {
           aria-label={`Language: ${current.code.toUpperCase()}`}
           className="flex min-w-[44px] min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-2.5 min-[480px]:px-3 py-2.5 text-sm font-semibold text-foreground shadow-sm hover:shadow-md hover:border-primary/30 transition-all duration-200 cursor-pointer outline-none select-none"
         >
-          <Globe className="w-4 h-4 text-muted-foreground" />
           <span className="hidden min-[480px]:inline text-xs font-bold tracking-wide">{current.code.toUpperCase()}</span>
           <ChevronDown className="hidden min-[480px]:block w-3.5 h-3.5 text-muted-foreground transition-transform duration-200 data-[state=open]:rotate-180" />
         </button>

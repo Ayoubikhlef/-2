@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { motion, AnimatePresence } from 'motion/react';
-import { ShoppingCart, Bell, Activity } from 'lucide-react';
+import { Activity } from 'lucide-react';
 import { subscribeAdminRealtime, type LiveOrderEvent } from '../utils/adminRealtime';
 
 export function LiveFeed() {
@@ -35,7 +35,6 @@ export function LiveFeed() {
     <div className="rounded-2xl border border-white/10 bg-slate-900/80 p-4 shadow-lg">
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
-          <Activity className="w-4 h-4 text-emerald-400" />
           <h3 className="text-sm font-bold text-white">{t({ ar: 'النشاط المباشر', fr: 'Activité en direct', en: 'Live Activity' })}</h3>
         </div>
         <span className="flex items-center gap-1.5 text-xs text-white/50">
@@ -60,7 +59,6 @@ export function LiveFeed() {
       <AnimatePresence>
         {notifications.length === 0 ? (
           <div className="text-center py-6">
-            <ShoppingCart className="w-8 h-8 text-white/10 mx-auto mb-2" />
             <p className="text-xs text-white/30">{t({ ar: 'بانتظار الطلبات...', fr: 'En attente de commandes...', en: 'Waiting for orders...' })}</p>
           </div>
         ) : (
@@ -73,9 +71,6 @@ export function LiveFeed() {
                 exit={{ opacity: 0, x: 20 }}
                 className="flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 p-3"
               >
-                <div className="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
-                  <Bell className="w-4 h-4 text-emerald-400" />
-                </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold text-white truncate">{order.customer}</p>
                   <p className="text-[10px] text-white/40">{order.phone}</p>

@@ -2,8 +2,7 @@ import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import './LiquidEther.css';
 
-interface LiquidEtherProps {
-  mouseForce?: number;
+interface LiquidEtherProps {mouseForce?: number;
   cursorSize?: number;
   isViscous?: boolean;
   viscous?: number;

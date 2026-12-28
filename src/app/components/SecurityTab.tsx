@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { api, getStoredUser } from '../utils/api';
-import { Shield, ShieldAlert, ShieldCheck, RefreshCw, Ban, Send, AlertTriangle, Clock, Search, Unlock, Database, Download } from 'lucide-react';
+import { Shield, ShieldAlert, ShieldCheck, Ban, AlertTriangle, Search, Download } from 'lucide-react';
 import { toast } from 'sonner';
 
 type Severity = 'low' | 'medium' | 'high' | 'critical';
 
-interface Incident {
-  id: string;
+interface Incident {id: string;
   type: string;
   severity: Severity;
   ip: string;
@@ -26,8 +25,7 @@ interface BlockedIp {
 }
 
 interface SecurityData {
-  status: {
-    alertsConfigured: boolean;
+  status: {alertsConfigured: boolean;
     telegramConfigured: boolean;
     discordConfigured: boolean;
     emailConfigured: boolean;
@@ -49,8 +47,7 @@ interface BackupStatus {
   githubConfigured: boolean;
   diskPath: string;
   keep: number;
-  last: {
-    at: string;
+  last: {at: string;
     status: 'ok' | 'error';
     destination?: 'github' | 'disk' | null;
     filename?: string;
@@ -285,7 +282,6 @@ export function SecurityTab() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-xl font-bold text-white flex items-center gap-2">
-            <Shield className="w-5 h-5 text-primary" />
             {t({ ar: 'مركز الأمان', fr: 'Centre de sécurité', en: 'Security Center' })}
           </h2>
           <p className="text-sm text-white/50 mt-1">
@@ -302,7 +298,6 @@ export function SecurityTab() {
             disabled={loading}
             className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white/80 hover:bg-slate-800 transition disabled:opacity-50"
           >
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
             {t({ ar: 'تحديث', fr: 'Actualiser', en: 'Refresh' })}
           </button>
           <button
@@ -310,7 +305,6 @@ export function SecurityTab() {
             disabled={testing}
             className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-slate-950 hover:bg-primary/90 transition disabled:opacity-50"
           >
-            <Send className="w-4 h-4" />
             {t({ ar: 'تنبيه تجريبي', fr: 'Alerte test', en: 'Test alert' })}
           </button>
         </div>
@@ -343,7 +337,6 @@ export function SecurityTab() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h3 className="font-bold text-white text-sm flex items-center gap-2">
-              <Database className="w-4 h-4 text-sky-400" />
               {t({ ar: 'النسخ الاحتياطي المشفّر', fr: 'Sauvegarde chiffrée', en: 'Encrypted backup' })}
             </h3>
             <p className="text-xs text-white/50 mt-1 max-w-2xl">
@@ -360,7 +353,6 @@ export function SecurityTab() {
               disabled={backupBusy !== null || backup?.encryptionConfigured === false}
               className="inline-flex items-center gap-2 rounded-xl border border-sky-500/30 bg-sky-500/15 px-4 py-2.5 text-sm font-bold text-sky-300 hover:bg-sky-500/25 transition disabled:cursor-not-allowed disabled:opacity-40"
             >
-              <Download className={`w-4 h-4 ${backupBusy === 'download' ? 'animate-bounce' : ''}`} />
               {t({ ar: 'تنزيل نسخة', fr: 'Télécharger', en: 'Download' })}
             </button>
             {backup?.githubConfigured && (
@@ -369,7 +361,6 @@ export function SecurityTab() {
                 disabled={backupBusy !== null}
                 className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/15 px-4 py-2.5 text-sm font-bold text-emerald-300 hover:bg-emerald-500/25 transition disabled:cursor-not-allowed disabled:opacity-40"
               >
-                <ShieldCheck className={`w-4 h-4 ${backupBusy === 'run' ? 'animate-pulse' : ''}`} />
                 {t({ ar: 'حفظ خارجي الآن', fr: 'Stocker maintenant', en: 'Store now' })}
               </button>
             )}
@@ -485,7 +476,6 @@ export function SecurityTab() {
           <div className="flex flex-wrap items-center justify-between gap-3 p-4 border-b border-white/10">
             <h3 className="font-bold text-white text-sm">{t({ ar: 'آخر المحاولات المشبوهة', fr: 'Dernières tentatives suspectes', en: 'Latest suspicious attempts' })}</h3>
             <div className="relative">
-              <Search className="w-4 h-4 text-white/30 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
@@ -497,7 +487,6 @@ export function SecurityTab() {
 
           {filteredRows.length === 0 ? (
             <div className="p-10 text-center">
-              <ShieldCheck className="w-10 h-10 text-emerald-400/50 mx-auto mb-3" />
               <p className="text-sm text-white/50">
                 {loading
                   ? t({ ar: 'جارٍ التحميل...', fr: 'Chargement...', en: 'Loading...' })
@@ -541,7 +530,6 @@ export function SecurityTab() {
         <div className="space-y-4">
           <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-4">
             <h3 className="font-bold text-white text-sm mb-3 flex items-center gap-2">
-              <Ban className="w-4 h-4 text-orange-400" />
               {t({ ar: 'حظر عنوان IP', fr: 'Bloquer une IP', en: 'Block an IP' })}
             </h3>
             <div className="space-y-2">
@@ -573,7 +561,6 @@ export function SecurityTab() {
 
           <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-4">
             <h3 className="font-bold text-white text-sm mb-3 flex items-center gap-2">
-              <Clock className="w-4 h-4 text-sky-400" />
               {t({ ar: 'عناوين محظورة حالياً', fr: 'IP actuellement bloquées', en: 'Currently blocked IPs' })}
             </h3>
             {(data?.blockedIps.length || 0) === 0 ? (
@@ -588,7 +575,6 @@ export function SecurityTab() {
                         onClick={() => void handleUnblock(item.ip)}
                         className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/15 px-2 py-1 text-[10px] font-bold text-emerald-300 hover:bg-emerald-500/25 transition"
                       >
-                        <Unlock className="w-3 h-3" />
                         {t({ ar: 'رفع', fr: 'Débloquer', en: 'Unblock' })}
                       </button>
                     </div>

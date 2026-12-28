@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Phone, MapPin, Mail, Facebook, Clock } from 'lucide-react';
+import { Phone, Mail, Facebook } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { getSiteContent } from '../utils/siteContentStorage';
 import { getSiteSettings } from '../utils/siteSettingsStorage';
@@ -145,24 +145,20 @@ export function Footer() {
               {t(s.footerContactTitle)}
             </h2>
             <ul className="space-y-3 text-sm">
-              <li className="flex items-start gap-3 text-muted-foreground">
-                <MapPin className="w-4 h-4 shrink-0 mt-0.5" />
+              <li className="text-muted-foreground">
                 <span>{t(contact.address)}</span>
               </li>
-              <li className="flex items-center gap-3 text-muted-foreground">
-                <Phone className="w-4 h-4 shrink-0" />
+              <li className="text-muted-foreground">
                 <a href={`tel:${contact.phone}`} dir="ltr" className="hover:text-foreground transition-colors">
                   {contact.phoneDisplay}
                 </a>
               </li>
-              <li className="flex items-center gap-3 text-muted-foreground">
-                <Mail className="w-4 h-4 shrink-0" />
+              <li className="text-muted-foreground">
                 <a href={`mailto:${contact.email}`} className="hover:text-foreground transition-colors break-all">
                   {contact.email}
                 </a>
               </li>
-              <li className="flex items-center gap-3 text-muted-foreground">
-                <Clock className="w-4 h-4 shrink-0" />
+              <li className="text-muted-foreground">
                 <span>{t(contact.workingHours)}</span>
               </li>
             </ul>

@@ -3,7 +3,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { applyThemeColors, getSiteSettings, getDefaultDeliveryConfig, updateContact, updateDelivery, updateSiteSettings, type SiteSettingsAll, type NavLink } from '../utils/siteSettingsStorage';
 import { brand } from '../config/brand';
 import { wilayas } from '../data/products';
-import { Save, Plus, Trash2, RotateCcw } from 'lucide-react';
+import { Save } from 'lucide-react';
 import { toast } from 'sonner';
 
 const langs = ['ar', 'fr', 'en'] as const;
@@ -70,7 +70,7 @@ function NavLinkEditor({ link, onChange, onDelete }: { link: NavLink; onChange: 
     <div className="rounded-xl border border-white/10 bg-slate-800/50 p-4 space-y-3">
       <div className="flex items-center justify-between">
         <span className="text-xs text-white/40 font-mono">{link.href}</span>
-        <button onClick={onDelete} className="text-red-400 hover:text-red-300"><Trash2 className="w-4 h-4" /></button>
+        <button onClick={onDelete} className="text-red-400 hover:text-red-300"></button>
       </div>
       <div className="space-y-2">
         <label className="block text-xs text-white/60">href</label>
@@ -253,7 +253,7 @@ export function SiteSettingsTab() {
               className="w-full rounded-lg bg-slate-800 border border-white/10 px-3 py-2.5 text-sm text-white outline-none focus:border-primary/50 resize-none" />
           </div>
           <button onClick={saveContact} className="flex items-center gap-2 rounded-full bg-primary text-slate-950 px-6 py-3 font-bold text-sm hover:bg-primary/90 transition-all">
-            <Save className="w-4 h-4" /> {t({ ar: 'حفظ معلومات الاتصال', fr: 'Sauvegarder coordonnées', en: 'Save Contact Info' })}
+             {t({ ar: 'حفظ معلومات الاتصال', fr: 'Sauvegarder coordonnées', en: 'Save Contact Info' })}
           </button>
         </div>
       )}
@@ -363,7 +363,7 @@ export function SiteSettingsTab() {
               {t({ ar: 'استعادة تعريفة Yalidine 2025', fr: 'Restaurer le tarif Yalidine 2025', en: 'Restore Yalidine 2025 tariff' })}
             </button>
             <button onClick={saveDelivery} className="flex items-center gap-2 rounded-full bg-primary text-slate-950 px-6 py-3 font-bold text-sm hover:bg-primary/90 transition-all">
-              <Save className="w-4 h-4" /> {t({ ar: 'حفظ رسوم التوصيل', fr: 'Sauvegarder frais', en: 'Save Delivery Fees' })}
+               {t({ ar: 'حفظ رسوم التوصيل', fr: 'Sauvegarder frais', en: 'Save Delivery Fees' })}
             </button>
           </div>
         </div>
@@ -432,10 +432,10 @@ export function SiteSettingsTab() {
 
           <div className="flex flex-wrap gap-2">
             <button onClick={saveTheme} className="flex items-center gap-2 rounded-full bg-primary text-slate-950 px-6 py-3 font-bold text-sm hover:bg-primary/90 transition-all">
-              <Save className="w-4 h-4" /> {t({ ar: 'حفظ وتطبيق الألوان', fr: 'Enregistrer et appliquer', en: 'Save & Apply Colors' })}
+               {t({ ar: 'حفظ وتطبيق الألوان', fr: 'Enregistrer et appliquer', en: 'Save & Apply Colors' })}
             </button>
             <button onClick={resetTheme} className="flex items-center gap-2 rounded-full border border-white/10 bg-slate-800 px-4 py-3 font-bold text-sm text-white/70 hover:bg-slate-700 transition-all">
-              <RotateCcw className="w-4 h-4" /> {t({ ar: 'ألوان العلامة الأصلية', fr: 'Couleurs de marque', en: 'Brand colors' })}
+               {t({ ar: 'ألوان العلامة الأصلية', fr: 'Couleurs de marque', en: 'Brand colors' })}
             </button>
           </div>
         </div>
@@ -449,10 +449,10 @@ export function SiteSettingsTab() {
             <NavLinkEditor key={idx} link={link} onChange={l => updateNavLink('headerNavLinks', idx, l)} onDelete={() => removeNavLink('headerNavLinks', idx)} />
           ))}
           <button onClick={() => addNavLink('headerNavLinks')} className="flex items-center gap-2 rounded-full bg-emerald-500/20 text-emerald-400 px-4 py-2.5 font-bold text-sm hover:bg-emerald-500/30 transition-all border border-emerald-500/20">
-            <Plus className="w-4 h-4" /> {t({ ar: 'إضافة رابط', fr: 'Ajouter lien', en: 'Add Link' })}
+             {t({ ar: 'إضافة رابط', fr: 'Ajouter lien', en: 'Add Link' })}
           </button>
           <button onClick={() => { updateSiteSettings({ headerNavLinks: data.settings.headerNavLinks }); toast.success('Saved'); }} className="flex items-center gap-2 rounded-full bg-primary text-slate-950 px-6 py-3 font-bold text-sm hover:bg-primary/90 transition-all ml-2">
-            <Save className="w-4 h-4" /> {t({ ar: 'حفظ', fr: 'Sauvegarder', en: 'Save' })}
+             {t({ ar: 'حفظ', fr: 'Sauvegarder', en: 'Save' })}
           </button>
         </div>
       )}
@@ -468,10 +468,10 @@ export function SiteSettingsTab() {
             <NavLinkEditor key={idx} link={link} onChange={l => updateNavLink('footerQuickLinks', idx, l)} onDelete={() => removeNavLink('footerQuickLinks', idx)} />
           ))}
           <button onClick={() => addNavLink('footerQuickLinks')} className="flex items-center gap-2 rounded-full bg-emerald-500/20 text-emerald-400 px-4 py-2.5 font-bold text-sm hover:bg-emerald-500/30 transition-all border border-emerald-500/20">
-            <Plus className="w-4 h-4" /> {t({ ar: 'إضافة رابط', fr: 'Ajouter lien', en: 'Add Link' })}
+             {t({ ar: 'إضافة رابط', fr: 'Ajouter lien', en: 'Add Link' })}
           </button>
           <button onClick={() => { updateSiteSettings({ footerQuickLinks: data.settings.footerQuickLinks, footerQuickLinksTitle: data.settings.footerQuickLinksTitle, footerContactTitle: data.settings.footerContactTitle }); toast.success('Saved'); }} className="flex items-center gap-2 rounded-full bg-primary text-slate-950 px-6 py-3 font-bold text-sm hover:bg-primary/90 transition-all ml-2">
-            <Save className="w-4 h-4" /> {t({ ar: 'حفظ', fr: 'Sauvegarder', en: 'Save' })}
+             {t({ ar: 'حفظ', fr: 'Sauvegarder', en: 'Save' })}
           </button>
         </div>
       )}
@@ -506,7 +506,7 @@ export function SiteSettingsTab() {
               className="w-full rounded-lg bg-slate-800 border border-white/10 px-3 py-2.5 text-sm text-white outline-none focus:border-primary/50" />
           </div>
           <button onClick={saveSettings} className="flex items-center gap-2 rounded-full bg-primary text-slate-950 px-6 py-3 font-bold text-sm hover:bg-primary/90 transition-all">
-            <Save className="w-4 h-4" /> {t({ ar: 'حفظ الإعدادات', fr: 'Sauvegarder paramètres', en: 'Save Settings' })}
+             {t({ ar: 'حفظ الإعدادات', fr: 'Sauvegarder paramètres', en: 'Save Settings' })}
           </button>
         </div>
       )}

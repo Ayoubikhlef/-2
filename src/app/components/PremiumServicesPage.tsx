@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, BadgeCheck, Briefcase, Check, ChevronDown, Clock, CreditCard, LayoutGrid, RefreshCw, Repeat, ShieldCheck, TrendingUp } from 'lucide-react';
+import { ArrowRight, Briefcase, Check, ChevronDown, LayoutGrid, RefreshCw, Repeat } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { premiumServices, type PremiumService } from '../data/highValueServices';
 import { BrutalistCard } from './BrutalistCard';
@@ -101,18 +101,15 @@ function ServiceCard({
         <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
           {service.implementationTime && (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1">
-              <Clock className="h-3.5 w-3.5" />
               {service.implementationTime}
             </span>
           )}
           {service.recurringMonthly && (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1">
-              <CreditCard className="h-3.5 w-3.5" />
               {formatPrice(service.recurringMonthly, language)} {t({ ar: '/شهر', fr: '/mois', en: '/month' })}
             </span>
           )}
           <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1">
-            <ShieldCheck className="h-3.5 w-3.5" />
             {t({ ar: 'دعم بعد التسليم', fr: 'Suivi après livraison', en: 'Post-delivery support' })}
           </span>
         </div>
@@ -230,11 +227,9 @@ export function PremiumServicesPage() {
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-2">
-              <TrendingUp className="h-4 w-4 text-primary" />
               {t({ ar: 'نتائج قابلة للقياس', fr: 'Résultats mesurables', en: 'Measurable results' })}
             </span>
             <span className="inline-flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-primary" />
               {t({ ar: 'موثوقية وأمان', fr: 'Fiabilité et sécurité', en: 'Reliability & security' })}
             </span>
             <span className="inline-flex items-center gap-2">

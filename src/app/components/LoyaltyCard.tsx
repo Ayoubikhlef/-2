@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Gift, Star, TrendingUp, Shield, Zap } from 'lucide-react';
+
 import { useLanguage } from '../contexts/LanguageContext';
 import { getLoyalty, addPoints, redeemPoints, type LoyaltyRecord } from '../utils/loyaltyStorage';
 import { motion } from 'motion/react';
@@ -14,7 +14,7 @@ function getPointsNeeded(points: number): number {
   return next - points;
 }
 
-export function LoyaltyCard({ phone, name, amount }: { phone: string; name: string; amount?: number }) {
+export function LoyaltyCard({ phone, name, amount }: {phone: string; name: string; amount?: number }) {
   const { t, language } = useLanguage();
   const [record, setRecord] = useState<LoyaltyRecord | null>(null);
   const [redeeming, setRedeeming] = useState(false);
@@ -97,9 +97,6 @@ export function LoyaltyCard({ phone, name, amount }: { phone: string; name: stri
       className="rounded-2xl border border-border bg-card p-6 shadow-2xl"
     >
       <div className="flex items-center gap-3 mb-5">
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-yellow-500 to-orange-600 shadow-lg">
-          <Gift className="h-6 w-6 text-white" />
-        </div>
         <div>
           <h3 className="text-lg font-bold text-foreground">
             {t({ ar: 'برنامج الولاء', fr: 'Programme de fidélité', en: 'Loyalty Program' })}
@@ -111,14 +108,12 @@ export function LoyaltyCard({ phone, name, amount }: { phone: string; name: stri
       <div className="mb-5 grid grid-cols-2 gap-3">
         <div className="rounded-xl bg-muted p-3">
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-1">
-            <Star className="h-3.5 w-3.5 text-yellow-400" />
             {t({ ar: 'النقاط', fr: 'Points', en: 'Points' })}
           </div>
           <p className="text-2xl font-bold text-foreground">{record?.points ?? 0}</p>
         </div>
         <div className="rounded-xl bg-muted p-3">
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-1">
-            <TrendingUp className="h-3.5 w-3.5 text-emerald-400" />
             {t({ ar: 'المجموع', fr: 'Total dépensé', en: 'Total spent' })}
           </div>
           <p className="text-2xl font-bold text-foreground">
@@ -135,10 +130,7 @@ export function LoyaltyCard({ phone, name, amount }: { phone: string; name: stri
           <span className="font-semibold text-yellow-400">{pointsNeeded}</span>
         </div>
         <div className="h-2.5 rounded-full bg-muted overflow-hidden">
-          <div
-            className="h-full rounded-full bg-gradient-to-r from-yellow-500 to-orange-500 transition-all duration-500"
-            style={{ width: `${progressPercent}%` }}
-          />
+          <div className="h-full rounded-full bg-yellow-400 transition-all" style={{ width: `${progressPercent}%` }} />
         </div>
         <p className="text-xs text-muted-foreground mt-1.5">
           {t({
@@ -152,7 +144,6 @@ export function LoyaltyCard({ phone, name, amount }: { phone: string; name: stri
       {record && record.points >= 100 && (
         <div className="rounded-xl bg-gradient-to-r from-yellow-500/10 to-orange-500/10 border border-yellow-500/20 p-4">
           <div className="flex items-center gap-2 mb-3">
-            <Zap className="h-4 w-4 text-yellow-400" />
             <span className="text-sm font-semibold text-yellow-300">
               {t({ ar: 'استبدال النقاط', fr: 'Échanger des points', en: 'Redeem points' })}
             </span>
@@ -174,7 +165,6 @@ export function LoyaltyCard({ phone, name, amount }: { phone: string; name: stri
               disabled={redeeming}
               className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-yellow-500 to-orange-600 px-4 py-2 text-sm font-semibold text-white hover:from-yellow-400 hover:to-orange-500 disabled:opacity-50 transition-all"
             >
-              <Shield className="h-4 w-4" />
               {redeeming
                 ? t({ ar: 'جاري...', fr: 'En cours...', en: 'Redeeming...' })
                 : t({ ar: 'استبدال', fr: 'Échanger', en: 'Redeem' })}
@@ -185,7 +175,6 @@ export function LoyaltyCard({ phone, name, amount }: { phone: string; name: stri
 
       {(!record || record.points < 100) && (
         <div className="flex items-center gap-2 rounded-xl bg-muted p-3 text-sm text-muted-foreground">
-          <Shield className="h-4 w-4 text-muted-foreground" />
           {t({
             ar: 'اجمع 100 نقطة لتفعيل الاستبدال',
             fr: 'Collectionnez 100 points pour activer l\'échange',

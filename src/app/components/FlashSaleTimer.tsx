@@ -1,9 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
-import {  } from 'lucide-react';
 
-interface Props {
-  endDate: string;
+interface Props {endDate: string;
   onEnd?: () => void;
 }
 

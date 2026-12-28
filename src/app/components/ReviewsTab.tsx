@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import {
   fetchAllReviewsAdmin,
@@ -7,7 +8,7 @@ import {
   getReviewProductMap,
   type Review,
 } from '../utils/reviewStorage';
-import { Star, Trash2, Package, CheckCircle, EyeOff, RefreshCw } from 'lucide-react';
+
 import { toast } from 'sonner';
 
 type Filter = 'pending' | 'approved' | 'all';
@@ -94,7 +95,6 @@ export function ReviewsTab() {
           {t({ ar: 'تقييمات المنتجات', fr: 'Avis produits', en: 'Product Reviews' })} ({reviews.length})
         </h3>
         <button onClick={() => void load()} disabled={loading} className="inline-flex items-center gap-2 text-sm text-primary font-semibold hover:underline disabled:opacity-50">
-          <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
           {t({ ar: 'تحديث', fr: 'Actualiser', en: 'Refresh' })}
         </button>
       </div>
@@ -123,7 +123,6 @@ export function ReviewsTab() {
         </div>
       ) : filtered.length === 0 ? (
         <div className="text-center py-16 text-white/40">
-          <Star className="w-12 h-12 mx-auto mb-3 opacity-30" />
           <p className="text-lg">
             {filter === 'pending'
               ? t({ ar: 'لا توجد تقييمات بانتظار المراجعة', fr: 'Aucun avis en attente', en: 'No pending reviews' })
@@ -141,7 +140,7 @@ export function ReviewsTab() {
                     <span className="text-xs text-white/40">{formatDate(review.date)}</span>
                     {productMap[String(review.productId)] && (
                       <span className="inline-flex items-center gap-1 text-xs text-primary bg-primary/10 px-2 py-0.5 rounded-full">
-                        <Package className="w-3 h-3" /> {productMap[String(review.productId)]}
+                         {productMap[String(review.productId)]}
                       </span>
                     )}
                     <span className={`text-xs px-2 py-0.5 rounded-full ${
@@ -156,7 +155,7 @@ export function ReviewsTab() {
                   </div>
                   <div className="flex gap-0.5 mb-2" dir="ltr">
                     {[1, 2, 3, 4, 5].map(s => (
-                      <Star key={s} className={`w-4 h-4 ${s <= review.rating ? 'text-yellow-400 fill-yellow-400' : 'text-white/20'}`} />
+                      <span key={s} className={s <= review.rating ? 'text-amber-400' : 'text-white/20'}>★</span>
                     ))}
                   </div>
                   <p className="text-sm text-white/70">{review.comment}</p>
@@ -174,7 +173,7 @@ export function ReviewsTab() {
                         : 'bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25'
                     }`}
                   >
-                    {review.approved ? <EyeOff className="w-4 h-4" /> : <CheckCircle className="w-4 h-4" />}
+                    {review.approved ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
                   </button>
                   <button
                     onClick={() => void handleDelete(review.id)}
@@ -182,7 +181,6 @@ export function ReviewsTab() {
                     title={t({ ar: 'حذف التقييم', fr: "Supprimer l'avis", en: 'Delete review' })}
                     className="p-2 rounded-lg bg-red-500/20 text-red-400 hover:bg-red-500/30 transition-all disabled:opacity-40"
                   >
-                    <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
               </div>
