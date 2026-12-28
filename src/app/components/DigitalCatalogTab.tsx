@@ -18,20 +18,7 @@ import {
   saveDigitalCatalog,
   type DigitalCatalog,
 } from '../utils/digitalCatalogStorage';
-import {
-  Check,
-  Eye,
-  EyeOff,
-  Edit3,
-  Plus,
-  RotateCcw,
-  Save,
-  Search,
-  Sparkles,
-  Star,
-  Trash2,
-  X,
-} from 'lucide-react';
+import { Check, Eye, EyeOff, Edit3, Plus, RotateCcw, Save, Search, Star, Trash2, X } from 'lucide-react';
 import { toast } from 'sonner';
 
 const ICON_OPTIONS: DigitalServiceIcon[] = [
@@ -577,7 +564,6 @@ export function DigitalCatalogTab({ onUpdate }: { onUpdate?: () => void }) {
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <h3 className="flex items-center gap-2 text-2xl font-bold">
-              <Sparkles className="h-6 w-6 text-primary" />
               {t({ ar: 'الكتالوج الرقمي', fr: 'Catalogue digital', en: 'Digital catalogue' })}
             </h3>
             <p className="mt-1 text-sm text-white/50">
@@ -640,7 +626,6 @@ export function DigitalCatalogTab({ onUpdate }: { onUpdate?: () => void }) {
 
       <div>
         <h4 className="mb-3 flex items-center gap-2 text-lg font-bold">
-          <Sparkles className="h-5 w-5 text-primary" />
           {t({ ar: 'الخدمات', fr: 'Services', en: 'Services' })}
         </h4>
         <div className="space-y-2">

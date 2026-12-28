@@ -1,24 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import {
-  AlertCircle,
-  ArrowLeft,
-  ArrowRight,
-  CheckCircle2,
-  Clock,
-  Copy,
-  ExternalLink,
-  Eye,
-  FileText,
-  Globe,
-  LayoutDashboard,
-  Loader2,
-  MessageCircle,
-  RefreshCw,
-  Rocket,
-  Search,
-  ShieldCheck,
-  Sparkles,
-} from 'lucide-react';
+import { AlertCircle, ArrowLeft, ArrowRight, CheckCircle2, Clock, Copy, ExternalLink, Eye, FileText, Globe, LayoutDashboard, Loader2, MessageCircle, RefreshCw, Rocket, Search, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { api, resolveApiUrl } from '../../utils/api';
 import { PaymentDetails, ReceiptBox, StatusPill, MetaRow } from './FactoryShared';
@@ -311,7 +292,6 @@ export function SuccessPanel({
               </a>
             </div>
             <p className="mt-3 flex items-start gap-1.5 text-[11px] leading-relaxed text-muted-foreground">
-              <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-500" />
               {t({
                 ar: 'المعاينة تحمل علامة مائية وتُحدّث تلقائياً بعد أي تعديل. تُزال العلامة عند النشر.',
                 fr: 'L’aperçu est filigrané et se met à jour automatiquement. Le filigrane disparaît à la publication.',

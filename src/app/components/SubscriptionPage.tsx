@@ -1,22 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-  AlertCircle,
-  ArrowRight,
-  BadgeCheck,
-  Check,
-  CheckCircle2,
-  Clock3,
-  Copy,
-  Loader2,
-  Lock,
-  Receipt,
-  RefreshCw,
-  ShieldCheck,
-  Smartphone,
-  Sparkles,
-  Upload,
-  X,
-} from 'lucide-react';
+import { AlertCircle, ArrowRight, BadgeCheck, Check, CheckCircle2, Clock3, Copy, Loader2, Lock, Receipt, RefreshCw, ShieldCheck, Smartphone, Upload, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
@@ -451,7 +434,6 @@ export function SubscriptionPage() {
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-0 h-64 w-64 rounded-full bg-indigo-500/15 blur-3xl" />
         <div className="relative mx-auto max-w-6xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-indigo-500/25 bg-indigo-500/10 px-4 py-1.5 text-xs font-semibold tracking-normal text-indigo-700 dark:text-indigo-300">
-            <Sparkles className="h-3.5 w-3.5" />
             {t({ ar: 'اشتراك أدوات الذكاء الاصطناعي', fr: 'Abonnement outils IA', en: 'AI tools subscription' })}
           </span>
           <h1 className="mt-5 text-3xl font-bold sm:text-4xl md:text-5xl">

@@ -1,16 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import {
-  ArrowRight,
-  Calculator,
-  CheckCircle2,
-  Lock,
-  Save,
-  Sparkles,
-  Trash2,
-  TrendingDown,
-  TrendingUp,
-  Wallet,
-} from 'lucide-react';
+import { ArrowRight, Calculator, CheckCircle2, Lock, Save, Trash2, TrendingDown, TrendingUp, Wallet } from 'lucide-react';
 import { toast } from 'sonner';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
@@ -895,7 +884,6 @@ export function ProfitCalculatorPage() {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-start gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <Sparkles className="h-5 w-5" />
               </span>
               <div>
                 <h2 className="text-base font-bold sm:text-lg">

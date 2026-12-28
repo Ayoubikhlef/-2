@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
-import { Sparkles } from 'lucide-react';
+import {  } from 'lucide-react';
 
 interface Props {
   endDate: string;
@@ -27,7 +27,6 @@ export function FlashSaleTimer({ endDate, onEnd }: Props) {
 
   return (
     <div className="flex items-center gap-1.5 bg-red-500/15 text-red-400 px-2.5 py-1 rounded-full text-xs font-bold">
-      <Sparkles className="w-3 h-3" />
       <span>{timeLeft}</span>
     </div>
   );

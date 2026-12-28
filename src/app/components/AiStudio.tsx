@@ -1,19 +1,5 @@
 import { useEffect, useState } from 'react';
-import {
-  AlertCircle,
-  ArrowRight,
-  Check,
-  Clipboard,
-  FileText,
-  Globe2,
-  Loader2,
-  Megaphone,
-  Package,
-  RefreshCw,
-  ShieldCheck,
-  Sparkles,
-  Wand2,
-} from 'lucide-react';
+import { AlertCircle, ArrowRight, Check, Clipboard, FileText, Globe2, Loader2, Megaphone, Package, RefreshCw, ShieldCheck, Sparkles } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { toast } from 'sonner';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -488,7 +474,6 @@ export function AiStudio({ onRequestService, cvServiceValue, contentServiceValue
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex items-start gap-4">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25">
-              <Wand2 className="h-6 w-6" />
             </span>
             <div>
               <div className="flex flex-wrap items-center gap-2">
@@ -635,7 +620,6 @@ export function AiStudio({ onRequestService, cvServiceValue, contentServiceValue
               </>
             ) : (
               <>
-                <Wand2 className="h-[18px] w-[18px]" />
                 {t({ ar: 'ولّد النص الآن', fr: 'Générer le texte', en: 'Generate the text' })}
               </>
             )}
@@ -716,7 +700,6 @@ export function AiStudio({ onRequestService, cvServiceValue, contentServiceValue
           ) : (
             <div className="flex h-full min-h-[320px] flex-col items-center justify-center rounded-2xl border-2 border-dashed border-border bg-background/60 p-8 text-center">
               <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                <Sparkles className="h-7 w-7" />
               </span>
               <h4 className="mt-4 text-lg font-semibold">
                 {t({ ar: 'نتيجتك تظهر هنا', fr: 'Votre résultat apparaîtra ici', en: 'Your result appears here' })}

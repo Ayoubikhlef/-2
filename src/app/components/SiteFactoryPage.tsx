@@ -1,23 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-  ArrowRight,
-  CheckCircle2,
-  ChevronDown,
-  Clock,
-  Eye,
-  Globe,
-  Languages,
-  LayoutTemplate,
-  MessageCircle,
-  Palette,
-  Phone,
-  Rocket,
-  Search,
-  ShieldCheck,
-  Smartphone,
-  Sparkles,
-  Store,
-} from 'lucide-react';
+import { ArrowRight, CheckCircle2, ChevronDown, Clock, Eye, Globe, Languages, LayoutTemplate, MessageCircle, Palette, Phone, Rocket, Search, ShieldCheck, Smartphone, Store } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { getInitialFactoryConfig, loadFactoryConfig } from '../utils/siteFactoryConfig';
 import { Footer } from './Footer';
@@ -253,7 +235,6 @@ export function SiteFactoryPage() {
           <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold text-white/85 backdrop-blur">
-                <Sparkles className="h-3.5 w-3.5 text-amber-300" />
                 {t({
                   ar: 'مواقع احترافية جاهزة • بدون اشتراكات',
                   fr: 'Sites professionnels • sans abonnement',
@@ -435,7 +416,6 @@ export function SiteFactoryPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3.5 py-1.5 text-xs font-bold text-primary">
-              <Sparkles className="h-3.5 w-3.5" />
               {t({ ar: 'كيف يعمل؟', fr: 'Comment ça marche ?', en: 'How it works' })}
             </span>
             <h2 className="mt-3 text-2xl font-semibold sm:text-3xl">

@@ -1,29 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import {
-  ArrowRight,
-  Bot,
-  Check,
-  CheckCircle2,
-  ChevronDown,
-  Clock3,
-  FileCheck,
-  Headphones,
-  KeyRound,
-  Loader2,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Phone,
-  Presentation,
-  Search,
-  Send,
-  Server,
-  ShieldCheck,
-  Sparkles,
-  Video,
-  Wallet,
-} from 'lucide-react';
+import { ArrowRight, Bot, Check, CheckCircle2, ChevronDown, Clock3, FileCheck, Headphones, KeyRound, Loader2, Mail, MapPin, MessageCircle, Phone, Presentation, Search, Send, Server, ShieldCheck, Video, Wallet } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { toast } from 'sonner';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -455,7 +432,6 @@ export function DigitalServices() {
         {/* Intro */}
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground">
-            <Sparkles className="h-4 w-4" />
             {t({ ar: 'حلول رقمية 360°', fr: 'Solutions digitales 360°', en: '360° digital solutions' })}
           </span>
           <h2 className="mt-5 text-3xl font-semibold leading-tight md:text-5xl">
@@ -561,7 +537,6 @@ export function DigitalServices() {
                 href="#ai-studio"
                 className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white/10 px-5 py-3 text-sm font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/20"
               >
-                <Sparkles className="h-4 w-4" />
                 {t({ ar: 'جرّب AI Studio', fr: 'Essayer AI Studio', en: 'Try AI Studio' })}
               </a>
               <button
@@ -879,7 +854,6 @@ export function DigitalServices() {
                 <div aria-hidden="true" className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-white/10 blur-2xl" />
                 <div className="relative">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold ring-1 ring-white/20">
-                    <Sparkles className="h-3.5 w-3.5" />
                     {quotePrice
                       ? t({ ar: 'سعر واضح — دفع بعد التسليم', fr: 'Prix clair — paiement à la livraison', en: 'Clear price — pay on delivery' })
                       : t({ ar: 'مجاني وبدون التزام', fr: 'Gratuit et sans engagement', en: 'Free and without obligation' })}

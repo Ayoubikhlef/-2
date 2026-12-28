@@ -798,7 +798,6 @@ export function FactoryWizard({
                   </p>
                 )}
                 <div className="mt-5 flex items-start gap-2.5 rounded-xl bg-primary/5 p-4 text-xs leading-relaxed text-foreground/80">
-                  <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                   <p>
                     {t({
                       ar: 'كل القوالب تشمل معاينة مجانية، نطاقاً فرعياً مجانياً، تحسين SEO أساسي، أزرار واتساب وخريطة، وتوليداً تلقائياً للمحتوى.',
@@ -866,7 +865,6 @@ export function FactoryWizard({
                     <div className="sm:col-span-2 rounded-2xl border border-primary/25 bg-gradient-to-br from-primary/10 via-primary/[0.04] to-transparent p-3.5">
                       <div className="flex items-start gap-2.5">
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-white shadow-sm shadow-primary/30">
-                          <Sparkles className="h-4 w-4" />
                         </span>
                         <div className="min-w-0">
                           <p className="text-xs font-black">
@@ -906,10 +904,8 @@ export function FactoryWizard({
                           disabled={aiState === 'loading'}
                           className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-primary/25 transition hover:bg-primary/90 disabled:cursor-wait disabled:opacity-60"
                         >
-                          {aiState === 'loading' ? (
+                          {aiState === 'loading' && (
                             <Loader2 className="h-4 w-4 animate-spin" />
-                          ) : (
-                            <Sparkles className="h-4 w-4" />
                           )}
                           {aiState === 'loading'
                             ? t({ ar: 'جارٍ التوليد...', fr: 'Génération...', en: 'Generating...' })

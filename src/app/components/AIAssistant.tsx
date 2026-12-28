@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { X, Send, Bot, Sparkles, ShoppingCart, Copy, Check, Trash2, RefreshCw } from 'lucide-react';
+import { X, Send, Bot, ShoppingCart, Copy, Check, Trash2, RefreshCw } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useCart } from '../contexts/CartContext';
@@ -336,7 +336,6 @@ export function AIAssistant() {
             title={t({ ar: 'المساعد الذكي', fr: 'Assistant IA', en: 'AI Assistant' })}
             className="fixed bottom-20 left-6 z-[var(--z-float)] w-14 h-14 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 text-white shadow-xl hover:shadow-2xl hover:scale-110 transition-all flex items-center justify-center"
           >
-            <Sparkles className="w-6 h-6" aria-hidden="true" />
           </motion.button>
         )}
       </AnimatePresence>

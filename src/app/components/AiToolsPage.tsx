@@ -1,28 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-  AlertCircle,
-  ArrowRight,
-  Calculator,
-  Check,
-  CheckCircle2,
-  Clapperboard,
-  Copy,
-  Crown,
-  Download,
-  Eye,
-  FileText,
-  Globe2,
-  ImageUp,
-  Loader2,
-  Lock,
-  LogIn,
-  Play,
-  ShieldCheck,
-  Sparkles,
-  Trash2,
-  Wand2,
-  X,
-} from 'lucide-react';
+import { AlertCircle, ArrowRight, Calculator, Check, CheckCircle2, Clapperboard, Copy, Crown, Download, Eye, FileText, Globe2, ImageUp, Loader2, Lock, LogIn, Play, ShieldCheck, Sparkles, Trash2, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
@@ -1281,7 +1258,6 @@ export function AiToolsPage() {
       <section className="relative overflow-hidden border-b border-border bg-gradient-to-br from-primary/10 via-background to-background px-4 pb-14 pt-16">
         <div className="mx-auto max-w-6xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-xs font-semibold tracking-normal text-sky-700 dark:text-sky-300">
-            <Sparkles className="h-3.5 w-3.5" />
             {t({ ar: 'أدوات الذكاء الاصطناعي', fr: 'Outils d’IA', en: 'AI tools' })}
           </span>
           <h1 className="mt-5 text-3xl font-bold sm:text-4xl md:text-5xl">
@@ -1317,7 +1293,6 @@ export function AiToolsPage() {
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-2">
-              <Wand2 className="h-4 w-4 text-primary" />
               {t({ ar: `${TOOL_COUNT} أداة جاهزة`, fr: `${TOOL_COUNT} outils prêts`, en: `${TOOL_COUNT} ready tools` })}
             </span>
             <span className="inline-flex items-center gap-2">
@@ -1474,7 +1449,6 @@ export function AiToolsPage() {
         {!activeTool ? (
           <div className="rounded-3xl border border-dashed border-border bg-card/60 p-10 text-center">
             <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-              <Wand2 className="h-7 w-7" />
             </span>
             <h2 className="mt-4 text-xl font-bold">
               {t({ ar: 'اختر أداة من الأعلى', fr: 'Choisissez un outil ci-dessus', en: 'Pick a tool above' })}
@@ -1663,7 +1637,6 @@ export function AiToolsPage() {
 
                     {used && accessMode === 'preview' && (
                       <div className="mb-4 flex items-start gap-2 rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-3 text-[11px] leading-relaxed text-indigo-800 dark:text-indigo-200">
-                        <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                         <span>
                           {t({
                             ar: 'هذه معاينتك الإضافية الوحيدة بعد التجربة. بعدها تحتاج اشتراكاً لمتابعة التوليد.',
@@ -2048,7 +2021,6 @@ export function AiToolsPage() {
                       <div className="rounded-2xl border border-primary/25 bg-primary/5 p-4">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <p className="inline-flex items-center gap-2 text-xs font-bold text-primary">
-                            <Sparkles className="h-3.5 w-3.5" />
                             {t({
                               ar: 'نص الفيديو من الذكاء الاصطناعي',
                               fr: 'Texte de la vidéo par IA',
@@ -2497,7 +2469,6 @@ export function AiToolsPage() {
                 ) : (
                   <div className="mt-4 rounded-2xl border border-dashed border-border bg-muted/20 p-8 text-center">
                     <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                      <Wand2 className="h-6 w-6" />
                     </span>
                     <p className="mt-3 text-sm font-bold">
                       {t({ ar: 'نتيجتك ستظهر هنا', fr: 'Votre résultat apparaîtra ici', en: 'Your result will appear here' })}

@@ -3,10 +3,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
 import { api, type SubscriptionMe } from '../utils/api';
 import { getOrders } from '../utils/orderStorage';
-import {
-  Package, MapPin, Gift, LogOut, ChevronRight, Clock, CheckCircle, XCircle, Truck, Lock,
-  Crown, Sparkles, CalendarClock, ArrowUpRight,
-} from 'lucide-react';
+import { Package, MapPin, Gift, LogOut, ChevronRight, Clock, CheckCircle, XCircle, Truck, Lock, Crown, CalendarClock, ArrowUpRight } from 'lucide-react';
 
 const statusIcons: Record<string, any> = {
   new: Clock, processing: Truck, completed: CheckCircle, cancelled: XCircle,
@@ -194,7 +191,6 @@ export function AccountDashboard({ onSignIn }: { onSignIn?: () => void } = {}) {
  <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
  <div className="flex items-start gap-4">
  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary">
- <Sparkles className="h-6 w-6" aria-hidden="true" />
                   </span>
                   <div>
  <p className="text-[11px] font-semibold tracking-[0.14em] text-primary">

@@ -227,7 +227,6 @@ export function WebStudioPage() {
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div>
               <span className="inline-flex items-center gap-2 bg-primary/10 text-primary text-xs sm:text-sm font-bold px-4 py-2 rounded-full mb-5">
-                <Sparkles className="w-4 h-4" />
                 {t({ ar: 'إنشاء المواقع والمتاجر · جيجل وكل الجزائر', fr: 'Création de sites & boutiques · Jijel et toute l’Algérie', en: 'Websites & stores · Jijel and all Algeria' })}
               </span>
 
