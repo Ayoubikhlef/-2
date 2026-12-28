@@ -34,10 +34,10 @@ export function StatsSection() {
   const { t } = useLanguage();
 
   const stats = [
-    { icon: Users, value: 1200, suffix: '+', label: t({ ar: 'عميل سعيد', fr: 'Clients satisfaits', en: 'Happy customers' }) },
-    { icon: PackageCheck, value: 3500, suffix: '+', label: t({ ar: 'طلب منجّز', fr: 'Commandes livrées', en: 'Orders delivered' }) },
-    { icon: Clock3, value: 8, suffix: '', label: t({ ar: 'سنوات خبرة', fr: "Années d'expérience", en: 'Years of experience' }) },
-    { icon: MapPin, value: 58, suffix: '', label: t({ ar: 'ولاية نغطيها', fr: 'Wilayas couvertes', en: 'Wilayas covered' }) },
+    { value: 1200, suffix: '+', label: t({ ar: 'عميل سعيد', fr: 'Clients satisfaits', en: 'Happy customers' }) },
+    { value: 3500, suffix: '+', label: t({ ar: 'طلب منجّز', fr: 'Commandes livrées', en: 'Orders delivered' }) },
+    { value: 8, suffix: '', label: t({ ar: 'سنوات خبرة', fr: "Années d'expérience", en: 'Years of experience' }) },
+    { value: 58, suffix: '', label: t({ ar: 'ولاية نغطيها', fr: 'Wilayas couvertes', en: 'Wilayas covered' }) },
   ];
 
   return (
