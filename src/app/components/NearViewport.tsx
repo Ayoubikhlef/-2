@@ -12,7 +12,8 @@ export function NearViewport({
   eager = false,
   rootMargin = '700px 0px',
   minHeight = 360,
-}: {children: ReactNode;
+}: {
+  children: ReactNode;
   id?: string;
   eager?: boolean;
   rootMargin?: string;

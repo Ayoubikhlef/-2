@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { products as defaultProducts } from '../data/products';
 import { getStoredProducts } from '../utils/productStorage';
-import { Search, Camera, X, Loader2 } from 'lucide-react';
+import { Search, Camera, ImageUp, X, ShoppingCart, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 
 function loadProducts() {
@@ -192,6 +192,9 @@ export function VisualSearch({ onClose }: { onClose: () => void }) {
       >
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+              <Camera className="w-5 h-5 text-primary" />
+            </div>
             <div>
               <h2 className="text-xl font-bold">{t({ ar: 'بحث بالصورة', fr: 'Recherche par image', en: 'Visual Search' })}</h2>
               <p className="text-xs text-muted-foreground">{t({ ar: 'ارفع صورة للبحث عن منتجات مشابهة', fr: 'Téléchargez une image pour trouver des produits similaires', en: 'Upload an image to find similar products' })}</p>
@@ -206,11 +209,15 @@ export function VisualSearch({ onClose }: { onClose: () => void }) {
 
         {!image ? (
           <div className="flex flex-col items-center gap-4 py-12">
+            <div className="w-24 h-24 rounded-3xl bg-muted flex items-center justify-center border-2 border-dashed border-border">
+              <ImageUp className="w-10 h-10 text-muted-foreground" />
+            </div>
             <p className="text-sm text-muted-foreground text-center max-w-xs">
               {t({ ar: 'قم برفع صورة منتج أو التقاط صورة بالكاميرا', fr: 'Téléchargez une photo ou prenez-en une avec votre caméra', en: 'Upload a product photo or take one with your camera' })}
             </p>
             <div className="flex gap-3">
               <button onClick={() => fileRef.current?.click()} className="flex items-center gap-2 rounded-2xl bg-primary text-primary-foreground px-6 py-3 font-semibold">
+                <ImageUp className="w-4 h-4" />
                 {t({ ar: 'رفع صورة', fr: 'Upload', en: 'Upload Image' })}
               </button>
               <button onClick={() => {
@@ -228,6 +235,7 @@ export function VisualSearch({ onClose }: { onClose: () => void }) {
                 };
                 input.click();
               }} className="flex items-center gap-2 rounded-2xl border border-border px-6 py-3 font-semibold hover:bg-muted transition-colors">
+                <Camera className="w-4 h-4" />
                 {t({ ar: 'كاميرا', fr: 'Caméra', en: 'Camera' })}
               </button>
             </div>

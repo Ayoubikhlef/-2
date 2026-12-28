@@ -1,6 +1,41 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Download, Eye, EyeOff, FileText, Globe, History, LayoutTemplate, Loader2, Phone, Search, Settings, Wallet, X } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowRight,
+  BadgeCheck,
+  Ban,
+  Check,
+  CheckCircle2,
+  Copy,
+  Download,
+  ExternalLink,
+  Eye,
+  EyeOff,
+  FileArchive,
+  FileText,
+  Globe,
+  History,
+  LayoutTemplate,
+  Loader2,
+  Mail,
+  MapPin,
+  Package as PackageIcon,
+  Phone,
+  Play,
+  Plus,
+  RefreshCw,
+  Rocket,
+  Search,
+  MessageCircle,
+  Settings,
+  ShoppingBag,
+  Trash2,
+  UploadCloud,
+  Users,
+  Wallet,
+  X,
+} from 'lucide-react';
 import { toast } from 'sonner';
 import { useLanguage } from '../contexts/LanguageContext';
 import { api, getAccessToken } from '../utils/api';
@@ -55,6 +90,7 @@ function StatusBadge({ status }: { status: string }) {
 }
 
 function StatCard({
+  icon: Icon,
   label,
   value,
   tone,
@@ -681,36 +717,43 @@ export function SiteFactoryTab() {
   const statCards = useMemo(
     () => [
       {
+        icon: PackageIcon,
         label: t({ ar: 'إجمالي الطلبات', fr: 'Demandes', en: 'Total requests' }),
         value: stats?.requests?.total ?? 0,
         tone: 'bg-sky-500/15 text-sky-300',
       },
       {
+        icon: Wallet,
         label: t({ ar: 'بانتظار الدفع', fr: 'En attente', en: 'Awaiting payment' }),
         value: stats?.requests?.awaitingPayment ?? 0,
         tone: 'bg-amber-500/15 text-amber-300',
       },
       {
+        icon: FileText,
         label: t({ ar: 'وصولات للمراجعة', fr: 'Reçus à vérifier', en: 'Receipts to review' }),
         value: stats?.requests?.paymentReview ?? 0,
         tone: 'bg-violet-500/15 text-violet-300',
       },
       {
+        icon: CheckCircle2,
         label: t({ ar: 'منشورة', fr: 'Publiés', en: 'Published' }),
         value: stats?.requests?.published ?? 0,
         tone: 'bg-emerald-500/15 text-emerald-300',
       },
       {
+        icon: Globe,
         label: t({ ar: 'مواقع', fr: 'Sites', en: 'Sites' }),
         value: stats?.sites ?? 0,
         tone: 'bg-indigo-500/15 text-indigo-300',
       },
       {
+        icon: ShoppingBag,
         label: t({ ar: 'طلبات المواقع', fr: 'Commandes sites', en: 'Site orders' }),
         value: stats?.orders ?? 0,
         tone: 'bg-cyan-500/15 text-cyan-300',
       },
       {
+        icon: Users,
         label: t({ ar: 'رسائل العملاء', fr: 'Leads', en: 'Leads' }),
         value: stats?.leads ?? 0,
         tone: 'bg-rose-500/15 text-rose-300',
@@ -732,7 +775,7 @@ export function SiteFactoryTab() {
       <div className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900 to-slate-950 p-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
-            
+            <Rocket className="h-5 w-5" />
           </span>
           <div>
             <h2 className="text-lg font-semibold text-white">
@@ -754,7 +797,7 @@ export function SiteFactoryTab() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-slate-800 px-3.5 py-2 text-xs font-bold text-white hover:bg-slate-700"
           >
-            
+            <ExternalLink className="h-3.5 w-3.5" />
             {t({ ar: 'صفحة الطلب', fr: 'Page de commande', en: 'Order page' })}
           </a>
           <button
@@ -769,7 +812,7 @@ export function SiteFactoryTab() {
             }}
             className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-slate-800 px-3.5 py-2 text-xs font-bold text-white hover:bg-slate-700"
           >
-            
+            <RefreshCw className="h-3.5 w-3.5" />
             {t({ ar: 'تحديث', fr: 'Actualiser', en: 'Refresh' })}
           </button>
         </div>
@@ -807,7 +850,7 @@ export function SiteFactoryTab() {
         <div className="space-y-4">
           <div className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-slate-900/60 p-4 lg:flex-row lg:items-center">
             <div className="relative flex-1">
-              
+              <Search className="absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/30" />
               <input
                 value={search}
                 onChange={(event) => {
@@ -849,7 +892,7 @@ export function SiteFactoryTab() {
             </div>
           ) : requests.length === 0 ? (
             <div className="rounded-2xl border border-white/10 bg-slate-900/60 py-16 text-center">
-              
+              <FileText className="mx-auto mb-3 h-10 w-10 text-white/15" />
               <p className="text-sm font-semibold text-white/50">
                 {t({ ar: 'لا توجد طلبات بهذه المعايير.', fr: 'Aucune demande pour ces critères.', en: 'No requests match these filters.' })}
               </p>
@@ -877,7 +920,7 @@ export function SiteFactoryTab() {
                     </span>
                     {request.hasReceipt && (
                       <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
-                        
+                        <Check className="h-3 w-3" />
                         {t({ ar: 'وصل مرفوع', fr: 'Reçu', en: 'Receipt' })}
                       </span>
                     )}
@@ -905,7 +948,7 @@ export function SiteFactoryTab() {
                         aria-label={t({ ar: 'حذف الطلب نهائياً', fr: 'Supprimer définitivement', en: 'Delete permanently' })}
                         className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-rose-500/30 bg-rose-500/10 text-rose-300 transition hover:bg-rose-500/20"
                       >
-                        
+                        <Trash2 className="h-3.5 w-3.5" />
                       </button>
                       <ArrowRight className="h-4 w-4 text-white/30 rtl:rotate-180" />
                     </div>
@@ -946,7 +989,7 @@ export function SiteFactoryTab() {
         <div className="space-y-3">
           {sites.length === 0 ? (
             <div className="rounded-2xl border border-white/10 bg-slate-900/60 py-16 text-center">
-              
+              <Globe className="mx-auto mb-3 h-10 w-10 text-white/15" />
               <p className="text-sm font-semibold text-white/50">
                 {t({ ar: 'لا توجد مواقع بعد.', fr: 'Aucun site pour le moment.', en: 'No sites yet.' })}
               </p>
@@ -965,7 +1008,7 @@ export function SiteFactoryTab() {
                     onClick={() => openDetail(site.request?.id || site.requestId)}
                     className="inline-flex items-center gap-1 rounded-lg border border-white/10 px-2.5 py-1.5 text-[11px] font-bold text-white/70 hover:bg-slate-800"
                   >
-                    
+                    <FileText className="h-3 w-3" />
                     {t({ ar: 'الطلب', fr: 'Demande', en: 'Request' })}
                   </button>
                   <button
@@ -986,7 +1029,7 @@ export function SiteFactoryTab() {
                     disabled={busy === 'link'}
                     className="inline-flex items-center gap-1 rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1.5 text-[11px] font-bold text-emerald-300 hover:bg-emerald-400/20 disabled:opacity-60"
                   >
-                    
+                    <Copy className="h-3 w-3" />
                     {t({ ar: 'رابط اللوحة', fr: 'Lien tableau de bord', en: 'Dashboard link' })}
                   </button>
                 </div>
@@ -1000,7 +1043,7 @@ export function SiteFactoryTab() {
                   {site.url && (
                     <a href={site.url} target="_blank" rel="noopener noreferrer" className="ms-auto inline-flex items-center gap-1 font-bold text-primary">
                       {site.url}
-                      
+                      <ExternalLink className="h-3 w-3" />
                     </a>
                   )}
                 </div>
@@ -1097,7 +1140,7 @@ export function SiteFactoryTab() {
                     disabled={busy === `tpl-price-${template.slug}`}
                     className="inline-flex items-center gap-2 rounded-xl border border-primary/30 bg-primary/10 px-3 py-2 text-xs font-bold text-primary disabled:opacity-50"
                   >
-                    {busy === `tpl-price-${template.slug}` ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+                    {busy === `tpl-price-${template.slug}` ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
                     {t({ ar: 'حفظ السعر', fr: 'Prix', en: 'Save price' })}
                   </button>
                 </div>
@@ -1107,7 +1150,7 @@ export function SiteFactoryTab() {
                   disabled={busy === `template-${template.id}`}
                   className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-slate-950 disabled:opacity-50"
                 >
-                  {busy === `template-${template.id}` ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+                  {busy === `template-${template.id}` ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
                   {t({ ar: 'حفظ القالب', fr: 'Enregistrer', en: 'Save template' })}
                 </button>
               </div>
@@ -1132,7 +1175,7 @@ export function SiteFactoryTab() {
               onClick={() => setShowNewPackage((value) => !value)}
               className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-xs font-bold text-slate-950"
             >
-              
+              <Plus className="h-3.5 w-3.5" />
               {t({ ar: 'باقة جديدة', fr: 'Nouvelle offre', en: 'New package' })}
             </button>
           </div>
@@ -1180,7 +1223,7 @@ export function SiteFactoryTab() {
                 disabled={busy === 'create-package'}
                 className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-primary px-3 py-2 text-xs font-bold text-slate-950 disabled:opacity-50"
               >
-                {busy === 'create-package' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+                {busy === 'create-package' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Plus className="h-3.5 w-3.5" />}
                 {t({ ar: 'إنشاء', fr: 'Créer', en: 'Create' })}
               </button>
             </div>
@@ -1304,7 +1347,7 @@ export function SiteFactoryTab() {
                     disabled={busy === `package-${pack.id}`}
                     className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-slate-950 disabled:opacity-50"
                   >
-                    {busy === `package-${pack.id}` ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+                    {busy === `package-${pack.id}` ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
                     {t({ ar: 'حفظ الباقة', fr: 'Enregistrer', en: 'Save package' })}
                   </button>
                 </div>
@@ -1446,7 +1489,7 @@ export function SiteFactoryTab() {
               disabled={busy === 'settings'}
               className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-slate-950 disabled:opacity-50"
             >
-              {busy === 'settings' ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+              {busy === 'settings' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
               {t({ ar: 'حفظ الإعدادات', fr: 'Enregistrer les paramètres', en: 'Save settings' })}
             </button>
           </div>
@@ -1460,7 +1503,7 @@ export function SiteFactoryTab() {
             <div className="flex items-center justify-between gap-3 border-b border-white/10 p-4 sm:p-5">
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/15 text-primary">
-                  
+                  <FileText className="h-5 w-5" />
                 </span>
                 <div>
                   <p className="font-mono text-xs font-bold text-white/40" dir="ltr">
@@ -1498,7 +1541,7 @@ export function SiteFactoryTab() {
                       {t({ ar: 'العميل', fr: 'Client', en: 'Client' })}
                     </h4>
                     <p className="flex items-center gap-2 text-white/65">
-                      
+                      <Phone className="h-3.5 w-3.5 text-white/30" />
                       <span dir="ltr">{detail.phone}</span>
                       {detail.whatsapp && detail.whatsapp !== detail.phone && (
                         <span className="text-white/35" dir="ltr">• {detail.whatsapp}</span>
@@ -1506,13 +1549,13 @@ export function SiteFactoryTab() {
                     </p>
                     {detail.email && (
                       <p className="flex items-center gap-2 text-white/65">
-                        
+                        <Mail className="h-3.5 w-3.5 text-white/30" />
                         <span dir="ltr">{detail.email}</span>
                       </p>
                     )}
                     {(detail.address || detail.city) && (
                       <p className="flex items-center gap-2 text-white/65">
-                        
+                        <MapPin className="h-3.5 w-3.5 text-white/30" />
                         {[detail.address, detail.city].filter(Boolean).join(' — ')}
                       </p>
                     )}
@@ -1550,7 +1593,7 @@ export function SiteFactoryTab() {
                             className="inline-flex items-center gap-1 font-bold text-primary"
                           >
                             {detail.site.url}
-                            
+                            <ExternalLink className="h-3 w-3" />
                           </a>
                         )}
                       </p>
@@ -1568,7 +1611,7 @@ export function SiteFactoryTab() {
                 {/* Receipt */}
                 <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-4">
                   <h4 className="mb-2 flex items-center gap-2 text-sm font-semibold text-white">
-                    
+                    <FileText className="h-4 w-4 text-primary" />
                     {t({ ar: 'وصل الدفع', fr: 'Reçu de paiement', en: 'Payment receipt' })}
                   </h4>
                   {detail.receiptUrl ? (
@@ -1583,7 +1626,7 @@ export function SiteFactoryTab() {
                         </a>
                       ) : (
                         <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-white/5 text-white/50">
-                          
+                          <FileText className="h-6 w-6" />
                         </span>
                       )}
                       <div className="text-xs text-white/50">
@@ -1598,7 +1641,7 @@ export function SiteFactoryTab() {
                           className="mt-1 inline-flex items-center gap-1 font-bold text-primary"
                         >
                           {t({ ar: 'فتح الوصل', fr: 'Ouvrir le reçu', en: 'Open receipt' })}
-                          
+                          <ExternalLink className="h-3 w-3" />
                         </a>
                       </div>
                     </div>
@@ -1632,7 +1675,7 @@ export function SiteFactoryTab() {
                       disabled={!!busy}
                       className="inline-flex items-center gap-1.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs font-bold text-amber-300 hover:bg-amber-500/20 disabled:opacity-50"
                     >
-                      {busy === 'status-awaiting' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+                      {busy === 'status-awaiting' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Wallet className="h-3.5 w-3.5" />}
                       {t({ ar: 'طلب الدفع', fr: 'Demander le paiement', en: 'Request payment' })}
                     </button>
                     <button
@@ -1641,7 +1684,7 @@ export function SiteFactoryTab() {
                       disabled={!!busy}
                       className="inline-flex items-center gap-1.5 rounded-xl border border-violet-500/30 bg-violet-500/10 px-3 py-2 text-xs font-bold text-violet-300 hover:bg-violet-500/20 disabled:opacity-50"
                     >
-                      {busy === 'status-payment-review' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+                      {busy === 'status-payment-review' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <FileText className="h-3.5 w-3.5" />}
                       {t({ ar: 'قيد مراجعة الوصل', fr: 'Reçu en vérification', en: 'Receipt review' })}
                     </button>
                     <button
@@ -1650,7 +1693,7 @@ export function SiteFactoryTab() {
                       disabled={!!busy}
                       className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20 disabled:opacity-50"
                     >
-                      {busy === 'whatsapp' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+                      {busy === 'whatsapp' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <MessageCircle className="h-3.5 w-3.5" />}
                       {t({ ar: 'واتساب', fr: 'WhatsApp', en: 'WhatsApp' })}
                     </button>
                     <button
@@ -1659,7 +1702,7 @@ export function SiteFactoryTab() {
                       disabled={!!busy}
                       className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20 disabled:opacity-50"
                     >
-                      {busy === 'status-confirmed' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+                      {busy === 'status-confirmed' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <CheckCircle2 className="h-3.5 w-3.5" />}
                       {t({ ar: 'تأكيد الدفع', fr: 'Confirmer le paiement', en: 'Confirm payment' })}
                     </button>
                     <button
@@ -1668,7 +1711,7 @@ export function SiteFactoryTab() {
                       disabled={!!busy}
                       className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs font-bold text-rose-300 hover:bg-rose-500/20 disabled:opacity-50"
                     >
-                      {busy === 'status-rejected' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+                      {busy === 'status-rejected' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Ban className="h-3.5 w-3.5" />}
                       {t({ ar: 'رفض', fr: 'Rejeter', en: 'Reject' })}
                     </button>
                   </div>
@@ -1687,7 +1730,7 @@ export function SiteFactoryTab() {
                       disabled={!!busy}
                       className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs font-bold text-rose-300 hover:bg-rose-500/20 disabled:opacity-50"
                     >
-                      
+                      <Trash2 className="h-3.5 w-3.5" />
                       {t({ ar: 'حذف الطلب', fr: 'Supprimer la demande', en: 'Delete request' })}
                     </button>
                   </div>
@@ -1697,7 +1740,7 @@ export function SiteFactoryTab() {
                 {detail.site && (
                   <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-4">
                     <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-white">
-                      
+                      <Rocket className="h-4 w-4 text-primary" />
                       {t({ ar: 'النشر والملفات', fr: 'Publication & fichiers', en: 'Publishing & files' })}
                     </h4>
                     <div className="flex flex-wrap gap-2">
@@ -1707,7 +1750,7 @@ export function SiteFactoryTab() {
                         disabled={!!busy}
                         className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-primary/90 disabled:opacity-50"
                       >
-                        {busy === 'publish' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+                        {busy === 'publish' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <UploadCloud className="h-3.5 w-3.5" />}
                         {t({ ar: 'توليد ونشر', fr: 'Générer & publier', en: 'Build & publish' })}
                       </button>
                       <button
@@ -1716,7 +1759,7 @@ export function SiteFactoryTab() {
                         disabled={!!busy}
                         className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-slate-800 px-3.5 py-2 text-xs font-bold text-white hover:bg-slate-700 disabled:opacity-50"
                       >
-                        {busy === 'zip' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+                        {busy === 'zip' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <FileArchive className="h-3.5 w-3.5" />}
                         {t({ ar: 'تحميل ZIP', fr: 'Télécharger ZIP', en: 'Download ZIP' })}
                       </button>
                       <button
@@ -1725,7 +1768,7 @@ export function SiteFactoryTab() {
                         disabled={!!busy}
                         className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-slate-800 px-3.5 py-2 text-xs font-bold text-white hover:bg-slate-700 disabled:opacity-50"
                       >
-                        {busy === 'regenerate' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+                        {busy === 'regenerate' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />}
                         {t({ ar: 'إعادة التوليد', fr: 'Régénérer', en: 'Regenerate' })}
                       </button>
                       {detail.site.status === 'published' ? (
@@ -1735,7 +1778,7 @@ export function SiteFactoryTab() {
                           disabled={!!busy}
                           className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs font-bold text-rose-300 hover:bg-rose-500/20 disabled:opacity-50"
                         >
-                          
+                          <Ban className="h-3.5 w-3.5" />
                           {t({ ar: 'تعليق الموقع', fr: 'Suspendre', en: 'Suspend site' })}
                         </button>
                       ) : detail.site.status === 'suspended' && detail.site.deployedUrl ? (
@@ -1745,7 +1788,7 @@ export function SiteFactoryTab() {
                           disabled={!!busy}
                           className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20 disabled:opacity-50"
                         >
-                          
+                          <Play className="h-3.5 w-3.5" />
                           {t({ ar: 'تفعيل الموقع', fr: 'Activer', en: 'Activate site' })}
                         </button>
                       ) : null}
@@ -1774,7 +1817,7 @@ export function SiteFactoryTab() {
                         disabled={!!busy}
                         className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20 disabled:opacity-50"
                       >
-                        {busy === 'mark-published' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+                        {busy === 'mark-published' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
                         {t({ ar: 'تأكيد النشر', fr: 'Confirmer', en: 'Confirm published' })}
                       </button>
                     </div>
@@ -1784,14 +1827,14 @@ export function SiteFactoryTab() {
                 {/* Events */}
                 <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-4">
                   <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-white">
-                    
+                    <History className="h-4 w-4 text-primary" />
                     {t({ ar: 'السجل', fr: 'Historique', en: 'History' })}
                   </h4>
                   <div className="max-h-56 space-y-3 overflow-y-auto pe-1">
                     {(detail.events || []).map((event: any) => (
                       <div key={event.id} className="flex gap-2.5">
                         <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
-                          
+                          <BadgeCheck className="h-3 w-3" />
                         </span>
                         <div>
                           <p className="text-xs text-white/65">{event.message}</p>
@@ -1833,7 +1876,7 @@ export function SiteFactoryTab() {
           <div className="w-full max-w-md rounded-3xl border border-white/10 bg-slate-950 p-5 shadow-2xl">
             <div className="mb-3 flex items-center gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-500/15 text-rose-300">
-                
+                <Trash2 className="h-5 w-5" />
               </span>
               <div className="min-w-0">
                 <h3 className="text-base font-semibold text-white">
@@ -1880,7 +1923,9 @@ export function SiteFactoryTab() {
               >
                 {busy.startsWith('delete-') ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                ) : null}
+                ) : (
+                  <Trash2 className="h-3.5 w-3.5" />
+                )}
                 {t({ ar: 'حذف نهائي', fr: 'Supprimer', en: 'Delete permanently' })}
               </button>
             </div>

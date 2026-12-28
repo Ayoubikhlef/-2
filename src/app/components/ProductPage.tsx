@@ -1,5 +1,18 @@
 import { useEffect, useMemo, useState } from 'react';
-import { PackageX, ChevronLeft, ChevronRight, Home, Phone } from 'lucide-react';
+import {
+  ShoppingCart,
+  MessageCircle,
+  ShieldCheck,
+  Truck,
+  PackageCheck,
+  PackageX,
+  ChevronLeft,
+  ChevronRight,
+  Home,
+  Phone,
+  RotateCcw,
+  Banknote,
+} from 'lucide-react';
 import { toast } from 'sonner';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useCart } from '../contexts/CartContext';
@@ -78,6 +91,7 @@ export function ProductPage({ slug }: { slug: string }) {
             href="/#products"
             className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3 font-bold text-primary-foreground transition hover:bg-primary/90"
           >
+            <Home className="h-5 w-5" />
             {t({ ar: 'كل المنتجات', fr: 'Tous les produits', en: 'All products' })}
           </a>
         </div>
@@ -195,6 +209,7 @@ export function ProductPage({ slug }: { slug: string }) {
             <div className="mb-5">
               {pricing.inStock ? (
                 <span className="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+                  <PackageCheck className="h-4 w-4" />
                   {lowStock
                     ? t({ ar: `متبقٍ ${stock} فقط`, fr: `Plus que ${stock} en stock`, en: `Only ${stock} left` })
                     : t({ ar: 'متوفر في المخزون', fr: 'En stock', en: 'In stock' })}
@@ -241,6 +256,7 @@ export function ProductPage({ slug }: { slug: string }) {
                 disabled={!pricing.inStock}
                 className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-primary px-8 py-4 text-lg font-bold text-primary-foreground shadow-sm transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
               >
+                <ShoppingCart className="h-5 w-5" />
                 {t({ ar: 'اطلب الآن', fr: 'Commander maintenant', en: 'Order now' })}
               </button>
               <button
@@ -259,23 +275,27 @@ export function ProductPage({ slug }: { slug: string }) {
               rel="noopener noreferrer"
               className="mb-7 inline-flex items-center gap-2 rounded-2xl bg-emerald-500/10 px-5 py-3 font-semibold text-emerald-700 transition hover:bg-emerald-500/20 dark:text-emerald-400"
             >
+              <MessageCircle className="h-5 w-5" />
               {t({ ar: 'استفسر عبر واتساب', fr: 'Demander sur WhatsApp', en: 'Ask on WhatsApp' })}
             </a>
 
             <div className="card-copy grid gap-3 rounded-2xl border border-border bg-card p-4 sm:grid-cols-2">
               <div className="flex items-start gap-3">
+                <Truck className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                 <div>
                   <p className="text-sm font-semibold">{t({ ar: 'توصيل لكل الولايات', fr: 'Livraison 69 wilayas', en: 'Delivery to all wilayas' })}</p>
                   <p className="text-xs text-muted-foreground">{t({ ar: 'الدفع عند الاستلام', fr: 'Paiement à la livraison', en: 'Cash on delivery' })}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
+                <RotateCcw className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                 <div>
                   <p className="text-sm font-semibold">{t({ ar: 'إرجاع خلال 7 أيام', fr: 'Retour sous 7 jours', en: '7-day returns' })}</p>
                   <p className="text-xs text-muted-foreground">{t({ ar: 'في حالته الأصلية', fr: 'Dans son état d’origine', en: 'In original condition' })}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
+                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                 <div>
                   <p className="text-sm font-semibold">{t({ ar: 'ضمان المتجر', fr: 'Garantie magasin', en: 'Store warranty' })}</p>
                   <p className="text-xs text-muted-foreground">
@@ -284,6 +304,7 @@ export function ProductPage({ slug }: { slug: string }) {
                 </div>
               </div>
               <div className="flex items-start gap-3">
+                <Banknote className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                 <div>
                   <p className="text-sm font-semibold">{t({ ar: 'دفع آمن عند الاستلام', fr: 'Paiement à la réception', en: 'Pay on delivery' })}</p>
                   <p className="text-xs text-muted-foreground">{t({ ar: 'أو الدفع في المتجر', fr: 'Ou en magasin', en: 'Or pay in store' })}</p>
@@ -292,6 +313,7 @@ export function ProductPage({ slug }: { slug: string }) {
             </div>
 
             <div className="mt-5 flex items-center gap-3 text-sm text-muted-foreground">
+              <Phone className="h-4 w-4" />
               <span>{t({ ar: 'للطلب الهاتفي:', fr: 'Commande par téléphone :', en: 'Phone orders:' })}</span>
               <a href={`tel:${contact.phone}`} className="font-bold text-primary" dir="ltr">{contact.phoneDisplay}</a>
             </div>
@@ -370,6 +392,7 @@ export function ProductPage({ slug }: { slug: string }) {
           disabled={!pricing.inStock}
           className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-base font-bold text-primary-foreground shadow-sm transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
         >
+          <ShoppingCart className="h-5 w-5" />
           {pricing.inStock
             ? t({ ar: 'اطلب الآن', fr: 'Commander', en: 'Order now' })
             : t({ ar: 'غير متوفر', fr: 'Rupture', en: 'Out of stock' })}

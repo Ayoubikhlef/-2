@@ -3,7 +3,10 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { getOrders, loadOrdersFromServer, type OrderRecord, type OrderStatus } from '../utils/orderStorage';
 import { api, type CustomerAccount, type CustomerFlag } from '../utils/api';
 import { normalizePhone } from '../utils/phone';
-import { Search, Phone, ChevronDown, ChevronUp, UserPlus, Loader2 } from 'lucide-react';
+import {
+  Search, Phone, Mail, ShoppingBag, Calendar, ChevronDown, ChevronUp, Download,
+  AlertTriangle, FileText, Users, RefreshCw, BadgeCheck, ShieldCheck, MapPin, UserPlus,
+} from 'lucide-react';
 import { toast } from 'sonner';
 
 type HistoryOrder = {
@@ -14,7 +17,8 @@ type HistoryOrder = {
   items: { name: string; quantity: number }[];
 };
 
-type CustomerRow = {key: string;
+type CustomerRow = {
+  key: string;
   name: string;
   phone: string;
   email: string;
@@ -341,12 +345,14 @@ export function CustomersTab() {
             onClick={refreshAll}
             className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-slate-800 px-4 py-2.5 text-sm font-semibold text-white/80 hover:bg-slate-700 transition-all"
           >
+            <RefreshCw className={`w-4 h-4 ${loadingAccounts ? 'animate-spin' : ''}`} />
             {t({ ar: 'تحديث', fr: 'Actualiser', en: 'Refresh' })}
           </button>
           <button
             onClick={exportCsv}
             className="inline-flex items-center gap-2 rounded-full bg-primary text-slate-950 px-5 py-2.5 text-sm font-bold hover:bg-primary/90 transition-all"
           >
+            <Download className="w-4 h-4" />
             {t({ ar: 'تصدير CSV', fr: 'Exporter CSV', en: 'Export CSV' })}
           </button>
         </div>
@@ -363,6 +369,7 @@ export function CustomersTab() {
       )}
 
       <div className="relative">
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/30" />
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
@@ -377,6 +384,7 @@ export function CustomersTab() {
 
       {filtered.length === 0 ? (
         <div className="rounded-[32px] border border-white/10 bg-slate-900/80 p-16 text-center">
+          <Users className="w-16 h-16 text-white/20 mx-auto mb-4" />
           <p className="text-xl text-white/40">
             {search
               ? t({ ar: 'لا توجد نتائج للبحث', fr: 'Aucun résultat', en: 'No results found' })
@@ -424,6 +432,7 @@ export function CustomersTab() {
                                 : 'bg-amber-500/15 text-amber-300 border-amber-500/30'
                             }`}
                           >
+                            <BadgeCheck className="w-3 h-3" />
                             {account.emailVerified
                               ? t({ ar: 'بريد مؤكّد', fr: 'Email vérifié', en: 'Email verified' })
                               : t({ ar: 'بريد غير مؤكّد', fr: 'Email non vérifié', en: 'Email unverified' })}
@@ -437,11 +446,13 @@ export function CustomersTab() {
                                 : 'bg-white/5 text-white/50 border-white/10'
                             }`}
                           >
+                            <ShieldCheck className="w-3 h-3" />
                             2FA {account.twoFactorEnabled ? t({ ar: 'مفعّل', fr: 'on', en: 'on' }) : t({ ar: 'غير مفعّل', fr: 'off', en: 'off' })}
                           </span>
                         )}
                         {account?.isLocked && (
                           <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-500/15 text-orange-300 border border-orange-500/30">
+                            <AlertTriangle className="w-3 h-3" />
                             {t({ ar: 'مقفل مؤقتاً', fr: 'Verrouillé', en: 'Locked' })}
                           </span>
                         )}
@@ -450,6 +461,7 @@ export function CustomersTab() {
                             title={flagFor(customer)?.reason || undefined}
                             className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-500/20 text-red-400 border border-red-500/30"
                           >
+                            <AlertTriangle className="w-3 h-3" />
                             {t({ ar: 'محظور', fr: 'Bloqué', en: 'Blocked' })}
                           </span>
                         )}
@@ -466,11 +478,13 @@ export function CustomersTab() {
                       <div className="flex items-center gap-4 mt-2 text-sm text-white/60 flex-wrap">
                         {customer.phone && (
                           <span className="inline-flex items-center gap-1.5">
+                            <Phone className="w-3.5 h-3.5" />
                             {customer.phone}
                           </span>
                         )}
                         {customer.email && (
                           <span className="inline-flex items-center gap-1.5">
+                            <Mail className="w-3.5 h-3.5" />
                             {customer.email}
                           </span>
                         )}
@@ -515,7 +529,9 @@ export function CustomersTab() {
                             : 'bg-red-500/20 text-red-400 border-red-500/30 hover:bg-red-500/30'
                         }`}
                       >
-                        {busyKey === customer.key ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
+                        {busyKey === customer.key && (
+                          <RefreshCw className="inline w-3.5 h-3.5 mr-1 animate-spin" />
+                        )}
                         {blocked
                           ? t({ ar: 'إلغاء الحظر', fr: 'Débloquer', en: 'Unblock' })
                           : t({ ar: 'حظر', fr: 'Bloquer', en: 'Block' })}
@@ -540,6 +556,7 @@ export function CustomersTab() {
                     {account && (
                       <div className="rounded-2xl bg-slate-800/50 p-4">
                         <div className="flex items-center gap-2 mb-3">
+                          <BadgeCheck className="w-4 h-4 text-white/50" />
                           <span className="text-sm font-semibold text-white/70">
                             {t({ ar: 'بيانات الحساب', fr: 'Informations du compte', en: 'Account details' })}
                           </span>
@@ -590,6 +607,7 @@ export function CustomersTab() {
                         {account.addresses.length > 0 && (
                           <div className="mt-4 border-t border-white/10 pt-4">
                             <div className="flex items-center gap-2 mb-2">
+                              <MapPin className="w-4 h-4 text-white/40" />
                               <span className="text-xs font-semibold text-white/50">
                                 {t({ ar: 'العناوين', fr: 'Adresses', en: 'Addresses' })}
                               </span>
@@ -621,6 +639,7 @@ export function CustomersTab() {
 
                     <div className="rounded-2xl bg-slate-800/50 p-4">
                       <div className="flex items-center gap-2 mb-3">
+                        <FileText className="w-4 h-4 text-white/50" />
                         <span className="text-sm font-semibold text-white/70">
                           {t({ ar: 'ملاحظات داخلية', fr: 'Notes internes', en: 'Internal notes' })}
                         </span>
@@ -649,6 +668,7 @@ export function CustomersTab() {
 
                     <div>
                       <div className="flex items-center gap-2 mb-3">
+                        <ShoppingBag className="w-4 h-4 text-white/50" />
                         <span className="text-sm font-semibold text-white/70">
                           {t({ ar: 'سجل الطلبات', fr: 'Historique des commandes', en: 'Order history' })}
                         </span>
@@ -681,6 +701,7 @@ export function CustomersTab() {
                                     {order.status === 'cancelled' && t({ ar: 'ملغي', fr: 'Annulé', en: 'Cancelled' })}
                                   </span>
                                   <span className="text-xs text-white/40 inline-flex items-center gap-1">
+                                    <Calendar className="w-3 h-3" />
                                     {formatDate(order.createdAt)}
                                   </span>
                                 </div>

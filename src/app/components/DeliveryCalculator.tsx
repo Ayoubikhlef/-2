@@ -2,7 +2,7 @@ import { useCart } from '../contexts/CartContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import { wilayas } from '../data/products';
 import { formatPrice } from '../lib/utils';
-import { Home, Store } from 'lucide-react';
+import { Home, Store, Truck } from 'lucide-react';
 
 export function DeliveryCalculator() {
   const {
@@ -41,6 +41,7 @@ export function DeliveryCalculator() {
   return (
     <div className="bg-muted/50 rounded-lg p-4 space-y-3 border border-border">
       <div className="flex items-center gap-2 text-sm font-semibold">
+        <Truck className="w-4 h-4 text-primary" />
         {t({ ar: 'طريقة التوصيل', fr: 'Mode de livraison', en: 'Delivery method' })}
         <span className="ms-auto text-xs font-normal text-muted-foreground">
           {t({ ar: 'إلى', fr: 'Vers', en: 'To' })}: {destinationName}

@@ -1,6 +1,29 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, Check, ChevronDown, Clock3, FileCheck, Headphones, KeyRound, Loader2, Phone, Search, Send, ShieldCheck, Wallet } from 'lucide-react';
+import {
+  ArrowRight,
+  Bot,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  Clock3,
+  FileCheck,
+  Headphones,
+  KeyRound,
+  Loader2,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Presentation,
+  Search,
+  Send,
+  Server,
+  ShieldCheck,
+  Sparkles,
+  Video,
+  Wallet,
+} from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { toast } from 'sonner';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -116,7 +139,8 @@ const EMPTY_FORM: QuoteFormState = {
   details: '',
 };
 
-type QuoteSummary = {name: string;
+type QuoteSummary = {
+  name: string;
   phone: string;
   service: string;
   packageName: string;
@@ -431,6 +455,7 @@ export function DigitalServices() {
         {/* Intro */}
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground">
+            <Sparkles className="h-4 w-4" />
             {t({ ar: 'حلول رقمية 360°', fr: 'Solutions digitales 360°', en: '360° digital solutions' })}
           </span>
           <h2 className="mt-5 text-3xl font-semibold leading-tight md:text-5xl">
@@ -469,6 +494,7 @@ export function DigitalServices() {
               rel="noopener noreferrer"
               className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-border bg-card px-6 py-3.5 text-sm font-semibold transition hover:border-primary/40 hover:text-primary sm:w-auto"
             >
+              <MessageCircle className="h-4 w-4" />
               {t({ ar: 'استشارة سريعة عبر واتساب', fr: 'Conseil rapide sur WhatsApp', en: 'Quick advice on WhatsApp' })}
             </a>
           </div>
@@ -496,6 +522,9 @@ export function DigitalServices() {
         <div id="ai-tools-banner" className="mt-8 overflow-hidden rounded-3xl border border-primary/20 bg-primary p-6 text-white shadow-sm md:p-8">
           <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
             <div className="flex items-start gap-4">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25">
+                <Bot className="h-6 w-6" />
+              </span>
               <div>
                 <h3 className="text-lg font-semibold md:text-2xl">
                   {t({
@@ -532,6 +561,7 @@ export function DigitalServices() {
                 href="#ai-studio"
                 className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white/10 px-5 py-3 text-sm font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/20"
               >
+                <Sparkles className="h-4 w-4" />
                 {t({ ar: 'جرّب AI Studio', fr: 'Essayer AI Studio', en: 'Try AI Studio' })}
               </a>
               <button
@@ -588,6 +618,7 @@ export function DigitalServices() {
           </div>
 
           <div className="relative max-w-md">
+            <Search className="pointer-events-none absolute start-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <input
               type="search"
               value={search}
@@ -635,6 +666,7 @@ export function DigitalServices() {
                     <>
                       {t(service.tagline)}
                       <span className="mt-1 flex items-center gap-1">
+                        <Clock3 className="h-3 w-3" />
                         {bidiRanges(t(service.delivery))}
                       </span>
                     </>
@@ -847,6 +879,7 @@ export function DigitalServices() {
                 <div aria-hidden="true" className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-white/10 blur-2xl" />
                 <div className="relative">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold ring-1 ring-white/20">
+                    <Sparkles className="h-3.5 w-3.5" />
                     {quotePrice
                       ? t({ ar: 'سعر واضح — دفع بعد التسليم', fr: 'Prix clair — paiement à la livraison', en: 'Clear price — pay on delivery' })
                       : t({ ar: 'مجاني وبدون التزام', fr: 'Gratuit et sans engagement', en: 'Free and without obligation' })}
@@ -874,6 +907,9 @@ export function DigitalServices() {
 
               {summary ? (
                 <div className="p-6 text-center sm:p-8">
+                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 shadow-xl shadow-emerald-500/25">
+                    <CheckCircle2 className="h-8 w-8 text-white" />
+                  </div>
                   <h4 className="mt-4 text-2xl font-semibold">
                     {t({ ar: 'وصلنا طلبك بنجاح!', fr: 'Votre demande est bien reçue !', en: 'Your request was received!' })}
                   </h4>
@@ -939,6 +975,7 @@ export function DigitalServices() {
                       rel="noopener noreferrer"
                       className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-emerald-700"
                     >
+                      <MessageCircle className="h-[18px] w-[18px]" />
                       {t({ ar: 'تابع الطلب عبر واتساب', fr: 'Suivre sur WhatsApp', en: 'Follow up on WhatsApp' })}
                     </a>
                     <button
@@ -1160,6 +1197,7 @@ export function DigitalServices() {
                       </>
                     ) : (
                       <>
+                        <Send className="h-[18px] w-[18px] rtl:rotate-180" />
                         {quotePrice
                           ? t({ ar: 'أرسل الطلب — نؤكده عبر واتساب', fr: 'Envoyer — confirmation sur WhatsApp', en: 'Send — confirm on WhatsApp' })
                           : t({ ar: 'أرسل الطلب — رد خلال 24 ساعة', fr: 'Envoyer — réponse sous 24 h', en: 'Send — reply within 24 hours' })}
@@ -1168,6 +1206,7 @@ export function DigitalServices() {
                   </button>
 
                   <p className="flex items-start gap-2 text-[11px] leading-relaxed text-muted-foreground">
+                    <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
                     {quotePrice
                       ? t({
                           ar: 'بياناتك تُستعمل فقط للتواصل بخصوص طلبك. الدفع بعد تأكيد الطلب والتسليم، ولا نشارك معلوماتك مع أي طرف.',
@@ -1186,12 +1225,15 @@ export function DigitalServices() {
 
             <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] font-semibold text-muted-foreground">
               <span className="inline-flex items-center gap-1.5">
+                <Phone className="h-3.5 w-3.5 text-primary" />
                 <a href={`tel:${brand.contact.phoneInternational}`} dir="ltr" className="hover:text-primary">{brand.contact.phoneDisplay}</a>
               </span>
               <span className="inline-flex items-center gap-1.5">
+                <Mail className="h-3.5 w-3.5 text-primary" />
                 <a href={`mailto:${brand.contact.email}`} className="hover:text-primary">{brand.contact.email}</a>
               </span>
               <span className="inline-flex items-center gap-1.5">
+                <MapPin className="h-3.5 w-3.5 text-primary" />
                 {t(brand.contact.address)}
               </span>
             </div>

@@ -1,8 +1,11 @@
 import { useState, useEffect } from 'react';
+import { Printer, FileText, Calendar, Wifi, Server, FileCheck, Zap, Shield, Globe, ArrowRight, Brain, TrendingUp } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { getSiteContent } from '../utils/siteContentStorage';
 import { motion } from 'motion/react';
 
+const cardIcons = [Printer, FileText, Calendar, Wifi, Server, Brain, Zap, TrendingUp];
+const digiIcons = [FileCheck, Zap, Shield];
 
 export function Services() {
   const { t, language } = useLanguage();
@@ -37,6 +40,7 @@ export function Services() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
           {content.services.cards.map((service, index) => {
+            const Icon = cardIcons[index] || Printer;
             const image = service.image?.trim();
             return (
               <motion.div
@@ -58,7 +62,14 @@ export function Services() {
                       decoding="async"
                       className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
                     />
-                  ) : null}
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+                      <Icon className="h-16 w-16 text-white/90" />
+                    </div>
+                  )}
+                  <div className="absolute top-4 left-4 bg-background p-3 rounded-xl">
+                    <Icon className="w-6 h-6 text-primary" />
+                  </div>
                 </div>
 
                 <div className="p-5 md:p-6">
@@ -70,6 +81,7 @@ export function Services() {
           })}
 
           {content.services.digitizationItems.map((item, index) => {
+            const Icon = digiIcons[index] || FileCheck;
             return (
               <motion.div
                 key={`dig-${index}`}
@@ -90,7 +102,16 @@ export function Services() {
                       decoding="async"
                       className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
                     />
-                  ) : null}
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="w-16 h-16 bg-card border border-border rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <Icon className="w-8 h-8 text-white" />
+                      </div>
+                    </div>
+                  )}
+                  <div className="absolute top-4 left-4 bg-background p-3 rounded-xl">
+                    <Icon className="w-6 h-6 text-primary" />
+                  </div>
                 </div>
                 <div className="p-5 md:p-6">
                   <h3 className="text-lg font-bold mb-2">{item.title[language]}</h3>
@@ -112,6 +133,9 @@ export function Services() {
           
           
           <div className="relative flex items-start gap-4">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-foreground/10 ring-1 ring-primary-foreground/25">
+              <Globe className="h-6 w-6" />
+            </span>
             <div>
               <h3 className="text-lg font-semibold md:text-xl">
                 {t({ ar: 'موقعك الاحترافي جاهز خلال أيام', fr: 'Votre site professionnel prêt en quelques jours', en: 'Your professional website ready in days' })}
@@ -127,6 +151,7 @@ export function Services() {
           </div>
           <span className="relative inline-flex shrink-0 items-center gap-2 rounded-xl bg-primary-foreground px-5 py-3 text-sm font-semibold text-primary transition group-hover:bg-primary-foreground/90">
             {t({ ar: 'أنشئ موقعك الآن', fr: 'Créez votre site', en: 'Create your website' })}
+            <ArrowRight className="h-4 w-4 rtl:rotate-180" />
           </span>
         </motion.a>
       </div>

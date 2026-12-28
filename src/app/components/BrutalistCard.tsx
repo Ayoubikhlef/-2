@@ -8,7 +8,8 @@
 import { type ReactNode } from 'react';
 import './BrutalistCard.css';
 
-type BrutalistCardProps = {title: string;
+type BrutalistCardProps = {
+  title: string;
   price: ReactNode;
   description?: ReactNode;
   /** Text on the black "added" face shown while the card is pressed. */

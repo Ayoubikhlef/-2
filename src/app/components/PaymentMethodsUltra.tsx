@@ -2,7 +2,8 @@
 
 import { type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent, useEffect, useRef } from 'react';
 
-export interface PaymentMethodOption<T extends string = string> {id: T;
+export interface PaymentMethodOption<T extends string = string> {
+  id: T;
   label: string;
   description: string;
   colors: [string, string];
@@ -16,7 +17,8 @@ export interface PaymentMethodOption<T extends string = string> {id: T;
   cash?: { currency: string; note: string };
 }
 
-interface Props<T extends string> {options: PaymentMethodOption<T>[];
+interface Props<T extends string> {
+  options: PaymentMethodOption<T>[];
   selected: T | null;
   onSelect: (id: T) => void;
   title: string;

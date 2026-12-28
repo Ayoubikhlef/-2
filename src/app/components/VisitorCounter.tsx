@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-
+import { Eye } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { api } from '../utils/api';
 
@@ -67,6 +67,7 @@ export function VisitorCounter() {
       <span className="hidden sm:inline text-muted-foreground/40" aria-hidden="true">
         •
       </span>
+      <Eye className="w-4 h-4 text-primary" aria-hidden="true" />
       <span>
         <span className="font-semibold text-foreground">{total}</span>{' '}
         {t({ ar: 'زائر', fr: 'visiteurs', en: 'visitors' })}

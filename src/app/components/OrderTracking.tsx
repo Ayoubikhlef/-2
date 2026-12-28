@@ -108,6 +108,7 @@ function Stepper({ status }: { status: OrderStatus }) {
               transition={{ delay: 0.4, type: 'spring', stiffness: 200 }}
               className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shadow-lg bg-gradient-to-br from-red-500 to-rose-600 ring-2 ring-red-300/50"
             >
+              <XCircle className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
             </motion.div>
             <span className="mt-2 text-xs sm:text-sm font-semibold text-red-500 dark:text-red-400">
               {statusLabels[language].cancelled}
@@ -182,6 +183,7 @@ function OrderCard({ order }: { order: OrderRecord }) {
             {order.items.map((item, idx) => (
               <div key={idx} className="flex items-center justify-between px-4 py-3 bg-muted/50 hover:bg-muted transition-colors">
                 <div className="flex items-center gap-3 min-w-0">
+                  <Package className="w-4 h-4 text-primary flex-shrink-0" />
                   <span className="font-medium truncate">{item.name}</span>
                 </div>
                 <div className="flex items-center gap-4 flex-shrink-0">
@@ -338,6 +340,7 @@ export function OrderTracking() {
         <div className="max-w-xl mx-auto mb-12">
           <form onSubmit={handleSearch} className="flex gap-3">
             <div className="relative flex-1">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
               <input
                 type="text"
                 value={orderId}
@@ -360,7 +363,9 @@ export function OrderTracking() {
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
                 </svg>
-              ) : null}
+              ) : (
+                <Search className="w-5 h-5" />
+              )}
               {t({ ar: 'بحث', fr: 'Rechercher', en: 'Search' })}
             </button>
           </form>

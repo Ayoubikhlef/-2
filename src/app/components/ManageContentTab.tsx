@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { getSiteContent, updateSiteContent, addFAQItem, updateFAQItem, deleteFAQItem, addWhyUsFeature, updateWhyUsFeature, deleteWhyUsFeature, addServiceCard, updateServiceCard, deleteServiceCard, type SiteContent, type FAQItem, type WhyUsFeature, type ServiceCard } from '../utils/siteContentStorage';
-import { Save, ChevronDown, ChevronUp } from 'lucide-react';
+import { Plus, Trash2, Save, ChevronDown, ChevronUp } from 'lucide-react';
 import { toast } from 'sonner';
 
 const sections = ['hero', 'whyUs', 'faq', 'about', 'services', 'serviceCards', 'footer'] as const;
@@ -59,7 +59,7 @@ function CollapsibleCard({ title, children, onDelete }: { title: string; childre
           {open ? <ChevronUp className="w-4 h-4 text-white/60" /> : <ChevronDown className="w-4 h-4 text-white/60" />}
           <span className="font-bold text-white truncate">{title}</span>
         </button>
-        <button onClick={onDelete} className="text-red-400 hover:text-red-300 shrink-0"></button>
+        <button onClick={onDelete} className="text-red-400 hover:text-red-300 shrink-0"><Trash2 className="w-4 h-4" /></button>
       </div>
       {open && <div className="mt-3 space-y-3">{children}</div>}
     </div>
@@ -139,7 +139,7 @@ export function ManageContentTab() {
             </p>
           </div>
           <button onClick={() => save({ hero: content.hero })} className="flex items-center gap-2 rounded-full bg-primary text-slate-950 px-6 py-3 font-bold text-sm hover:bg-primary/90 transition-all">
-             {t({ ar: 'حفظ', fr: 'Sauvegarder', en: 'Save' })}
+            <Save className="w-4 h-4" /> {t({ ar: 'حفظ', fr: 'Sauvegarder', en: 'Save' })}
           </button>
         </div>
       )}
@@ -149,7 +149,7 @@ export function ManageContentTab() {
           <LangInput label={t({ ar: 'عنوان القسم', fr: 'Titre section', en: 'Section Title' })} value={content.whyUs.title} onChange={v => setContent({ ...content, whyUs: { ...content.whyUs, title: v } })} />
           <LangTextarea label={t({ ar: 'النص الفرعي', fr: 'Sous-titre', en: 'Section Subtitle' })} value={content.whyUs.subtitle} onChange={v => setContent({ ...content, whyUs: { ...content.whyUs, subtitle: v } })} />
           <button onClick={() => save({ whyUs: content.whyUs })} className="flex items-center gap-2 rounded-full bg-primary text-slate-950 px-6 py-3 font-bold text-sm hover:bg-primary/90 transition-all mb-4">
-             {t({ ar: 'حفظ', fr: 'Sauvegarder', en: 'Save' })}
+            <Save className="w-4 h-4" /> {t({ ar: 'حفظ', fr: 'Sauvegarder', en: 'Save' })}
           </button>
           <h4 className="text-white font-bold text-base">{t({ ar: 'الميزات', fr: 'Caractéristiques', en: 'Features' })}</h4>
           <div className="space-y-3">
@@ -168,7 +168,7 @@ export function ManageContentTab() {
           <div className="flex gap-2 items-center">
             <input value={newId} onChange={e => setNewId(e.target.value)} placeholder="Feature ID (e.g. innovation)" className="flex-1 rounded-lg bg-slate-800 border border-white/10 px-4 py-2.5 text-sm text-white placeholder-white/20 outline-none focus:border-primary/50" />
             <button onClick={() => handleAdd('feature')} className="flex items-center gap-2 rounded-full bg-emerald-500/20 text-emerald-400 px-4 py-2.5 font-bold text-sm hover:bg-emerald-500/30 transition-all border border-emerald-500/20">
-               Add
+              <Plus className="w-4 h-4" /> Add
             </button>
           </div>
         </div>
@@ -179,7 +179,7 @@ export function ManageContentTab() {
           <LangInput label={t({ ar: 'عنوان القسم', fr: 'Titre section', en: 'Section Title' })} value={content.faq.title} onChange={v => setContent({ ...content, faq: { ...content.faq, title: v } })} />
           <LangTextarea label={t({ ar: 'النص الفرعي', fr: 'Sous-titre', en: 'Section Subtitle' })} value={content.faq.subtitle} onChange={v => setContent({ ...content, faq: { ...content.faq, subtitle: v } })} />
           <button onClick={() => save({ faq: content.faq })} className="flex items-center gap-2 rounded-full bg-primary text-slate-950 px-6 py-3 font-bold text-sm hover:bg-primary/90 transition-all mb-4">
-             {t({ ar: 'حفظ', fr: 'Sauvegarder', en: 'Save' })}
+            <Save className="w-4 h-4" /> {t({ ar: 'حفظ', fr: 'Sauvegarder', en: 'Save' })}
           </button>
           <h4 className="text-white font-bold text-base">{t({ ar: 'الأسئلة', fr: 'Questions', en: 'FAQ Items' })}</h4>
           <div className="space-y-3">
@@ -193,7 +193,7 @@ export function ManageContentTab() {
           <div className="flex gap-2 items-center">
             <input value={newId} onChange={e => setNewId(e.target.value)} placeholder="FAQ ID (e.g. shipping-info)" className="flex-1 rounded-lg bg-slate-800 border border-white/10 px-4 py-2.5 text-sm text-white placeholder-white/20 outline-none focus:border-primary/50" />
             <button onClick={() => handleAdd('faq')} className="flex items-center gap-2 rounded-full bg-emerald-500/20 text-emerald-400 px-4 py-2.5 font-bold text-sm hover:bg-emerald-500/30 transition-all border border-emerald-500/20">
-               Add
+              <Plus className="w-4 h-4" /> Add
             </button>
           </div>
         </div>
@@ -204,7 +204,7 @@ export function ManageContentTab() {
           <LangInput label={t({ ar: 'عنوان الصفحة', fr: 'Titre page', en: 'Page Title' })} value={content.about.title} onChange={v => setContent({ ...content, about: { ...content.about, title: v } })} />
           <LangTextarea label={t({ ar: 'محتوى الصفحة', fr: 'Contenu page', en: 'Page Content' })} value={content.about.content} onChange={v => setContent({ ...content, about: { ...content.about, content: v } })} />
           <button onClick={() => save({ about: content.about })} className="flex items-center gap-2 rounded-full bg-primary text-slate-950 px-6 py-3 font-bold text-sm hover:bg-primary/90 transition-all">
-             {t({ ar: 'حفظ', fr: 'Sauvegarder', en: 'Save' })}
+            <Save className="w-4 h-4" /> {t({ ar: 'حفظ', fr: 'Sauvegarder', en: 'Save' })}
           </button>
         </div>
       )}
@@ -214,7 +214,7 @@ export function ManageContentTab() {
           <LangInput label={t({ ar: 'عنوان القسم', fr: 'Titre section', en: 'Section Title' })} value={content.services.title} onChange={v => setContent({ ...content, services: { ...content.services, title: v } })} />
           <LangTextarea label={t({ ar: 'النص الفرعي', fr: 'Sous-titre', en: 'Section Subtitle' })} value={content.services.subtitle} onChange={v => setContent({ ...content, services: { ...content.services, subtitle: v } })} />
           <button onClick={() => save({ services: content.services })} className="flex items-center gap-2 rounded-full bg-primary text-slate-950 px-6 py-3 font-bold text-sm hover:bg-primary/90 transition-all">
-             {t({ ar: 'حفظ', fr: 'Sauvegarder', en: 'Save' })}
+            <Save className="w-4 h-4" /> {t({ ar: 'حفظ', fr: 'Sauvegarder', en: 'Save' })}
           </button>
         </div>
       )}
@@ -243,7 +243,7 @@ export function ManageContentTab() {
           <div className="flex gap-2 items-center">
             <input value={newId} onChange={e => setNewId(e.target.value)} placeholder="Card ID (e.g. printing)" className="flex-1 rounded-lg bg-slate-800 border border-white/10 px-4 py-2.5 text-sm text-white placeholder-white/20 outline-none focus:border-primary/50" />
             <button onClick={() => handleAdd('card')} className="flex items-center gap-2 rounded-full bg-emerald-500/20 text-emerald-400 px-4 py-2.5 font-bold text-sm hover:bg-emerald-500/30 transition-all border border-emerald-500/20">
-               Add
+              <Plus className="w-4 h-4" /> Add
             </button>
           </div>
 
@@ -276,7 +276,7 @@ export function ManageContentTab() {
               <button onClick={() => {
                 save({ services: content.services });
               }} className="flex items-center gap-2 rounded-full bg-primary text-slate-950 px-4 py-2 font-bold text-xs hover:bg-primary/90 transition-all">
-                 {t({ ar: 'حفظ', fr: 'Sauvegarder', en: 'Save' })}
+                <Save className="w-3 h-3" /> {t({ ar: 'حفظ', fr: 'Sauvegarder', en: 'Save' })}
               </button>
             </CollapsibleCard>
           ))}
@@ -287,7 +287,7 @@ export function ManageContentTab() {
         <div className="space-y-4 max-w-3xl">
           <LangTextarea label={t({ ar: 'وصف التذييل', fr: 'Description footer', en: 'Footer Description' })} value={content.footer.description} onChange={v => setContent({ ...content, footer: { description: v } })} />
           <button onClick={() => save({ footer: content.footer })} className="flex items-center gap-2 rounded-full bg-primary text-slate-950 px-6 py-3 font-bold text-sm hover:bg-primary/90 transition-all">
-             {t({ ar: 'حفظ', fr: 'Sauvegarder', en: 'Save' })}
+            <Save className="w-4 h-4" /> {t({ ar: 'حفظ', fr: 'Sauvegarder', en: 'Save' })}
           </button>
         </div>
       )}

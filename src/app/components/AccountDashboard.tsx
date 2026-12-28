@@ -3,7 +3,10 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
 import { api, type SubscriptionMe } from '../utils/api';
 import { getOrders } from '../utils/orderStorage';
-import { Package, MapPin, Gift, LogOut, ChevronRight, Clock, CheckCircle, XCircle, Truck, Lock, CalendarClock, ArrowUpRight } from 'lucide-react';
+import {
+  Package, MapPin, Gift, LogOut, ChevronRight, Clock, CheckCircle, XCircle, Truck, Lock,
+  Crown, Sparkles, CalendarClock, ArrowUpRight,
+} from 'lucide-react';
 
 const statusIcons: Record<string, any> = {
   new: Clock, processing: Truck, completed: CheckCircle, cancelled: XCircle,
@@ -33,7 +36,7 @@ function subscriptionDaysLeft(value: string | null): number | null {
   return Math.max(0, Math.ceil((end - Date.now()) / (24 * 60 * 60 * 1000)));
 }
 
-export function AccountDashboard({ onSignIn }: {onSignIn?: () => void } = {}) {
+export function AccountDashboard({ onSignIn }: { onSignIn?: () => void } = {}) {
   const { t, language } = useLanguage();
   const { user, logout } = useAuth();
   const [tab, setTab] = useState<'orders' | 'addresses' | 'loyalty'>('orders');
@@ -143,6 +146,9 @@ export function AccountDashboard({ onSignIn }: {onSignIn?: () => void } = {}) {
  <div className="pointer-events-none absolute -top-16 end-0 h-40 w-40 rounded-full bg-emerald-500/15 blur-3xl" aria-hidden="true" />
  <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
  <div className="flex items-start gap-4">
+ <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-emerald-500/15 text-emerald-500">
+ <Crown className="h-6 w-6" aria-hidden="true" />
+                  </span>
                   <div>
  <p className="text-[11px] font-semibold tracking-[0.14em] text-emerald-600 dark:text-emerald-400">
                       {t({ ar: 'اشتراك أدوات AI نشط', fr: 'Abonnement IA actif', en: 'AI subscription active' })}
@@ -187,6 +193,9 @@ export function AccountDashboard({ onSignIn }: {onSignIn?: () => void } = {}) {
  <div className="pointer-events-none absolute -top-16 end-0 h-40 w-40 rounded-full bg-primary/10 blur-3xl" aria-hidden="true" />
  <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
  <div className="flex items-start gap-4">
+ <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary">
+ <Sparkles className="h-6 w-6" aria-hidden="true" />
+                  </span>
                   <div>
  <p className="text-[11px] font-semibold tracking-[0.14em] text-primary">
                       {t({ ar: 'أدوات الذكاء الاصطناعي', fr: 'Outils IA', en: 'AI tools' })}
@@ -233,6 +242,7 @@ export function AccountDashboard({ onSignIn }: {onSignIn?: () => void } = {}) {
  <div className="space-y-3">
             {orders.length === 0 ? (
  <div className="text-center py-16 text-muted-foreground">
+ <Package className="w-12 h-12 mx-auto mb-3 opacity-30" />
                 <p>{t({ ar: 'لا توجد طلبات بعد', fr: 'Aucune commande', en: 'No orders yet' })}</p>
               </div>
             ) : orders.map(order => {
@@ -262,6 +272,7 @@ export function AccountDashboard({ onSignIn }: {onSignIn?: () => void } = {}) {
 
         {tab === 'addresses' && (
  <div className="text-center py-16 text-muted-foreground">
+ <MapPin className="w-12 h-12 mx-auto mb-3 opacity-30" />
             <p>{t({ ar: 'العناوين المحفوظة', fr: 'Adresses enregistrées', en: 'Saved addresses' })}</p>
  <p className="text-sm mt-2 text-muted-foreground">{t({ ar: 'ستتم إضافة العناوين عند الطلب', fr: 'Les adresses seront ajoutées lors de la commande', en: 'Addresses will be added during checkout' })}</p>
           </div>
@@ -269,6 +280,7 @@ export function AccountDashboard({ onSignIn }: {onSignIn?: () => void } = {}) {
 
         {tab === 'loyalty' && (
  <div className="rounded-2xl border border-amber-500/20 bg-amber-500/5 p-8 text-center">
+ <Gift className="w-16 h-16 text-amber-400 mx-auto mb-4" />
  <p className="text-4xl font-semibold text-foreground mb-2">{loyalty?.points || 0}</p>
  <p className="text-sm text-muted-foreground">{t({ ar: 'نقطة ولاء', fr: 'Points de fidélité', en: 'Loyalty points' })}</p>
  <p className="text-xs text-muted-foreground mt-3">{t({ ar: 'كل 100 د.ج = نقطة واحدة', fr: '100 DZD = 1 point', en: '100 DZD = 1 point' })}</p>

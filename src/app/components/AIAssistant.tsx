@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { X, Copy, Check, Send, RefreshCw } from 'lucide-react';
+import { X, Send, Bot, Sparkles, ShoppingCart, Copy, Check, Trash2, RefreshCw } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useCart } from '../contexts/CartContext';
@@ -30,7 +30,8 @@ function extractKeywords(text: string, lang: string): string[] {
   return [...new Set(words.filter(w => !sw.includes(w)))];
 }
 
-interface ProductResult {id: number;
+interface ProductResult {
+  id: number;
   nameAr: string;
   nameFr: string;
   nameEn: string;
@@ -42,7 +43,8 @@ interface ProductResult {id: number;
   brand?: string;
 }
 
-interface ChatMsg {role: 'user' | 'assistant';
+interface ChatMsg {
+  role: 'user' | 'assistant';
   text: string;
   products?: ProductResult[];
 }
@@ -71,7 +73,8 @@ const infoResponses: Record<string, Record<string, string>> = {
   },
 };
 
-function renderMarkdown(text: string): string {let html = text
+function renderMarkdown(text: string): string {
+  let html = text
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
@@ -84,7 +87,7 @@ function renderMarkdown(text: string): string {let html = text
   html = html.replace(/^[-*] (.+)$/gm, '<li class="chat-li">$1</li>');
   html = html.replace(/(<li.*<\/li>\n?)+/g, '<ul class="chat-ul">$&</ul>');
   html = html.replace(/^\d+\. (.+)$/gm, '<li class="chat-li">$1</li>');
-  html = html.replace(/(^|\n)((?:<li.*<\/li>\n?)+)/g, '$1<ol class="chat-ol">$2</ol>');
+  html = html.replace(/(?:^|\n)(<li.*<\/li>\n?)+/g, '<ol class="chat-ol">$&</ol>');
   html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
   html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, text, rawUrl) => {
@@ -333,6 +336,7 @@ export function AIAssistant() {
             title={t({ ar: 'المساعد الذكي', fr: 'Assistant IA', en: 'AI Assistant' })}
             className="fixed bottom-20 left-6 z-[var(--z-float)] w-14 h-14 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 text-white shadow-xl hover:shadow-2xl hover:scale-110 transition-all flex items-center justify-center"
           >
+            <Sparkles className="w-6 h-6" aria-hidden="true" />
           </motion.button>
         )}
       </AnimatePresence>
@@ -349,6 +353,9 @@ export function AIAssistant() {
           >
             <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-background">
               <div className="flex items-center gap-3">
+                <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center shadow-sm">
+                  <Bot className="w-4 h-4 text-white" />
+                </div>
                 <div>
                   <p className="font-semibold text-sm leading-tight">AI Assistant</p>
                   <p className="text-[10px] text-muted-foreground">{t({ ar: 'مساعد المتجر الذكي', fr: 'Assistant de la boutique', en: 'Store Assistant' })}</p>
@@ -361,6 +368,7 @@ export function AIAssistant() {
                     title={t({ ar: 'مسح المحادثة', fr: 'Effacer la conversation', en: 'Clear conversation' })}
                     className="p-2 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground"
                   >
+                    <Trash2 className="w-4 h-4" />
                   </button>
                 )}
                 <button
@@ -403,6 +411,7 @@ export function AIAssistant() {
                               onClick={() => addItem({ productId: p.id, quantity: 1, price: p.price, name: p.nameAr || p.nameFr || p.nameEn })}
                               className="w-7 h-7 rounded-lg bg-primary text-primary-foreground hover:opacity-90 flex items-center justify-center transition-all flex-shrink-0"
                             >
+                              <ShoppingCart className="w-3.5 h-3.5" />
                             </button>
                           </div>
                         ))}
@@ -415,7 +424,7 @@ export function AIAssistant() {
                           className="p-1 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
                           title={t({ ar: 'نسخ', fr: 'Copier', en: 'Copy' })}
                         >
-                          {copiedId === i ? <Check className="w-3 h-3 text-green-500" /> : null}
+                          {copiedId === i ? <Check className="w-3 h-3 text-green-500" /> : <Copy className="w-3 h-3" />}
                         </button>
                         {i === messages.length - 1 && !loading && (
                           <button
@@ -423,6 +432,7 @@ export function AIAssistant() {
                             className="p-1 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
                             title={t({ ar: 'إعادة', fr: 'Régénérer', en: 'Regenerate' })}
                           >
+                            <RefreshCw className="w-3 h-3" />
                           </button>
                         )}
                       </div>
@@ -431,7 +441,9 @@ export function AIAssistant() {
                 </motion.div>
               ))}
               {loading && <TypingIndicator />}
+              <div ref={endRef} />
             </div>
+
             {messages.length < 2 && (
               <div className="px-4 pb-3 grid grid-cols-2 gap-2">
                 {suggestionCards.map((card, i) => (

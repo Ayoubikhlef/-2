@@ -1,5 +1,28 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Loader2, X } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowRight,
+  Calculator,
+  Check,
+  CheckCircle2,
+  Clapperboard,
+  Copy,
+  Crown,
+  Download,
+  Eye,
+  FileText,
+  Globe2,
+  ImageUp,
+  Loader2,
+  Lock,
+  LogIn,
+  Play,
+  ShieldCheck,
+  Sparkles,
+  Trash2,
+  Wand2,
+  X,
+} from 'lucide-react';
 import { toast } from 'sonner';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
@@ -38,13 +61,15 @@ import {
   type ProductVideoStyleChoice,
 } from '../utils/productVideo';
 
-type LandingMeta = {productName: string;
+type LandingMeta = {
+  productName: string;
   price: string;
   contact: string;
   theme?: LandingThemeChoice;
 };
 
-type TrialRecord = {at: number;
+type TrialRecord = {
+  at: number;
   result: string;
   language: AiStudioLanguage;
   mock?: boolean;
@@ -225,6 +250,7 @@ function LanguagePicker({
 }) {
   return (
     <div dir="ltr" className="flex items-center gap-1 rounded-xl bg-white/10 p-1 ring-1 ring-white/20">
+      <Globe2 className="mx-1.5 h-4 w-4 text-white/60" aria-hidden="true" />
       {(['ar', 'fr', 'en'] as const).map((code) => (
         <button
           key={code}
@@ -248,7 +274,8 @@ export function AiToolsPage() {
   const [outputLang, setOutputLang] = useState<AiStudioLanguage>(language || 'ar');
   const [values, setValues] = useState<Record<string, Record<string, string>>>({});
   const [images, setImages] = useState<Record<string, string>>({});
-  const [result, setResult] = useState<{tool: AiTool;
+  const [result, setResult] = useState<{
+    tool: AiTool;
     text: string;
     language: AiStudioLanguage;
     mock?: boolean;
@@ -1254,6 +1281,7 @@ export function AiToolsPage() {
       <section className="relative overflow-hidden border-b border-border bg-gradient-to-br from-primary/10 via-background to-background px-4 pb-14 pt-16">
         <div className="mx-auto max-w-6xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-xs font-semibold tracking-normal text-sky-700 dark:text-sky-300">
+            <Sparkles className="h-3.5 w-3.5" />
             {t({ ar: 'أدوات الذكاء الاصطناعي', fr: 'Outils d’IA', en: 'AI tools' })}
           </span>
           <h1 className="mt-5 text-3xl font-bold sm:text-4xl md:text-5xl">
@@ -1277,6 +1305,7 @@ export function AiToolsPage() {
               className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
             >
               {t({ ar: 'اختر أداة وابدأ', fr: 'Choisir un outil', en: 'Choose a tool' })}
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" />
             </a>
             <a
               href="/#booking"
@@ -1288,15 +1317,19 @@ export function AiToolsPage() {
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-2">
+              <Wand2 className="h-4 w-4 text-primary" />
               {t({ ar: `${TOOL_COUNT} أداة جاهزة`, fr: `${TOOL_COUNT} outils prêts`, en: `${TOOL_COUNT} ready tools` })}
             </span>
             <span className="inline-flex items-center gap-2">
+              <Check className="h-4 w-4 text-primary" />
               {t({ ar: 'تجربة مجانية لكل أداة', fr: 'Un essai gratuit par outil', en: 'One free trial per tool' })}
             </span>
             <span className="inline-flex items-center gap-2">
+              <Globe2 className="h-4 w-4 text-primary" />
               {t({ ar: 'نتيجة بالعربية أو الفرنسية أو الإنجليزية', fr: 'Résultat en AR, FR ou EN', en: 'Output in AR, FR or EN' })}
             </span>
             <span className="inline-flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-primary" />
               {t({ ar: 'معاينة إضافية مجانية بعد التسجيل', fr: 'Une preview offerte après inscription', en: 'One extra preview after signing in' })}
             </span>
           </div>
@@ -1310,6 +1343,7 @@ export function AiToolsPage() {
           className="group flex flex-wrap items-center gap-4 rounded-2xl border border-emerald-500/25 bg-gradient-to-br from-emerald-500/10 via-card to-card p-5 transition hover:border-emerald-500/45 hover:shadow-sm"
         >
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+            <Calculator className="h-5 w-5" />
           </span>
           <div className="min-w-0 flex-1">
             <h2 className="text-base font-bold sm:text-lg">
@@ -1329,6 +1363,7 @@ export function AiToolsPage() {
           </div>
           <span className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition group-hover:bg-emerald-700">
             {t({ ar: 'افتح الحاسبة', fr: 'Ouvrir le calculateur', en: 'Open the calculator' })}
+            <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
           </span>
         </a>
       </section>
@@ -1340,6 +1375,7 @@ export function AiToolsPage() {
           className="group flex flex-wrap items-center gap-4 rounded-2xl border border-indigo-500/25 bg-gradient-to-br from-indigo-500/10 via-card to-card p-5 transition hover:border-indigo-500/45 hover:shadow-sm"
         >
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">
+            <Crown className="h-5 w-5" />
           </span>
           <div className="min-w-0 flex-1">
             <h2 className="text-base font-bold sm:text-lg">
@@ -1373,6 +1409,7 @@ export function AiToolsPage() {
             {subscribed
               ? t({ ar: 'إدارة الاشتراك', fr: 'Gérer l’abonnement', en: 'Manage subscription' })
               : t({ ar: 'خطط الاشتراك', fr: 'Voir les formules', en: 'View plans' })}
+            <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
           </span>
         </a>
       </section>
@@ -1385,6 +1422,7 @@ export function AiToolsPage() {
             <section key={group.id}>
               <div className="mb-5 flex flex-wrap items-center gap-4">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <Icon className="h-5 w-5" />
                 </div>
                 <div>
                   <h2 className="text-xl font-bold sm:text-2xl">{t(group.label)}</h2>
@@ -1436,6 +1474,7 @@ export function AiToolsPage() {
         {!activeTool ? (
           <div className="rounded-3xl border border-dashed border-border bg-card/60 p-10 text-center">
             <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+              <Wand2 className="h-7 w-7" />
             </span>
             <h2 className="mt-4 text-xl font-bold">
               {t({ ar: 'اختر أداة من الأعلى', fr: 'Choisissez un outil ci-dessus', en: 'Pick a tool above' })}
@@ -1491,6 +1530,7 @@ export function AiToolsPage() {
                 </div>
 
                 <div className="flex items-center gap-2">
+                  <LanguagePicker value={outputLang} onChange={setOutputLang} />
                   <button
                     type="button"
                     onClick={closeTool}
@@ -1509,6 +1549,7 @@ export function AiToolsPage() {
                   <div className="space-y-4">
                     <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm">
                       <div className="flex items-center gap-2 font-bold text-amber-700 dark:text-amber-300">
+                        <Lock className="h-4 w-4" />
                         {t({
                           ar: 'استعملت التجربة المجانية لهذه الأداة',
                           fr: 'Vous avez utilisé l’essai gratuit de cet outil',
@@ -1528,12 +1569,14 @@ export function AiToolsPage() {
                           onClick={() => setAuthOpen(true)}
                           className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground transition hover:bg-primary/90"
                         >
+                          <LogIn className="h-3.5 w-3.5" />
                           {t({ ar: 'تسجيل الدخول / إنشاء حساب', fr: 'Connexion / créer un compte', en: 'Sign in / create account' })}
                         </button>
                         <a
                           href="/subscription"
                           className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-xs font-bold transition hover:bg-muted"
                         >
+                          <Crown className="h-3.5 w-3.5" />
                           {t({ ar: 'خطط الاشتراك', fr: 'Voir les abonnements', en: 'View plans' })}
                         </a>
                       </div>
@@ -1550,6 +1593,7 @@ export function AiToolsPage() {
                   <div className="space-y-4">
                     <div className="rounded-2xl border border-indigo-500/30 bg-indigo-500/10 p-4 text-sm">
                       <div className="flex items-center gap-2 font-bold text-indigo-700 dark:text-indigo-300">
+                        <Crown className="h-4 w-4" />
                         {t({
                           ar: 'انتهت معاينتك المجانية',
                           fr: 'Votre preview gratuite est utilisée',
@@ -1568,12 +1612,15 @@ export function AiToolsPage() {
                           href="/subscription"
                           className="inline-flex items-center gap-2 rounded-full bg-indigo-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-indigo-700"
                         >
+                          <Crown className="h-3.5 w-3.5" />
                           {t({ ar: 'اختر خطة واشترك', fr: 'Choisir une formule', en: 'Choose a plan' })}
+                          <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
                         </a>
                         <a
                           href="/ai-tools/calculator"
                           className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-xs font-bold transition hover:bg-muted"
                         >
+                          <Calculator className="h-3.5 w-3.5" />
                           {t({ ar: 'الحاسبة مجانية دائماً', fr: 'Calculateur toujours gratuit', en: 'Calculator stays free' })}
                         </a>
                       </div>
@@ -1616,6 +1663,7 @@ export function AiToolsPage() {
 
                     {used && accessMode === 'preview' && (
                       <div className="mb-4 flex items-start gap-2 rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-3 text-[11px] leading-relaxed text-indigo-800 dark:text-indigo-200">
+                        <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                         <span>
                           {t({
                             ar: 'هذه معاينتك الإضافية الوحيدة بعد التجربة. بعدها تحتاج اشتراكاً لمتابعة التوليد.',
@@ -1629,6 +1677,7 @@ export function AiToolsPage() {
                     {activeTool.needsImage && (
                       <div className="mb-5 rounded-2xl border-2 border-dashed border-border bg-muted/30 p-4">
                         <div className="flex items-center gap-2 text-sm font-bold">
+                          <ImageUp className="h-4 w-4 text-primary" />
                           {t({
                             ar: usesProductPhoto ? 'صورة المنتج' : 'صورة الإعلان',
                             fr: usesProductPhoto ? 'Photo du produit' : 'Image de la publicité',
@@ -1649,6 +1698,7 @@ export function AiToolsPage() {
                             />
                             <div className="min-w-0">
                               <p className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                                <CheckCircle2 className="h-3.5 w-3.5" />
                                 {t({
                                   ar:
                                     activeTool.id === 'product-video'
@@ -1697,6 +1747,7 @@ export function AiToolsPage() {
                                 onClick={() => setImage(null)}
                                 className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-bold transition hover:bg-muted"
                               >
+                                <Trash2 className="h-3.5 w-3.5" />
                                 {t({ ar: 'إزالة الصورة', fr: 'Retirer l’image', en: 'Remove image' })}
                               </button>
                             </div>
@@ -1716,7 +1767,9 @@ export function AiToolsPage() {
                             />
                             {uploading ? (
                               <Loader2 className="h-6 w-6 animate-spin text-primary" />
-                            ) : null}
+                            ) : (
+                              <ImageUp className="h-6 w-6 text-primary" />
+                            )}
                             <span className="text-sm font-bold">
                               {uploading
                                 ? t({ ar: 'جارٍ تجهيز الصورة…', fr: 'Préparation de l’image…', en: 'Preparing the image…' })
@@ -1750,6 +1803,7 @@ export function AiToolsPage() {
                             role="alert"
                             className="mt-3 flex items-start gap-2 rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-xs font-bold leading-relaxed text-destructive"
                           >
+                            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                             <span>{imageError}</span>
                           </p>
                         )}
@@ -1813,6 +1867,7 @@ export function AiToolsPage() {
 
                     {error && (
                       <div className="mt-4 flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                         <span>{error}</span>
                       </div>
                     )}
@@ -1820,6 +1875,7 @@ export function AiToolsPage() {
                     {videoTool && (showGuestPaywall || showMemberPaywall) ? (
                       <div className="mt-5 rounded-2xl border border-indigo-500/30 bg-indigo-500/10 p-4">
                         <p className="flex items-center gap-2 text-sm font-bold text-indigo-800 dark:text-indigo-200">
+                          <Crown className="h-4 w-4" />
                           {t({
                             ar: 'الرندر والتصدير مجانيان، لكن الكتابة بالذكاء الاصطناعي تحتاج حساباً',
                             fr: 'Le rendu et l’export restent gratuits ; la rédaction IA demande un compte',
@@ -1840,6 +1896,7 @@ export function AiToolsPage() {
                               onClick={() => setAuthOpen(true)}
                               className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground transition hover:bg-primary/90"
                             >
+                              <LogIn className="h-3.5 w-3.5" />
                               {t({ ar: 'تسجيل الدخول', fr: 'Se connecter', en: 'Sign in' })}
                             </button>
                           )}
@@ -1847,6 +1904,7 @@ export function AiToolsPage() {
                             href="/subscription"
                             className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-xs font-bold transition hover:bg-muted"
                           >
+                            <Crown className="h-3.5 w-3.5" />
                             {t({ ar: 'خطط الاشتراك', fr: 'Voir les formules', en: 'View plans' })}
                           </a>
                         </div>
@@ -1862,7 +1920,9 @@ export function AiToolsPage() {
                           >
                             {videoAiPhase === 'scenario' || videoAiPhase === 'job' || videoAiPhase === 'polling' || videoAiPhase === 'tts' || videoAiPhase === 'composing' ? (
                               <Loader2 className="h-4 w-4 animate-spin" />
-                            ) : null}
+                            ) : (
+                              <Clapperboard className="h-4 w-4" />
+                            )}
                             {videoAiPhase === 'scenario'
                               ? t({ ar: 'جارٍ كتابة السيناريو…', fr: 'Rédaction du scénario…', en: 'Writing the scenario…' })
                               : videoAiPhase === 'job'
@@ -1881,7 +1941,7 @@ export function AiToolsPage() {
                           disabled={loading || uploading}
                           className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
                         >
-                          {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                          {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
                           {loading
                             ? t({ ar: 'جارٍ التوليد…', fr: 'Génération…', en: 'Generating…' })
                             : videoTool
@@ -1961,7 +2021,7 @@ export function AiToolsPage() {
                         onClick={() => void copyResult()}
                         className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-xs font-bold transition hover:bg-muted"
                       >
-                        
+                        {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
                         {copied
                           ? t({ ar: 'تم النسخ', fr: 'Copié', en: 'Copied' })
                           : result.tool === 'landing-page'
@@ -1973,6 +2033,7 @@ export function AiToolsPage() {
                         onClick={downloadResult}
                         className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-xs font-bold transition hover:bg-muted"
                       >
+                        <Download className="h-3.5 w-3.5" />
                         {result.tool === 'landing-page'
                           ? t({ ar: 'تنزيل HTML', fr: 'Télécharger HTML', en: 'Download HTML' })
                           : t({ ar: 'تنزيل', fr: 'Télécharger', en: 'Download' })}
@@ -1987,6 +2048,7 @@ export function AiToolsPage() {
                       <div className="rounded-2xl border border-primary/25 bg-primary/5 p-4">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <p className="inline-flex items-center gap-2 text-xs font-bold text-primary">
+                            <Sparkles className="h-3.5 w-3.5" />
                             {t({
                               ar: 'نص الفيديو من الذكاء الاصطناعي',
                               fr: 'Texte de la vidéo par IA',
@@ -1999,6 +2061,7 @@ export function AiToolsPage() {
                               onClick={() => void copyVideoCaption()}
                               className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background/60 px-2.5 py-1.5 text-[11px] font-bold transition hover:bg-muted"
                             >
+                              <Copy className="h-3 w-3" />
                               {t({ ar: 'نسخ الوصف', fr: 'Copier la légende', en: 'Copy caption' })}
                             </button>
                           )}
@@ -2022,6 +2085,7 @@ export function AiToolsPage() {
                     {!videoImage ? (
                       <div className="rounded-2xl border border-dashed border-border bg-muted/20 p-8 text-center">
                         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                          <ImageUp className="h-7 w-7" />
                         </span>
                         <p className="mt-3 text-sm font-bold">
                           {t({ ar: 'ارفع صورة المنتج لتبدأ', fr: 'Importez la photo produit pour commencer', en: 'Upload the product photo to start' })}
@@ -2156,7 +2220,9 @@ export function AiToolsPage() {
                           >
                             {videoRendering ? (
                               <Loader2 className="h-4 w-4 animate-spin" />
-                            ) : null}
+                            ) : (
+                              <Play className="h-4 w-4" />
+                            )}
                             {videoRendering
                               ? t({
                                   ar: `جارٍ الرندر… ${Math.round(videoProgress * 100)}%`,
@@ -2178,6 +2244,7 @@ export function AiToolsPage() {
 
                         {videoError && (
                           <p className="flex items-start gap-2 rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-xs font-bold leading-relaxed text-destructive">
+                            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                             <span>{videoError}</span>
                           </p>
                         )}
@@ -2198,6 +2265,7 @@ export function AiToolsPage() {
                                 download={videoExport.filename}
                                 className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-emerald-700"
                               >
+                                <Download className="h-3.5 w-3.5" />
                                 {t({
                                   ar: `تنزيل ${videoExport.extension.toUpperCase()}`,
                                   fr: `Télécharger ${videoExport.extension.toUpperCase()}`,
@@ -2214,6 +2282,7 @@ export function AiToolsPage() {
                                 }
                                 className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-xs font-bold transition hover:bg-muted"
                               >
+                                <Download className="h-3.5 w-3.5" />
                                 {t({ ar: 'تنزيل الغلاف', fr: 'Télécharger la couverture', en: 'Download the cover' })}
                               </button>
                               <span className="ms-auto text-[11px] text-muted-foreground" dir="ltr">
@@ -2245,6 +2314,7 @@ export function AiToolsPage() {
                     {lastPreview && accessMode !== 'subscribed' && (
                       <div className="rounded-2xl border border-indigo-500/30 bg-indigo-500/10 p-4">
                         <p className="flex items-center gap-2 text-sm font-bold text-indigo-800 dark:text-indigo-200">
+                          <Crown className="h-4 w-4" />
                           {t({
                             ar: 'هذه كانت معاينتك المجانية الأخيرة',
                             fr: 'C’était votre dernière preview gratuite',
@@ -2262,7 +2332,9 @@ export function AiToolsPage() {
                           href="/subscription"
                           className="mt-3 inline-flex items-center gap-2 rounded-full bg-indigo-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-indigo-700"
                         >
+                          <Crown className="h-3.5 w-3.5" />
                           {t({ ar: 'عرض خطط الاشتراك', fr: 'Voir les formules', en: 'View subscription plans' })}
+                          <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
                         </a>
                       </div>
                     )}
@@ -2293,6 +2365,7 @@ export function AiToolsPage() {
                                   : 'text-muted-foreground hover:bg-muted'
                               }`}
                             >
+                              <Eye className="h-3.5 w-3.5" />
                               {t({ ar: 'معاينة الصفحة', fr: 'Aperçu de la page', en: 'Page preview' })}
                             </button>
                             <button
@@ -2307,6 +2380,7 @@ export function AiToolsPage() {
                                   : 'text-muted-foreground hover:bg-muted'
                               }`}
                             >
+                              <FileText className="h-3.5 w-3.5" />
                               {t({ ar: 'النص', fr: 'Texte', en: 'Text' })}
                             </button>
                           </div>
@@ -2316,6 +2390,7 @@ export function AiToolsPage() {
                               onClick={downloadText}
                               className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-xs font-bold transition hover:bg-muted"
                             >
+                              <Download className="h-3.5 w-3.5" />
                               {t({ ar: 'تنزيل النص', fr: 'Télécharger le texte', en: 'Download text' })}
                             </button>
                           )}
@@ -2379,6 +2454,7 @@ export function AiToolsPage() {
                     {lastPreview && accessMode !== 'subscribed' && (
                       <div className="mt-3 rounded-2xl border border-indigo-500/30 bg-indigo-500/10 p-4">
                         <p className="flex items-center gap-2 text-sm font-bold text-indigo-800 dark:text-indigo-200">
+                          <Crown className="h-4 w-4" />
                           {t({
                             ar: 'هذه كانت معاينتك المجانية الأخيرة',
                             fr: 'C’était votre dernière preview gratuite',
@@ -2396,7 +2472,9 @@ export function AiToolsPage() {
                           href="/subscription"
                           className="mt-3 inline-flex items-center gap-2 rounded-full bg-indigo-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-indigo-700"
                         >
+                          <Crown className="h-3.5 w-3.5" />
                           {t({ ar: 'عرض خطط الاشتراك', fr: 'Voir les formules', en: 'View subscription plans' })}
+                          <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
                         </a>
                       </div>
                     )}
@@ -2406,6 +2484,7 @@ export function AiToolsPage() {
                         className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground transition hover:bg-primary/90"
                       >
                         {t({ ar: 'أريد النسخة الاحترافية', fr: 'Je veux la version pro', en: 'I want the pro version' })}
+                        <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
                       </a>
                       <a
                         href="#ai-tools-grid"
@@ -2418,6 +2497,7 @@ export function AiToolsPage() {
                 ) : (
                   <div className="mt-4 rounded-2xl border border-dashed border-border bg-muted/20 p-8 text-center">
                     <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                      <Wand2 className="h-6 w-6" />
                     </span>
                     <p className="mt-3 text-sm font-bold">
                       {t({ ar: 'نتيجتك ستظهر هنا', fr: 'Votre résultat apparaîtra ici', en: 'Your result will appear here' })}
@@ -2496,6 +2576,3 @@ export function AiToolsPage() {
     </div>
   );
 }
-
-
-

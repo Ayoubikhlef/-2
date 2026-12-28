@@ -1,5 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Loader2, ShieldOff, UserPlus, X } from 'lucide-react';
+import {
+  CheckCircle2,
+  CreditCard,
+  Loader2,
+  RefreshCw,
+  ShieldOff,
+  UserPlus,
+  X,
+  XCircle,
+} from 'lucide-react';
 import { toast } from 'sonner';
 import { useLanguage } from '../contexts/LanguageContext';
 import { api, type SubscriptionPlan, type SubscriptionPlanId } from '../utils/api';
@@ -220,6 +229,7 @@ export function SubscriptionAdmin() {
           disabled={loading}
           className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-xs font-bold text-white/80 transition hover:bg-slate-800 disabled:opacity-60"
         >
+          <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
           {t({ ar: 'تحديث', fr: 'Actualiser', en: 'Refresh' })}
         </button>
       </div>
@@ -263,7 +273,7 @@ export function SubscriptionAdmin() {
             disabled={granting || !grantEmail.trim()}
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {granting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+            {granting ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />}
             {t({ ar: 'تفعيل', fr: 'Activer', en: 'Activate' })}
           </button>
         </div>
@@ -310,6 +320,7 @@ export function SubscriptionAdmin() {
                         onClick={() => setReceipt(payment)}
                         className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1.5 text-[11px] font-bold text-sky-300 transition hover:bg-slate-800"
                       >
+                        <CreditCard className="h-3 w-3" />
                         {t({ ar: 'عرض الوصل', fr: 'Voir le reçu', en: 'View receipt' })}
                       </button>
                     )}
@@ -322,7 +333,7 @@ export function SubscriptionAdmin() {
                         disabled={busyId === payment.id}
                         className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500/15 px-3 py-2 text-xs font-bold text-emerald-300 ring-1 ring-emerald-500/30 transition hover:bg-emerald-500/25 disabled:opacity-50"
                       >
-                        {busyId === payment.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+                        {busyId === payment.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <CheckCircle2 className="h-3.5 w-3.5" />}
                         {t({ ar: 'تفعيل', fr: 'Activer', en: 'Activate' })}
                       </button>
                       <button
@@ -331,6 +342,7 @@ export function SubscriptionAdmin() {
                         disabled={busyId === payment.id}
                         className="inline-flex items-center gap-1.5 rounded-xl bg-rose-500/10 px-3 py-2 text-xs font-bold text-rose-300 ring-1 ring-rose-500/30 transition hover:bg-rose-500/20 disabled:opacity-50"
                       >
+                        <XCircle className="h-3.5 w-3.5" />
                         {t({ ar: 'رفض', fr: 'Refuser', en: 'Reject' })}
                       </button>
                     </div>
@@ -385,6 +397,7 @@ export function SubscriptionAdmin() {
       </div>
 
       <p className="flex items-center gap-2 text-[11px] leading-relaxed text-white/40">
+        <CreditCard className="h-3.5 w-3.5" />
         {t({
           ar: 'دفع Chargily يُفعّل تلقائياً عبر webhook. تحويل CCP/BaridiMob يبقى بانتظار مراجعتك للوصل.',
           fr: 'Chargily active automatiquement via webhook. Les virements CCP/BaridiMob attendent votre vérification.',

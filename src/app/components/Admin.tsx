@@ -5,7 +5,7 @@ import { getStoredProducts, initializeProducts, pullProductsFromServer } from '.
 import { type Product } from '../data/products';
 import { getStoredServices, initializeServices } from '../utils/serviceStorage';
 import { defaultServices, type ServiceCategory } from '../data/services';
-import { RefreshCw, ChevronDown, Phone, DollarSign, Package, Eye, Lock, Lightbulb, Wrench, FileText, Globe, Settings, Star, Download, Shield, ArrowRight, Sparkles, PhoneCall, BarChart3, ShoppingBag, Boxes, Users, TicketPercent, Newspaper, MessageSquareText, Bot } from 'lucide-react';
+import { RefreshCw, Trash2, ChevronDown, Phone, MapPin, Mail, DollarSign, Package, Eye, EyeOff, Lock, Lightbulb, Wrench, FileText, Globe, Settings, Star, MailOpen, Download, Shield, ArrowRight, Sparkles, MessageCircle, PhoneCall, BarChart3, ShoppingBag, Boxes, Users, TicketPercent, Newspaper, MessageSquareText, Bot } from 'lucide-react';
 import { toast } from 'sonner';
 import { isMaintenanceMode, setMaintenanceMode, getMaintenanceMessage, setMaintenanceMessage } from '../utils/maintenanceStorage';
 import { syncAllFromServer, getSyncStatus, getLastSyncTime } from '../utils/globalSync';
@@ -942,7 +942,7 @@ export function Admin() {
                           })}
                           className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-slate-500 transition hover:bg-white/5 hover:text-sky-300"
                         >
-                          {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                          {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                         </button>
                       </div>
                     </div>
@@ -1159,6 +1159,9 @@ export function Admin() {
             <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-4 mb-6">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center flex-shrink-0">
+                    <Wrench className="w-5 h-5 text-amber-400" />
+                  </div>
                   <div>
                     <p className="text-sm font-bold">{t({ ar: 'وضع الصيانة', fr: 'Mode maintenance', en: 'Maintenance Mode' })}</p>
                     <p className="text-[10px] text-white/40">{t({ ar: 'منع الوصول العام', fr: 'Empêcher l\'accès public', en: 'Prevent public access' })}</p>
@@ -1203,6 +1206,9 @@ export function Admin() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
               <button onClick={() => setTab('manage-products')}
                 className="flex items-center gap-3 rounded-2xl border border-white/10 bg-slate-900/60 p-4 hover:bg-slate-800/80 transition-all text-white text-left">
+                <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center flex-shrink-0">
+                  <Package className="w-5 h-5 text-primary" />
+                </div>
                 <div>
                   <p className="text-sm font-bold">{t({ ar: 'إضافة منتج', fr: 'Ajouter produit', en: 'Add Product' })}</p>
                   <p className="text-[10px] text-white/40">{t({ ar: 'منتج جديد', fr: 'Nouveau produit', en: 'New product' })}</p>
@@ -1210,6 +1216,9 @@ export function Admin() {
               </button>
               <button onClick={() => setTab('manage-services')}
                 className="flex items-center gap-3 rounded-2xl border border-white/10 bg-slate-900/60 p-4 hover:bg-slate-800/80 transition-all text-white text-left">
+                <div className="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center flex-shrink-0">
+                  <Lightbulb className="w-5 h-5 text-amber-400" />
+                </div>
                 <div>
                   <p className="text-sm font-bold">{t({ ar: 'إدارة الخدمات', fr: 'Gérer services', en: 'Manage Services' })}</p>
                   <p className="text-[10px] text-white/40">{t({ ar: 'تعديل الخدمات', fr: 'Modifier services', en: 'Edit services' })}</p>
@@ -1217,6 +1226,9 @@ export function Admin() {
               </button>
               <button onClick={() => setTab('coupons')}
                 className="flex items-center gap-3 rounded-2xl border border-white/10 bg-slate-900/60 p-4 hover:bg-slate-800/80 transition-all text-white text-left">
+                <div className="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
+                  <DollarSign className="w-5 h-5 text-emerald-400" />
+                </div>
                 <div>
                   <p className="text-sm font-bold">{t({ ar: 'كود خصم', fr: 'Code promo', en: 'Add Coupon' })}</p>
                   <p className="text-[10px] text-white/40">{t({ ar: 'خصم جديد', fr: 'Nouveau code', en: 'New coupon' })}</p>
@@ -1225,6 +1237,9 @@ export function Admin() {
               <button onClick={handleRefresh}
                 disabled={isRefreshing}
                 className="flex items-center gap-3 rounded-2xl border border-white/10 bg-slate-900/60 p-4 hover:bg-slate-800/80 transition-all text-white text-left disabled:cursor-not-allowed disabled:opacity-60">
+                <div className="w-10 h-10 rounded-xl bg-rose-500/20 flex items-center justify-center flex-shrink-0">
+                  <RefreshCw className={`w-5 h-5 text-rose-400 ${isRefreshing ? 'animate-spin' : ''}`} />
+                </div>
                 <div>
                   <p className="text-sm font-bold">{t({ ar: 'تحديث', fr: 'Actualiser', en: 'Refresh' })}</p>
                   <p className="text-[10px] text-white/40">{t({ ar: 'تحديث الطلبات الجديدة', fr: 'Actualiser les nouvelles commandes', en: 'Refresh new orders' })}</p>
@@ -1262,6 +1277,7 @@ export function Admin() {
         /* Orders */
         filteredOrders.length === 0 ? (
           <div className="rounded-[32px] border border-white/10 bg-slate-900/80 p-16 text-center">
+            <Package className="w-16 h-16 text-muted-foreground/30 mx-auto mb-4" />
             <p className="text-xl text-muted-foreground">
               {tab === 'services'
                   ? t({ ar: 'لا توجد حجوزات خدمات حالياً.', fr: 'Aucune réservation de service pour le moment.', en: 'No service bookings yet.' })
@@ -1325,6 +1341,7 @@ export function Admin() {
                         title={t({ ar: 'إرسال تأكيد واتساب مع صورة المنتج', fr: 'Envoyer la confirmation WhatsApp avec la photo', en: 'Send WhatsApp confirmation with the image' })}
                         className="p-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/25 text-emerald-300 transition-all"
                       >
+                        <MessageCircle className="w-4 h-4" />
                       </button>
 
                       {/* Status Dropdown */}
@@ -1379,14 +1396,15 @@ export function Admin() {
                         className="p-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-400 transition-all border border-emerald-500/20"
                         title={t({ ar: 'تحميل الفاتورة', fr: 'Télécharger la facture', en: 'Download Invoice' })}
                       >
+                        <FileText className="w-4 h-4" />
                       </button>
 
                       {/* Delete */}
                       <button
                         onClick={() => handleDeleteOrder(order.id)}
-                        className="p-3 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-400 transition-all border border-red-500/20 text-xs font-bold"
+                        className="p-3 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-400 transition-all border border-red-500/20"
                       >
-                        Del
+                        <Trash2 className="w-4 h-4" />
                       </button>
 
                       {/* Expand/Collapse */}
@@ -1405,20 +1423,24 @@ export function Admin() {
                           <div className="grid gap-4 md:grid-cols-2">
                             <div className="rounded-2xl bg-slate-800/50 p-4">
                               <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
+                                <Phone className="w-4 h-4" />
                                 {t({ ar: 'الهاتف', fr: 'Téléphone', en: 'Phone' })}
                               </div>
                               <p className="font-medium">{order.phone}</p>
                               <div className="flex items-center gap-2 text-sm text-muted-foreground mt-3 mb-2">
+                                <Mail className="w-4 h-4" />
                                 {t({ ar: 'البريد الإلكتروني', fr: 'E-mail', en: 'Email' })}
                               </div>
                               <p className="font-medium">{order.email || '-'}</p>
                             </div>
                             <div className="rounded-2xl bg-slate-800/50 p-4">
                               <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
+                                <MapPin className="w-4 h-4" />
                                 {t({ ar: 'الولاية', fr: 'Wilaya', en: 'Wilaya' })}
                               </div>
                               <p className="font-medium">{order.wilaya}</p>
                               <div className="flex items-center gap-2 text-sm text-muted-foreground mt-3 mb-2">
+                                <MapPin className="w-4 h-4" />
                                 {t({ ar: 'البلدية', fr: 'Commune', en: 'Municipality' })}
                               </div>
                               <p className="font-medium">{order.municipality}</p>
@@ -1427,6 +1449,7 @@ export function Admin() {
 
                           <div className="mt-4 rounded-2xl bg-slate-800/50 p-4">
                             <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
+                              <MapPin className="w-4 h-4" />
                               {t({ ar: 'العنوان الكامل', fr: 'Adresse complète', en: 'Full address' })}
                             </div>
                             <p className="font-medium">{order.address}</p>
@@ -1474,6 +1497,7 @@ export function Admin() {
                               href={`tel:${order.phone}`}
                               className="inline-flex items-center gap-2 rounded-full bg-emerald-500/20 text-emerald-400 px-5 py-2.5 text-sm font-semibold hover:bg-emerald-500/30 transition-all"
                             >
+                              <Phone className="w-4 h-4" />
                               {t({ ar: 'اتصال', fr: 'Appeler', en: 'Call' })}
                             </a>
                             <a

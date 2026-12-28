@@ -10,7 +10,15 @@ import {
   type ReactNode,
 } from 'react';
 import gsap from 'gsap';
-import { LogOut, Menu, Search, X } from 'lucide-react';
+import {
+  Download,
+  LogOut,
+  Menu,
+  RefreshCw,
+  Search,
+  Trash2,
+  X,
+} from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { brand } from '../config/brand';
 import './admin-glass.css';
@@ -23,13 +31,14 @@ export interface AdminNavItem {
   label: string;
   title: string;
   subtitle: string;
-  icon: ComponentType<{size?: number | string; className?: string; strokeWidth?: number | string }>;
+  icon: ComponentType<{ size?: number | string; className?: string; strokeWidth?: number | string }>;
   count?: number;
 }
 
 type SyncStatus = 'idle' | 'syncing' | 'success' | 'error';
 
-export interface AdminGlassShellProps {activeTab: string;
+export interface AdminGlassShellProps {
+  activeTab: string;
   onTabChange: (id: string) => void;
   items: AdminNavItem[];
   userName: string;
@@ -94,7 +103,8 @@ export function CountUp({
   value,
   format = defaultFormat,
   className,
-}: {value: number;
+}: {
+  value: number;
   format?: (value: number) => string;
   className?: string;
 }) {
@@ -146,7 +156,7 @@ export function GlassStat({
   format,
   label,
 }: {
-  icon: ComponentType<{size?: number | string }>;
+  icon: ComponentType<{ size?: number | string }>;
   accent: string;
   value: number;
   format?: (value: number) => string;
@@ -512,6 +522,7 @@ export function AdminGlassShell({
           </div>
 
           <div className="ag-search">
+            <Search size={15} aria-hidden="true" />
             <input
               ref={searchRef}
               type="search"
@@ -636,6 +647,7 @@ export function AdminGlassShell({
                 aria-label={actions.export}
                 title={actions.export}
               >
+                <Download size={15} />
                 <span className="ag-btn-label">{actions.export}</span>
               </button>
               <button
@@ -646,6 +658,7 @@ export function AdminGlassShell({
                 aria-label={isRefreshing ? actions.refreshing : actions.refresh}
                 title={isRefreshing ? actions.refreshing : actions.refresh}
               >
+                <RefreshCw size={15} className={isRefreshing ? 'ag-spin' : undefined} />
                 <span className="ag-btn-label">{isRefreshing ? actions.refreshing : actions.refresh}</span>
               </button>
               <button
@@ -655,6 +668,7 @@ export function AdminGlassShell({
                 aria-label={actions.clear}
                 title={actions.clear}
               >
+                <Trash2 size={15} />
                 <span className="ag-btn-label">{actions.clear}</span>
               </button>
               <button

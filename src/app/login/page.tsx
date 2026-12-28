@@ -14,7 +14,7 @@ import { GradientBackground } from '../components/GradientBackground';
 import { SocialLoginButtons } from '../components/SocialLoginButtons';
 
 // Icons (using Lucide React which should be available)
-import { Loader2 } from 'lucide-react';
+import { Loader2, CheckCircle2, AlertCircle, ArrowLeft } from 'lucide-react';
 
 // Types for form state
 interface FormState {
@@ -306,6 +306,7 @@ export default function LoginPage() {
             {/* Success message */}
             {message?.type === 'success' && (
               <div className="mb-6 flex items-center gap-2 rounded-lg bg-green-500/10 p-3 text-green-200">
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
                 <span className="text-sm">{message.text}</span>
               </div>
             )}
@@ -313,6 +314,7 @@ export default function LoginPage() {
             {/* Error message */}
             {message?.type === 'error' && (
               <div className="mb-6 flex items-center gap-2 rounded-lg bg-red-500/10 p-3 text-red-200">
+                <AlertCircle className="h-4 w-4 shrink-0" />
                 <span className="text-sm">{message.text}</span>
               </div>
             )}
@@ -320,6 +322,7 @@ export default function LoginPage() {
             {/* Info message */}
             {message?.type === 'info' && (
               <div className="mb-6 flex items-center gap-2 rounded-lg bg-blue-500/10 p-3 text-blue-200">
+                <AlertCircle className="h-4 w-4 shrink-0" />
                 <span className="text-sm">{message.text}</span>
               </div>
             )}

@@ -4,7 +4,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { LoyaltyCard } from './LoyaltyCard';
 import { saveOrder, describeOrderError } from '../utils/orderStorage';
 import { wilayas, getMunicipalities } from '../data/products';
-import { Phone } from 'lucide-react';
+import { Mail, Phone, MapPin, DollarSign, Banknote, CreditCard, Percent, FileText } from 'lucide-react';
 import { toast } from 'sonner';
 import { formatPrice } from '../lib/utils';
 import { DeliveryCalculator } from './DeliveryCalculator';
@@ -353,6 +353,7 @@ ${discountAmount > 0 ? `🎉 ${t({ ar: 'الخصم:', fr: 'Réduction:', en: 'Di
               <div className="space-y-4">
                 <div>
                   <label className="flex items-center gap-2 mb-2 font-semibold">
+                    <Phone className="w-5 h-5 text-primary" />
                     {t({ ar: 'الاسم الكامل', fr: 'Nom complet', en: 'Full Name' })}
                   </label>
                   <input
@@ -367,6 +368,7 @@ ${discountAmount > 0 ? `🎉 ${t({ ar: 'الخصم:', fr: 'Réduction:', en: 'Di
 
                 <div>
                   <label className="flex items-center gap-2 mb-2 font-semibold">
+                    <Phone className="w-5 h-5 text-primary" />
                     {t({ ar: 'رقم الهاتف', fr: 'Numéro de téléphone', en: 'Phone Number' })}
                   </label>
                   <input
@@ -381,6 +383,7 @@ ${discountAmount > 0 ? `🎉 ${t({ ar: 'الخصم:', fr: 'Réduction:', en: 'Di
 
                 <div>
                   <label className="flex items-center gap-2 mb-2 font-semibold">
+                    <Mail className="w-5 h-5 text-primary" />
                     {t({ ar: 'البريد الإلكتروني', fr: 'E-mail', en: 'Email' })}
                   </label>
                   <input
@@ -429,6 +432,7 @@ ${discountAmount > 0 ? `🎉 ${t({ ar: 'الخصم:', fr: 'Réduction:', en: 'Di
 
                 <div>
                   <label className="flex items-center gap-2 mb-2 font-semibold">
+                    <MapPin className="w-5 h-5 text-primary" />
                     {t({ ar: 'العنوان', fr: 'Adresse', en: 'Address' })}
                   </label>
                   <textarea
@@ -454,6 +458,7 @@ ${discountAmount > 0 ? `🎉 ${t({ ar: 'الخصم:', fr: 'Réduction:', en: 'Di
                       paymentMethod === 'cod' ? 'border-primary bg-primary/5 ring-1 ring-primary/30' : 'border-border hover:border-primary/30'
                     }`}
                   >
+                    <Banknote className="h-5 w-5 shrink-0 text-primary" />
                     {t({ ar: 'الدفع عند الاستلام', fr: 'Paiement à la livraison', en: 'Cash on Delivery' })}
                   </button>
                                     {paypalEnabled && (
@@ -464,6 +469,7 @@ ${discountAmount > 0 ? `🎉 ${t({ ar: 'الخصم:', fr: 'Réduction:', en: 'Di
                         paymentMethod === 'paypal' ? 'border-primary bg-primary/5 ring-1 ring-primary/30' : 'border-border hover:border-primary/30'
                       }`}
                     >
+                      <CreditCard size={16} className="inline mr-2" />
                       {t({ ar: 'الدفع الآمن عبر PayPal', fr: 'Paiement sécurisé via PayPal', en: 'Secure payment via PayPal' })}
                     </button>
                   )}
@@ -475,6 +481,7 @@ ${discountAmount > 0 ? `🎉 ${t({ ar: 'الخصم:', fr: 'Réduction:', en: 'Di
                         paymentMethod === 'slickpay' ? 'border-primary bg-primary/5 ring-1 ring-primary/30' : 'border-border hover:border-primary/30'
                       }`}
                     >
+                      <CreditCard size={16} className="inline mr-2" />
                       {t({ ar: 'الدفع عبر SlickPay (CIB/Edahabia)', fr: 'Paiement via SlickPay (CIB/Edahabia)', en: 'Pay via SlickPay (CIB/Edahabia)' })}
                     </button>
                   )}
@@ -583,6 +590,7 @@ ${discountAmount > 0 ? `🎉 ${t({ ar: 'الخصم:', fr: 'Réduction:', en: 'Di
                         }}
                         className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 px-5 py-3 text-sm font-bold text-white hover:from-emerald-400 hover:to-green-500 shadow-md transition-all"
                       >
+                        <FileText className="w-4 h-4" />
                         {t({ ar: 'الفاتورة PDF', fr: 'Facture PDF', en: 'PDF Invoice' })}
                       </button>
                     )}
@@ -593,6 +601,7 @@ ${discountAmount > 0 ? `🎉 ${t({ ar: 'الخصم:', fr: 'Réduction:', en: 'Di
                         rel="noopener noreferrer"
                         className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-green-500 to-emerald-600 px-5 py-3 text-sm font-bold text-white hover:from-green-400 hover:to-emerald-500 shadow-md transition-all"
                       >
+                        <Phone className="w-4 h-4" />
                         {t({ ar: 'واتساب', fr: 'WhatsApp', en: 'WhatsApp' })}
                       </a>
                     )}
@@ -640,6 +649,7 @@ ${discountAmount > 0 ? `🎉 ${t({ ar: 'الخصم:', fr: 'Réduction:', en: 'Di
                 {/* Coupon */}
                 <div className="space-y-2">
                   <label className="text-sm font-semibold flex items-center gap-1">
+                    <Percent className="w-4 h-4" />
                     {t({ ar: 'كود الخصم', fr: 'Code promo', en: 'Coupon Code' })}
                   </label>
                   {appliedCoupon ? (

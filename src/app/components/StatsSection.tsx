@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'motion/react';
+import { Users, PackageCheck, Clock3, MapPin } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 
 function Counter({ target, suffix }: { target: number; suffix?: string }) {
@@ -34,10 +35,10 @@ export function StatsSection() {
   const { t } = useLanguage();
 
   const stats = [
-    { value: 1200, suffix: '+', label: t({ ar: 'عميل سعيد', fr: 'Clients satisfaits', en: 'Happy customers' }) },
-    { value: 3500, suffix: '+', label: t({ ar: 'طلب منجّز', fr: 'Commandes livrées', en: 'Orders delivered' }) },
-    { value: 8, suffix: '', label: t({ ar: 'سنوات خبرة', fr: "Années d'expérience", en: 'Years of experience' }) },
-    { value: 58, suffix: '', label: t({ ar: 'ولاية نغطيها', fr: 'Wilayas couvertes', en: 'Wilayas covered' }) },
+    { icon: Users, value: 1200, suffix: '+', label: t({ ar: 'عميل سعيد', fr: 'Clients satisfaits', en: 'Happy customers' }) },
+    { icon: PackageCheck, value: 3500, suffix: '+', label: t({ ar: 'طلب منجّز', fr: 'Commandes livrées', en: 'Orders delivered' }) },
+    { icon: Clock3, value: 8, suffix: '', label: t({ ar: 'سنوات خبرة', fr: "Années d'expérience", en: 'Years of experience' }) },
+    { icon: MapPin, value: 58, suffix: '', label: t({ ar: 'ولاية نغطيها', fr: 'Wilayas couvertes', en: 'Wilayas covered' }) },
   ];
 
   return (
@@ -50,7 +51,7 @@ export function StatsSection() {
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-          {stats.map(({ value, suffix, label }, i) => (
+          {stats.map(({ icon: Icon, value, suffix, label }, i) => (
             <motion.div
               key={label}
               initial={{ opacity: 0, y: 24 }}
@@ -59,6 +60,9 @@ export function StatsSection() {
               transition={{ duration: 0.5, delay: i * 0.1 }}
               className="group card-copy text-center p-4 md:p-6 rounded-2xl bg-gray-50 dark:bg-muted/60 border border-border/50 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300"
             >
+              <div className="mx-auto mb-3 w-12 h-12 md:w-14 md:h-14 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                <Icon className="w-6 h-6 md:w-7 md:h-7 text-primary" />
+              </div>
               <p className="text-2xl md:text-3xl font-semibold text-primary mb-1">
                 <Counter target={value} suffix={suffix} />
               </p>
@@ -70,4 +74,3 @@ export function StatsSection() {
     </motion.section>
   );
 }
-

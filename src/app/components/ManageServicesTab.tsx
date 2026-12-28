@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { getStoredServices, addService, updateService, deleteService, initializeServices } from '../utils/serviceStorage';
 import { defaultServices, type ServiceCategory, type ServiceOption } from '../data/services';
-import { Save, X } from 'lucide-react';
+import { Plus, Edit3, Trash2, Save, X, Tag, Minus } from 'lucide-react';
 import { toast } from 'sonner';
 
 const emptyCategory = (): Partial<ServiceCategory> => ({
@@ -166,6 +166,7 @@ export function ManageServicesTab({ services, onUpdate }: { services: ServiceCat
         <div className="pt-4 border-t border-white/10">
           <button type="submit"
             className="inline-flex items-center gap-2 rounded-xl bg-primary text-slate-950 px-6 py-3 text-sm font-bold hover:bg-primary/90 transition-all">
+            <Save className="w-4 h-4" />
             {editingCategory?.id
               ? t({ ar: 'حفظ التعديلات', fr: 'Enregistrer', en: 'Save Changes' })
               : t({ ar: 'إضافة القسم', fr: 'Ajouter', en: 'Add Category' })}
@@ -227,6 +228,7 @@ export function ManageServicesTab({ services, onUpdate }: { services: ServiceCat
         <div className="pt-4 border-t border-white/10">
           <button type="submit"
             className="inline-flex items-center gap-2 rounded-xl bg-primary text-slate-950 px-6 py-3 text-sm font-bold hover:bg-primary/90 transition-all">
+            <Save className="w-4 h-4" />
             {option.value ? t({ ar: 'حفظ التعديلات', fr: 'Enregistrer', en: 'Save Changes' }) : t({ ar: 'إضافة الخدمة', fr: 'Ajouter', en: 'Add Service' })}
           </button>
         </div>
@@ -242,6 +244,7 @@ export function ManageServicesTab({ services, onUpdate }: { services: ServiceCat
         </p>
         <button onClick={handleNewCategory}
           className="inline-flex items-center gap-2 rounded-full bg-primary text-slate-950 px-5 py-2.5 text-sm font-bold hover:bg-primary/90 transition-all">
+          <Plus className="w-4 h-4" />
           {t({ ar: 'إضافة قسم', fr: 'Ajouter catégorie', en: 'Add Category' })}
         </button>
       </div>
@@ -252,6 +255,7 @@ export function ManageServicesTab({ services, onUpdate }: { services: ServiceCat
             <div className="flex items-start justify-between gap-4 mb-3">
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-1">
+                  <Tag className="w-5 h-5 text-white/50" />
                   <span className="text-xl font-bold text-white">
                     {category.label[language]}
                   </span>
@@ -262,9 +266,11 @@ export function ManageServicesTab({ services, onUpdate }: { services: ServiceCat
               <div className="flex items-center gap-2 shrink-0 self-start">
                 <button onClick={() => handleEditCategory(category)}
                   className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 transition-all border border-white/10">
+                  <Edit3 className="w-4 h-4" />
                 </button>
                 <button onClick={() => handleDeleteCategory(category.id)}
                   className="p-2.5 rounded-xl bg-red-500/20 text-red-400 hover:bg-red-500/30 transition-all border border-red-500/20">
+                  <Trash2 className="w-4 h-4" />
                 </button>
               </div>
             </div>
@@ -279,15 +285,18 @@ export function ManageServicesTab({ services, onUpdate }: { services: ServiceCat
                   <div className="flex items-center gap-2 shrink-0">
                     <button onClick={() => handleEditOption(category.id, opt)}
                       className="p-2 rounded-lg bg-slate-700 hover:bg-slate-600 transition-colors">
+                      <Edit3 className="w-4 h-4" />
                     </button>
                     <button onClick={() => handleDeleteOption(category.id, opt.value)}
                       className="p-2 rounded-lg bg-red-500/20 text-red-400 hover:bg-red-500/30 transition-colors">
+                      <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
                 </div>
               ))}
               <button onClick={() => handleNewOption(category.id)}
                 className="col-span-full rounded-xl border-2 border-dashed border-white/10 bg-slate-800/50 p-4 text-center text-white/60 hover:border-primary hover:bg-slate-800/80 transition-all">
+                <Plus className="w-5 h-5 mx-auto mb-1" />
                 <span className="text-sm">{t({ ar: 'إضافة خدمة', fr: 'Ajouter service', en: 'Add Service' })}</span>
               </button>
             </div>

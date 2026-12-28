@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
-import { Save, X, Copy } from 'lucide-react';
+import { Plus, Trash2, Edit3, Save, X, Copy, CheckCircle, Percent, DollarSign, CalendarDays } from 'lucide-react';
 import { toast } from 'sonner';
 import { getStoredCoupons, saveCoupon, deleteCoupon as deleteStoredCoupon, toggleCoupon as toggleStoredCoupon, loadCouponsFromServer, type Coupon } from '../utils/couponStorage';
 
@@ -217,6 +217,7 @@ function CouponForm({
           type="submit"
           className="inline-flex items-center gap-2 rounded-xl bg-primary text-slate-950 px-5 py-2.5 text-sm font-bold hover:bg-primary/90 transition-all"
         >
+          <Save className="w-4 h-4" />
           {initial?.id
             ? t({ ar: 'حفظ التعديلات', fr: 'Enregistrer', en: 'Save Changes' })
             : t({ ar: 'إضافة الكوبون', fr: 'Ajouter le coupon', en: 'Add Coupon' })}
@@ -350,12 +351,14 @@ export function CouponsTab() {
           onClick={handleNew}
           className="inline-flex items-center gap-2 rounded-full bg-primary text-slate-950 px-5 py-2.5 text-sm font-bold hover:bg-primary/90 transition-all self-start"
         >
+          <Plus className="w-4 h-4" />
           {t({ ar: 'إضافة كوبون', fr: 'Ajouter coupon', en: 'Add Coupon' })}
         </button>
       </div>
 
       {coupons.length === 0 ? (
         <div className="rounded-[32px] border border-white/10 bg-slate-900/80 p-16 text-center">
+          <Percent className="w-16 h-16 text-white/20 mx-auto mb-4" />
           <p className="text-xl text-white/40">
             {t({ ar: 'لا توجد كوبونات بعد', fr: 'Aucun coupon pour le moment', en: 'No coupons yet' })}
           </p>
@@ -391,7 +394,11 @@ export function CouponsTab() {
                           className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 transition-all border border-white/10"
                           title={t({ ar: 'نسخ الكود', fr: 'Copier le code', en: 'Copy code' })}
                         >
-                          {copiedCode === coupon.code ? '✓' : '⧉'}
+                          {copiedCode === coupon.code ? (
+                            <CheckCircle className="w-3.5 h-3.5 text-emerald-400" />
+                          ) : (
+                            <Copy className="w-3.5 h-3.5 text-white/60" />
+                          )}
                         </button>
                         <span
                           className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${
@@ -411,7 +418,11 @@ export function CouponsTab() {
                       </div>
                       <div className="flex items-center gap-4 mt-2 text-sm text-white/60 flex-wrap">
                         <span className="inline-flex items-center gap-1.5">
-                          {coupon.type === 'percentage'  ? null : null}
+                          {coupon.type === 'percentage' ? (
+                            <Percent className="w-3.5 h-3.5" />
+                          ) : (
+                            <DollarSign className="w-3.5 h-3.5" />
+                          )}
                           {coupon.type === 'percentage'
                             ? `${coupon.value}%`
                             : `${coupon.value.toLocaleString()} د.ج`}
@@ -423,6 +434,7 @@ export function CouponsTab() {
                           </span>
                         )}
                         <span className="inline-flex items-center gap-1.5">
+                          <CalendarDays className="w-3.5 h-3.5" />
                           {coupon.expiryDate ? formatDate(coupon.expiryDate) : t({ ar: 'بدون انتهاء', fr: 'Sans expiration', en: 'No expiry' })}
                         </span>
                       </div>
@@ -476,11 +488,13 @@ export function CouponsTab() {
                         onClick={() => handleEdit(coupon)}
                         className="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 transition-all border border-white/10"
                       >
+                        <Edit3 className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => handleDelete(coupon)}
                         className="p-3 rounded-xl bg-red-500/20 text-red-400 hover:bg-red-500/30 transition-all border border-red-500/20"
                       >
+                        <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
                   </div>

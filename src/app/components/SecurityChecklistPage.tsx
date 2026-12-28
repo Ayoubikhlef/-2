@@ -1,5 +1,34 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, BadgeDollarSign, Bug, Check, Circle, Cookie, Copy, Crosshair, Database, Download, Fingerprint, FolderLock, GitBranch, Globe2, HardDrive, KeyRound, Link2, Network, Package, ServerCog, ShieldCheck, Siren, Terminal, Timer, Upload } from 'lucide-react';
+import {
+  ArrowLeft,
+  BadgeDollarSign,
+  Bug,
+  Check,
+  CheckCircle2,
+  Circle,
+  Cookie,
+  Copy,
+  Crosshair,
+  Database,
+  Download,
+  Fingerprint,
+  FolderLock,
+  GitBranch,
+  Globe2,
+  HardDrive,
+  KeyRound,
+  Link2,
+  Network,
+  Package,
+  RotateCcw,
+  ServerCog,
+  ShieldCheck,
+  Siren,
+  Terminal,
+  Timer,
+  Upload,
+  type LucideIcon,
+} from 'lucide-react';
 import { toast } from 'sonner';
 import { useLanguage } from '../contexts/LanguageContext';
 import {
@@ -290,6 +319,7 @@ export function SecurityChecklistPage() {
           <div className="mt-7 flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.16em] text-primary">
+                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                 VIBE CODING
               </span>
               <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
@@ -329,7 +359,10 @@ export function SecurityChecklistPage() {
                   en: 'Security checklist progress',
                 })}
               >
-              <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${progress}%` }} />
+                <div
+                  className="h-full rounded-full bg-primary transition-all duration-300"
+                  style={{ width: `${percent}%` }}
+                />
               </div>
               <p className="mt-2 text-xs text-muted-foreground">
                 {t({
@@ -344,6 +377,7 @@ export function SecurityChecklistPage() {
                   onClick={download}
                   className="inline-flex items-center gap-2 rounded-xl bg-primary px-3.5 py-2 text-xs font-bold text-primary-foreground transition-opacity hover:opacity-90"
                 >
+                  <Download className="h-4 w-4" aria-hidden="true" />
                   {t({ ar: 'تحميل القائمة', fr: 'Télécharger', en: 'Download' })}
                 </button>
                 <button
@@ -353,7 +387,9 @@ export function SecurityChecklistPage() {
                 >
                   {copied === 'all' ? (
                     <Check className="h-4 w-4" aria-hidden="true" />
-                  ) : null}
+                  ) : (
+                    <Copy className="h-4 w-4" aria-hidden="true" />
+                  )}
                   {copied === 'all'
                     ? t({ ar: 'تم النسخ', fr: 'Copié', en: 'Copied' })
                     : t({ ar: 'نسخ الكل', fr: 'Tout copier', en: 'Copy all' })}
@@ -363,6 +399,7 @@ export function SecurityChecklistPage() {
                   onClick={reset}
                   className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3.5 py-2 text-xs font-bold text-muted-foreground transition-colors hover:text-foreground"
                 >
+                  <RotateCcw className="h-4 w-4" aria-hidden="true" />
                   {t({ ar: 'إعادة التقدّم', fr: 'Réinitialiser', en: 'Reset' })}
                 </button>
               </div>
@@ -471,7 +508,9 @@ export function SecurityChecklistPage() {
                     >
                       {copied === item.id ? (
                         <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                      ) : null}
+                      ) : (
+                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                      )}
                       {copied === item.id
                         ? t({ ar: 'تم النسخ', fr: 'Copié', en: 'Copied' })
                         : t({ ar: 'نسخ', fr: 'Copier', en: 'Copy' })}
@@ -498,7 +537,7 @@ export function SecurityChecklistPage() {
                   }`}
                 >
                   {isDone ? (
-                    <Check className="h-4 w-4" aria-hidden="true" />
+                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                   ) : (
                     <Circle className="h-4 w-4" aria-hidden="true" />
                   )}
@@ -534,7 +573,9 @@ export function SecurityChecklistPage() {
             >
               {copied === 'report' ? (
                 <Check className="h-4 w-4" aria-hidden="true" />
-              ) : null}
+              ) : (
+                <Copy className="h-4 w-4" aria-hidden="true" />
+              )}
               {copied === 'report'
                 ? t({ ar: 'تم النسخ', fr: 'Copié', en: 'Copied' })
                 : t({ ar: 'نسخ أمر التقرير', fr: 'Copier la commande', en: 'Copy the prompt' })}

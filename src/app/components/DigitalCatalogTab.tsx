@@ -18,7 +18,20 @@ import {
   saveDigitalCatalog,
   type DigitalCatalog,
 } from '../utils/digitalCatalogStorage';
-import { Check, Save, Search, X } from 'lucide-react';
+import {
+  Check,
+  Eye,
+  EyeOff,
+  Edit3,
+  Plus,
+  RotateCcw,
+  Save,
+  Search,
+  Sparkles,
+  Star,
+  Trash2,
+  X,
+} from 'lucide-react';
 import { toast } from 'sonner';
 
 const ICON_OPTIONS: DigitalServiceIcon[] = [
@@ -126,7 +139,8 @@ function LangField({
   onChange,
   textarea,
   required,
-}: {label: string;
+}: {
+  label: string;
   value: string;
   onChange: (value: string) => void;
   textarea?: boolean;
@@ -446,6 +460,7 @@ export function DigitalCatalogTab({ onUpdate }: { onUpdate?: () => void }) {
 
         <div className="flex flex-wrap gap-3 border-t border-white/10 pt-5">
           <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-slate-950 transition hover:bg-primary/90">
+            <Save className="h-4 w-4" />
             {t({ ar: 'حفظ الخدمة', fr: 'Enregistrer', en: 'Save service' })}
           </button>
           <button type="button" onClick={() => setEditingService(null)} className="rounded-xl border border-white/10 bg-slate-800 px-6 py-3 text-sm font-bold transition hover:bg-slate-700">
@@ -544,6 +559,7 @@ export function DigitalCatalogTab({ onUpdate }: { onUpdate?: () => void }) {
 
         <div className="flex flex-wrap gap-3 border-t border-white/10 pt-5">
           <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-slate-950 transition hover:bg-primary/90">
+            <Save className="h-4 w-4" />
             {t({ ar: 'حفظ الباقة', fr: 'Enregistrer', en: 'Save pack' })}
           </button>
           <button type="button" onClick={() => setEditingPackage(null)} className="rounded-xl border border-white/10 bg-slate-800 px-6 py-3 text-sm font-bold transition hover:bg-slate-700">
@@ -561,6 +577,7 @@ export function DigitalCatalogTab({ onUpdate }: { onUpdate?: () => void }) {
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <h3 className="flex items-center gap-2 text-2xl font-bold">
+              <Sparkles className="h-6 w-6 text-primary" />
               {t({ ar: 'الكتالوج الرقمي', fr: 'Catalogue digital', en: 'Digital catalogue' })}
             </h3>
             <p className="mt-1 text-sm text-white/50">
@@ -588,6 +605,7 @@ export function DigitalCatalogTab({ onUpdate }: { onUpdate?: () => void }) {
               onClick={() => setEditingService(newService())}
               className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-primary/90"
             >
+              <Plus className="h-4 w-4" />
               {t({ ar: 'خدمة جديدة', fr: 'Nouveau service', en: 'New service' })}
             </button>
             <button
@@ -595,6 +613,7 @@ export function DigitalCatalogTab({ onUpdate }: { onUpdate?: () => void }) {
               onClick={() => setEditingPackage(newPackage())}
               className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-4 py-2.5 text-sm font-bold text-amber-950 transition hover:bg-amber-300"
             >
+              <Plus className="h-4 w-4" />
               {t({ ar: 'باقة جديدة', fr: 'Nouveau pack', en: 'New pack' })}
             </button>
             <button
@@ -602,12 +621,14 @@ export function DigitalCatalogTab({ onUpdate }: { onUpdate?: () => void }) {
               onClick={handleReset}
               className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-slate-800 px-4 py-2.5 text-sm font-bold transition hover:bg-slate-700"
             >
+              <RotateCcw className="h-4 w-4" />
               {t({ ar: 'استرجاع الأصلي', fr: 'Réinitialiser', en: 'Reset' })}
             </button>
           </div>
         </div>
 
         <div className="relative mt-5">
+          <Search className="pointer-events-none absolute start-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/40" />
           <input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
@@ -619,6 +640,7 @@ export function DigitalCatalogTab({ onUpdate }: { onUpdate?: () => void }) {
 
       <div>
         <h4 className="mb-3 flex items-center gap-2 text-lg font-bold">
+          <Sparkles className="h-5 w-5 text-primary" />
           {t({ ar: 'الخدمات', fr: 'Services', en: 'Services' })}
         </h4>
         <div className="space-y-2">
@@ -656,7 +678,7 @@ export function DigitalCatalogTab({ onUpdate }: { onUpdate?: () => void }) {
                   title={t({ ar: 'إظهار / إخفاء', fr: 'Afficher / masquer', en: 'Show / hide' })}
                   className="rounded-lg border border-white/10 bg-slate-800 p-2 transition hover:bg-slate-700"
                 >
-                  {service.visible === false ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  {service.visible === false ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
                 <button
                   type="button"
@@ -664,6 +686,7 @@ export function DigitalCatalogTab({ onUpdate }: { onUpdate?: () => void }) {
                   title={t({ ar: 'تعديل', fr: 'Modifier', en: 'Edit' })}
                   className="rounded-lg border border-white/10 bg-slate-800 p-2 transition hover:bg-slate-700"
                 >
+                  <Edit3 className="h-4 w-4" />
                 </button>
                 <button
                   type="button"
@@ -671,6 +694,7 @@ export function DigitalCatalogTab({ onUpdate }: { onUpdate?: () => void }) {
                   title={t({ ar: 'حذف', fr: 'Supprimer', en: 'Delete' })}
                   className="rounded-lg border border-rose-500/20 bg-rose-500/10 p-2 text-rose-300 transition hover:bg-rose-500/20"
                 >
+                  <Trash2 className="h-4 w-4" />
                 </button>
               </div>
             </div>
@@ -685,6 +709,7 @@ export function DigitalCatalogTab({ onUpdate }: { onUpdate?: () => void }) {
 
       <div>
         <h4 className="mb-3 flex items-center gap-2 text-lg font-bold">
+          <Star className="h-5 w-5 text-amber-300" />
           {t({ ar: 'الباقات', fr: 'Packs', en: 'Packs' })}
         </h4>
         <div className="space-y-2">
@@ -724,7 +749,7 @@ export function DigitalCatalogTab({ onUpdate }: { onUpdate?: () => void }) {
                   title={t({ ar: 'إظهار / إخفاء', fr: 'Afficher / masquer', en: 'Show / hide' })}
                   className="rounded-lg border border-white/10 bg-slate-800 p-2 transition hover:bg-slate-700"
                 >
-                  {pkg.visible === false ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  {pkg.visible === false ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
                 <button
                   type="button"
@@ -732,6 +757,7 @@ export function DigitalCatalogTab({ onUpdate }: { onUpdate?: () => void }) {
                   title={t({ ar: 'تعديل', fr: 'Modifier', en: 'Edit' })}
                   className="rounded-lg border border-white/10 bg-slate-800 p-2 transition hover:bg-slate-700"
                 >
+                  <Edit3 className="h-4 w-4" />
                 </button>
                 <button
                   type="button"
@@ -739,6 +765,7 @@ export function DigitalCatalogTab({ onUpdate }: { onUpdate?: () => void }) {
                   title={t({ ar: 'حذف', fr: 'Supprimer', en: 'Delete' })}
                   className="rounded-lg border border-rose-500/20 bg-rose-500/10 p-2 text-rose-300 transition hover:bg-rose-500/20"
                 >
+                  <Trash2 className="h-4 w-4" />
                 </button>
               </div>
             </div>

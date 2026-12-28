@@ -7,7 +7,8 @@
 import type { ReactNode } from 'react';
 import './ProductShowcaseCard.css';
 
-type ProductShowcaseCardProps = {title: string;
+type ProductShowcaseCardProps = {
+  title: string;
   description: string;
   price: ReactNode;
   image: string;

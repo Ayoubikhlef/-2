@@ -1,5 +1,25 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, ChevronDown, Clock, CreditCard, Languages, LayoutDashboard, MessageCircle, Palette, Search, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Truck, Wrench } from 'lucide-react';
+import {
+  ArrowRight,
+  Check,
+  ChevronDown,
+  Clock,
+  CreditCard,
+  Globe,
+  Languages,
+  LayoutDashboard,
+  MapPin,
+  MessageCircle,
+  Palette,
+  Phone,
+  Search,
+  ShieldCheck,
+  ShoppingBag,
+  Smartphone,
+  Sparkles,
+  Truck,
+  Wrench,
+} from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { getSiteSettings } from '../utils/siteSettingsStorage';
 
@@ -207,6 +227,7 @@ export function WebStudioPage() {
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div>
               <span className="inline-flex items-center gap-2 bg-primary/10 text-primary text-xs sm:text-sm font-bold px-4 py-2 rounded-full mb-5">
+                <Sparkles className="w-4 h-4" />
                 {t({ ar: 'إنشاء المواقع والمتاجر · جيجل وكل الجزائر', fr: 'Création de sites & boutiques · Jijel et toute l’Algérie', en: 'Websites & stores · Jijel and all Algeria' })}
               </span>
 
@@ -233,7 +254,7 @@ export function WebStudioPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 bg-primary text-white px-6 py-3.5 rounded-xl text-sm sm:text-base font-bold hover:bg-primary/90 transition-all shadow-sm"
                 >
-                  
+                  <MessageCircle className="w-5 h-5" />
                   {t({ ar: 'تواصل عبر WhatsApp', fr: 'Discuter sur WhatsApp', en: 'Chat on WhatsApp' })}
                 </a>
                 <button
@@ -248,6 +269,7 @@ export function WebStudioPage() {
               <div className="flex flex-wrap gap-x-6 gap-y-3">
                 {trustPoints.map((point, idx) => (
                   <div key={idx} className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-muted-foreground">
+                    <point.icon className="w-4 h-4 text-primary" />
                     {t(point.label)}
                   </div>
                 ))}
@@ -302,7 +324,7 @@ export function WebStudioPage() {
               <div className="absolute -bottom-5 -start-3 sm:-start-6 bg-white dark:bg-card border border-border rounded-xl shadow-xl px-4 py-3">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-lg bg-emerald-500/15 flex items-center justify-center">
-                    
+                    <Globe className="w-4 h-4 text-emerald-600" />
                   </div>
                   <div>
                     <p className="text-[10px] text-muted-foreground leading-none mb-1">{t({ ar: 'موقع مباشر', fr: 'Site en ligne', en: 'Live site' })}</p>
@@ -330,24 +352,29 @@ export function WebStudioPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
             {[
               {
+                icon: Search,
                 title: { ar: 'ظهور في Google', fr: 'Visible sur Google', en: 'Found on Google' },
                 text: { ar: 'عملاؤك يبحثون عن «مستلزمات إعلام آلي + مدينتك». الموقع يضعك أمام المنافسين.', fr: 'Vos clients cherchent « informatique + votre ville ». Le site vous place devant la concurrence.', en: 'Customers search “computer shop + your city”. A site puts you ahead.' },
               },
               {
+                icon: ShieldCheck,
                 title: { ar: 'الثقة', fr: 'La confiance', en: 'Trust' },
                 text: { ar: 'الموقع الاحترافي يطمئن العميل أكثر من صفحة فيها ثلاث صور. الثقة تعني طلبات أكثر.', fr: 'Un site pro rassure plus qu’une page avec 3 photos. Confiance = plus de commandes.', en: 'A professional site reassures more than a page with 3 photos.' },
               },
               {
+                icon: Clock,
                 title: { ar: 'يعمل 24/24', fr: 'Ouvert 24h/24', en: 'Open 24/7' },
                 text: { ar: 'الطلبات تصل حتى أثناء نومك، دون الرد على كل رسالة يدوياً.', fr: 'Les commandes arrivent même la nuit, sans répondre à chaque message.', en: 'Orders arrive even at night, without answering every message.' },
               },
               {
+                icon: LayoutDashboard,
                 title: { ar: 'أنت المالك', fr: 'Vous êtes propriétaire', en: 'You own it' },
                 text: { ar: 'Facebook قد يوقف الحساب. الموقع واسم النطاق ملكك، ولا يمكن لأحد إيقافهما.', fr: 'Facebook peut suspendre un compte. Le site et le domaine vous appartiennent.', en: 'Facebook can suspend an account. Your site and domain are yours.' },
               },
             ].map((item, idx) => (
               <div key={idx} className="card-copy bg-white dark:bg-card rounded-2xl border border-border p-5 md:p-6">
                 <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+                  <item.icon className="w-5 h-5 text-primary" />
                 </div>
                 <h3 className="font-bold mb-2">{t(item.title)}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{t(item.text)}</p>
@@ -398,7 +425,7 @@ export function WebStudioPage() {
                   <div className="flex items-center justify-between mb-2">
                     <h3 className="font-semibold text-lg">{t(item.name)}</h3>
                     <span className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${active ? 'border-primary bg-primary' : 'border-border'}`}>
-                      {active ? <span className="w-2 h-2 rounded-full bg-white" /> : null}
+                      {active && <Check className="w-3 h-3 text-white" />}
                     </span>
                   </div>
                   <p className="text-xs text-muted-foreground mb-4 min-h-[32px]">{t(item.tagline)}</p>
@@ -412,7 +439,7 @@ export function WebStudioPage() {
                   <ul className="space-y-2">
                     {item.features.map((feature, idx) => (
                       <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm">
-                        
+                        <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                         <span className="text-muted-foreground leading-snug">{t(feature)}</span>
                       </li>
                     ))}
@@ -442,8 +469,9 @@ export function WebStudioPage() {
                       className={`flex items-center gap-3 rounded-xl border p-3 text-start transition-all ${included ? 'border-emerald-500/30 bg-emerald-500/5 cursor-default' : checked ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/40'}`}
                     >
                       <span className={`w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 ${checked ? 'bg-primary border-primary' : 'border-border'}`}>
-                        {checked ? null : null}
+                        {checked && <Check className="w-3 h-3 text-white" />}
                       </span>
+                      <extra.icon className="w-4 h-4 text-primary shrink-0" />
                       <span className="flex-1 text-xs sm:text-sm font-medium leading-snug">{t(extra.label)}</span>
                       <span className="text-[11px] font-bold text-muted-foreground whitespace-nowrap">
                         {included ? t({ ar: 'مشمول', fr: 'inclus', en: 'included' }) : `+${fmt(extra.price)}`}
@@ -486,7 +514,7 @@ export function WebStudioPage() {
                 rel="noopener noreferrer"
                 className="mt-auto inline-flex items-center justify-center gap-2 bg-white text-primary px-5 py-3 rounded-xl font-bold text-sm hover:bg-white/90 transition-all"
               >
-                
+                <MessageCircle className="w-4 h-4" />
                 {t({ ar: 'اطلب هذا العرض', fr: 'Demander ce devis', en: 'Request this quote' })}
               </a>
               <p className="text-[10px] text-white/60 mt-3 leading-relaxed">
@@ -519,6 +547,7 @@ export function WebStudioPage() {
               <div key={idx} className="card-copy relative bg-white dark:bg-card rounded-2xl border border-border p-5 md:p-6">
                 <span className="absolute top-4 end-4 text-3xl font-semibold text-primary/10">{step.n}</span>
                 <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+                  <step.icon className="w-5 h-5 text-primary" />
                 </div>
                 <h3 className="font-bold mb-2">{t(step.title)}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{t(step.text)}</p>
@@ -535,7 +564,7 @@ export function WebStudioPage() {
             <div className="grid md:grid-cols-2">
               <div className="p-6 md:p-8">
                 <span className="inline-flex items-center gap-2 text-xs font-bold text-emerald-600 bg-emerald-500/10 px-3 py-1.5 rounded-full mb-4">
-                  
+                  <Check className="w-3.5 h-3.5" />
                   {t({ ar: 'عمل حقيقي', fr: 'Réalisation', en: 'Real work' })}
                 </span>
                 <h3 className="text-xl md:text-2xl font-semibold mb-3">
@@ -568,6 +597,7 @@ export function WebStudioPage() {
                     { icon: Languages, label: { ar: '3 لغات', fr: '3 langues', en: '3 languages' } },
                   ].map((item, idx) => (
                     <div key={idx} className="bg-white/70 dark:bg-card/40 backdrop-blur rounded-xl border border-white/40 dark:border-white/10 p-3">
+                      <item.icon className="w-4 h-4 text-primary mb-2" />
                       <p className="text-[11px] font-bold leading-tight">{t(item.label)}</p>
                     </div>
                   ))}
@@ -633,7 +663,7 @@ export function WebStudioPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 bg-white text-slate-900 px-6 py-3.5 rounded-xl font-bold text-sm hover:bg-white/90 transition-all"
                 >
-                  
+                  <MessageCircle className="w-5 h-5" />
                   {t({ ar: 'احجز التشاور المجاني', fr: 'Réserver l’audit gratuit', en: 'Book the free audit' })}
                 </a>
                 <a
@@ -641,12 +671,12 @@ export function WebStudioPage() {
                   className="inline-flex items-center gap-2 border border-white/20 text-white px-6 py-3.5 rounded-xl font-bold text-sm hover:bg-white/10 transition-all"
                   dir="ltr"
                 >
-                  
+                  <Phone className="w-4 h-4" />
                   {phoneDisplay}
                 </a>
               </div>
               <div className="mt-6 flex items-center justify-center gap-2 text-xs text-blue-200/50">
-                
+                <MapPin className="w-3.5 h-3.5" />
                 {t(settings.contact.address)}
               </div>
             </div>

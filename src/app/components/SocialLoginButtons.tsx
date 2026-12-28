@@ -2,7 +2,8 @@
 
 import { Loader2 } from 'lucide-react';
 
-interface SocialLoginButtonProps {provider: 'google' | 'microsoft';
+interface SocialLoginButtonProps {
+  provider: 'google' | 'microsoft';
   onClick: (provider: 'google' | 'microsoft') => void;
   isLoading?: boolean;
 }

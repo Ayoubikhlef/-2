@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect, useCallback, useRef, memo } from 'react';
 import { createPortal } from 'react-dom';
-import { Plus, X, User, Phone, Info, Search, Home, Store, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ShoppingCart, Plus, Minus, X, User, Phone, Mail, MapPin, CheckCircle, Info, Heart, Search, Camera, Share2, Eye, Banknote, Home, Store, SlidersHorizontal, RotateCcw, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { wilayas, getMunicipalities } from '../data/locations';
 import type { Product } from '../data/products';
@@ -121,6 +121,7 @@ const ProductCard = memo(function ProductCard({
           className="product-card__quick-view"
           aria-label={t({ ar: 'معاينة', fr: 'Aperçu', en: 'Quick view' })}
         >
+          <Eye className="h-4 w-4" />
         </button>
       </div>
 
@@ -139,6 +140,7 @@ const ProductCard = memo(function ProductCard({
             title={wished ? t({ ar: 'إزالة من المفضلة', fr: 'Retirer des favoris', en: 'Remove from wishlist' }) : t({ ar: 'إضافة إلى المفضلة', fr: 'Ajouter aux favoris', en: 'Add to wishlist' })}
             className="product-card__fav"
           >
+            <Heart className={wished ? 'fill-red-500 text-red-500' : 'text-muted-foreground'} />
           </button>
         </div>
 
@@ -164,12 +166,14 @@ const ProductCard = memo(function ProductCard({
               onClick={() => onQuantityChange(product.id, -1)}
               aria-label={t({ ar: 'إنقاص الكمية', fr: 'Diminuer', en: 'Decrease' })}
             >
+              <Minus className="h-4 w-4" />
             </button>
             <span>{quantity}</span>
             <button
               onClick={() => onQuantityChange(product.id, 1)}
               aria-label={t({ ar: 'زيادة الكمية', fr: 'Augmenter', en: 'Increase' })}
             >
+              <Plus className="h-4 w-4" />
             </button>
           </div>
           <button
@@ -177,6 +181,7 @@ const ProductCard = memo(function ProductCard({
             aria-label={t({ ar: 'اطلب الآن', fr: 'Commander', en: 'Order Now' })}
             className="product-card__order"
           >
+            <ShoppingCart className="h-4 w-4 shrink-0" />
             <span>{t({ ar: 'اطلب الآن', fr: 'Commander', en: 'Order Now' })}</span>
           </button>
         </div>
@@ -620,6 +625,9 @@ export function Products() {
           <SkeletonGrid />
         ) : products.length === 0 ? (
           <div className="mx-auto max-w-xl rounded-3xl border border-border bg-card/70 px-6 py-14 text-center shadow-sm">
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+              <Store className="h-7 w-7" />
+            </div>
             <p className="text-xl font-bold text-foreground mb-2">
               {t({ ar: 'المنتجات ستتوفر قريباً', fr: 'Produits bientôt disponibles', en: 'Products coming soon' })}
             </p>
@@ -650,6 +658,7 @@ export function Products() {
         {/* Search + Filters */}
         <div className="mb-8 space-y-4">
           <div className="relative max-w-md mx-auto">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
             <input
               type="text"
               value={searchQuery}
@@ -665,6 +674,7 @@ export function Products() {
               className="absolute right-12 top-1/2 -translate-y-1/2 p-1.5 rounded-lg hover:bg-muted transition-colors"
               aria-label={t({ ar: 'بحث بالصورة', fr: 'Recherche par image', en: 'Visual search' })}
             >
+              <Camera className="w-5 h-5 text-muted-foreground hover:text-primary transition-colors" />
             </button>
             <button
               onClick={() => setComparisonOpen(true)}
@@ -709,6 +719,7 @@ export function Products() {
                   : 'border-border bg-card text-muted-foreground hover:border-primary hover:text-primary'
               }`}
             >
+              <SlidersHorizontal className="w-4 h-4" />
               {t({ ar: 'الفلاتر', fr: 'Filtres', en: 'Filters' })}
               {activeFilterCount > 0 && (
                 <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[11px] font-bold text-primary-foreground">
@@ -806,6 +817,7 @@ export function Products() {
               disabled={activeFilterCount === 0}
               className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 py-2.5 text-sm font-semibold transition hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
             >
+              <RotateCcw className="h-4 w-4" />
               {t({ ar: 'مسح الفلاتر', fr: 'Réinitialiser', en: 'Reset filters' })}
             </button>
           </div>
@@ -943,11 +955,16 @@ export function Products() {
                   {viewingProduct.price.toLocaleString()} د.ج
                 </span>
               </div>
+              <div className="max-w-xs">
+
+              </div>
+
               <p className="text-muted-foreground mb-8 text-lg">
                 {language === 'ar' ? viewingProduct.descAr : language === 'fr' ? viewingProduct.descFr : viewingProduct.descEn}
               </p>
 
               <h3 className="text-xl font-bold mb-6 flex items-center gap-2">
+                <Info className="w-5 h-5 text-primary" />
                 {t({ ar: 'المواصفات والخصائص', fr: 'Spécifications et caractéristiques', en: 'Specifications & Features' })}
               </h3>
 
@@ -1002,6 +1019,7 @@ export function Products() {
                   }}
                   className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-3 transition-all shadow-sm btn-liquid"
                 >
+                  <ShoppingCart className="w-5 h-5" />
                   {t({ ar: 'اطلب الآن', fr: 'Commander maintenant', en: 'Order Now' })}
                 </button>
                 <button
@@ -1016,6 +1034,7 @@ export function Products() {
                 href={productPath(viewingProduct)}
                 className="mt-4 inline-flex items-center justify-center gap-2 text-sm font-semibold text-primary hover:underline"
               >
+                <Eye className="w-4 h-4" />
                 {t({ ar: 'فتح صفحة المنتج', fr: 'Voir la fiche produit', en: 'View product page' })}
               </a>
             </div>
@@ -1063,6 +1082,7 @@ export function Products() {
                     transition={{ type: 'spring', stiffness: 200, damping: 12, delay: 0.1 }}
                     className="w-24 h-24 mx-auto mb-8 rounded-full border border-emerald-500/30 bg-emerald-500/10 flex items-center justify-center"
                   >
+                    <CheckCircle className="w-10 h-10 text-emerald-600 dark:text-emerald-400" />
                   </motion.div>
 
                   {/* Thank you message */}
@@ -1110,6 +1130,9 @@ export function Products() {
                     dir="auto"
                   >
                     <div className="flex items-center gap-3 mb-5 pb-4 border-b border-border">
+                      <div className="w-10 h-10 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
+                        <ShoppingCart className="w-5 h-5" />
+                      </div>
                       <div className="text-right">
                         <p className="text-xs text-muted-foreground">{t({ ar: 'رقم الطلب', fr: 'N° commande', en: 'Order ID' })}</p>
                         <p className="font-mono font-bold text-base break-all">#{lastOrderId?.slice(0, 12).toUpperCase()}</p>
@@ -1142,6 +1165,7 @@ export function Products() {
                       onClick={closeOrderModal}
                       className="inline-flex items-center justify-center gap-3 rounded-full bg-primary px-10 py-5 text-primary-foreground font-bold text-xl shadow-xl shadow-primary/30 hover:shadow-2xl hover:shadow-primary/40 hover:scale-105 transition-all duration-300 btn-liquid"
                     >
+                      <Heart className="w-6 h-6" />
                       {t({ ar: 'شكراً، تم ✓', fr: 'Merci ✓', en: 'Thank you ✓' })}
                     </button>
                   </motion.div>
@@ -1155,6 +1179,7 @@ export function Products() {
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0 flex-1">
                       <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-semibold mb-3">
+                        <ShoppingCart className="w-4 h-4" />
                         {t({ ar: 'نموذج طلب', fr: 'Formulaire de commande', en: 'Order Form' })}
                       </div>
 
@@ -1244,6 +1269,9 @@ export function Products() {
                     {/* Section 2: Address */}
                     <div className="min-w-0">
                       <div className="flex items-center gap-3 mb-5">
+                        <div className="w-10 h-10 rounded-2xl bg-amber-400/10 text-amber-600 flex items-center justify-center">
+                          <MapPin className="w-5 h-5" />
+                        </div>
                         <div>
                           <p className="text-lg font-bold">{t({ ar: 'عنوان التوصيل', fr: 'Adresse de livraison', en: 'Delivery Address' })}</p>
                           <p className="text-sm text-muted-foreground">{t({ ar: 'اختر الولاية والبلدية', fr: 'Choisissez la wilaya et la commune', en: 'Choose wilaya and municipality' })}</p>
@@ -1332,6 +1360,9 @@ export function Products() {
                     {/* Section 3: Contact & Notes */}
                     <div className="min-w-0">
                       <div className="flex items-center gap-3 mb-5">
+                        <div className="w-10 h-10 rounded-2xl bg-blue-500/10 text-blue-600 flex items-center justify-center">
+                          <Mail className="w-5 h-5" />
+                        </div>
                         <div>
                           <p className="text-lg font-bold">{t({ ar: 'تفاصيل إضافية', fr: 'Détails supplémentaires', en: 'Additional Details' })}</p>
                           <p className="text-sm text-muted-foreground">{t({ ar: 'اختياري - بريد إلكتروني وملاحظات', fr: 'Optionnel - email et notes', en: 'Optional - email and notes' })}</p>
@@ -1358,6 +1389,7 @@ export function Products() {
                               onClick={() => setOrderData((prev) => ({ ...prev, quantity: Math.max(1, prev.quantity - 1) }))}
                               className="w-10 h-10 rounded-xl bg-muted hover:bg-muted/80 flex items-center justify-center transition-colors"
                             >
+                              <Minus className="w-5 h-5" />
                             </button>
                             <span className="flex-1 text-center font-bold text-xl">{orderData.quantity}</span>
                             <button
@@ -1365,6 +1397,7 @@ export function Products() {
                               onClick={() => setOrderData((prev) => ({ ...prev, quantity: Math.min(prev.quantity + 1, selectedProduct?.stock ?? 10000) }))}
                               className="w-10 h-10 rounded-xl bg-primary/10 text-primary hover:bg-primary/20 flex items-center justify-center transition-colors"
                             >
+                              <Plus className="w-5 h-5" />
                             </button>
                           </div>
                         </div>
@@ -1389,6 +1422,9 @@ export function Products() {
                     <div className="sticky top-8 space-y-6">
                       <div>
                         <div className="flex items-center gap-3 mb-5">
+                          <div className="w-10 h-10 rounded-2xl bg-primary text-primary-foreground flex items-center justify-center shadow-sm">
+                            <ShoppingCart className="w-5 h-5" />
+                          </div>
                           <p className="text-lg font-bold">{t({ ar: 'ملخص الطلب', fr: 'Résumé', en: 'Order Summary' })}</p>
                         </div>
 
@@ -1451,6 +1487,7 @@ export function Products() {
                       </div>
 
                       <div className="flex items-center gap-2 p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                        <Banknote className="w-4 h-4" />
                         {t({ ar: 'الدفع عند الاستلام', fr: 'Paiement à la livraison', en: 'Cash on Delivery' })}
                       </div>
 
@@ -1569,6 +1606,7 @@ export function Products() {
                 onClick={(e) => { e.stopPropagation(); shareProduct(quickViewProduct); }}
                 className="absolute top-3 left-3 p-2 rounded-full bg-black/50 text-white hover:bg-black/70 transition"
               >
+                <Share2 className="w-5 h-5" />
               </button>
             </div>
             <div className="p-5 space-y-4">
@@ -1628,6 +1666,7 @@ export function Products() {
                   }}
                   className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 px-4 py-2.5 rounded-xl font-semibold text-sm transition flex items-center justify-center gap-2"
                 >
+                  <ShoppingCart className="w-4 h-4" />
                   {t({ ar: 'اطلب الآن', fr: 'Commander', en: 'Order Now' })}
                 </button>
               </div>

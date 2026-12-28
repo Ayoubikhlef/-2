@@ -1,5 +1,24 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ArrowLeft, Copy, ExternalLink, Eye, Loader2, RefreshCw, Search } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  Copy,
+  ExternalLink,
+  Eye,
+  FileText,
+  Globe,
+  LayoutDashboard,
+  Loader2,
+  MessageCircle,
+  RefreshCw,
+  Rocket,
+  Search,
+  ShieldCheck,
+  Sparkles,
+} from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { api, resolveApiUrl } from '../../utils/api';
 import { PaymentDetails, ReceiptBox, StatusPill, MetaRow } from './FactoryShared';
@@ -154,7 +173,7 @@ export function DashboardLinkCard({
   return (
     <div className="rounded-2xl border border-emerald-500/25 bg-emerald-500/[0.06] p-4">
       <h4 className="flex items-center gap-2 text-sm font-black text-emerald-700 dark:text-emerald-300">
-        
+        <LayoutDashboard className="h-4 w-4" />
         {t({ ar: 'لوحة تحكم موقعك', fr: 'Votre tableau de bord', en: 'Your website dashboard' })}
       </h4>
       {link ? (
@@ -251,7 +270,7 @@ export function SuccessPanel({
           <div className="absolute -bottom-14 -left-10 h-44 w-44 rounded-full bg-white/10 blur-2xl" />
           <div className="relative">
             <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/30 backdrop-blur">
-              
+              <CheckCircle2 className="h-8 w-8" />
             </span>
             <h2 className="mt-4 text-2xl font-black sm:text-3xl">
               {t({ ar: 'تم استلام طلبك بنجاح', fr: 'Votre demande est bien reçue', en: 'Your request was received' })}
@@ -292,6 +311,7 @@ export function SuccessPanel({
               </a>
             </div>
             <p className="mt-3 flex items-start gap-1.5 text-[11px] leading-relaxed text-muted-foreground">
+              <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-500" />
               {t({
                 ar: 'المعاينة تحمل علامة مائية وتُحدّث تلقائياً بعد أي تعديل. تُزال العلامة عند النشر.',
                 fr: 'L’aperçu est filigrané et se met à jour automatiquement. Le filigrane disparaît à la publication.',
@@ -322,7 +342,7 @@ export function SuccessPanel({
           <div className="grid gap-5 lg:grid-cols-2">
             <div>
               <h3 className="mb-2.5 flex items-center gap-2 text-sm font-black">
-                
+                <ShieldCheck className="h-4 w-4 text-primary" />
                 {t({ ar: 'الدفع', fr: 'Paiement', en: 'Payment' })}
               </h3>
               <PaymentDetails settings={settings} amount={deposit} />
@@ -333,14 +353,14 @@ export function SuccessPanel({
                   rel="noopener noreferrer"
                   className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-700"
                 >
-                  
+                  <MessageCircle className="h-4 w-4" />
                   {t({ ar: 'أرسل تفاصيل الطلب عبر واتساب', fr: 'Envoyer les détails sur WhatsApp', en: 'Send details on WhatsApp' })}
                 </a>
               )}
             </div>
             <div>
               <h3 className="mb-2.5 flex items-center gap-2 text-sm font-black">
-                
+                <FileText className="h-4 w-4 text-primary" />
                 {t({ ar: 'إثبات الدفع', fr: 'Preuve de paiement', en: 'Proof of payment' })}
               </h3>
               <ReceiptBox refCode={result.ref} defaultContact={draft.phone} settings={settings} />
@@ -374,7 +394,7 @@ export function SuccessPanel({
               onClick={onNew}
               className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-border px-4 py-2.5 text-sm font-bold hover:bg-muted"
             >
-              
+              <Rocket className="h-4 w-4" />
               {t({ ar: 'طلب موقع آخر', fr: 'Nouvelle demande', en: 'New request' })}
             </button>
           </div>
@@ -532,7 +552,7 @@ export function TrackingPanel({
 
         {error && (
           <div className="mt-4 flex items-start gap-2 rounded-xl bg-rose-500/10 px-3.5 py-3 text-sm font-semibold text-rose-700 dark:text-rose-300">
-            
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             {error}
           </div>
         )}
@@ -561,7 +581,7 @@ export function TrackingPanel({
                 <div className="flex flex-col items-end gap-1.5">
                   <StatusPill status={data.status} />
                   <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
-                    
+                    <Clock className="h-3 w-3" />
                     {formatDate(data.createdAt, language)}
                   </span>
                 </div>
@@ -586,7 +606,7 @@ export function TrackingPanel({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-700"
                   >
-                    
+                    <Globe className="h-3.5 w-3.5" />
                     {t({ ar: 'فتح الموقع', fr: 'Ouvrir le site', en: 'Open site' })}
                     <ExternalLink className="h-3 w-3" />
                   </a>
@@ -610,7 +630,7 @@ export function TrackingPanel({
 
             {STATUS_HINT[data.status] && (
               <div className="flex items-start gap-2 rounded-xl bg-primary/5 px-4 py-3 text-sm leading-relaxed text-foreground">
-                
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                 <span>{t(STATUS_HINT[data.status])}</span>
               </div>
             )}
@@ -627,7 +647,7 @@ export function TrackingPanel({
             <div className="grid gap-5 lg:grid-cols-2">
               <div>
                 <h4 className="mb-2.5 flex items-center gap-2 text-sm font-black">
-                  
+                  <Rocket className="h-4 w-4 text-primary" />
                   {t({ ar: 'سجل الطلب', fr: 'Historique', en: 'Timeline' })}
                 </h4>
                 <div className="space-y-3">
@@ -652,7 +672,7 @@ export function TrackingPanel({
                 {['new', 'awaiting-payment', 'payment-review', 'confirmed'].includes(data.status) && (
                   <div>
                     <h4 className="mb-2.5 flex items-center gap-2 text-sm font-black">
-                      
+                      <ShieldCheck className="h-4 w-4 text-primary" />
                       {t({ ar: 'الدفع', fr: 'Paiement', en: 'Payment' })}
                     </h4>
                     <PaymentDetails settings={settings} amount={deposit} />

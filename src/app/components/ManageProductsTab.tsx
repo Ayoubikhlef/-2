@@ -5,7 +5,7 @@ import { api } from '../utils/api';
 import { getAllCategories, getBuiltInCategories, getCustomCategories, addCustomCategory, removeCustomCategory, type CustomCategory } from '../utils/categoryStorage';
 import { normalizeImageUrl, isImageUrl } from '../utils/imageUrl';
 import { products as defaultProducts, type Product, type ProductSpec } from '../data/products';
-import { Save, X, Loader2 } from 'lucide-react';
+import { Plus, Minus, Edit3, Trash2, Save, X, Tag, Copy, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 
 const builtIn = getBuiltInCategories();
@@ -65,7 +65,7 @@ export function ManageProductsTab({ products, onUpdate }: { products: Product[];
     setShowForm(true);
   };
 
-  const deleteErrorMessage = (result: {status?: number; error?: string }) => {
+  const deleteErrorMessage = (result: { status?: number; error?: string }) => {
     if (result.error === 'not_found') {
       return t({ ar: 'هذا المنتج لم يعد موجودًا في القائمة', fr: 'Ce produit n’existe plus dans la liste', en: 'This product is no longer in the list' });
     }
@@ -309,6 +309,7 @@ export function ManageProductsTab({ products, onUpdate }: { products: Product[];
             </button>
             <button type="button" onClick={() => setEditing((prev) => ({ ...prev, specs: prev?.specs || [] }))}
               className="p-3 rounded-xl bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30 transition-all border border-emerald-500/20">
+              <Tag className="w-5 h-5" />
             </button>
           </div>
         </div>
@@ -501,6 +502,7 @@ export function ManageProductsTab({ products, onUpdate }: { products: Product[];
           <div className="flex items-center justify-between mb-4">
             <label className="text-sm font-semibold text-white/80">{t({ ar: 'المواصفات', fr: 'Spécifications', en: 'Specs' })}</label>
             <button type="button" onClick={addSpec} className="inline-flex items-center gap-2 rounded-full bg-primary/20 text-primary px-4 py-2 text-sm font-semibold hover:bg-primary/30 transition-all">
+              <Plus className="w-4 h-4" />
               {t({ ar: 'إضافة مواصفة', fr: 'Ajouter spécification', en: 'Add Spec' })}
             </button>
           </div>
@@ -510,6 +512,7 @@ export function ManageProductsTab({ products, onUpdate }: { products: Product[];
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-xs text-white/50">#{idx + 1}</span>
                   <button type="button" onClick={() => removeSpec(idx)} className="text-red-400 hover:text-red-300 transition-colors">
+                    <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -548,7 +551,7 @@ export function ManageProductsTab({ products, onUpdate }: { products: Product[];
           </button>
           <button type="submit" disabled={saving}
             className="inline-flex items-center gap-2 rounded-xl bg-primary text-slate-950 px-6 py-3 text-sm font-bold hover:bg-primary/90 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
-            {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
+            {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             {saving
               ? t({ ar: 'جارٍ الحفظ...', fr: 'Enregistrement...', en: 'Saving...' })
               : editing?.id
@@ -585,13 +588,14 @@ export function ManageProductsTab({ products, onUpdate }: { products: Product[];
           >
             {bulkVisibility
               ? <Loader2 className="w-4 h-4 animate-spin" />
-              : allHidden ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" /> }
+              : allHidden ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
             {allHidden
               ? t({ ar: 'إظهار الكل', fr: 'Tout afficher', en: 'Show all' })
               : t({ ar: 'إخفاء الكل', fr: 'Tout masquer', en: 'Hide all' })}
           </button>
           <button onClick={handleNew}
             className="inline-flex items-center gap-2 rounded-full bg-primary text-slate-950 px-5 py-2.5 text-sm font-bold hover:bg-primary/90 transition-all">
+            <Plus className="w-4 h-4" />
             {t({ ar: 'إضافة منتج', fr: 'Ajouter produit', en: 'Add Product' })}
           </button>
         </div>
@@ -638,6 +642,7 @@ export function ManageProductsTab({ products, onUpdate }: { products: Product[];
                 <div className="flex items-center gap-1 rounded-lg border border-white/10 bg-slate-800 p-0.5">
                   <button type="button" onClick={() => adjustStock(product.id, -1)} aria-label={t({ ar: 'إنقاص المخزون', fr: 'Diminuer le stock', en: 'Decrease stock' })}
                     className="w-7 h-7 flex items-center justify-center rounded-md hover:bg-slate-700 transition-colors">
+                    <Minus className="w-3.5 h-3.5" />
                   </button>
                   <input type="number" min="0" defaultValue={product.stock ?? 0} key={`stock-${product.id}-${product.stock ?? 0}`}
                     onBlur={(e) => setStock(product.id, e.target.value)}
@@ -645,6 +650,7 @@ export function ManageProductsTab({ products, onUpdate }: { products: Product[];
                     className={`w-14 bg-transparent text-center text-sm font-bold outline-none ${(product.stock ?? 0) > 0 ? 'text-emerald-400' : 'text-red-400'}`} />
                   <button type="button" onClick={() => adjustStock(product.id, 1)} aria-label={t({ ar: 'زيادة المخزون', fr: 'Augmenter le stock', en: 'Increase stock' })}
                     className="w-7 h-7 flex items-center justify-center rounded-md hover:bg-slate-700 transition-colors">
+                    <Plus className="w-3.5 h-3.5" />
                   </button>
                 </div>
                 {(product.stock ?? 0) <= 0 && (
@@ -670,7 +676,7 @@ export function ManageProductsTab({ products, onUpdate }: { products: Product[];
                     : 'bg-amber-500/15 text-amber-300 border-amber-500/25 hover:bg-amber-500/25'
                 }`}
               >
-                {product.hidden ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                {product.hidden ? <Eye className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <EyeOff className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
                 <span>
                   {product.hidden
                     ? t({ ar: 'إظهار', fr: 'Afficher', en: 'Show' })
@@ -679,9 +685,11 @@ export function ManageProductsTab({ products, onUpdate }: { products: Product[];
               </button>
               <button onClick={() => handleCopy(product.id)}
                 className="p-2 sm:p-2.5 rounded-xl bg-blue-500/20 text-blue-400 hover:bg-blue-500/30 transition-all border border-blue-500/20">
+                <Copy className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </button>
               <button onClick={() => handleEdit(product)}
                 className="p-2 sm:p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 transition-all border border-white/10">
+                <Edit3 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </button>
               <button type="button" onClick={() => void handleDelete(product.id)} disabled={deletingId !== null}
                 title={t({ ar: 'حذف المنتج', fr: 'Supprimer le produit', en: 'Delete product' })}
@@ -689,7 +697,7 @@ export function ManageProductsTab({ products, onUpdate }: { products: Product[];
                 className="p-2 sm:p-2.5 rounded-xl bg-red-500/20 text-red-400 hover:bg-red-500/30 transition-all border border-red-500/20 disabled:opacity-50 disabled:cursor-not-allowed">
                 {deletingId === product.id
                   ? <Loader2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-spin" />
-                  : null}
+                  : <Trash2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
               </button>
             </div>
           </div>

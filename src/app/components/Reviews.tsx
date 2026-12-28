@@ -1,11 +1,12 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
-
+import { Star } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { toast } from 'sonner';
 import { fetchReviews, submitReview, type Review } from '../utils/reviewStorage';
 import { motion, AnimatePresence } from 'motion/react';
 
-type ReviewsProps = {productId: number;
+type ReviewsProps = {
+  productId: number;
   /** Lets the product page keep its Product JSON-LD in sync with visible reviews. */
   onReviewsChange?: (reviews: Review[]) => void;
 };
@@ -18,7 +19,7 @@ const ratingLabels: Record<number, { ar: string; fr: string; en: string }> = {
   5: { ar: 'ممتاز', fr: 'Excellent', en: 'Excellent' },
 };
 
-function StarRating({ value, onChange, readonly = false }: {value: number; onChange?: (v: number) => void; readonly?: boolean }) {
+function StarRating({ value, onChange, readonly = false }: { value: number; onChange?: (v: number) => void; readonly?: boolean }) {
   return (
     <div className={`flex gap-1 ${readonly ? '' : 'cursor-pointer'}`} dir="ltr">
       {[1, 2, 3, 4, 5].map((star) => (
@@ -32,6 +33,7 @@ function StarRating({ value, onChange, readonly = false }: {value: number; onCha
           className={`transition-all duration-150 ${readonly ? '' : 'hover:scale-110'} ${star <= value ? 'text-yellow-400' : 'text-muted-foreground/30'}`}
           aria-label={`${star} star`}
         >
+          <Star className={`w-5 h-5 ${star <= value ? 'fill-yellow-400' : ''}`} />
         </button>
       ))}
     </div>
@@ -160,7 +162,7 @@ export function Reviews({ productId, onReviewsChange }: ReviewsProps) {
             <div className="text-5xl font-semibold text-foreground">{avgRating}</div>
             <div className="flex justify-center mt-1" dir="ltr">
               {[1, 2, 3, 4, 5].map((s) => (
-                <span key={s} className={s <= Math.round(Number(avgRating)) ? 'text-amber-400' : 'text-muted-foreground/30'}>★</span>
+                <Star key={s} className={`w-4 h-4 ${s <= Math.round(avgRating) ? 'text-yellow-400 fill-yellow-400' : 'text-muted-foreground/30'}`} />
               ))}
             </div>
             <p className="text-sm text-muted-foreground mt-1">
@@ -179,6 +181,7 @@ export function Reviews({ productId, onReviewsChange }: ReviewsProps) {
               return (
                 <div key={star} className="flex items-center gap-2 text-sm">
                   <span className="w-4 text-right font-medium text-muted-foreground">{star}</span>
+                  <Star className="w-3.5 h-3.5 text-yellow-400 fill-yellow-400 shrink-0" />
                   <div className="flex-1 h-2.5 rounded-full bg-muted overflow-hidden">
                     <motion.div
                       initial={{ width: 0 }}
@@ -209,6 +212,7 @@ export function Reviews({ productId, onReviewsChange }: ReviewsProps) {
             animate={{ opacity: 1 }}
             className="text-center py-10"
           >
+            <Star className="w-12 h-12 mx-auto text-muted-foreground/30 mb-3" />
             <p className="text-muted-foreground">
               {loadError
                 ? t({ ar: 'تعذّر تحميل التقييمات حالياً.', fr: 'Impossible de charger les avis pour le moment.', en: 'Could not load reviews right now.' })

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { ShoppingBag, Calendar, CheckCircle } from 'lucide-react';
 
 type ActivityItem = {
   type: 'purchase' | 'booking';
@@ -106,7 +107,10 @@ export function LiveActivity() {
             current.type === 'purchase' ? 'bg-blue-600' : 'bg-amber-500'
           }`}>
             {current.type === 'purchase' ? (
-            ) : null}
+              <ShoppingBag className="h-5 w-5" />
+            ) : (
+              <Calendar className="h-5 w-5" />
+            )}
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-sm leading-relaxed text-slate-100">
@@ -134,6 +138,7 @@ export function LiveActivity() {
               )}
             </p>
             <div className="flex items-center gap-1.5 mt-1">
+              <CheckCircle className="h-3 w-3 text-green-500" />
               <span className="text-[10px] text-slate-400 font-medium">
                 {current.timeAgo[language as 'ar' | 'fr' | 'en']} • {language === 'ar' ? 'تم التأكيد' : language === 'fr' ? 'Vérifié' : 'Verified'}
               </span>
