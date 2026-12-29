@@ -308,10 +308,10 @@ export function TemplatePreviewDialog({
             left: 0;
             height: 100%;
             width: 100%;
-            background-color: var(--glow-spread-color);
-            filter: blur(2em);
-            opacity: .7;
-            transform: perspective(1.5em) rotateX(35deg) scale(1, .6);
+            background: radial-gradient(ellipse at center, var(--glow-spread-color) 0%, transparent 72%);
+            opacity: .85;
+            transform: scaleY(.6);
+            transform-origin: top center;
           }
           .button-40:hover:not(:disabled) {
             color: var(--btn-color);

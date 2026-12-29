@@ -233,6 +233,11 @@ const AUTH_STYLES = `
   .aos-uiverse-card :where(.text-slate-100,.text-slate-200,.text-slate-300) { color: #444; }
   .aos-uiverse-card :where(.text-slate-400,.text-slate-500,.text-slate-600) { color: #666; }
   .aos-uiverse-card :where(.border-white\/\[0\.07\],.border-white\/10,.border-white\/\[0\.08\]) { border-color: #323232; }
+  .aos-uiverse-card :where(.text-emerald-300,.text-emerald-400) { color: #047857; }
+  .aos-uiverse-card :where(.text-red-300,.text-red-400,.text-rose-300,.text-rose-400) { color: #b91c1c; }
+  .aos-uiverse-card :where(.text-sky-200,.text-sky-300,.text-sky-400) { color: #0369a1; }
+  .aos-uiverse-card :where(.text-amber-200,.text-amber-300,.text-amber-800) { color: #92400e; }
+  .aos-uiverse-card .hover\:text-emerald-300:hover { color: #047857; }
   @media (prefers-reduced-motion: reduce) {
     .aos-auth-card,
     .aos-auth-brand,

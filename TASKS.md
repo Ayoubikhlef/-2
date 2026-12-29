@@ -276,3 +276,16 @@ enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still incl
 - [x] Registered CUI templates in defaults/demo/static-demo/categories; virtual vendor runtime; axis-aware fonts; staticOnly previews.
 - [ ] Commit/push relevant files only after owner confirms; verify live gallery 351 CUI entries.
 - [ ] Paddle/SlickPay live payment tests; GitHub profile page; Neon data merge.
+
+## 2026-12-29 - audit recent changes + fixes
+- [x] Fix SlickPay order return `/merci` 404 -> root `?slickpay=...` handled by OrderForm; site return handled with localized notice on SiteFactoryPage.
+- [x] Fix subscription checkout pending reuse for SlickPay + subscription gateway warning gate.
+- [x] Capture `req.rawBody` on `/api/subscription` factory JSON parser so Paddle/Lemon Squeezy webhook signature verification works.
+- [x] Normalize `slickpayPaidStatus` French status variants.
+- [x] Fix template preview `.button-40` glow horizontal overflow (blur/perspective pseudo element) while keeping glow style.
+- [x] Improve login light-card contrast for status/error colors.
+- [x] Prime CSRF cookie before first unsafe API request (fix `/api/visits/track` first POST 403 noise).
+- [x] Local verification: server tsc pass; root vite build pass; Playwright dialog scrollWidth 918/918, button 428/428, site SlickPay return notice no tracking error.
+- [ ] Deploy and live verify: `/login`, `/subscription`, `/create-website`, template dialog, no 403 visits/track; test real SlickPay order/subscription/site/template payments.
+- [ ] Paddle: confirm default payment link/Paddle.js checkout page & real test transaction; webhook signature will work once deployed.
+- [ ] Turnstile on this test machine fails because `brunhild.challenges.cloudflare.com` has no IPv4 A record (network/env); re-verify on a normal connection.

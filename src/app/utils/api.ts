@@ -62,6 +62,26 @@ function getCsrfToken(): string {
   return match ? decodeURIComponent(match[1]) : '';
 }
 
+let csrfPrimePromise: Promise<void> | null = null;
+
+/**
+ * Make sure the readable CSRF cookie exists before the first unsafe request.
+ * A safe GET issues the cookie, avoiding a guaranteed 403 (and console noise)
+ * on the first POST in a fresh browser session.
+ */
+async function ensureCsrfToken(): Promise<void> {
+  if (getCsrfToken()) return;
+  if (!csrfPrimePromise) {
+    csrfPrimePromise = fetch(getUrls('/health')[0], { credentials: 'include' })
+      .then(() => undefined)
+      .catch(() => undefined)
+      .finally(() => {
+        csrfPrimePromise = null;
+      });
+  }
+  await csrfPrimePromise;
+}
+
 function getUrls(path: string): string[] {
   const urls = [PRIMARY_URL];
   if (PRIMARY_URL === '/api') {
@@ -104,13 +124,15 @@ async function request<T>(
   timeoutMs = 20000
 ): Promise<T> {
   const token = getAccessToken();
+  const method = String(options.method || 'GET').toUpperCase();
+  const unsafe = !['GET', 'HEAD', 'OPTIONS'].includes(method);
+  if (unsafe && !getCsrfToken()) await ensureCsrfToken();
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     ...(options.headers as Record<string, string>),
   };
   if (token) headers['Authorization'] = `Bearer ${token}`;
-  const method = String(options.method || 'GET').toUpperCase();
-  if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
+  if (unsafe) {
     const csrf = getCsrfToken();
     if (csrf) headers['X-CSRF-Token'] = csrf;
   }
@@ -186,7 +208,9 @@ async function requestBlob(
   const headers: Record<string, string> = { ...(options.headers as Record<string, string>) };
   if (token) headers['Authorization'] = `Bearer ${token}`;
   const method = String(options.method || 'GET').toUpperCase();
-  if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
+  const unsafe = !['GET', 'HEAD', 'OPTIONS'].includes(method);
+  if (unsafe && !getCsrfToken()) await ensureCsrfToken();
+  if (unsafe) {
     const csrf = getCsrfToken();
     if (csrf) headers['X-CSRF-Token'] = csrf;
   }

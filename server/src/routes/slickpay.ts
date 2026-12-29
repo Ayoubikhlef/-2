@@ -102,7 +102,15 @@ slickpayRouter.get('/return', async (req: Request, res: Response) => {
   let invoiceId = String(req.query.invoice || req.query.invoice_id || req.query.id || '').trim();
   if (invoiceId === '{invoice_id}' || invoiceId === '{id}') invoiceId = '';
   const base = publicBaseUrl();
-  const fail = `${base}/?slickpay=failed&kind=${encodeURIComponent(kind || 'order')}&ref=${encodeURIComponent(ref)}`;
+  const q = (status: string, targetKind: 'order' | 'site') =>
+    `${base}/?slickpay=${status}&kind=${targetKind}&ref=${encodeURIComponent(ref)}#checkout`;
+  const siteReturn = (status: string) =>
+    `${base}/create-website?slickpay=${status}&kind=site&ref=${encodeURIComponent(ref)}`;
+  const fail = !ref || (kind !== 'order' && kind !== 'site')
+    ? `${base}/?slickpay=failed&kind=${encodeURIComponent(kind || 'order')}${ref ? `&ref=${encodeURIComponent(ref)}` : ''}${kind === 'site' || kind === '' ? '' : '#checkout'}`
+    : kind === 'site'
+      ? siteReturn('failed')
+      : q('failed', 'order');
   if (!ref || (kind !== 'order' && kind !== 'site')) return res.redirect(303, fail);
   try {
     // Fallback: use stored provider ref when SlickPay didn't substitute the id
@@ -129,9 +137,9 @@ slickpayRouter.get('/return', async (req: Request, res: Response) => {
             emitOrderUpdated(ref, 'slickpay-return');
             void sendOrderConfirmation(ref).catch((err: any) => console.error('[SlickPay] order confirmation error:', err?.message || err));
           }
-          return res.redirect(303, `${base}/merci?order=${encodeURIComponent(ref)}&paid=slickpay`);
+          return res.redirect(303, q('success', 'order'));
         }
-        return res.redirect(303, `${base}/merci?order=${encodeURIComponent(ref)}&payment=pending`);
+        return res.redirect(303, q('pending', 'order'));
       }
       // site
       if (slickpayPaidStatus(inv)) {
@@ -146,7 +154,7 @@ slickpayRouter.get('/return', async (req: Request, res: Response) => {
       return res.redirect(303, `${base}/create-website?slickpay=pending&kind=site&ref=${encodeURIComponent(ref)}`);
     }
     // no invoice id - send to thank you / pending
-    if (kind === 'order') return res.redirect(303, `${base}/merci?order=${encodeURIComponent(ref)}&payment=pending`);
+    if (kind === 'order') return res.redirect(303, q('pending', 'order'));
     return res.redirect(303, `${base}/create-website?slickpay=pending&kind=site&ref=${encodeURIComponent(ref)}`);
   } catch (err: any) {
     console.error('[SlickPay] return failed:', err?.message || err);

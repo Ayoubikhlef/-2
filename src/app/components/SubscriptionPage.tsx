@@ -723,7 +723,7 @@ export function SubscriptionPage() {
                     onSelect={setMethod}
                     disabled={checkingOut}
                   />
-                  {!chargily && !paypal && (
+                  {!chargily && !paypal && !slickpay && !lemonsqueezy && !paddle && (
                     <p className="mt-3 rounded-xl bg-amber-500/10 p-3 text-[11px] leading-relaxed text-amber-800 dark:text-amber-200">
                       {t({
                         ar: 'الدفع بالبطاقة غير مفعّل حالياً. استعمل CCP أو BaridiMob وسيُفعّل اشتراكك بعد مراجعة الوصل.',

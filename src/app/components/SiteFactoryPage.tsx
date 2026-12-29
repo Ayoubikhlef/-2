@@ -109,8 +109,22 @@ export function SiteFactoryPage() {
     };
   }, []);
 
+  const [sitePaymentNotice, setSitePaymentNotice] = useState<{ status: 'success' | 'pending' | 'failed'; ref: string } | null>(null);
+
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    const slickpay = params.get('slickpay');
+    if (slickpay) {
+      const ref = (params.get('ref') || '').trim().toUpperCase();
+      const status = slickpay === 'success' ? 'success' : slickpay === 'pending' ? 'pending' : 'failed';
+      setSitePaymentNotice({ status, ref });
+      params.delete('slickpay');
+      params.delete('kind');
+      params.delete('ref');
+      const clean = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
+      window.history.replaceState({}, '', clean);
+      return;
+    }
     const ref = (params.get('ref') || '').toUpperCase();
     const contact = params.get('contact') || '';
     if (ref) {
@@ -386,6 +400,37 @@ export function SiteFactoryPage() {
             <div className="mb-5 flex items-start gap-2 rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-4 text-sm font-semibold text-emerald-700 dark:text-emerald-300">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{tplUnlockMsg}</span>
+            </div>
+          )}
+
+          {sitePaymentNotice && (
+            <div className={`mb-5 flex items-start gap-2 rounded-2xl border p-4 text-sm font-semibold ${
+              sitePaymentNotice.status === 'success'
+                ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                : sitePaymentNotice.status === 'pending'
+                  ? 'border-amber-500/25 bg-amber-500/10 text-amber-800 dark:text-amber-200'
+                  : 'border-rose-500/20 bg-rose-500/10 text-rose-700 dark:text-rose-300'
+            }`}>
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>
+                {sitePaymentNotice.status === 'success'
+                  ? t({
+                      ar: `تم تأكيد دفع SlickPay بنجاح${sitePaymentNotice.ref ? ` (${sitePaymentNotice.ref})` : ''}. طلبك مؤكد الآن.`,
+                      fr: `Paiement SlickPay confirmé${sitePaymentNotice.ref ? ` (${sitePaymentNotice.ref})` : ''}. Votre demande est confirmée.`,
+                      en: `SlickPay payment confirmed${sitePaymentNotice.ref ? ` (${sitePaymentNotice.ref})` : ''}. Your request is confirmed.`,
+                    })
+                  : sitePaymentNotice.status === 'pending'
+                    ? t({
+                        ar: `دفع SlickPay قيد المعالجة${sitePaymentNotice.ref ? ` (${sitePaymentNotice.ref})` : ''}. سيتم تأكيد طلبك تلقائياً بعد التحقق.`,
+                        fr: `Paiement SlickPay en cours de vérification${sitePaymentNotice.ref ? ` (${sitePaymentNotice.ref})` : ''}. La demande sera confirmée automatiquement.`,
+                        en: `SlickPay payment is being verified${sitePaymentNotice.ref ? ` (${sitePaymentNotice.ref})` : ''}. Your request will be confirmed automatically.`,
+                      })
+                    : t({
+                        ar: `لم يكتمل دفع SlickPay${sitePaymentNotice.ref ? ` (${sitePaymentNotice.ref})` : ''}. يمكنك إعادة المحاولة من صفحة الطلب.`,
+                        fr: `Le paiement SlickPay n'a pas abouti${sitePaymentNotice.ref ? ` (${sitePaymentNotice.ref})` : ''}. Vous pouvez réessayer depuis la demande.`,
+                        en: `SlickPay payment was not completed${sitePaymentNotice.ref ? ` (${sitePaymentNotice.ref})` : ''}. You can try again from the request page.`,
+                      })}
+              </span>
             </div>
           )}
 

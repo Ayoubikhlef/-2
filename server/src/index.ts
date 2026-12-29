@@ -138,7 +138,12 @@ const standardJson = express.json({
     (req as any).rawBody = Buffer.from(buffer);
   },
 });
-const factoryJson = express.json({ limit: '12mb' });
+const factoryJson = express.json({
+  limit: '12mb',
+  verify: (req, _res, buffer) => {
+    (req as any).rawBody = Buffer.from(buffer);
+  },
+});
 // The whole product catalogue is one JSON value stored through /api/data/save
 // (currently ~1.1 MB after copy enrichment), so the standard 1 MB parser limit
 // rejects every admin catalogue save. The route keeps its own 5 MB cap; allow

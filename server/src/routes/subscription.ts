@@ -204,7 +204,7 @@ subscriptionRouter.post('/checkout', requireAuth, async (req: AuthRequest, res: 
 
   // Reuse a recent pending manual payment so refreshing the page does not
   // create a new reference every time.
-  if (method !== 'chargily' && method !== 'paypal' && method !== 'lemonsqueezy' && method !== 'paddle') {
+  if (method !== 'chargily' && method !== 'paypal' && method !== 'slickpay' && method !== 'lemonsqueezy' && method !== 'paddle') {
     const existing = await prisma.subscriptionPayment.findFirst({
       where: {
         userId,

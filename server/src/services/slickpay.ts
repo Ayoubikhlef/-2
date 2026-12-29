@@ -104,6 +104,10 @@ export function slickpayPaidStatus(inv: any): boolean {
   if (!inv) return false;
   if (inv.paid === true || inv.is_paid === true) return true;
   if (Number(inv.completed) === 1 || Number(inv.pay_status) === 1) return true;
-  const s = String(inv.payment_status || inv.status || '').trim().toLowerCase();
-  return ['paid', 'completed', 'success', 'payé', 'payée', 'paye', 'payee', 'réussi', 'reussi', 'valide', 'validé', 'validee', 'validée'].includes(s);
+  const s = String(inv.payment_status || inv.status || '')
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+  return ['paid', 'completed', 'success', 'settled', 'paye', 'payee', 'reussi', 'reussie', 'valide', 'validee'].includes(s);
 }
