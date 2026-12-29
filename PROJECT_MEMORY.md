@@ -299,3 +299,4 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - Removed decorative inline icons from header nav and mobile menu links (Gem, Wand2, Sparkles, LogIn inline) per owner screenshot; removed unused imports; kept functional icons (actions/cart/theme/call).
 - Local verification: root vite build pass; Playwright `/login` email step shows security-check widget container/text; header links have 0 inline svg icons.
 - Turnstile DNS note remains environment-related on this machine (brunhild AAAA-only); live post-deploy check pending.
+- Live post-deploy (`b763b969`, Vercel bundle `index-BnXIb9DJ.js`): `/login` initial email step now mounts the Turnstile widget (visible loading/error state on this test machine because of the local brunhild DNS issue), and live header nav links have 0 inline icons.

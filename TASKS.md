@@ -295,4 +295,4 @@ enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still incl
 - [x] Fix login Cloudflare Turnstile not appearing: mount widget unconditionally on login form (email step onward) instead of only password step; light theme + appearance always.
 - [x] Remove decorative header/mobile menu icons marked by owner (premium, AI tools, digital services, sign-in).
 - [x] Local verify: login email step shows security-check widget; header nav links have no inline icons; vite build pass.
-- [ ] Deploy/push and live verify login initial step shows Turnstile + header icons removed.
+- [x] Deploy/push and live verify login initial step shows Turnstile + header icons removed (live `b763b969`, initial step mounts widget; header nav links 0 inline icons).
