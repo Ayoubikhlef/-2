@@ -331,3 +331,14 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - Verification: root 
 px tsc --noEmit only pre-existing src/lib/capture-error.ts errors. No commit made (user did not ask); only intended file changed is src/app/components/Admin.tsx plus docs.
 
+
+## Session notes (2026-12-29) - full inspection and priority fixes
+- Removed leftover `<a href="/login?forgot=1">` link from admin `#hqpanel` login in `src/app/components/Admin.tsx` (commit `4b1f7c6` claimed removal but only added a trailing newline).
+- Switched admin `#mk-password-input` from `type="text"` + CSS `-webkit-text-security` to native `type={showPassword ? 'text' : 'password'}` (monkey blindfold toggle preserved); removed the redundant `-webkit-text-security` rule. Note: admin login IDs are `#mk-email-input` / `#mk-password-input`.
+- Hardened `server/src/routes/slickpay.ts` in both `/return` and `/webhook`: removed untrusted `body.note` and `body.reference` fallbacks, verified `inv.note` / stored invoice ID from SlickPay's authenticated API response, and added `amountCoversExpected` check across order, site deposit (shared `expectedSiteDeposit` helper), template asset unlock (`getUnlock`), and subscription flows.
+- Fixed `scripts/generate-sitemap.mjs`: removed `/login` (matches `public/robots.txt` Disallow + `vercel.json` `noindex`), fixed duplicate `q=` param (`auto=format&fit=crop&w=800&q=80`), fixed mixed-script typo `'fأرة'` -> `'فأرة'`.
+- Replaced legacy `prisma db push --accept-data-loss` in root `package.json` `start` script with `node scripts/db-deploy.mjs`.
+- Documented `SLICKPAY_*` variables in `server/.env.example`.
+- Verification caveat: `node_modules` and `server/node_modules` are not installed in this VM, so `tsc` / `vite build` / runtime tests could not be run here; `node --check scripts/generate-sitemap.mjs` and `package.json` JSON parse passed.
+- Unresolved follow-ups: run `npm run build` and server `npx tsc --noEmit` where dependencies are installed; `server/src/routes/loyalty.ts` still opens a standalone `pg.Pool` with `rejectUnauthorized: false`; orphan Next.js/Sentry files remain (incl. `src/lib/capture-error.ts`); `render.yaml` region (`frankfurt`) vs `aos-db` region (`Oregon`); live SlickPay/Paddle tests; Neon data export/merge after 2027-01-01; Render Postgres `aos-db` decision before 2027-01-21.
+- Exact next step: run frontend build + server `tsc`, review `git diff`, commit/push if satisfied, then test SlickPay webhook/return in live or sandbox mode.

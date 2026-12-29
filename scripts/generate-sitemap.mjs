@@ -24,7 +24,7 @@ const TECH_PHOTOS = {
 };
 
 const BASE = 'https://images.unsplash.com/photo-';
-const PARAMS = 'auto=format&fit=crop&q=72&w=800&q=80';
+const PARAMS = 'auto=format&fit=crop&w=800&q=80';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const target = path.join(root, 'public', 'sitemap.xml');
 
@@ -82,7 +82,7 @@ function normalizeImageUrl(imageUrl, productName) {
 
     if (normalized.includes('keyboard') || (normalized.includes('لوحة') && normalized.includes('مفاتيح'))) {
       category = 'keyboard';
-    } else if (normalized.includes('mouse') || normalized.includes('ماوس') || normalized.includes('fأرة') || normalized.includes('wireless')) {
+    } else if (normalized.includes('mouse') || normalized.includes('ماوس') || normalized.includes('فأرة') || normalized.includes('wireless')) {
       category = 'mouse';
     } else if (normalized.includes('headset') || normalized.includes('سماعة') || normalized.includes(' headset')) {
       category = 'headset';
@@ -174,7 +174,6 @@ async function main() {
     urlEntry(`${SITE}/ai-tools/calculator`, '0.8', 'monthly'),
     urlEntry(`${SITE}/subscription`, '0.7', 'monthly'),
     urlEntry(`${SITE}/security-checklist`, '0.6', 'monthly'),
-    urlEntry(`${SITE}/login`, '0.3', 'monthly'),
   ];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

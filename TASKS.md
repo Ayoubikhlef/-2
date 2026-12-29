@@ -66,7 +66,7 @@
 - [x] Add `/login` prerender route (`vite.config.ts`), Vercel rewrite to `/login/index.html`, footer crawlable login link, sitemap `/login` entry.
 - [ ] Commit intended files only, push `origin/main`, verify Render deploy + seed log shows enrichment applied.
 - [ ] Verify live `/api/products` shows enriched desc/specs (spot check) and hidden 528/529/532 unchanged.
-- [ ] In Search Console (`sc-domain:aos-tech.store`), request indexing for `https://aos-tech.store/login` and resubmit/inspect `https://aos-tech.store/sitemap.xml`.
+- [x] Superseded for `/login`: `/login` is now `noindex` (`vercel.json`) and disallowed (`public/robots.txt`, removed from `scripts/generate-sitemap.mjs`). Resubmit/inspect `https://aos-tech.store/sitemap.xml` once products are visible again (currently 7 URLs).
 - [ ] Owner still decides deeper manual enrichment source + first 20-30 high-margin products (separate from automatic name-based fill).
 
 ## P3 - Local Claude Code verification (owner action)
@@ -326,3 +326,13 @@ enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still incl
 - [x] Scoped the Uiverse CSS (`.aos-monkey-card`, `mk-*` classes/ids) to avoid collisions; password masking targets only `#mk-password-input` so 2FA code inputs are not masked.
 - [x] Removed "Forgot password?" link from admin login page only (customer login unchanged).
 - [x] Verified: root `npx tsc --noEmit` only pre-existing `src/lib/capture-error.ts` errors.
+
+## 2026-12-29 - inspection priority fixes
+- [x] `src/app/components/Admin.tsx`: removed leftover `<a href="/login?forgot=1">` link from `#hqpanel` admin login and switched `#mk-password-input` to native `type={showPassword ? 'text' : 'password'}` (removed `-webkit-text-security` rule; monkey toggle preserved).
+- [x] `server/src/routes/slickpay.ts`: hardened `/return` and `/webhook` — removed untrusted `body.note`/`body.reference` fallbacks, matched invoice note/stored ref against SlickPay API response, and verified invoice amount covers expected total/deposit/unlock/subscription amount (reused `expectedSiteDeposit` helper across checkout/return/webhook).
+- [x] `scripts/generate-sitemap.mjs`: removed `/login` (consistent with `robots.txt` Disallow + `vercel.json` `noindex`), fixed duplicate `q=` param, fixed `'fأرة'` -> `'فأرة'`.
+- [x] `package.json`: replaced `prisma db push --accept-data-loss` in root `start` script with `node scripts/db-deploy.mjs`.
+- [x] `server/.env.example`: documented `SLICKPAY_*` environment variables.
+- [ ] Verify build/typecheck (`vite build`, server `npx tsc --noEmit`) where `node_modules` are installed; not run in this VM because dependencies are absent.
+- [ ] Still open from inspection: refactor `server/src/routes/loyalty.ts` off standalone `pg.Pool` (`rejectUnauthorized: false`), decide whether to clean orphan Next.js/Sentry files (incl. `src/lib/capture-error.ts`) and root misc files (`test_prod_full_flow.cjs`, `Desktop.lnk`, `typecheck_output.txt`), align `render.yaml` region with `aos-db`.
+- Exact next step: install/run build & server `tsc`, review `git diff`, commit/push, and verify SlickPay return/webhook end-to-end.

@@ -1057,11 +1057,6 @@ export function Admin() {
   color: #111;
 }
 
-.mk-blind-check:checked ~ .mk-form .mk-input#mk-password-input {
-
-  -webkit-text-security: disc;
-}
-
         `}</style>
 
         <div className="aos-monkey-card">
@@ -1102,12 +1097,11 @@ export function Admin() {
 
                 <div className="mk-frg-pss">
                   <label className="mk-label-input" htmlFor="mk-password-input">{t({ ar: 'كلمة المرور', fr: 'Mot de passe', en: 'Password' })}</label>
-                  <a href="/login?forgot=1">{t({ ar: 'نسيت كلمة المرور؟', fr: 'Mot de passe oublié ?', en: 'Forgot password?' })}</a>
                 </div>
                 <input
                   spellCheck={false}
                   className="mk-input"
-                  type="text"
+                  type={showPassword ? 'text' : 'password'}
                   name="password"
                   id="mk-password-input"
                   autoComplete="current-password"
