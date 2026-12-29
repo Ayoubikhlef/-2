@@ -1,4 +1,4 @@
-﻿# PROJECT MEMORY
+# PROJECT MEMORY
 
 > Compact state file (updated 2026-12-19). Full history is archived at
 > `docs/archive/PROJECT_MEMORY_full_2026-12-17.md` (sessions 2026-10-28 to 2026-12-16).
@@ -330,3 +330,4 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - Implementation details: scoped CSS under .aos-monkey-card with mk-* class/id prefixes; blind-check toggles showPassword state and CSS -webkit-text-security is limited to #mk-password-input (so 2FA inputs are not masked); email input uses 	ype="text" + utoComplete="username" to avoid breaking username-style admin login.
 - Verification: root 
 px tsc --noEmit only pre-existing src/lib/capture-error.ts errors. No commit made (user did not ask); only intended file changed is src/app/components/Admin.tsx plus docs.
+

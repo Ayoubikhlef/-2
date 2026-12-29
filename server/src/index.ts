@@ -78,8 +78,10 @@ server.requestTimeout = 120_000;
 // X-Forwarded-For (attacker-controlled) is never trusted.
 app.set('trust proxy', isTrustedProxy);
 
+app.disable('x-powered-by');
 app.use(helmet({
   strictTransportSecurity: { maxAge: 31536000, includeSubDomains: true, preload: true },
+  referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
@@ -93,9 +95,15 @@ app.use(helmet({
       frameAncestors: ["'none'"],
       baseUri: ["'self'"],
       formAction: ["'self'"],
+      objectSrc: ["'none'"],
     },
   },
 }));
+app.use((_req, res, next) => {
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
+  res.setHeader('X-Permitted-Cross-Domain-Policies', 'none');
+  next();
+});
 const apiCors = cors({
   origin: (origin, cb) => {
     // Same-origin / non-browser clients omit Origin — allow them.

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://aos-tech.store/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -11,142 +11,38 @@
     </image:image>
   </url>
   <url>
-    <loc>https://aos-tech.store/product/3-wireless-mouse</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>/products/07.jpg</image:loc>
-      <image:title>ماوس لاسلكي</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>/products/08.jpg</image:loc>
-      <image:title>ماوس لاسلكي</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>/products/27.jpg</image:loc>
-      <image:title>ماوس لاسلكي</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://aos-tech.store/product/7-canon-2206-printer</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>/products/01.jpg</image:loc>
-      <image:title>طابعة Canon 2206</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://aos-tech.store/product/8-sandisk-64gb-flash-drive</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>/products/34.webp</image:loc>
-      <image:title>فلاشة SanDisk 64GB</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://aos-tech.store/product/9-multi-port-charger</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>/products/35.jpg</image:loc>
-      <image:title>شاحن متعدد المنافذ</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://aos-tech.store/product/11-dell-laptop</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>/products/17.jpg</image:loc>
-      <image:title>لابتوب Dell</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>/products/17.jpg</image:loc>
-      <image:title>لابتوب Dell</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>/products/02.jpg</image:loc>
-      <image:title>لابتوب Dell</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://aos-tech.store/product/12-mechanical-keyboard</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1507238956453-73bdcf7d385a?auto=format&amp;fit=crop&amp;q=72&amp;w=800&amp;q=80</image:loc>
-      <image:title>لوحة مفاتيح ميكانيكية</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1507238956453-73bdcf7d385a?auto=format&amp;fit=crop&amp;q=72&amp;w=800&amp;q=80</image:loc>
-      <image:title>لوحة مفاتيح ميكانيكية</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://aos-tech.store/product/13-headset-spirit-of-gamer-xpert-h1300</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1493274109616-cf0c47a2109d?auto=format&amp;fit=crop&amp;q=72&amp;w=800&amp;q=80</image:loc>
-      <image:title>Headset Spirit of Gamer Xpert-H1300</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1493274109616-cf0c47a2109d?auto=format&amp;fit=crop&amp;q=72&amp;w=800&amp;q=80</image:loc>
-      <image:title>Headset Spirit of Gamer Xpert-H1300</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://aos-tech.store/product/14-attack-shark-x11-wireless-gaming-mouse</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&amp;fit=crop&amp;q=72&amp;w=800&amp;q=80</image:loc>
-      <image:title>فأرة ألعاب لاسلكية ATTACK SHARK X11</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://aos-tech.store/create-website</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://aos-tech.store/premium-services</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aos-tech.store/ai-tools</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://aos-tech.store/ai-tools/calculator</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://aos-tech.store/subscription</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aos-tech.store/security-checklist</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
