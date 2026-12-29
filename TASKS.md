@@ -286,6 +286,7 @@ enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still incl
 - [x] Improve login light-card contrast for status/error colors.
 - [x] Prime CSRF cookie before first unsafe API request (fix `/api/visits/track` first POST 403 noise).
 - [x] Local verification: server tsc pass; root vite build pass; Playwright dialog scrollWidth 918/918, button 428/428, site SlickPay return notice no tracking error.
-- [ ] Deploy and live verify: `/login`, `/subscription`, `/create-website`, template dialog, no 403 visits/track; test real SlickPay order/subscription/site/template payments.
+- [x] Committed/pushed `88e9164d` and live verified (Vercel `index-BZCfiOGB.js` + Render): home 0 console/HTTP errors (no visits/track 403), template dialog 918/918 & 428/428, site SlickPay return notice + URL cleanup, subscription warning hidden, `/api/slickpay/return` 303 to `/?slickpay=pending...#checkout` (no `/merci`).
+- [ ] Still owner-run: real SlickPay 100+ DZD end-to-end payments (order/subscription/site/template), login on normal network, Paddle test.
 - [ ] Paddle: confirm default payment link/Paddle.js checkout page & real test transaction; webhook signature will work once deployed.
 - [ ] Turnstile on this test machine fails because `brunhild.challenges.cloudflare.com` has no IPv4 A record (network/env); re-verify on a normal connection.
