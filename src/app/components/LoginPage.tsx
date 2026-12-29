@@ -901,14 +901,12 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
 
               {errorBlock}
 
-              {loginStep === 'password' && (
-                <TurnstileWidget
-                  language={language}
-                  onToken={setCaptchaToken}
-                  resetKey={captchaReset}
-                  className="pt-1"
-                />
-              )}
+              <TurnstileWidget
+                language={language}
+                onToken={setCaptchaToken}
+                resetKey={captchaReset}
+                className="pt-1"
+              />
 
               {loginStep === 'email' ? (
                 <button type="submit" className={primaryClass}>

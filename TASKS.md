@@ -290,3 +290,9 @@ enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still incl
 - [ ] Still owner-run: real SlickPay 100+ DZD end-to-end payments (order/subscription/site/template), login on normal network, Paddle test.
 - [ ] Paddle: confirm default payment link/Paddle.js checkout page & real test transaction; webhook signature will work once deployed.
 - [ ] Turnstile on this test machine fails because `brunhild.challenges.cloudflare.com` has no IPv4 A record (network/env); re-verify on a normal connection.
+
+## 2026-12-29 later
+- [x] Fix login Cloudflare Turnstile not appearing: mount widget unconditionally on login form (email step onward) instead of only password step; light theme + appearance always.
+- [x] Remove decorative header/mobile menu icons marked by owner (premium, AI tools, digital services, sign-in).
+- [x] Local verify: login email step shows security-check widget; header nav links have no inline icons; vite build pass.
+- [ ] Deploy/push and live verify login initial step shows Turnstile + header icons removed.

@@ -161,7 +161,8 @@ export function TurnstileWidget({
         removeWidget();
         widgetRef.current = turnstile.render(containerRef.current, {
           sitekey: TURNSTILE_SITE_KEY,
-          theme: 'dark',
+          theme: 'light',
+          appearance: 'always',
           language,
           action,
           callback: (token: string) => tokenHandler.current(token),
