@@ -739,6 +739,7 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                 aria-selected={mode === 'login'}
                 onClick={() => {
                   setMode('login');
+                  setLoginStep('email');
                   setError('');
                 }}
                 className={`aos-uiverse-btn !h-10 !min-h-0 !px-3 !text-[13.5px] ${mode === 'login' ? '!bg-[#323232] !text-[#e8e8e8] before:!w-full' : ''}`}
@@ -751,6 +752,7 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                 aria-selected={mode === 'register'}
                 onClick={() => {
                   setMode('register');
+                  setLoginStep('email');
                   setError('');
                 }}
                 className={`aos-uiverse-btn !h-10 !min-h-0 !px-3 !text-[13.5px] ${mode === 'register' ? '!bg-[#323232] !text-[#e8e8e8] before:!w-full' : ''}`}

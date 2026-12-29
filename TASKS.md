@@ -313,3 +313,9 @@ enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still incl
 - [x] Removed the video studio template pickers (Format reel/square/wide, Art direction swatches, Duration buttons) per owner request; the video now generates automatically.
 - [x] Removed the picker JSX blocks and the unused `PRODUCT_VIDEO_STYLES` import from `src/app/components/AiToolsPage.tsx`; format/style/duration setters were dropped and fixed defaults kept (`reel`, `auto`, 15s).
 - [x] Verified: root `npx tsc --noEmit` only pre-existing `src/lib/capture-error.ts` errors; root `npx vite build` pass (519 templates / 6977 files).
+
+## 2026-12-29 later - admin access separation + login email-first step reset
+- [x] Admin access confirmed separate: `#hqpanel` -> Admin panel login (`#admin-email`/`#admin-password`), `/site-admin` -> SiteAdminPage; customer LoginPage unchanged for customers.
+- [x] LoginPage login flow email-first: email step only, Continue -> password step, email input readOnly at password step, password autoFocus; tab clicks reset loginStep to 'email'.
+- [x] Decorative icon removal NOT redone (owner declined); tree keeps original icons.
+- [x] Verified: root vite build pass (519 templates / 6977 files); server tsc pass; root tsc only pre-existing capture-error errors; Playwright smoke: /login email step only -> Continue -> password step -> tab switch back to Sign in resets to email step; #hqpanel shows admin login inputs with 0 customer email inputs.
