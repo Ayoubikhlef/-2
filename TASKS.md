@@ -308,3 +308,8 @@ enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still incl
 - [x] Verified server `npx tsc --noEmit` pass; root `npx vite build` pass (519 templates / 6977 files); root `tsc --noEmit` only pre-existing `src/lib/capture-error.ts`; parser smoke tests for EN/FR/AR scenarios and landing HTML.
 - [ ] Live/deploy verification of the new AI video output and landing pages in production (requires deploy; NVIDIA/OpenRouter video provider status depends on live env).
 - [ ] Owner follow-ups still open: real SlickPay 100+ DZD end-to-end tests, Paddle test transaction/default payment link page, Turnstile on normal network, Neon data merge after 2027-01-01.
+
+## 2026-12-29 later - video studio template picker removal
+- [x] Removed the video studio template pickers (Format reel/square/wide, Art direction swatches, Duration buttons) per owner request; the video now generates automatically.
+- [x] Removed the picker JSX blocks and the unused `PRODUCT_VIDEO_STYLES` import from `src/app/components/AiToolsPage.tsx`; format/style/duration setters were dropped and fixed defaults kept (`reel`, `auto`, 15s).
+- [x] Verified: root `npx tsc --noEmit` only pre-existing `src/lib/capture-error.ts` errors; root `npx vite build` pass (519 templates / 6977 files).

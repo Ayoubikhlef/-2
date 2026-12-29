@@ -47,7 +47,6 @@ import {
 } from '../utils/landingThemes';
 import {
   PRODUCT_VIDEO_FORMATS,
-  PRODUCT_VIDEO_STYLES,
   composeAiAdVideo,
   createProductVideoRenderer,
   ensureVideoFonts,
@@ -283,9 +282,11 @@ export function AiToolsPage() {
   } | null>(null);
   const [resultView, setResultView] = useState<'preview' | 'text'>('preview');
   const [landingTheme, setLandingTheme] = useState<LandingThemeChoice>('auto');
-  const [videoFormat, setVideoFormat] = useState<ProductVideoFormatId>('reel');
-  const [videoStyle, setVideoStyle] = useState<ProductVideoStyleChoice>('auto');
-  const [videoDuration, setVideoDuration] = useState(15);
+  // Fixed defaults: the video studio generates automatically without manual
+  // format/style/duration template choices.
+  const [videoFormat] = useState<ProductVideoFormatId>('reel');
+  const [videoStyle] = useState<ProductVideoStyleChoice>('auto');
+  const [videoDuration] = useState(15);
   const [videoImage, setVideoImage] = useState<HTMLImageElement | null>(null);
   const [videoFontsReady, setVideoFontsReady] = useState(false);
   const [videoExport, setVideoExport] = useState<{
@@ -2203,80 +2204,6 @@ export function AiToolsPage() {
                       </div>
                     ) : (
                       <>
-                        <div>
-                          <p className="mb-2 text-[11px] font-bold text-muted-foreground">
-                            {t({ ar: 'الصيغة', fr: 'Format', en: 'Format' })}
-                          </p>
-                          <div className="grid grid-cols-3 gap-2">
-                            {PRODUCT_VIDEO_FORMATS.map((format) => {
-                              const selected = videoFormat === format.id;
-                              return (
-                                <button
-                                  key={format.id}
-                                  type="button"
-                                  aria-pressed={selected}
-                                  onClick={() => {
-                                    setVideoFormat(format.id);
-                                    setVideoExport(null);
-                                  }}
-                                  className={`rounded-xl border p-2.5 text-start transition ${
-                                    selected
-                                      ? 'border-primary bg-primary/10 ring-1 ring-primary/30'
-                                      : 'border-border bg-background/50 hover:border-primary/40'
-                                  }`}
-                                >
-                                  <span className="flex items-center justify-between gap-1 text-[11px] font-bold">
-                                    {t(format.name)}
-                                    <span className="font-mono text-[10px] text-muted-foreground">{format.ratio}</span>
-                                  </span>
-                                  <span className="mt-0.5 block text-[10px] leading-snug text-muted-foreground">
-                                    {t(format.hint)}
-                                  </span>
-                                </button>
-                              );
-                            })}
-                          </div>
-                        </div>
-
-                        <div>
-                          <p className="mb-2 text-[11px] font-bold text-muted-foreground">
-                            {t({ ar: 'الاتجاه الفني', fr: 'Direction artistique', en: 'Art direction' })}
-                          </p>
-                          <div className="flex flex-wrap gap-2">
-                            {PRODUCT_VIDEO_STYLES.map((style) => {
-                              const selected = videoStyle === style.id;
-                              return (
-                                <button
-                                  key={style.id}
-                                  type="button"
-                                  aria-pressed={selected}
-                                  title={t(style.hint)}
-                                  onClick={() => {
-                                    setVideoStyle(style.id);
-                                    setVideoExport(null);
-                                  }}
-                                  className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] font-bold transition ${
-                                    selected
-                                      ? 'border-primary bg-primary text-primary-foreground'
-                                      : 'border-border text-muted-foreground hover:border-primary/40'
-                                  }`}
-                                >
-                                  <span className="flex -space-x-1 rtl:space-x-reverse" aria-hidden="true">
-                                    {style.swatches.map((swatch) => (
-                                      <span
-                                        key={swatch}
-                                        className="h-3 w-3 rounded-full ring-1 ring-black/20"
-                                        style={{ background: swatch }}
-                                      />
-                                    ))}
-                                  </span>
-                                  {t(style.name)}
-                                </button>
-                              );
-                            })}
-                          </div>
-                        </div>
-
                         <div
                           className={`mx-auto w-full overflow-hidden rounded-2xl border border-border bg-black shadow-sm ${
                             videoFormat === 'reel'
@@ -2290,31 +2217,6 @@ export function AiToolsPage() {
                         </div>
 
                         <div className="flex flex-wrap items-end justify-between gap-3">
-                          <div>
-                            <p className="mb-2 text-[11px] font-bold text-muted-foreground">
-                              {t({ ar: 'المدة', fr: 'Durée', en: 'Duration' })}
-                            </p>
-                            <div className="inline-flex rounded-xl border border-border bg-background p-1">
-                              {[6, 8, 10, 12, 15].map((seconds) => (
-                                <button
-                                  key={seconds}
-                                  type="button"
-                                  aria-pressed={videoDuration === seconds}
-                                  onClick={() => {
-                                    setVideoDuration(seconds);
-                                    setVideoExport(null);
-                                  }}
-                                  className={`rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition ${
-                                    videoDuration === seconds
-                                      ? 'bg-primary text-primary-foreground'
-                                      : 'text-muted-foreground hover:bg-muted'
-                                  }`}
-                                >
-                                  {seconds}s
-                                </button>
-                              ))}
-                            </div>
-                          </div>
                           <button
                             type="button"
                             onClick={() => void renderVideo()}
