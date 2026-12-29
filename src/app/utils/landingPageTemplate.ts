@@ -53,6 +53,7 @@ type LabelSet = {
   stickyOrder: string;
   imageCaption: string;
   defaultMicro: string;
+  skipToContent: string;
 };
 
 const LABELS: Record<AiStudioLanguage, LabelSet> = {
@@ -92,6 +93,7 @@ const LABELS: Record<AiStudioLanguage, LabelSet> = {
     stickyOrder: 'اطلب الآن',
     imageCaption: 'المنتج',
     defaultMicro: 'للاستفسار والطلب، تواصل معنا مباشرة.',
+    skipToContent: 'انتقل إلى المحتوى',
   },
   fr: {
     navLabel: 'Sections de la page',
@@ -129,6 +131,7 @@ const LABELS: Record<AiStudioLanguage, LabelSet> = {
     stickyOrder: 'Commander',
     imageCaption: 'Le produit',
     defaultMicro: 'Pour toute question ou commande, contactez-nous directement.',
+    skipToContent: 'Aller au contenu',
   },
   en: {
     navLabel: 'Page sections',
@@ -166,6 +169,7 @@ const LABELS: Record<AiStudioLanguage, LabelSet> = {
     stickyOrder: 'Order now',
     imageCaption: 'The product',
     defaultMicro: 'For questions or orders, contact us directly.',
+    skipToContent: 'Skip to content',
   },
 };
 
@@ -216,6 +220,14 @@ function actionHref(contact: string, fallback: string): { href: string; external
   const email = contact.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)?.[0];
   if (email) return { href: `mailto:${email}`, external: false };
 
+  // Direct links pasted by the seller (store page, Instagram, Facebook, Telegram...).
+  const urlMatch = contact.match(/(?:https?:\/\/|www\.)[^\s<>"']+|(?:instagram\.com|facebook\.com|t\.me|wa\.me|tiktok\.com)\/[^\s<>"']+/i);
+  if (urlMatch) {
+    const raw = urlMatch[0].replace(/[).,;]+$/, '');
+    const href = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+    return { href, external: true };
+  }
+
   let digits = (contact.match(/\+?[\d\s().-]{8,}/)?.[0] || '').replace(/\D/g, '');
   if (digits.startsWith('00')) digits = digits.slice(2);
   if (digits.startsWith('0')) digits = `213${digits.slice(1)}`;
@@ -246,6 +258,11 @@ img{display:block;max-width:100%}
 button{font:inherit}
 [id]{scroll-margin-top:92px}
 .container{width:min(1200px,calc(100% - 48px));margin-inline:auto}
+.skip-link{position:fixed;top:10px;inset-inline-start:12px;z-index:100;padding:10px 16px;border-radius:var(--radius);background:var(--ink);color:var(--paper);font-size:12px;font-weight:600;transform:translateY(-180%);transition:transform .2s}
+.skip-link:focus{transform:none}
+:where(a,button,summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.scroll-progress{position:absolute;inset-inline-start:0;bottom:-1px;width:100%;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+html[dir="rtl"] .scroll-progress{transform-origin:100% 50%}
 .topbar{background:var(--dark);color:var(--dark-text);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase}
 html[lang="ar"] .topbar{letter-spacing:0;text-transform:none;font-size:12px}
 .topbar-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding:8px 0}
@@ -496,13 +513,10 @@ export function buildLandingPageHtml(
       ? `<div class="topbar"><div class="container topbar-inner"><span>${escapeHtml(microcopy[0])}</span><span>${escapeHtml(microcopy[1] || productName)}</span></div></div>`
       : '';
 
-  const trustStripHtml =
-    microcopy.length > 0
-      ? `<section class="trust-strip" aria-label="${escapeHtml(productName)}"><div class="container trust-strip-inner">${microcopy
-          .slice(0, 4)
-          .map((item) => `<span>${escapeHtml(item)}</span>`)
-          .join('')}</div></section>`
-      : '';
+  const trustItems = microcopy.length > 0 ? microcopy.slice(0, 4) : [l.defaultMicro];
+  const trustStripHtml = `<section class="trust-strip" aria-label="${escapeHtml(productName)}"><div class="container trust-strip-inner">${trustItems
+    .map((item) => `<span>${escapeHtml(item)}</span>`)
+    .join('')}</div></section>`;
 
   const storyHtml =
     problem.length > 0 || solution.length > 0
@@ -708,13 +722,31 @@ export function buildLandingPageHtml(
 
   const year = new Date().getFullYear();
   const favicon = faviconDataUrl(initials, theme);
+  const schemaGraph: Array<Record<string, unknown>> = [
+    {
+      '@type': 'Product',
+      name: productName,
+      description: metaDescription,
+      brand: { '@type': 'Brand', name: productName },
+    },
+  ];
+  if (faq.length > 0) {
+    schemaGraph.push({
+      '@type': 'FAQPage',
+      mainEntity: faq.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    });
+  }
   const schema = JSON.stringify({
     '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: productName,
-    description: metaDescription,
-    brand: { '@type': 'Brand', name: productName },
-  }).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
+    '@graph': schemaGraph,
+  })
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026');
 
   return `<!DOCTYPE html>
 <html lang="${language}" dir="${dir}">
@@ -737,6 +769,7 @@ export function buildLandingPageHtml(
 <script type="application/ld+json">${schema}</script>
 </head>
 <body data-theme="${theme}" data-template="${theme}">
+<a class="skip-link" href="#hero">${escapeHtml(l.skipToContent)}</a>
 ${topbarHtml}
 <header class="site-header">
   <div class="container header-inner">
@@ -747,9 +780,10 @@ ${topbarHtml}
     ${navItems ? `<nav class="nav" aria-label="${escapeHtml(l.navLabel)}">${navItems}</nav>` : ''}
     <a class="btn btn-small" href="${escapeHtml(action.href)}"${linkAttributes(action.external)}>${escapeHtml(ctaLabel)}</a>
   </div>
+  <span class="scroll-progress" aria-hidden="true"></span>
 </header>
 <main id="top">
-  <section class="hero">
+  <section class="hero" id="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">${escapeHtml(l.heroEyebrow)}<span>${escapeHtml(productName)}</span></p>
@@ -800,9 +834,18 @@ ${topbarHtml}
   var root=document.documentElement;
   root.classList.add('js-ready');
   var header=document.querySelector('.site-header');
-  function onScroll(){ if(header){ header.classList.toggle('is-scrolled', window.scrollY>8); } }
+  var progress=document.querySelector('.scroll-progress');
+  function onScroll(){
+    var y=window.scrollY||root.scrollTop||0;
+    if(header){ header.classList.toggle('is-scrolled', y>8); }
+    if(progress){
+      var max=Math.max(1,root.scrollHeight-window.innerHeight);
+      progress.style.transform='scaleX('+Math.min(1,Math.max(0,y/max)).toFixed(4)+')';
+    }
+  }
   onScroll();
   window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll, {passive:true});
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var items=[].slice.call(document.querySelectorAll('.reveal'));
   if(!reduce&&'IntersectionObserver' in window){

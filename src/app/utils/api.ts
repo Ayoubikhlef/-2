@@ -424,6 +424,8 @@ export type VideoScenario = {
   hashtags: string;
   script: string;
   title: string;
+  hookVisual?: string;
+  ctaVisual?: string;
 };
 
 export type VideoJobStatus = 'pending' | 'in_progress' | 'completed' | 'failed' | 'cancelled' | 'expired';
@@ -653,13 +655,13 @@ export const api = {
         subscribed?: boolean;
       }>('/video/scenario', { method: 'POST', body: JSON.stringify(data) }, true, 120000),
     /** Submits an OpenRouter image-to-video job; the client polls until completed. */
-    createJob: (data: { scenario: VideoScenario; imageUrl: string }) =>
+    createJob: (data: { scenario: VideoScenario; imageUrl: string; aspectRatio?: '9:16' | '16:9' }) =>
       request<{ jobId: string; status: string; model: string }>('/video/jobs', { method: 'POST', body: JSON.stringify(data) }, true, 30000),
     getJob: (jobId: string) => request<VideoJob>(`/video/jobs/${encodeURIComponent(jobId)}`, {}, true, 30000),
     download: (jobId: string) => requestBlob(`/video/jobs/${encodeURIComponent(jobId)}/content`, {}, true),
     uploadImage: (data: { image: string }) =>
       request<{ filename: string; url: string }>('/video/upload', { method: 'POST', body: JSON.stringify({ image: data.image }) }, true, 30000),
-    speech: (data: { text: string; voice?: string }) =>
+    speech: (data: { text: string; voice?: string; language?: AiStudioLanguage }) =>
       request<VideoSpeech>('/video/speech', { method: 'POST', body: JSON.stringify(data) }, true, 90000),
   },
 

@@ -597,63 +597,66 @@ Do not invent certifications, warranty terms, stock or specifications.`,
     case 'landing-page':
       return {
         system,
-        prompt: `Task: write a complete, ready-to-publish e-commerce landing page for the product below. The page must feel bespoke and premium for this exact product (not generic, not template-like). Choose the strongest selling angle automatically from the product photo/details. Create a fresh, distinct version: vary the headline angle, section wording, benefit framing, and CTA style so the result is not repetitive.
+        prompt: `Task: write a complete, ready-to-publish e-commerce landing page for the product below. The page must feel bespoke and premium for this exact product (not generic, not template-like). Choose one strong selling angle from the product photo and details, and carry that same angle from the hero to the final CTA. Create a fresh, distinct version every time: vary the headline angle, section wording, benefit framing, and CTA style so the result does not feel repetitive.
 
 ${base}
 
-Use exactly these section headings, in this order, and write all content under them in the requested language. Keep the English headings exactly as written so the seller can find each block.
+Use exactly these section headings, in this order, and write all content under them in the requested language. Keep the English headings exactly as written so the seller can find each block. Every section and every item below is mandatory and must be finished.
 
 SEO TITLE
 - maximum 60 characters, with the product name and the main benefit
 META DESCRIPTION
 - maximum 155 characters, with the product and one clear reason to click
 HERO
-Headline: ...
-Subheadline: ...
-Primary CTA: ...
-Trust line: ...
+Headline: a concrete result or specific promise, maximum 12 words, not a generic slogan
+Subheadline: one clear sentence that explains what the product is and for whom
+Primary CTA: 2 to 4 words in the imperative
+Trust line: one honest reassurance line (payment on delivery only if supplied, direct contact, easy order)
 PROBLEM
-- 2 short paragraphs in the buyer's words; describe the problem, not the product
+- 2 short paragraphs in the buyer's own words; describe the everyday frustration, not the product
 SOLUTION
-- 2 short paragraphs explaining how the product solves it, using only the supplied facts
+- 2 short paragraphs explaining how the product answers that frustration, using only the supplied facts
 KEY BENEFITS
-- 5 bullets in the form "Benefit — reason or proof"
+- 5 bullets in the form "Benefit — concrete reason or proof from the supplied details"
 WHO IT IS FOR
-- 3 short buyer profiles
+- 3 specific buyer profiles or usage moments
 WHAT IS INCLUDED
 - 4 to 6 bullets taken from the supplied details
 HOW IT WORKS
 1. ...
 2. ...
 3. ...
+- 3 to 5 numbered steps from order or unboxing to use
 OFFER AND PRICE
-Price: ...
+Price: the supplied price and currency exactly as written, or leave this line empty if no price was supplied
 - 3 to 5 bullets describing what the buyer gets, using only the supplied price and offer
 GUARANTEE AND DELIVERY
-- only the supplied terms; otherwise write [guarantee] and [delivery time]
+- 2 to 3 honest lines. Use the supplied terms exactly. If no terms were supplied, write neutral reassurance without inventing any duration, cost or guarantee: say that delivery details are confirmed when the order is placed.
 SOCIAL PROOF
-- use real reviews or numbers only if supplied; otherwise write [add 2 real customer reviews]
+- use real reviews or numbers only if the seller supplied them; otherwise write NONE (single word)
 FAQ
 Q: ...
 A: ...
-(6 questions a hesitant buyer would ask; answers must use only the supplied facts)
+(6 questions a hesitant buyer would really ask; answers must use only the supplied facts)
 FINAL CTA
 Headline: ...
-Line: ...
-Button: ...
+Line: one sentence that restates the main benefit and invites the order
+Button: 2 to 4 words in the imperative
 MICROCOPY
-- 3 short trust lines about payment, delivery or support, using only supplied facts
+- 3 short trust lines about ordering, contact or confirmation, using only supplied facts
 
-Rules:
+Craft rules:
 - Write in flawless ${LANGUAGE_NAMES[language]}. For Arabic, use clear Modern Standard Arabic, not dialect or literal translation. Read the whole page once before answering and fix every spelling, grammar, agreement and punctuation mistake.
-- Use short sentences (maximum 18 words). If a sentence feels uncertain, rewrite it simpler instead of risking a grammar error.
+- Every sentence must earn its place: concrete nouns and verbs, sensory detail when the photo shows it, no empty superlatives such as "revolutionary", "best in the world", "quality beyond imagination" and no filler.
+- Vary sentence length: short punchy headline, calm explanatory body. Use short sentences (maximum 18 words). If a sentence feels uncertain, rewrite it simpler instead of risking a grammar error.
 - Plain text only: no Markdown headings (#), no bold (**), no tables, no emojis, no lorem ipsum and no unfinished sentences. Hyphens for bullets are allowed.
-- Never invent reviews, ratings, customer counts, discounts, stock, certifications, delivery times, guarantees, phone numbers or links. Use a short [placeholder] only when a required fact is missing.
+- Never use bracket placeholders like [price] or [guarantee]; every visible line must be publishable as written.
+- Never invent reviews, ratings, customer counts, discounts, stock, certifications, delivery times, guarantees, phone numbers or links. Never promise results the product cannot support.
 - Mention the product naturally, once per sentence, and repeat its name and price exactly as supplied. Never repeat a word twice in a row (write "مكنسة السيارة", never "مكنسة مكنسة السيارة") and avoid redundant pairs such as "قوة شفط قوية".
 - Never repeat a label inside its own value: write "الضمان: 6 أشهر", not "الضمان: ضمان 6 أشهر".
 - Keep every sentence concrete and free of filler. Finish every section; never stop mid-sentence.
 - The seller attaches a product photo that the page template places automatically. Do not describe the photo and do not add image markdown.`,
-        maxTokens: 2800,
+        maxTokens: 3200,
         temperature: 0.8,
       };
 
@@ -1556,76 +1559,149 @@ function buildScenarioPrompt(language: AiLanguage, fields: Record<string, string
   const base = `Data supplied by the seller:\n${details}`;
   return {
     system: systemPrompt(language),
-    prompt: `Task: write the complete AI ad scenario for a short product video generated from one product photo.
+    prompt: `Task: write a production-ready 15-second vertical product video scenario for an AI image-to-video model. The product photo supplied by the seller becomes the exact first frame. The video is generated without audio and without on-screen text; the narration is synthesized later and the on-screen text is overlaid in post-production.
 
 ${base}
 
-Return exactly these labelled blocks, in this order. Keep the English labels exactly as written; the values must be in the requested language.
+Return exactly these labelled blocks, in this order. Keep the English labels exactly as written; every value must be in ${LANGUAGE_NAMES[language]}. Do not add extra blocks.
+
+TITLE: the product name as it should appear on screen, maximum 45 characters
 
 HOOK (0-3s)
-Visual: ...
-Voiceover: ...
-On-screen text: ...
+Visual: camera movement, framing, product detail and lighting for the opening 3 seconds
+Voiceover: one short spoken sentence, 6 to 10 words
+On-screen text: maximum 6 words
 
 SCENE 1 (3-8s)
-Visual: ...
-Voiceover: ...
-On-screen text: ...
+Visual: a second camera angle or product detail that shows a real benefit
+Voiceover: one short spoken sentence, 8 to 12 words
+On-screen text: maximum 6 words
 
 SCENE 2 (8-13s)
-Visual: ...
-Voiceover: ...
-On-screen text: ...
+Visual: a third camera angle or usage moment that pays off the benefit
+Voiceover: one short spoken sentence, 8 to 12 words
+On-screen text: maximum 6 words
 
-CTA (last 3-5s)
-Visual: ...
-Voiceover: ...
-On-screen text: ...
+CTA (13-15s)
+Visual: the product settled in a confident hero framing with room for the call to action
+Voiceover: one short spoken call to action, 4 to 7 words
+On-screen text: maximum 5 words
 
-CAPTION: ...
-HASHTAGS: ...
+CAPTION: two short natural sentences for the social post, maximum 280 characters
+HASHTAGS: 6 to 8 relevant hashtags separated by spaces
 
 Rules:
-- The final video is 6 to 15 seconds long and generated from the product photo as the first frame, with camera motion added by the video model.
-- The HOOK block covers seconds 0-3, each SCENE block covers its own window, and the CTA block covers the final 3-5 seconds.
-- The VOICEOVER must be a complete spoken sentence or short phrase that fits the block, written in ${LANGUAGE_NAMES[language]}.
-- The first seconds must work without sound; the VOICEOVER is the narration track added later.
-- On-screen text must be short and readable, maximum 8 words per block, without punctuation that breaks reading.
-- Use only the supplied product name, price, features and contact. Never invent a discount, guarantee, delivery time, stock level or customer review.
-- If the seller supplied an opening line or a CTA, keep its meaning and improve it instead of replacing it with a generic slogan.
-- No emojis, no Markdown, no quotation marks around the values, no extra commentary.`,
-    maxTokens: 1600,
-    temperature: 0.8,
+- Total duration is exactly 15 seconds: HOOK 0-3s, SCENE 1 3-8s, SCENE 2 8-13s, CTA 13-15s. Every block must be present and complete.
+- Visual descriptions must be concrete and filmable: camera angle, camera movement, product detail shown, background and lighting. Keep the product identical to the supplied photo in every scene. Never ask the model to generate text, logos, captions or watermarks.
+- The whole voiceover (HOOK + SCENE 1 + SCENE 2 + CTA) must read as one natural spoken script of 26 to 38 words in ${LANGUAGE_NAMES[language]}. Each sentence must be different; never repeat the hook in every scene. Write for clear text-to-speech: no abbreviations, no emojis, no brackets, no stage directions inside the Voiceover line.
+- The first 3 seconds must communicate one concrete benefit or curiosity reason even with sound off; the on-screen text carries the message when muted.
+- Use only the supplied product name, price, features and contact. Never invent a discount, guarantee, delivery time, stock level, customer review, award or technical specification. If price or contact is supplied, you may use it once, exactly as written.
+- If the seller supplied an opening line or a CTA, keep its meaning and polish it instead of replacing it with a generic slogan.
+- Write in flawless ${LANGUAGE_NAMES[language]}. For Arabic use clear Modern Standard Arabic, not dialect. No emojis, no Markdown, no quotation marks around values, no extra commentary before or after the blocks.`,
+    maxTokens: 1900,
+    temperature: 0.75,
   };
 }
 
 function mockAdScenarioText(language: AiLanguage, fields: Record<string, string>): string {
-  const product = fields.productName || (language === 'fr' ? 'votre produit' : language === 'en' ? 'your product' : 'منتجك');
-  const fallback = language === 'fr' ? 'Un détail qui change tout' : language === 'en' ? 'Small details make the biggest difference' : 'تفاصيل صغيرة تغير كل شيء';
-  const sceneLines = [0, 1, 2]
-    .map((index) => {
-      const start = Math.round(3 + index * 3.5);
-      const end = Math.round(start + 3.5);
-      return `SCENE ${index + 1} (${start}-${end}s)
-Visual: A slow cinematic push-in on the product in warm light.
-Voiceover: ${fallback}.
-On-screen text: ${product}.`;
-    })
-    .join('\n\n');
+  const product = fields.productName || (language === 'fr' ? 'Votre produit' : language === 'en' ? 'Your product' : 'منتجك');
+  const price = fields.price ? ` ${fields.price}` : '';
+  const suppliedHook = (fields.hook || '').trim();
+  const suppliedCta = (fields.cta || '').trim();
+  const samples: Record<
+    AiLanguage,
+    {
+      hook: string;
+      scenes: Array<{ visual: string; voiceover: string; text: string }>;
+      cta: string;
+      ctaVisual: string;
+      caption: string;
+      hashtags: string;
+    }
+  > = {
+    ar: {
+      hook: suppliedHook || 'تفصيل صغير يغيّر شكل يومك',
+      scenes: [
+        {
+          visual: 'لقطة قريبة بطيئة للمنتج مع إضاءة دافئة وحركة كاميرا تقترب برفق.',
+          voiceover: 'صمّمنا هذا المنتج ليمنحك تجربة عملية كل يوم.',
+          text: `${product}${price}`,
+        },
+        {
+          visual: 'لقطة جانبية تبرز تفاصيل المنتج وملمسه مع خلفية نظيفة وعمق ميداني هادئ.',
+          voiceover: 'تفاصيل مدروسة تجعل الاستعمال أسهل وأكثر راحة.',
+          text: 'تفاصيل تستحق الاكتشاف',
+        },
+      ],
+      cta: suppliedCta || 'اطلبه الآن',
+      ctaVisual: 'لقطة نهائية ثابتة للمنتج في إطار بطولي مع مساحة للنص.',
+      caption: `${product} — اختيار عملي يستحق مكاناً في يومك. راسلنا لتأكيد الطلب.`,
+      hashtags: '#الجزائر #تسوق_اونلاين #منتجات #توصيل #عروض',
+    },
+    fr: {
+      hook: suppliedHook || 'Un détail change tout au quotidien',
+      scenes: [
+        {
+          visual: 'Plan rapproché lent sur le produit, lumière chaude et mouvement de caméra fluide.',
+          voiceover: 'Ce produit a été pensé pour vous simplifier le quotidien.',
+          text: `${product}${price}`,
+        },
+        {
+          visual: 'Vue latérale mettant en valeur la matière et les finitions, fond épuré et faible profondeur de champ.',
+          voiceover: 'Des détails bien pensés rendent chaque utilisation plus agréable.',
+          text: 'Des détails qui font la différence',
+        },
+      ],
+      cta: suppliedCta || 'Commandez maintenant',
+      ctaVisual: 'Plan final stable du produit dans un cadrage héroïque avec de l’espace pour le texte.',
+      caption: `${product} — un choix pratique qui mérite sa place dans votre quotidien. Écrivez-nous pour commander.`,
+      hashtags: '#Algérie #AchatEnLigne #Produits #Livraison #BonPlan',
+    },
+    en: {
+      hook: suppliedHook || 'One small detail changes your day',
+      scenes: [
+        {
+          visual: 'Slow close-up of the product in warm light with a gentle cinematic push-in.',
+          voiceover: 'This product is designed to make everyday use simpler.',
+          text: `${product}${price}`,
+        },
+        {
+          visual: 'Side angle highlighting the texture and finish, clean background and soft depth of field.',
+          voiceover: 'Thoughtful details make every use easier and more comfortable.',
+          text: 'Details worth discovering',
+        },
+      ],
+      cta: suppliedCta || 'Order now',
+      ctaVisual: 'Final static shot of the product in a confident hero framing with space for text.',
+      caption: `${product} — a practical choice worth making part of your day. Message us to confirm your order.`,
+      hashtags: '#Algeria #OnlineShopping #Products #Delivery #EverydayFinds',
+    },
+  };
+  const sample = samples[language];
   return [
+    `TITLE: ${product}`,
+    '',
     'HOOK (0-3s)',
-    `Visual: Close-up of the product in warm light.`,
-    `Voiceover: ${fallback}.`,
-    'On-screen text: Show the product name.',
+    `Visual: ${sample.scenes[0].visual}`,
+    `Voiceover: ${sample.hook}.`,
+    `On-screen text: ${product}${price}`,
     '',
-    sceneLines,
+    'SCENE 1 (3-8s)',
+    `Visual: ${sample.scenes[0].visual}`,
+    `Voiceover: ${sample.scenes[0].voiceover}`,
+    `On-screen text: ${sample.scenes[0].text}`,
     '',
-    `CTA (last 3-5s)
-Visual: The product framed for the purchase decision.
-Voiceover: Order now and we will confirm your delivery.`,
-    'On-screen text: Order now.',
+    'SCENE 2 (8-13s)',
+    `Visual: ${sample.scenes[1].visual}`,
+    `Voiceover: ${sample.scenes[1].voiceover}`,
+    `On-screen text: ${sample.scenes[1].text}`,
     '',
-    `CAPTION: ${product} — اختيار عملي يستحق الاكتشاف. راسلنا لتأكيد الطلب.`,
-    `HASHTAGS: #${language === 'ar' ? 'الجزائر' : 'Algeria'} #منتجات #تسوق`,
+    'CTA (13-15s)',
+    `Visual: ${sample.ctaVisual}`,
+    `Voiceover: ${sample.cta}.`,
+    `On-screen text: ${sample.cta}`,
+    '',
+    `CAPTION: ${sample.caption}`,
+    `HASHTAGS: ${sample.hashtags}`,
   ].join('\n');
 }

@@ -296,3 +296,15 @@ enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still incl
 - [x] Remove decorative header/mobile menu icons marked by owner (premium, AI tools, digital services, sign-in).
 - [x] Local verify: login email step shows security-check widget; header nav links have no inline icons; vite build pass.
 - [x] Deploy/push and live verify login initial step shows Turnstile + header icons removed (live `b763b969`, initial step mounts widget; header nav links 0 inline icons).
+
+## 2026-12-29 later - video generation + landing-page quality pass
+- [x] Strengthened AI ad scenario prompt + mock outputs (15s structured script, concrete visuals, TTS-ready voiceover, no bracket placeholders / invented facts).
+- [x] Rewrote server/client scenario parsers with English/French/Arabic labels, TITLE capture, hook/CTA visual+on-screen preservation, exact heading matching (Arabic/French collisions fixed), ordered scene timings, localized fallbacks.
+- [x] Hardened `/api/video/jobs` zod validation, error codes, media MIME sniffing, speech language/voice selection + MP3 duration, job failure persistence + TTL sweep.
+- [x] Fixed `composeAiAdVideo`: seek-based deterministic framing (no stalled rVFC), cover-crop to format, optional audio with voiceover fit and graceful audio/AAC fallback, scenario caption/title/CTA overlays with RTL support, poster/progress, fallback-safe.
+- [x] Updated `AiToolsPage` AI video flow: pass scenario/format/language/content, terminal status handling, unmount cancellation, isolated TTS, AI-disabled local fallback notice, correct export dimensions/poster.
+- [x] Strengthened landing-page prompt (complete publishable sections, concrete copy craft, honest guarantee/delivery fallback, NONE social proof, no placeholders).
+- [x] Improved landing parser (normalized multilingual aliases, tolerant headings/FAQ, sentinel filtering), fallback extraction from unstructured text, and template (skip link, focus states, scroll progress, trust strip fallback, URL action links, Product+FAQ JSON-LD).
+- [x] Verified server `npx tsc --noEmit` pass; root `npx vite build` pass (519 templates / 6977 files); root `tsc --noEmit` only pre-existing `src/lib/capture-error.ts`; parser smoke tests for EN/FR/AR scenarios and landing HTML.
+- [ ] Live/deploy verification of the new AI video output and landing pages in production (requires deploy; NVIDIA/OpenRouter video provider status depends on live env).
+- [ ] Owner follow-ups still open: real SlickPay 100+ DZD end-to-end tests, Paddle test transaction/default payment link page, Turnstile on normal network, Neon data merge after 2027-01-01.

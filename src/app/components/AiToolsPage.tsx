@@ -300,9 +300,11 @@ export function AiToolsPage() {
   const [videoRendering, setVideoRendering] = useState(false);
   const [videoProgress, setVideoProgress] = useState(0);
   const [videoError, setVideoError] = useState<string | null>(null);
+  const [videoNotice, setVideoNotice] = useState<string | null>(null);
   const [videoAiPhase, setVideoAiPhase] = useState<'idle' | 'scenario' | 'job' | 'polling' | 'tts' | 'composing' | 'done'>('idle');
   const [videoJobId, setVideoJobId] = useState<string | null>(null);
   const [videoScenario, setVideoScenario] = useState<VideoScenario | null>(null);
+  const videoRunRef = useRef(0);
   const videoCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -416,11 +418,19 @@ export function AiToolsPage() {
     };
   }, [videoExport]);
 
+  // Cancel any in-flight generation/polling when leaving the page.
+  useEffect(() => {
+    return () => {
+      videoRunRef.current += 1;
+    };
+  }, []);
+
   // Any edit to the copy or price invalidates the exported file: keep the
   // download in sync with what the seller sees on screen.
   useEffect(() => {
     setVideoExport(null);
     setVideoError(null);
+    setVideoNotice(null);
     setVideoProgress(0);
   }, [videoContent]);
 
@@ -472,6 +482,7 @@ export function AiToolsPage() {
       let finalExt: 'mp4' | 'webm' = data.extension;
       let finalDuration = data.duration;
       // Add narration when available to produce a complete ad (no VIDEO_MODEL required).
+      let poster = data.poster;
       try {
         const speechText = [
           videoContent.hook,
@@ -480,12 +491,23 @@ export function AiToolsPage() {
           videoContent.cta,
         ].filter(Boolean).join('. ').trim();
         if (speechText) {
-          const speech = await api.video.speech({ text: speechText.slice(0, 900) });
+          const speech = await api.video.speech({
+            text: speechText.slice(0, 1000),
+            language: videoLanguage,
+          });
           if (speech?.audio) {
-            const composition = await composeAiAdVideo({ videoBlob: data.blob, audioBase64: speech.audio, duration: data.duration });
+            const composition = await composeAiAdVideo({
+              videoBlob: data.blob,
+              audioBase64: speech.audio,
+              duration: data.duration,
+              format: videoFormat,
+              language: videoLanguage,
+              style: resolveProductVideoStyle(videoStyle, (videoValues?.name || '') + (videoValues?.product || '')),
+            });
             finalBlob = composition.blob;
             finalExt = composition.extension;
             finalDuration = composition.duration || data.duration;
+            if (composition.poster) poster = composition.poster;
           }
         }
       } catch (speechErr) {
@@ -493,7 +515,7 @@ export function AiToolsPage() {
       }
       setVideoExport({
         url: URL.createObjectURL(finalBlob),
-        poster: data.poster,
+        poster,
         filename: videoFileName(videoContent, videoFormat, finalExt),
         extension: finalExt,
         width: data.width,
@@ -560,28 +582,43 @@ export function AiToolsPage() {
       );
       return;
     }
+    const runId = ++videoRunRef.current;
+    const isActive = () => videoRunRef.current === runId;
+    const formatSpec = PRODUCT_VIDEO_FORMATS.find((item) => item.id === videoFormat) || PRODUCT_VIDEO_FORMATS[0];
+    const resolvedStyle = resolveProductVideoStyle(videoStyle, (videoValues?.name || '') + (videoValues?.product || ''));
+    const localFallbackNotice = () =>
+      t({
+        ar: 'توليد الفيديو بالذكاء الاصطناعي غير متاح حالياً؛ أنشأنا لك فيديو محلياً من صورتك ونصك.',
+        fr: "La génération vidéo par IA est indisponible pour le moment ; une vidéo locale a été créée à partir de votre photo et de votre texte.",
+        en: 'AI video generation is unavailable right now; a local video was rendered from your photo and copy.',
+      });
+
     setVideoRendering(true);
     setVideoProgress(0);
     setVideoError(null);
+    setVideoNotice(null);
     setVideoExport(null);
     setVideoAiPhase('scenario');
     try {
-      let scenario = videoScenario;
+      let scenario: VideoScenario | null = videoScenario;
+      let scenarioMock = false;
       try {
         const data = await api.video.scenario({
           language: videoLanguage,
           fields: selectedValues,
           image: images['product-video'] || undefined,
         });
-        scenario = parseProductVideoScenario(data.text, videoLanguage);
+        if (!isActive()) return;
+        scenario = data.scenario || parseProductVideoScenario(data.text, videoLanguage);
+        scenarioMock = Boolean(data.mock);
         setVideoScenario(scenario);
-        setResult({ tool: 'product-video', text: data.text, language: videoLanguage, mock: Boolean(data.mock) });
-        if (!data.mock) {
+        setResult({ tool: 'product-video', text: data.text, language: videoLanguage, mock: scenarioMock });
+        if (!scenarioMock) {
           const record: TrialRecord = {
             at: Date.now(),
             result: data.text.slice(0, MAX_SAVED_RESULT),
             language: videoLanguage,
-            mock: Boolean(data.mock),
+            mock: false,
           };
           setTrials((previous) => {
             const next = { ...previous, 'product-video': record };
@@ -600,70 +637,13 @@ export function AiToolsPage() {
             void refreshEntitlement();
           }
         }
-
-        // Server-side generative video (OpenRouter video model) is optional.
-        // When VIDEO_MODEL / provider is not configured, fall back to local
-        // browser rendering (image + description -> MP4) with no server model.
-        if (!data.mock) {
-          try {
-            setVideoAiPhase('job');
-            const upload = await api.video.uploadImage({ image: images['product-video'] as string });
-            const job = await api.video.createJob({ scenario: { ...scenario, language: videoLanguage }, imageUrl: upload.url });
-            setVideoJobId(job.jobId);
-            setVideoAiPhase('polling');
-
-            const startedAt = Date.now();
-            let videoBlob: Blob | null = null;
-            while (Date.now() - startedAt < 15 * 60 * 1000) {
-              const currentJob = await api.video.getJob(job.jobId);
-              if (currentJob.status === 'completed') {
-                const download = await api.video.download(job.jobId);
-                videoBlob = download.blob;
-                break;
-              }
-              if (currentJob.status === 'failed') throw new Error(currentJob.error || 'Video generation failed');
-              setVideoProgress(0.2);
-              await new Promise((resolve) => window.setTimeout(resolve, 5000));
-            }
-            if (!videoBlob) throw new Error('Video generation timed out. Please try again.');
-
-            setVideoAiPhase('tts');
-            const speech = await api.video.speech({
-              text: scenario.scenes.map((scene) => scene.voiceover).filter(Boolean).join(' ').trim(),
-            });
-            setVideoAiPhase('composing');
-            const composition = await composeAiAdVideo({ videoBlob, audioBase64: speech.audio || undefined, duration: scenario.duration });
-            const url = URL.createObjectURL(composition.blob);
-            setVideoExport({
-              url,
-              poster: '',
-              filename: videoFileName(videoContent, videoFormat, composition.extension),
-              extension: composition.extension,
-              width: 1080,
-              height: 1920,
-              duration: composition.duration,
-            });
-            setVideoAiPhase('done');
-            toast.success(
-              t({
-                ar: 'الفيديو الاحترافي جاهز',
-                fr: 'La vidéo pro est prête',
-                en: 'The pro video is ready',
-              }),
-            );
-            return;
-          } catch (serverVideoErr: any) {
-            const msg = String(serverVideoErr?.message || serverVideoErr || '').toLowerCase();
-            const configMissing = /not configured|video_model|openrouter|provider|video generation is not configured|no .*key|401|403/.test(msg);
-            if (!configMissing) throw serverVideoErr;
-            // Fall through to local render below (no VIDEO_MODEL required).
-          }
-        }
       } catch (scenarioErr) {
         // Scenario/copy generation is optional; local video can still render
         // from the product image + description fields.
         console.warn('[product-video] scenario skipped, rendering locally:', scenarioErr);
+        setVideoNotice(localFallbackNotice());
       }
+      if (!isActive()) return;
 
       const effectiveContent = {
         productName: (selectedValues.productName || '').trim(),
@@ -673,32 +653,153 @@ export function AiToolsPage() {
         cta: (selectedValues.cta || scenario?.cta || videoContent.cta || '').trim(),
         language: videoLanguage,
       };
+
+      // Server-side generative video (OpenRouter video model). The AI video is
+      // composed with scenario captions/CTA, cover-cropped to the chosen format
+      // and mixed with synthesized narration. If the provider is unavailable or
+      // not configured, fall back to the in-browser renderer with a clear notice.
+      if (scenario && !scenarioMock) {
+        try {
+          setVideoNotice(null);
+          setVideoAiPhase('job');
+          setVideoProgress(0.08);
+          const upload = await api.video.uploadImage({ image: images['product-video'] as string });
+          if (!isActive()) return;
+          const job = await api.video.createJob({
+            scenario: { ...scenario, language: videoLanguage },
+            imageUrl: upload.url,
+            aspectRatio: videoFormat === 'wide' ? '16:9' : '9:16',
+          });
+          setVideoJobId(job.jobId);
+          setVideoAiPhase('polling');
+
+          const startedAt = Date.now();
+          let videoBlob: Blob | null = null;
+          while (Date.now() - startedAt < 15 * 60 * 1000) {
+            if (!isActive()) return;
+            const currentJob = await api.video.getJob(job.jobId);
+            if (currentJob.status === 'completed') {
+              const download = await api.video.download(job.jobId);
+              videoBlob = download.blob;
+              break;
+            }
+            if (['failed', 'cancelled', 'expired', 'error'].includes(currentJob.status)) {
+              throw new Error(currentJob.error || `Video generation ${currentJob.status}`);
+            }
+            const elapsed = Date.now() - startedAt;
+            setVideoProgress(Math.min(0.5, 0.15 + (elapsed / (15 * 60 * 1000)) * 0.35));
+            await new Promise((resolve) => window.setTimeout(resolve, 5000));
+          }
+          if (!isActive()) return;
+          if (!videoBlob) throw new Error('Video generation timed out. Please try again.');
+
+          let speechAudio: string | undefined;
+          setVideoAiPhase('tts');
+          try {
+            const speechText = [
+              scenario.hook,
+              ...scenario.scenes.map((scene) => scene.voiceover).filter(Boolean),
+              scenario.cta,
+            ]
+              .filter(Boolean)
+              .join(' ')
+              .trim();
+            if (speechText) {
+              const speech = await api.video.speech({
+                text: speechText.slice(0, 1000),
+                language: videoLanguage,
+              });
+              speechAudio = speech.audio || undefined;
+            }
+          } catch (ttsErr) {
+            console.warn('[product-video] TTS skipped, keeping silent AI video:', ttsErr);
+          }
+          if (!isActive()) return;
+
+          setVideoAiPhase('composing');
+          setVideoProgress(0.6);
+          const composition = await composeAiAdVideo({
+            videoBlob,
+            audioBase64: speechAudio,
+            duration: scenario.duration,
+            format: videoFormat,
+            language: videoLanguage,
+            style: resolvedStyle,
+            scenario: { ...scenario, language: videoLanguage },
+            content: effectiveContent,
+            onProgress: (value) => setVideoProgress(0.6 + value * 0.35),
+          });
+          if (!isActive()) return;
+          setVideoExport({
+            url: URL.createObjectURL(composition.blob),
+            poster: composition.poster,
+            filename: videoFileName(effectiveContent, videoFormat, composition.extension),
+            extension: composition.extension,
+            width: composition.width || formatSpec.width,
+            height: composition.height || formatSpec.height,
+            duration: composition.duration || scenario.duration,
+          });
+          setVideoAiPhase('done');
+          toast.success(
+            t({
+              ar: 'الفيديو الاحترافي جاهز',
+              fr: 'La vidéo pro est prête',
+              en: 'The pro video is ready',
+            }),
+          );
+          return;
+        } catch (serverVideoErr: any) {
+          const reason = String(serverVideoErr?.message || serverVideoErr || '').slice(0, 160);
+          console.warn('[product-video] AI video unavailable, rendering locally:', reason);
+          setVideoNotice(localFallbackNotice());
+          if (!isActive()) return;
+        }
+      }
+
       setVideoAiPhase('composing');
+      setVideoProgress(0.05);
       const local = await exportLocalAdVideo(effectiveContent);
+      if (!isActive()) return;
       if (local) {
         let finalBlob: Blob = local.data.blob;
         let finalExt: 'mp4' | 'webm' = local.data.extension;
         let finalDuration = local.data.duration;
+        let poster = local.data.poster;
         // Try to add narration audio so the ad feels complete (no VIDEO_MODEL).
         try {
           const speechText = [
             scenario?.hook,
             ...(scenario?.scenes?.map((scene) => scene.voiceover).filter(Boolean) || []),
             scenario?.cta,
-          ].filter(Boolean).join(' ').trim() || [effectiveContent.hook, effectiveContent.productName, effectiveContent.cta].filter(Boolean).join('. ');
+          ]
+            .filter(Boolean)
+            .join(' ')
+            .trim() || [effectiveContent.hook, effectiveContent.productName, effectiveContent.cta].filter(Boolean).join('. ');
           if (speechText) {
-            const speech = await api.video.speech({ text: speechText.slice(0, 900) });
+            const speech = await api.video.speech({
+              text: speechText.slice(0, 1000),
+              language: videoLanguage,
+            });
             if (speech?.audio) {
-              const composition = await composeAiAdVideo({ videoBlob: local.data.blob, audioBase64: speech.audio, duration: local.data.duration });
+              const composition = await composeAiAdVideo({
+                videoBlob: local.data.blob,
+                audioBase64: speech.audio,
+                duration: local.data.duration,
+                format: videoFormat,
+                language: videoLanguage,
+                style: resolvedStyle,
+                onProgress: (value) => setVideoProgress(0.85 + value * 0.13),
+              });
               finalBlob = composition.blob;
               finalExt = composition.extension;
               finalDuration = composition.duration || local.data.duration;
+              if (composition.poster) poster = composition.poster;
             }
           }
         } catch (speechErr) {
           console.warn('[product-video] TTS skipped, keeping silent video:', speechErr);
         }
-        const poster = local.data.poster;
+        if (!isActive()) return;
         setVideoExport({
           url: URL.createObjectURL(finalBlob),
           poster,
@@ -718,10 +819,12 @@ export function AiToolsPage() {
         }),
       );
     } catch (err: any) {
-      setVideoError(err?.message ? String(err.message) : describeError(err));
+      if (isActive()) setVideoError(err?.message ? String(err.message) : describeError(err));
     } finally {
-      setVideoRendering(false);
-      setVideoAiPhase('idle');
+      if (isActive()) {
+        setVideoRendering(false);
+        setVideoAiPhase('idle');
+      }
     }
   };
 
@@ -2240,6 +2343,13 @@ export function AiToolsPage() {
                               style={{ width: `${Math.max(3, Math.round(videoProgress * 100))}%` }}
                             />
                           </div>
+                        )}
+
+                        {videoNotice && (
+                          <p className="flex items-start gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs font-bold leading-relaxed text-amber-800 dark:text-amber-200">
+                            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                            <span>{videoNotice}</span>
+                          </p>
                         )}
 
                         {videoError && (
