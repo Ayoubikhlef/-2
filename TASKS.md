@@ -319,3 +319,10 @@ enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still incl
 - [x] LoginPage login flow email-first: email step only, Continue -> password step, email input readOnly at password step, password autoFocus; tab clicks reset loginStep to 'email'.
 - [x] Decorative icon removal NOT redone (owner declined); tree keeps original icons.
 - [x] Verified: root vite build pass (519 templates / 6977 files); server tsc pass; root tsc only pre-existing capture-error errors; Playwright smoke: /login email step only -> Continue -> password step -> tab switch back to Sign in resets to email step; #hqpanel shows admin login inputs with 0 customer email inputs.
+
+## 2026-12-29 later - admin login page (monkey Uiverse)
+- [x] Replaced the admin panel login screen (src/app/components/Admin.tsx, shown at #hqpanel when not authenticated) with the Uiverse monkey login card (by ilkhoeri, MIT) adapted to React; customer LoginPage.tsx unchanged.
+- [x] Preserved all admin login functionality/settings: email+password credentials step, 2FA code step, mandatory 2FA enrollment (secret copy + app code), backup-codes display step, loading/error states, reset/back flow, handleLogin/startTwoFactorSetup/confirmTwoFactorSetup logic untouched.
+- [x] Scoped the Uiverse CSS (.aos-monkey-card, mk-* classes/ids) to avoid collisions; password masking targets only #mk-password-input so 2FA code inputs are not masked.
+- [x] Verified: root 
+px tsc --noEmit only pre-existing src/lib/capture-error.ts errors.

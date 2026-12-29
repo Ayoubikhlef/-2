@@ -323,3 +323,10 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - Tab clicks (Sign in / Create account) now reset `loginStep` to `'email'` so switching back to Sign in starts at the email step again.
 - Decorative icon removal stays reverted (owner declined redo): the tree keeps the original lucide/emoji icons; `Hero.tsx` and `LiquidEther.tsx` keep their original imports and motion.
 - Verification: root vite build pass (519 templates / 6977 files); server `npx tsc --noEmit` pass; root `tsc --noEmit` only pre-existing `src/lib/capture-error.ts` errors; price spot checks pass (cui-ai 2300, cui-pricing-scoops 2800, cui-game-backpack 5500, mohbuild-orbit 6100, photolook 6500, aos-devices-orbit 6400; defaults price map has 521 entries); Playwright smoke: /login email step only -> Continue -> password step (email input readOnly, password autoFocus) -> tab switch back to Sign in resets to email step; `#hqpanel` shows admin panel inputs #admin-email/#admin-password with 0 customer email inputs.
+
+## Session notes (2026-12-29 later) - admin login page (monkey Uiverse)
+- Admin-only login UI (NOT customer LoginPage) replaced: src/app/components/Admin.tsx unauthenticated #hqpanel screen now uses Uiverse monkey card (https://uiverse.io/ilkhoeri/rare-treefrog-60, MIT, credit kept in code). Customer login/register (src/app/components/LoginPage.tsx, /login modal/route) unchanged.
+- All admin auth flows preserved: credentials -> login, 2FA challenge code, mandatory 2FA enrollment (secret + copy + 6-digit confirm), backup codes display, error/loading, back-to-sign-in. handleLogin/startTwoFactorSetup/confirmTwoFactorSetup/esetLoginFlow unchanged.
+- Implementation details: scoped CSS under .aos-monkey-card with mk-* class/id prefixes; blind-check toggles showPassword state and CSS -webkit-text-security is limited to #mk-password-input (so 2FA inputs are not masked); email input uses 	ype="text" + utoComplete="username" to avoid breaking username-style admin login.
+- Verification: root 
+px tsc --noEmit only pre-existing src/lib/capture-error.ts errors. No commit made (user did not ask); only intended file changed is src/app/components/Admin.tsx plus docs.
