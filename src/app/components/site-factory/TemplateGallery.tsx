@@ -133,7 +133,7 @@ export function TemplateGallery({
             type="button"
             aria-pressed={category === chip.key}
             onClick={() => updateCategory(chip.key)}
-            className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+            className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
               category === chip.key
                 ? 'border-primary bg-primary text-primary-foreground'
                 : 'border-border bg-card text-muted-foreground hover:border-primary/50 hover:text-foreground'
@@ -149,7 +149,7 @@ export function TemplateGallery({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
+        <div className="rounded-xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
           {t({
             ar: 'لا توجد قوالب مطابقة. جرّب كلمة أخرى أو اختر «الكل».',
             fr: 'Aucun modèle ne correspond. Essayez un autre mot ou choisissez « Tous ».',

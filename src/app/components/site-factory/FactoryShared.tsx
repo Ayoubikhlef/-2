@@ -16,7 +16,6 @@ import {
   Receipt,
   ShoppingBag,
   Smartphone,
-  Sparkles,
   Trash2,
   Upload,
   Wallet,
@@ -66,11 +65,11 @@ export function Field({
     <label className={`block ${className || ''}`}>
       <span className="mb-1.5 flex items-center gap-1 text-[13px] font-semibold text-foreground/90">
         {label}
-        {required && <span className="text-rose-500">*</span>}
+        {required && <span className="text-red-500">*</span>}
       </span>
       {children}
       {error ? (
-        <span className="mt-1.5 flex items-center gap-1 text-xs font-medium text-rose-500">
+        <span className="mt-1.5 flex items-center gap-1 text-xs font-medium text-red-500">
           <AlertCircle className="h-3 w-3 shrink-0" />
           {error}
         </span>
@@ -89,7 +88,7 @@ export function StatusPill({ status, kind = 'request' }: { status: string; kind?
   };
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ${meta.classes}`}
+      className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold ${meta.classes}`}
     >
       {t(meta.label)}
     </span>
@@ -227,7 +226,7 @@ const TEMPLATE_ICONS: Record<string, typeof CreditCard> = {
   'kerbside-streetwear': Box,
   'aperture-row-camera': Box,
   'orvel-fragrance-store': Box,
-  'bloom-ai-hero': Sparkles,
+  'bloom-ai-hero': Globe,
   'nexova-404-planet': Globe,
   'atelia-spatial-closet': ShoppingBag,
   'n07-parka-3d-dashboard': Box,
@@ -384,20 +383,20 @@ export function TemplatePreview({
       className={`relative overflow-hidden rounded-xl bg-white ring-1 ring-slate-900/5 ${large ? 'h-64' : 'h-36'}`}
     >
       <div className="flex h-6 items-center gap-1 border-b border-slate-100 px-2">
-        <span className="h-1.5 w-1.5 rounded-full bg-rose-300" />
-        <span className="h-1.5 w-1.5 rounded-full bg-amber-300" />
-        <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
-        <span className="ms-auto h-1.5 w-8 rounded-full" style={{ backgroundColor: accent }} />
-        <span className="ms-1 h-1.5 w-4 rounded-full bg-slate-200" />
+        <span className="h-1.5 w-1.5 rounded-lg bg-red-300" />
+        <span className="h-1.5 w-1.5 rounded-lg bg-primary" />
+        <span className="h-1.5 w-1.5 rounded-lg bg-primary" />
+        <span className="ms-auto h-1.5 w-8 rounded-lg" style={{ backgroundColor: accent }} />
+        <span className="ms-1 h-1.5 w-4 rounded-lg bg-slate-200" />
       </div>
       <div className="absolute inset-x-0 bottom-0 top-6 p-2.5">
         {slug === 'store' && (
           <div className="flex h-full flex-col gap-1.5">
             <div className="flex flex-1 gap-2">
               <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5">
-                <div className="h-2 w-11/12 rounded-full bg-slate-300" />
-                <div className="h-1.5 w-8/12 rounded-full bg-slate-200" />
-                <div className="h-1 w-6/12 rounded-full bg-slate-200" />
+                <div className="h-2 w-11/12 rounded-lg bg-slate-300" />
+                <div className="h-1.5 w-8/12 rounded-lg bg-slate-200" />
+                <div className="h-1 w-6/12 rounded-lg bg-slate-200" />
                 <div className="mt-1 h-3.5 w-14 rounded-md" style={{ backgroundColor: accent }} />
               </div>
               <div
@@ -409,8 +408,8 @@ export function TemplatePreview({
               {[0, 1, 2, 3].map((i) => (
                 <div key={i} className="rounded-md bg-gray-50 p-1 ring-1 ring-slate-100">
                   <div className="h-1/2 rounded" style={{ backgroundColor: tint }} />
-                  <div className="mt-1 h-1 w-4/5 rounded-full bg-slate-200" />
-                  <div className="mt-0.5 h-1 w-2/5 rounded-full" style={{ backgroundColor: accent }} />
+                  <div className="mt-1 h-1 w-4/5 rounded-lg bg-slate-200" />
+                  <div className="mt-0.5 h-1 w-2/5 rounded-lg" style={{ backgroundColor: accent }} />
                 </div>
               ))}
             </div>
@@ -419,17 +418,17 @@ export function TemplatePreview({
         {slug === 'company' && (
           <div className="flex h-full flex-col gap-1.5">
             <div className="flex flex-col items-center gap-1 pt-1">
-              <div className="h-1 w-10 rounded-full" style={{ backgroundColor: tint }} />
-              <div className="h-2 w-2/3 rounded-full bg-slate-300" />
-              <div className="h-1.5 w-1/2 rounded-full bg-slate-200" />
+              <div className="h-1 w-10 rounded-lg" style={{ backgroundColor: tint }} />
+              <div className="h-2 w-2/3 rounded-lg bg-slate-300" />
+              <div className="h-1.5 w-1/2 rounded-lg bg-slate-200" />
               <div className="mt-0.5 h-3 w-12 rounded" style={{ backgroundColor: accent }} />
             </div>
             <div className="grid flex-1 grid-cols-3 gap-1.5">
               {[0, 1, 2].map((i) => (
                 <div key={i} className="rounded-md bg-gray-50 p-1.5 ring-1 ring-slate-100">
                   <div className="h-4 w-4 rounded" style={{ backgroundColor: stronger }} />
-                  <div className="mt-1 h-1 w-4/5 rounded-full bg-slate-300" />
-                  <div className="mt-0.5 h-1 w-3/5 rounded-full bg-slate-200" />
+                  <div className="mt-1 h-1 w-4/5 rounded-lg bg-slate-300" />
+                  <div className="mt-0.5 h-1 w-3/5 rounded-lg bg-slate-200" />
                 </div>
               ))}
             </div>
@@ -441,23 +440,23 @@ export function TemplatePreview({
               className="col-span-2 row-span-2 flex flex-col justify-end rounded-lg p-2"
               style={{ background: `linear-gradient(140deg, ${stronger}, ${tint})` }}
             >
-              <div className="h-1.5 w-3/4 rounded-full bg-white/80" />
-              <div className="mt-1 h-1 w-1/2 rounded-full bg-white/60" />
+              <div className="h-1.5 w-3/4 rounded-lg bg-white/80" />
+              <div className="mt-1 h-1 w-1/2 rounded-lg bg-white/60" />
             </div>
             <div className="rounded-lg bg-gray-100 p-1.5">
-              <div className="h-1 w-4/5 rounded-full bg-slate-300" />
+              <div className="h-1 w-4/5 rounded-lg bg-slate-300" />
             </div>
             <div className="rounded-lg p-1.5" style={{ backgroundColor: tint }}>
-              <div className="h-1 w-3/5 rounded-full bg-white/70" />
+              <div className="h-1 w-3/5 rounded-lg bg-white/70" />
             </div>
           </div>
         )}
         {slug === 'card' && (
           <div className="flex h-full items-center justify-center">
-            <div className="w-32 rounded-lg bg-white p-2 shadow-sm ring-1 ring-slate-200">
-              <div className="mx-auto h-6 w-6 rounded-full" style={{ backgroundColor: accent }} />
-              <div className="mx-auto mt-1 h-1.5 w-16 rounded-full bg-slate-300" />
-              <div className="mx-auto mt-1 h-1 w-10 rounded-full bg-slate-200" />
+            <div className="w-32 rounded-lg bg-white p-2 ring-1 ring-slate-200">
+              <div className="mx-auto h-6 w-6 rounded-lg" style={{ backgroundColor: accent }} />
+              <div className="mx-auto mt-1 h-1.5 w-16 rounded-lg bg-slate-300" />
+              <div className="mx-auto mt-1 h-1 w-10 rounded-lg bg-slate-200" />
               <div className="mt-2 grid grid-cols-3 gap-1">
                 {[0, 1, 2].map((i) => (
                   <div key={i} className="h-3 rounded" style={{ backgroundColor: tint }} />
@@ -472,14 +471,14 @@ export function TemplatePreview({
               className="flex h-1/3 flex-col justify-end rounded-md p-2"
               style={{ background: `linear-gradient(135deg, ${accent}, ${accent}aa)` }}
             >
-              <div className="h-1.5 w-20 rounded-full bg-white/90" />
-              <div className="mt-1 h-1 w-12 rounded-full bg-white/60" />
+              <div className="h-1.5 w-20 rounded-lg bg-white/90" />
+              <div className="mt-1 h-1 w-12 rounded-lg bg-white/60" />
             </div>
             <div className="grid flex-1 grid-cols-2 gap-x-3 gap-y-1.5">
               {[0, 1, 2, 3, 4, 5].map((i) => (
                 <div key={i} className="flex items-center gap-1">
-                  <div className="h-1 flex-1 rounded-full bg-slate-200" />
-                  <div className="h-1 w-2 rounded-full" style={{ backgroundColor: accent }} />
+                  <div className="h-1 flex-1 rounded-lg bg-slate-200" />
+                  <div className="h-1 w-2 rounded-lg" style={{ backgroundColor: accent }} />
                 </div>
               ))}
             </div>
@@ -488,10 +487,10 @@ export function TemplatePreview({
         {slug === 'landing' && (
           <div className="grid h-full grid-cols-2 items-center gap-2">
             <div className="flex flex-col gap-1.5">
-              <div className="h-1 w-8 rounded-full" style={{ backgroundColor: tint }} />
-              <div className="h-2 w-full rounded-full bg-slate-300" />
-              <div className="h-2 w-4/5 rounded-full bg-slate-300" />
-              <div className="h-1 w-3/4 rounded-full bg-slate-200" />
+              <div className="h-1 w-8 rounded-lg" style={{ backgroundColor: tint }} />
+              <div className="h-2 w-full rounded-lg bg-slate-300" />
+              <div className="h-2 w-4/5 rounded-lg bg-slate-300" />
+              <div className="h-1 w-3/4 rounded-lg bg-slate-200" />
               <div className="mt-1 h-3.5 w-12 rounded" style={{ backgroundColor: accent }} />
             </div>
             <div
@@ -513,9 +512,9 @@ export function TemplatePreview({
 function LayoutFallback({ accent }: { accent: string }) {
   return (
     <div className="w-2/3 space-y-1.5">
-      <div className="h-2 w-3/4 rounded-full bg-slate-300" />
-      <div className="h-1.5 w-full rounded-full bg-slate-200" />
-      <div className="h-1.5 w-2/3 rounded-full bg-slate-200" />
+      <div className="h-2 w-3/4 rounded-lg bg-slate-300" />
+      <div className="h-1.5 w-full rounded-lg bg-slate-200" />
+      <div className="h-1.5 w-2/3 rounded-lg bg-slate-200" />
       <div className="h-3 w-12 rounded" style={{ backgroundColor: accent }} />
     </div>
   );
@@ -539,10 +538,10 @@ export function TemplateCard({
   const name = templateName(template, language);
   return (
     <div
-      className={`group relative flex flex-col overflow-hidden rounded-2xl bg-card transition-all ${
+      className={`group relative flex flex-col overflow-hidden rounded-xl bg-card transition-colors ${
         active
-          ? 'border-2 border-primary shadow-lg shadow-primary/10'
-          : 'border border-border hover:border-primary/40 hover:shadow-md'
+          ? 'border-2 border-primary shadow-primary/10'
+          : 'border border-border hover:border-primary/40'
       }`}
     >
       <button
@@ -559,8 +558,8 @@ export function TemplateCard({
           fallback={<TemplatePreview slug={template.slug} accent={template.accent} large />}
           overlay={
             isThreeDTemplate(template.slug) ? (
-              <span className="absolute start-2 top-2 z-10 inline-flex items-center gap-1 rounded-full bg-slate-950/85 px-2.5 py-1 text-[10px] font-extrabold tracking-wide text-white shadow-lg backdrop-blur">
-                <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ backgroundColor: template.accent }} />
+              <span className="absolute start-2 top-2 z-10 inline-flex items-center gap-1 rounded-lg bg-slate-950/85 px-2.5 py-1 text-[10px] font-extrabold tracking-wide text-white backdrop-blur">
+                <span className="inline-block h-1.5 w-1.5 rounded-lg" style={{ backgroundColor: template.accent }} />
                 3D
               </span>
             ) : null
@@ -576,7 +575,7 @@ export function TemplateCard({
             </span>
             <h3 className="min-w-0 flex-1 truncate text-sm font-bold">{name}</h3>
             {active && (
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-white">
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-lg bg-primary text-white">
                 <Check className="h-3 w-3" />
               </span>
             )}
@@ -591,7 +590,7 @@ export function TemplateCard({
         type="button"
         onClick={onPreview}
         aria-label={t({ ar: `معاينة قالب ${name}`, fr: `Aperçu du modèle ${name}`, en: `Preview ${name} template` })}
-        className="absolute end-2 top-2 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-slate-950/80 text-white shadow-lg backdrop-blur transition hover:bg-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="absolute end-2 top-2 z-10 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-slate-950/80 text-white backdrop-blur transition hover:bg-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         <Eye className="h-4 w-4" aria-hidden="true" />
       </button>
@@ -688,7 +687,7 @@ export function ImageField({
             <button
               type="button"
               onClick={() => onChange('')}
-              className="inline-flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-[11px] font-semibold text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10"
+              className="inline-flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-[11px] font-semibold text-red-500 hover:bg-rose-50 dark:hover:bg-red-500/10"
             >
               <Trash2 className="h-3 w-3" />
             </button>
@@ -701,7 +700,7 @@ export function ImageField({
           className="hidden"
           onChange={(event) => handleFile(event.target.files?.[0])}
         />
-        {error && <span className="text-[11px] font-medium text-rose-500">{error}</span>}
+        {error && <span className="text-[11px] font-medium text-red-500">{error}</span>}
       </div>
     );
   }
@@ -724,7 +723,7 @@ export function ImageField({
               {t({ ar: 'جارٍ تجهيز الصورة…', fr: 'Préparation de l’image…', en: 'Preparing the image…' })}
             </p>
           )}
-          {error && <p className="mt-1 text-[11px] font-medium text-rose-500">{error}</p>}
+          {error && <p className="mt-1 text-[11px] font-medium text-red-500">{error}</p>}
         </div>
         <div className="flex shrink-0 flex-col gap-1">
           <button
@@ -740,7 +739,7 @@ export function ImageField({
             <button
               type="button"
               onClick={() => onChange('')}
-              className="inline-flex items-center justify-center gap-1 rounded-lg border border-border px-2.5 py-1.5 text-[11px] font-bold text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10"
+              className="inline-flex items-center justify-center gap-1 rounded-lg border border-border px-2.5 py-1.5 text-[11px] font-bold text-red-500 hover:bg-rose-50 dark:hover:bg-red-500/10"
             >
               <Trash2 className="h-3 w-3" />
               {t({ ar: 'حذف', fr: 'Retirer', en: 'Remove' })}
@@ -784,7 +783,7 @@ export function CopyValue({ label, value }: { label: string; value: string }) {
         aria-label={t({ ar: 'نسخ', fr: 'Copier', en: 'Copy' })}
         className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition hover:text-primary"
       >
-        {copied ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
+        {copied ? <Check className="h-4 w-4 text-primary" /> : <Copy className="h-4 w-4" />}
       </button>
     </div>
   );
@@ -837,7 +836,7 @@ export function PaymentDetails({
           })}
         </div>
       ) : slickpay ? (
-        <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-3.5 text-xs leading-relaxed text-foreground">
+        <div className="rounded-xl border border-primary bg-emerald-50 p-3.5 text-xs leading-relaxed text-foreground">
           {t({
             ar: 'بعد إرسال الطلب سيتم تحويلك إلى SlickPay (CIB/Edahabia) لدفع العربون، ثم تتأكد الطلبية تلقائياً.',
             fr: "Après l'envoi, vous serez redirigé vers SlickPay (CIB/Edahabia) pour le versement, puis la commande sera confirmée automatiquement.",
@@ -880,7 +879,7 @@ export function PaymentDetails({
           href={whatsapp}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm font-bold text-emerald-700 transition hover:bg-emerald-500/15 dark:text-emerald-300"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary/10 px-4 py-2.5 text-sm font-bold text-primary transition hover:bg-primary/15 dark:text-primary"
         >
           <MessageCircle className="h-4 w-4" />
           {t({ ar: 'تواصل عبر واتساب', fr: 'Contacter sur WhatsApp', en: 'Contact on WhatsApp' })}
@@ -996,7 +995,7 @@ export function ReceiptBox({
     : '';
 
   return (
-    <div className="rounded-2xl border border-border bg-background p-4">
+    <div className="rounded-xl border border-border bg-background p-4">
       <div className="mb-3 flex items-center gap-2">
         <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
           <Receipt className="h-4 w-4" />
@@ -1037,10 +1036,10 @@ export function ReceiptBox({
           </button>
           {receipt && (
             <span className="inline-flex min-w-0 items-center gap-1.5 rounded-lg bg-muted px-2.5 py-1.5 text-[11px] font-medium">
-              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-primary" />
               <span className="max-w-[180px] truncate">{receipt.name}</span>
               <button type="button" onClick={() => setReceipt(null)} aria-label="remove">
-                <X className="h-3.5 w-3.5 text-muted-foreground hover:text-rose-500" />
+                <X className="h-3.5 w-3.5 text-muted-foreground hover:text-red-500" />
               </button>
             </span>
           )}
@@ -1054,7 +1053,7 @@ export function ReceiptBox({
         />
 
         {done && (
-          <div className="flex items-start gap-2 rounded-xl bg-emerald-500/10 px-3 py-2.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+          <div className="flex items-start gap-2 rounded-xl bg-primary/10 px-3 py-2.5 text-xs font-semibold text-primary dark:text-primary">
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
             <span>
               {t({
@@ -1066,7 +1065,7 @@ export function ReceiptBox({
           </div>
         )}
         {error && (
-          <p className="flex items-start gap-1.5 text-xs font-medium text-rose-500">
+          <p className="flex items-start gap-1.5 text-xs font-medium text-red-500">
             <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             {error}
           </p>
@@ -1087,7 +1086,7 @@ export function ReceiptBox({
             href={whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border px-4 py-2.5 text-xs font-bold text-emerald-700 hover:bg-emerald-500/10 dark:text-emerald-300"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border px-4 py-2.5 text-xs font-bold text-primary hover:bg-primary/10 dark:text-primary"
           >
             <MessageCircle className="h-4 w-4" />
             {t({ ar: 'أو أرسله عبر واتساب', fr: 'Ou envoyer sur WhatsApp', en: 'Or send it on WhatsApp' })}
@@ -1113,7 +1112,7 @@ export function PackageFeatures({ features, limit = 4 }: { features: Localized[]
     <ul className="space-y-1.5">
       {features.slice(0, limit).map((feature, index) => (
         <li key={index} className="flex items-start gap-1.5 text-[11px] leading-snug text-muted-foreground">
-          <Check className="mt-0.5 h-3 w-3 shrink-0 text-emerald-500" />
+          <Check className="mt-0.5 h-3 w-3 shrink-0 text-primary" />
           <span>{pickLocalized(feature, language)}</span>
         </li>
       ))}

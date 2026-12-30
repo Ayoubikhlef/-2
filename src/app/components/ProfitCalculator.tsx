@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Lock,
   Save,
-  Sparkles,
   Trash2,
   TrendingDown,
   TrendingUp,
@@ -457,9 +456,9 @@ function ResultTile({ row }: { row: Row }) {
   const { t, language } = useLanguage();
   const toneClass =
     row.tone === 'good'
-      ? 'text-emerald-700 dark:text-emerald-300'
+      ? 'text-primary dark:text-primary'
       : row.tone === 'bad'
-        ? 'text-rose-700 dark:text-rose-300'
+        ? 'text-red-700 dark:text-red-300'
         : 'text-foreground';
   return (
     <div className="flex items-center justify-between gap-3 border-b border-border/60 py-2.5 last:border-0">
@@ -656,13 +655,9 @@ export function ProfitCalculatorPage() {
   return (
     <div className="pb-16">
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border bg-gradient-to-br from-emerald-500/10 via-background to-background px-4 pb-12 pt-14">
+      <section className="border-b border-border bg-muted/30 px-4 py-16 md:py-24">
         <div className="mx-auto max-w-6xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-4 py-1.5 text-xs font-semibold tracking-normal text-emerald-700 dark:text-emerald-300">
-            <Calculator className="h-3.5 w-3.5" />
-            {t({ ar: 'حاسبات المتجر', fr: 'Calculateurs boutique', en: 'Store calculators' })}
-          </span>
-          <h1 className="mt-5 text-3xl font-bold sm:text-4xl md:text-5xl">
+                    <h1 className="text-3xl font-bold sm:text-4xl md:text-5xl">
             {t({ ar: 'احسب أرباحك قبل أن تبيع', fr: 'Calculez vos bénéfices avant de vendre', en: 'Calculate your profit before you sell' })}
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -688,9 +683,9 @@ export function ProfitCalculatorPage() {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setActiveId(calc.id)}
-                className={`inline-flex shrink-0 snap-start items-center gap-2 rounded-full border-2 px-4 py-2 text-xs font-bold transition sm:text-sm ${
+                className={`inline-flex shrink-0 snap-start items-center gap-2 rounded-lg border px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
                   selected
-                    ? 'border-primary bg-primary text-primary-foreground shadow-sm'
+                    ? 'border-primary bg-primary text-primary-foreground'
                     : 'border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground'
                 }`}
               >
@@ -706,7 +701,7 @@ export function ProfitCalculatorPage() {
         <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
           {/* Inputs */}
           <form
-            className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6"
+            className="rounded-xl border border-border bg-card p-5 sm:p-6"
             onSubmit={(event) => {
               event.preventDefault();
               saveResult();
@@ -745,12 +740,12 @@ export function ProfitCalculatorPage() {
 
           {/* Results */}
           <aside className="lg:sticky lg:top-24 lg:self-start">
-            <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+            <div className="overflow-hidden rounded-xl border border-border bg-card">
               <div
                 className={`px-5 py-6 text-center ${
                   negative
-                    ? 'bg-rose-500/10 text-rose-700 dark:text-rose-300'
-                    : 'bg-emerald-500/10 text-emerald-800 dark:text-emerald-300'
+                    ? 'bg-red-500/10 text-red-700 dark:text-red-300'
+                    : 'bg-primary/10 text-primary dark:text-primary'
                 }`}
                 aria-live="polite"
               >
@@ -775,17 +770,17 @@ export function ProfitCalculatorPage() {
             </div>
 
             {result.warning && (
-              <p className="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs leading-relaxed text-amber-800 dark:text-amber-200">
+              <p className="mt-3 rounded-xl border border-primary/30 bg-primary/10 p-3 text-xs leading-relaxed text-primary dark:text-primary">
                 {t(result.warning)}
               </p>
             )}
 
             {/* Save / account */}
-            <div className="mt-4 rounded-2xl border border-primary/25 bg-gradient-to-br from-primary/10 via-card to-card p-5">
+            <div className="mt-4 rounded-xl border border-border bg-card p-5">
               {user ? (
                 <>
                   <div className="flex items-center gap-2 text-sm font-bold">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                    <CheckCircle2 className="h-4 w-4 text-primary dark:text-primary" />
                     {t({ ar: 'محفوظ في مساحتك', fr: 'Enregistré dans votre espace', en: 'Saved to your space' })}
                   </div>
                   <p className="mt-1 break-words text-xs text-muted-foreground">
@@ -869,7 +864,7 @@ export function ProfitCalculatorPage() {
                       <button
                         type="button"
                         onClick={() => restoreSaved(item)}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-primary/10 px-3 py-1.5 text-xs font-bold text-sky-700 transition hover:bg-primary/20 dark:text-sky-300"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary transition hover:bg-primary/20 dark:text-primary"
                       >
                         <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
                         {t({ ar: 'استعادة', fr: 'Restaurer', en: 'Restore' })}
@@ -891,11 +886,11 @@ export function ProfitCalculatorPage() {
         )}
 
         {/* Link to the AI tools + closing note */}
-        <section className="mt-12 rounded-2xl border border-border bg-card p-6 sm:p-8">
+        <section className="mt-12 rounded-xl border border-border bg-card p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-start gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <Sparkles className="h-5 w-5" />
+                <ArrowRight className="h-5 w-5 rtl:rotate-180" />
               </span>
               <div>
                 <h2 className="text-base font-bold sm:text-lg">
@@ -912,7 +907,7 @@ export function ProfitCalculatorPage() {
             </div>
             <a
               href="/ai-tools"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground transition hover:bg-primary/90"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground transition hover:bg-primary/90"
             >
               {t({ ar: 'افتح أدوات AI', fr: 'Ouvrir les outils IA', en: 'Open AI tools' })}
               <ArrowRight className="h-4 w-4 rtl:rotate-180" />

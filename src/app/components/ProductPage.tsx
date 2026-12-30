@@ -74,7 +74,7 @@ export function ProductPage({ slug }: { slug: string }) {
     return (
       <section className="pt-28 pb-20">
         <div className="max-w-xl mx-auto px-4 text-center">
-          <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-muted">
+          <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-xl bg-muted">
             <PackageX className="h-8 w-8 text-muted-foreground" />
           </div>
           <h1 className="text-2xl font-bold mb-3">
@@ -89,7 +89,7 @@ export function ProductPage({ slug }: { slug: string }) {
           </p>
           <a
             href="/#products"
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3 font-bold text-primary-foreground transition hover:bg-primary/90"
+            className="inline-flex items-center gap-2 rounded-lg bg-primary px-7 py-3 font-bold text-primary-foreground transition-colors hover:bg-primary/90"
           >
             <Home className="h-5 w-5" />
             {t({ ar: 'كل المنتجات', fr: 'Tous les produits', en: 'All products' })}
@@ -160,7 +160,7 @@ export function ProductPage({ slug }: { slug: string }) {
 
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
           <div>
-            <div className="overflow-hidden rounded-3xl border border-border bg-white shadow-sm dark:bg-white/5">
+            <div className="overflow-hidden rounded-xl border border-border bg-white dark:bg-white/5">
               <img
                 src={images[activeImage] || product.image}
                 alt={name}
@@ -190,9 +190,9 @@ export function ProductPage({ slug }: { slug: string }) {
           <div>
             <div className="mb-3 flex flex-wrap items-center gap-2">
               {product.brand && (
-                <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">{product.brand}</span>
+                <span className="rounded-lg bg-primary/10 px-3 py-1 text-xs font-bold text-primary">{product.brand}</span>
               )}
-              <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
+              <span className="rounded-lg bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
                 {t({ ar: 'مرجع', fr: 'Réf.', en: 'SKU' })}: {product.sku || `AOS-${product.id}`}
               </span>
             </div>
@@ -208,14 +208,14 @@ export function ProductPage({ slug }: { slug: string }) {
 
             <div className="mb-5">
               {pricing.inStock ? (
-                <span className="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+                <span className="inline-flex items-center gap-2 rounded-lg bg-primary/10 px-3 py-1.5 text-sm font-semibold text-primary">
                   <PackageCheck className="h-4 w-4" />
                   {lowStock
                     ? t({ ar: `متبقٍ ${stock} فقط`, fr: `Plus que ${stock} en stock`, en: `Only ${stock} left` })
                     : t({ ar: 'متوفر في المخزون', fr: 'En stock', en: 'In stock' })}
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-2 rounded-full bg-red-500/10 px-3 py-1.5 text-sm font-semibold text-red-600 dark:text-red-400">
+                <span className="inline-flex items-center gap-2 rounded-lg bg-red-500/10 px-3 py-1.5 text-sm font-semibold text-red-600 dark:text-red-400">
                   <PackageX className="h-4 w-4" />
                   {t({ ar: 'غير متوفر حاليًا', fr: 'Rupture de stock', en: 'Out of stock' })}
                 </span>
@@ -254,7 +254,7 @@ export function ProductPage({ slug }: { slug: string }) {
                 type="button"
                 onClick={() => addToCart(true)}
                 disabled={!pricing.inStock}
-                className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-primary px-8 py-4 text-lg font-bold text-primary-foreground shadow-sm transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-8 py-4 text-lg font-bold text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <ShoppingCart className="h-5 w-5" />
                 {t({ ar: 'اطلب الآن', fr: 'Commander maintenant', en: 'Order now' })}
@@ -263,7 +263,7 @@ export function ProductPage({ slug }: { slug: string }) {
                 type="button"
                 onClick={() => addToCart(false)}
                 disabled={!pricing.inStock}
-                className="flex items-center justify-center gap-2 rounded-2xl border border-border px-6 py-4 font-semibold transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex items-center justify-center gap-2 rounded-xl border border-border px-6 py-4 font-semibold transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {t({ ar: 'أضف إلى السلة', fr: 'Ajouter au panier', en: 'Add to cart' })}
               </button>
@@ -273,13 +273,13 @@ export function ProductPage({ slug }: { slug: string }) {
               href={`https://wa.me/${contact.phoneInternational}?text=${whatsappText}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="mb-7 inline-flex items-center gap-2 rounded-2xl bg-emerald-500/10 px-5 py-3 font-semibold text-emerald-700 transition hover:bg-emerald-500/20 dark:text-emerald-400"
+              className="mb-7 inline-flex items-center gap-2 rounded-lg bg-primary/10 px-5 py-3 font-semibold text-primary transition-colors hover:bg-primary/15"
             >
               <MessageCircle className="h-5 w-5" />
               {t({ ar: 'استفسر عبر واتساب', fr: 'Demander sur WhatsApp', en: 'Ask on WhatsApp' })}
             </a>
 
-            <div className="card-copy grid gap-3 rounded-2xl border border-border bg-card p-4 sm:grid-cols-2">
+            <div className="card-copy grid gap-3 rounded-xl border border-border bg-card p-4 sm:grid-cols-2">
               <div className="flex items-start gap-3">
                 <Truck className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                 <div>
@@ -329,7 +329,7 @@ export function ProductPage({ slug }: { slug: string }) {
               {product.specs.map((spec, index) => (
                 <div
                   key={`${spec.label.en}-${index}`}
-                  className="flex items-center justify-between gap-4 rounded-2xl border border-border bg-muted/40 px-5 py-4"
+                  className="flex items-center justify-between gap-4 rounded-xl border border-border bg-muted/40 px-5 py-4"
                 >
                   <span className="text-sm font-medium text-muted-foreground">{spec.label[language]}</span>
                   <span className="text-sm font-semibold">{spec.value[language]}</span>
@@ -358,7 +358,7 @@ export function ProductPage({ slug }: { slug: string }) {
                   <a
                     key={item.id}
                     href={productPath(item)}
-                    className="card-copy group rounded-2xl border border-border bg-card p-3 transition hover:border-primary/50 hover:shadow-lg"
+                    className="card-copy group rounded-xl border border-border bg-card p-3 transition hover:border-primary/50"
                   >
                     <div className="mb-3 overflow-hidden rounded-xl bg-white dark:bg-white/5">
                       <img
@@ -380,7 +380,7 @@ export function ProductPage({ slug }: { slug: string }) {
     </section>
 
     {/* Sticky purchase bar: mobile only, the highest-converting element on a product page. */}
-    <div className="fixed inset-x-0 bottom-0 z-[calc(var(--z-float)-1)] border-t border-border bg-background/95 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 shadow-[0_-8px_30px_rgba(0,0,0,0.12)] backdrop-blur-lg sm:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-[calc(var(--z-float)-1)] border-t border-border bg-background/95 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3  sm:hidden">
       <div className="flex items-center gap-3">
         <div className="min-w-0 flex-1">
           <p className="truncate text-xs font-semibold text-muted-foreground">{name}</p>
@@ -390,7 +390,7 @@ export function ProductPage({ slug }: { slug: string }) {
           type="button"
           onClick={() => addToCart(true)}
           disabled={!pricing.inStock}
-          className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-base font-bold text-primary-foreground shadow-sm transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-base font-bold text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <ShoppingCart className="h-5 w-5" />
           {pricing.inStock

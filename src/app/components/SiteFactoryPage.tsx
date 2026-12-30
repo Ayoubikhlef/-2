@@ -15,7 +15,6 @@ import {
   Search,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   Store,
 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -260,21 +259,11 @@ export function SiteFactoryPage() {
   return (
     <div className="bg-background">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-gray-950 via-gray-900 to-gray-800 text-white">
-        <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-sky-500/20 blur-3xl" />
-        <div className="absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-indigo-500/20 blur-3xl" />
+      <section className="relative overflow-hidden bg-slate-950 text-white">
         <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold text-white/85 backdrop-blur">
-                <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-                {t({
-                  ar: 'مواقع احترافية جاهزة • بدون اشتراكات',
-                  fr: 'Sites professionnels • sans abonnement',
-                  en: 'Professional websites • no subscriptions',
-                })}
-              </span>
-              <h1 className="mt-5 text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
+                            <h1 className="text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
                 {t({
                   ar: 'موقعك الاحترافي جاهز في أيام، وليس شهوراً',
                   fr: 'Votre site professionnel prêt en quelques jours',
@@ -293,7 +282,7 @@ export function SiteFactoryPage() {
                 <button
                   type="button"
                   onClick={startOrder}
-                  className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-slate-900 shadow-xl shadow-black/20 transition hover:bg-white/90"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-slate-900  transition-colors hover:bg-white/90"
                 >
                   <Rocket className="h-4 w-4" />
                   {t({ ar: 'ابدأ طلبك الآن', fr: 'Commencer maintenant', en: 'Start your request' })}
@@ -302,7 +291,7 @@ export function SiteFactoryPage() {
                 <button
                   type="button"
                   onClick={startTracking}
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/10"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3.5 text-sm font-bold text-white backdrop-blur transition-colors hover:bg-white/10"
                 >
                   <Search className="h-4 w-4" />
                   {t({ ar: 'تتبع طلبك', fr: 'Suivre ma demande', en: 'Track your request' })}
@@ -311,7 +300,7 @@ export function SiteFactoryPage() {
                   href="/templates/store/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-sky-300/40 bg-sky-500/15 px-5 py-3.5 text-sm font-bold text-sky-100 backdrop-blur transition hover:bg-sky-500/25"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3.5 text-sm font-bold text-white transition-colors-colors hover:bg-white/10"
                 >
                   <Eye className="h-4 w-4" />
                   {t({ ar: 'شاهد قالباً حياً', fr: 'Voir un modèle en direct', en: 'See a live template' })}
@@ -321,7 +310,7 @@ export function SiteFactoryPage() {
                     href={whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-500/15 px-4 py-3.5 text-sm font-bold text-emerald-200 transition hover:bg-emerald-500/25"
+                    className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-4 py-3.5 text-sm font-bold text-white transition-colors-colors hover:bg-white/10"
                   >
                     <MessageCircle className="h-4 w-4" />
                     WhatsApp
@@ -337,7 +326,7 @@ export function SiteFactoryPage() {
                   { icon: Languages, label: t({ ar: '3 لغات', fr: '3 langues', en: '3 languages' }) },
                 ].map((item) => (
                   <div key={item.label} className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-2.5 py-2">
-                    <item.icon className="h-3.5 w-3.5 shrink-0 text-sky-300" />
+                    <item.icon className="h-3.5 w-3.5 shrink-0 text-white" />
                     <span className="truncate">{item.label}</span>
                   </div>
                 ))}
@@ -345,8 +334,7 @@ export function SiteFactoryPage() {
             </div>
 
             <div className="relative hidden lg:block">
-              <div className="absolute -inset-6 rounded-[36px] bg-white/5 blur-2xl" />
-              <div className="relative rounded-2xl border border-white/15 bg-white/10 p-2 shadow-2xl shadow-black/40 backdrop-blur">
+              <div className="relative rounded-xl border border-white/15 bg-white/10 p-2">
                 <div className="rounded-xl bg-white p-2">
                   <TemplatePreview slug="store" accent={heroAccent} large />
                 </div>
@@ -354,22 +342,22 @@ export function SiteFactoryPage() {
                   href="/templates/store/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group/mock absolute inset-x-4 bottom-4 flex items-center justify-center gap-1.5 rounded-xl bg-slate-950/85 px-3 py-2.5 text-xs font-semibold text-white shadow-lg ring-1 ring-white/25 backdrop-blur transition hover:bg-slate-950"
+                  className="group/mock absolute inset-x-4 bottom-4 flex items-center justify-center gap-1.5 rounded-xl bg-slate-950/85 px-3 py-2.5 text-xs font-semibold text-white ring-1 ring-white/25 backdrop-blur transition-colors hover:bg-slate-950"
                 >
-                  <Eye className="h-4 w-4 text-emerald-300" />
+                  <Eye className="h-4 w-4 text-white" />
                   {t({ ar: 'معاينة حية — جرّب القالب الآن', fr: 'Aperçu live — essayez ce modèle', en: 'Live preview — try this template' })}
                 </a>
               </div>
-              <div className="absolute -right-3 -top-3 flex items-center gap-1.5 rounded-xl border border-white/20 bg-slate-900/90 px-3 py-2 text-[11px] font-bold shadow-xl backdrop-blur">
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+              <div className="absolute -right-3 -top-3 flex items-center gap-1.5 rounded-xl border border-white/20 bg-slate-900/90 px-3 py-2 text-[11px] font-bold">
+                <CheckCircle2 className="h-3.5 w-3.5 text-white" />
                 SEO + WhatsApp
               </div>
-              <div className="absolute -bottom-3 -left-3 flex items-center gap-1.5 rounded-xl border border-white/20 bg-slate-900/90 px-3 py-2 text-[11px] font-bold shadow-xl backdrop-blur">
-                <Smartphone className="h-3.5 w-3.5 text-sky-400" />
+              <div className="absolute -bottom-3 -left-3 flex items-center gap-1.5 rounded-xl border border-white/20 bg-slate-900/90 px-3 py-2 text-[11px] font-bold backdrop-blur">
+                <Smartphone className="h-3.5 w-3.5 text-white" />
                 {t({ ar: 'متجاوب مع الهاتف', fr: 'Mobile responsive', en: 'Mobile responsive' })}
               </div>
-              <div className="absolute -bottom-5 right-6 flex items-center gap-1.5 rounded-xl border border-white/20 bg-slate-900/90 px-3 py-2 text-[11px] font-bold shadow-xl backdrop-blur">
-                <Clock className="h-3.5 w-3.5 text-amber-400" />
+              <div className="absolute -bottom-5 right-6 flex items-center gap-1.5 rounded-xl border border-white/20 bg-slate-900/90 px-3 py-2 text-[11px] font-bold backdrop-blur">
+                <Clock className="h-3.5 w-3.5 text-white" />
                 {t({ ar: 'تسليم 3–7 أيام', fr: 'Livraison 3–7 jours', en: 'Delivery 3–7 days' })}
               </div>
             </div>
@@ -381,15 +369,15 @@ export function SiteFactoryPage() {
       <main id="factory-main" className="scroll-mt-20 bg-muted/20 py-8 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {configError && (
-            <div className="mb-5 flex flex-col items-start gap-3 rounded-2xl border border-rose-500/20 bg-rose-500/10 p-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-start gap-2 text-sm font-semibold text-rose-700 dark:text-rose-300">
+            <div className="mb-5 flex flex-col items-start gap-3 rounded-xl border border-red-500/20 bg-red-500/10 p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-2 text-sm font-semibold text-red-700 dark:text-red-300">
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>{configError}</span>
               </div>
               <button
                 type="button"
                 onClick={retryNow}
-                className="rounded-xl border border-rose-500/30 bg-background px-4 py-2 text-xs font-bold text-rose-600 hover:bg-rose-500/10"
+                className="rounded-xl border border-red-500/30 bg-background px-4 py-2 text-xs font-bold text-red-600 hover:bg-red-500/10"
               >
                 {t({ ar: 'إعادة المحاولة', fr: 'Réessayer', en: 'Retry' })}
               </button>
@@ -397,19 +385,19 @@ export function SiteFactoryPage() {
           )}
 
           {tplUnlockMsg && (
-            <div className="mb-5 flex items-start gap-2 rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-4 text-sm font-semibold text-emerald-700 dark:text-emerald-300">
+            <div className="mb-5 flex items-start gap-2 rounded-xl border border-primary/20 bg-primary/10 p-4 text-sm font-semibold text-primary dark:text-white">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{tplUnlockMsg}</span>
             </div>
           )}
 
           {sitePaymentNotice && (
-            <div className={`mb-5 flex items-start gap-2 rounded-2xl border p-4 text-sm font-semibold ${
+            <div className={`mb-5 flex items-start gap-2 rounded-xl border p-4 text-sm font-semibold ${
               sitePaymentNotice.status === 'success'
-                ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                ? 'border-primary/20 bg-primary/10 text-primary dark:text-white'
                 : sitePaymentNotice.status === 'pending'
-                  ? 'border-amber-500/25 bg-amber-500/10 text-amber-800 dark:text-amber-200'
-                  : 'border-rose-500/20 bg-rose-500/10 text-rose-700 dark:text-rose-300'
+                  ? 'border-primary/25 bg-primary/10 text-primary dark:text-primary'
+                  : 'border-red-500/20 bg-red-500/10 text-red-700 dark:text-red-300'
             }`}>
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
               <span>
@@ -479,11 +467,7 @@ export function SiteFactoryPage() {
       <section className="bg-background py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3.5 py-1.5 text-xs font-bold text-primary">
-              <Sparkles className="h-3.5 w-3.5" />
-              {t({ ar: 'كيف يعمل؟', fr: 'Comment ça marche ?', en: 'How it works' })}
-            </span>
-            <h2 className="mt-3 text-2xl font-semibold sm:text-3xl">
+            <h2 className="text-2xl font-semibold sm:text-3xl">
               {t({ ar: 'من الفكرة إلى موقع منشور في 4 خطوات', fr: 'De l’idée au site en ligne en 4 étapes', en: 'From idea to live site in 4 steps' })}
             </h2>
           </div>
@@ -510,7 +494,7 @@ export function SiteFactoryPage() {
                 text: t({ ar: 'معاينة مجانية، ثم ننشر موقعك بعد تأكيد الدفع.', fr: 'Aperçu gratuit, puis publication après confirmation du paiement.', en: 'Free preview, then we publish after payment confirmation.' }),
               },
             ].map((item, index) => (
-              <div key={item.title} className="card-copy relative rounded-2xl border border-border bg-card p-5 shadow-sm">
+              <div key={item.title} className="card-copy relative rounded-xl border border-border bg-card p-5">
                 <span className="absolute end-4 top-4 text-3xl font-semibold text-muted-foreground/10">{index + 1}</span>
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
                   <item.icon className="h-5 w-5" />
@@ -536,10 +520,10 @@ export function SiteFactoryPage() {
           </div>
           <div className="mt-6 space-y-2.5">
             {faqs.map((faq) => (
-              <details key={faq.q} className="group rounded-xl border border-border bg-card px-4 py-3 shadow-sm">
+              <details key={faq.q} className="group rounded-xl border border-border bg-card px-4 py-3">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold">
                   {faq.q}
-                  <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180" />
+                  <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-colors-transform duration-200 group-open:rotate-180" />
                 </summary>
                 <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground">{faq.a}</p>
               </details>
@@ -551,9 +535,7 @@ export function SiteFactoryPage() {
       {/* CTA */}
       <section className="bg-background py-12 sm:py-16">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-3xl bg-primary p-7 text-center text-white shadow-xl sm:p-10">
-            <div className="absolute -right-10 -top-10 h-44 w-44 rounded-full bg-white/10 blur-2xl" />
-            <div className="absolute -bottom-12 -left-10 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
+          <div className="relative overflow-hidden rounded-xl bg-primary p-7 text-center text-white sm:p-10">
             <div className="relative">
               <Store className="mx-auto h-8 w-8 text-white/80" />
               <h2 className="mt-3 text-2xl font-semibold sm:text-3xl">
@@ -570,7 +552,7 @@ export function SiteFactoryPage() {
                 <button
                   type="button"
                   onClick={startOrder}
-                  className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition hover:bg-white/90"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition-colors hover:bg-white/90"
                 >
                   <Rocket className="h-4 w-4" />
                   {t({ ar: 'ابدأ طلبك', fr: 'Commencer', en: 'Start now' })}
@@ -580,7 +562,7 @@ export function SiteFactoryPage() {
                     href={whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/20"
+                    className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white/20"
                   >
                     <MessageCircle className="h-4 w-4" />
                     {t({ ar: 'اسأل قبل الطلب', fr: 'Poser une question', en: 'Ask a question' })}
@@ -588,7 +570,7 @@ export function SiteFactoryPage() {
                 )}
                 <a
                   href={`tel:${config?.settings.ownerPhone || ''}`}
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/20"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white/20"
                   dir="ltr"
                 >
                   <Phone className="h-4 w-4" />

@@ -336,7 +336,7 @@ ${discountAmount > 0 ? `🎉 ${t({ ar: 'الخصم:', fr: 'Réduction:', en: 'Di
   };
 
   return (
-    <section ref={checkoutRef} id="checkout" className="py-20 bg-gradient-to-b from-slate-50/80 to-white/70 dark:from-transparent dark:to-transparent">
+    <section ref={checkoutRef} id="checkout" className="py-16 md:py-24 bg-muted/30">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-center mb-12">
           {t({ ar: 'إتمام الطلب', fr: 'Finaliser la commande', en: 'Checkout' })}
@@ -345,7 +345,7 @@ ${discountAmount > 0 ? `🎉 ${t({ ar: 'الخصم:', fr: 'Réduction:', en: 'Di
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Form */}
           <div className="lg:col-span-2">
-            <form onSubmit={handleSubmit} className="space-y-6 bg-card p-4 sm:p-6 lg:p-8 rounded-2xl shadow-lg border border-border">
+            <form onSubmit={handleSubmit} className="space-y-6 bg-card p-4 sm:p-6 lg:p-8 rounded-xl border border-border">
               <h3 className="text-2xl font-bold mb-6">
                 {t({ ar: 'بيانات التوصيل', fr: 'Données de livraison', en: 'Delivery Info' })}
               </h3>
@@ -500,7 +500,7 @@ ${discountAmount > 0 ? `🎉 ${t({ ar: 'الخصم:', fr: 'Réduction:', en: 'Di
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full bg-primary text-primary-foreground py-4 rounded-xl font-bold text-lg hover:bg-primary/90 transition-all transform hover:scale-105 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
+                className="w-full bg-primary text-primary-foreground py-4 rounded-lg font-bold text-lg hover:bg-primary/90 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 <span className="inline-flex items-center justify-center gap-2">
                   {submitting && (
@@ -513,14 +513,14 @@ ${discountAmount > 0 ? `🎉 ${t({ ar: 'الخصم:', fr: 'Réduction:', en: 'Di
               </button>
 
               {submitted && orderSummary && (
-                <div className="bg-gradient-to-br from-emerald-500/10 via-green-500/5 to-transparent border border-emerald-500/30 p-6 rounded-2xl animate-fade-in">
+                <div className="bg-card border border-primary/30 p-6 rounded-xl">
                   <div className="text-center mb-5">
-                    <div className="w-16 h-16 mx-auto mb-3 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-500/30">
+                    <div className="w-16 h-16 mx-auto mb-3 rounded-full bg-primary flex items-center justify-center">
                       <svg className="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                       </svg>
                     </div>
-                    <div className="text-2xl font-bold text-emerald-700 dark:text-emerald-400 mb-1">
+                    <div className="text-2xl font-bold text-primary mb-1">
                       {t({ ar: 'تم الطلب بنجاح!', fr: 'Commande réussie!', en: 'Order successful!' })}
                     </div>
                     <div className="text-sm text-muted-foreground">
@@ -588,7 +588,7 @@ ${discountAmount > 0 ? `🎉 ${t({ ar: 'الخصم:', fr: 'Réduction:', en: 'Di
                           const { generateInvoice } = await import('./InvoicePDF');
                           await generateInvoice(lastOrder, language);
                         }}
-                        className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 px-5 py-3 text-sm font-bold text-white hover:from-emerald-400 hover:to-green-500 shadow-md transition-all"
+                        className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-bold text-white hover:bg-primary/90 transition-colors"
                       >
                         <FileText className="w-4 h-4" />
                         {t({ ar: 'الفاتورة PDF', fr: 'Facture PDF', en: 'PDF Invoice' })}
@@ -599,7 +599,7 @@ ${discountAmount > 0 ? `🎉 ${t({ ar: 'الخصم:', fr: 'Réduction:', en: 'Di
                         href={whatsappLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-green-500 to-emerald-600 px-5 py-3 text-sm font-bold text-white hover:from-green-400 hover:to-emerald-500 shadow-md transition-all"
+                        className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-bold text-white hover:bg-primary/90 transition-colors"
                       >
                         <Phone className="w-4 h-4" />
                         {t({ ar: 'واتساب', fr: 'WhatsApp', en: 'WhatsApp' })}
@@ -618,7 +618,7 @@ ${discountAmount > 0 ? `🎉 ${t({ ar: 'الخصم:', fr: 'Réduction:', en: 'Di
 
           {/* Order Summary */}
           <div className="lg:col-span-1">
-            <div className="bg-card rounded-2xl shadow-lg p-6 border border-border lg:sticky top-20">
+            <div className="bg-card rounded-xl p-6 border border-border lg:sticky top-20">
               <h3 className="text-xl font-bold mb-6">
                 {t({ ar: 'ملخص الطلب', fr: 'Résumé', en: 'Summary' })}
               </h3>

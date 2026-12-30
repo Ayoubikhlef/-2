@@ -17,7 +17,6 @@ import {
   Rocket,
   Search,
   ShieldCheck,
-  Sparkles,
 } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { api, resolveApiUrl } from '../../utils/api';
@@ -171,8 +170,8 @@ export function DashboardLinkCard({
   }
 
   return (
-    <div className="rounded-2xl border border-emerald-500/25 bg-emerald-500/[0.06] p-4">
-      <h4 className="flex items-center gap-2 text-sm font-black text-emerald-700 dark:text-emerald-300">
+    <div className="rounded-xl border border-primary/25 bg-primary/[0.06] p-4">
+      <h4 className="flex items-center gap-2 text-sm font-black text-primary dark:text-primary">
         <LayoutDashboard className="h-4 w-4" />
         {t({ ar: 'لوحة تحكم موقعك', fr: 'Votre tableau de bord', en: 'Your website dashboard' })}
       </h4>
@@ -196,7 +195,7 @@ export function DashboardLinkCard({
               href={link}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-700"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-bold text-white hover:bg-primary/90"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               {t({ ar: 'فتح لوحة التحكم', fr: 'Ouvrir le tableau de bord', en: 'Open dashboard' })}
@@ -264,12 +263,10 @@ export function SuccessPanel({
 
   return (
     <div className="mx-auto max-w-3xl">
-      <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-xl shadow-black/5">
-        <div className="relative overflow-hidden bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 px-5 py-8 text-center text-white sm:px-10">
-          <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
-          <div className="absolute -bottom-14 -left-10 h-44 w-44 rounded-full bg-white/10 blur-2xl" />
+      <div className="overflow-hidden rounded-xl border border-border bg-card ">
+        <div className="relative overflow-hidden bg-primary px-5 py-8 text-center text-white sm:px-10">
           <div className="relative">
-            <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/30 backdrop-blur">
+            <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/30">
               <CheckCircle2 className="h-8 w-8" />
             </span>
             <h2 className="mt-4 text-2xl font-black sm:text-3xl">
@@ -282,7 +279,7 @@ export function SuccessPanel({
                 en: 'Your free preview is ready. Review it, then send the first payment receipt.',
               })}
             </p>
-            <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl bg-white/10 px-4 py-2.5 ring-1 ring-white/20">
+            <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 ring-1 ring-white/20">
               <span className="text-xs text-white/70">{t({ ar: 'رقم الطلب', fr: 'Référence', en: 'Reference' })}</span>
               <span className="font-mono text-lg font-black tracking-wide" dir="ltr">
                 {result.ref}
@@ -292,7 +289,7 @@ export function SuccessPanel({
         </div>
 
         <div className="space-y-5 p-5 sm:p-8">
-          <div className="rounded-2xl border border-border bg-background p-4">
+          <div className="rounded-xl border border-border bg-background p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="text-xs text-muted-foreground">
@@ -311,7 +308,6 @@ export function SuccessPanel({
               </a>
             </div>
             <p className="mt-3 flex items-start gap-1.5 text-[11px] leading-relaxed text-muted-foreground">
-              <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-500" />
               {t({
                 ar: 'المعاينة تحمل علامة مائية وتُحدّث تلقائياً بعد أي تعديل. تُزال العلامة عند النشر.',
                 fr: 'L’aperçu est filigrané et se met à jour automatiquement. Le filigrane disparaît à la publication.',
@@ -351,7 +347,7 @@ export function SuccessPanel({
                   href={whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-700"
+                  className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-white transition hover:bg-primary"
                 >
                   <MessageCircle className="h-4 w-4" />
                   {t({ ar: 'أرسل تفاصيل الطلب عبر واتساب', fr: 'Envoyer les détails sur WhatsApp', en: 'Send details on WhatsApp' })}
@@ -367,7 +363,7 @@ export function SuccessPanel({
             </div>
           </div>
 
-          <div className="rounded-xl bg-sky-500/10 p-3.5 text-xs leading-relaxed text-sky-800 dark:text-sky-200">
+          <div className="rounded-xl bg-primary/10 p-3.5 text-xs leading-relaxed text-primary dark:text-primary">
             <p className="font-bold">
               {t({ ar: 'ماذا بعد؟', fr: 'Et ensuite ?', en: 'What happens next?' })}
             </p>
@@ -497,9 +493,9 @@ export function TrackingPanel({
         </button>
       </div>
 
-      <div className="rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-7">
+      <div className="rounded-xl border border-border bg-card p-5 sm:p-7">
         <div className="mb-5 flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
             <Search className="h-5 w-5" />
           </span>
           <div>
@@ -551,7 +547,7 @@ export function TrackingPanel({
         </div>
 
         {error && (
-          <div className="mt-4 flex items-start gap-2 rounded-xl bg-rose-500/10 px-3.5 py-3 text-sm font-semibold text-rose-700 dark:text-rose-300">
+          <div className="mt-4 flex items-start gap-2 rounded-xl bg-red-500/10 px-3.5 py-3 text-sm font-semibold text-red-700 dark:text-red-300">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             {error}
           </div>
@@ -566,7 +562,7 @@ export function TrackingPanel({
 
         {data && !loading && (
           <div className="mt-5 space-y-5">
-            <div className="rounded-2xl border border-border bg-background p-4">
+            <div className="rounded-xl border border-border bg-background p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="font-mono text-xs font-bold text-muted-foreground" dir="ltr">
@@ -604,7 +600,7 @@ export function TrackingPanel({
                     href={siteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-700"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-bold text-white hover:bg-primary"
                   >
                     <Globe className="h-3.5 w-3.5" />
                     {t({ ar: 'فتح الموقع', fr: 'Ouvrir le site', en: 'Open site' })}
@@ -636,8 +632,8 @@ export function TrackingPanel({
             )}
 
             {data.adminNote && (
-              <div className="rounded-xl bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-200">
-                <p className="text-[11px] font-bold uppercase tracking-wide opacity-70">
+              <div className="rounded-xl bg-primary/10 px-4 py-3 text-sm text-primary dark:text-primary">
+                <p className="text-[11px] font-bold opacity-70">
                   {t({ ar: 'ملاحظة الإدارة', fr: 'Note de l’administration', en: 'Admin note' })}
                 </p>
                 <p className="mt-1 leading-relaxed">{data.adminNote}</p>
@@ -654,7 +650,7 @@ export function TrackingPanel({
                   {(data.events || []).map((event: any, index: number) => (
                     <div key={index} className="flex gap-2.5">
                       <div className="flex flex-col items-center">
-                        <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-primary" />
+                        <span className="mt-1.5 h-2 w-2 shrink-0 rounded-lg bg-primary" />
                         {index < data.events.length - 1 && <span className="mt-1 w-px flex-1 bg-border" />}
                       </div>
                       <div className="pb-1">

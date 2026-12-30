@@ -5,7 +5,7 @@ import { api, type SubscriptionMe } from '../utils/api';
 import { getOrders } from '../utils/orderStorage';
 import {
   Package, MapPin, Gift, LogOut, ChevronRight, Clock, CheckCircle, XCircle, Truck, Lock,
-  Crown, Sparkles, CalendarClock, ArrowUpRight,
+  Crown, CalendarClock, ArrowUpRight,
 } from 'lucide-react';
 
 const statusIcons: Record<string, any> = {
@@ -13,9 +13,9 @@ const statusIcons: Record<string, any> = {
 };
 
 const statusColors: Record<string, string> = {
-  new: 'text-blue-600 bg-blue-500/10 dark:text-blue-400',
-  processing: 'text-amber-600 bg-amber-500/10 dark:text-amber-400',
-  completed: 'text-emerald-600 bg-emerald-500/10 dark:text-emerald-400',
+  new: 'text-primary bg-primary/10',
+  processing: 'text-primary bg-primary/10',
+  completed: 'text-primary bg-primary/10',
   cancelled: 'text-red-600 bg-red-500/10 dark:text-red-400',
 };
 
@@ -81,10 +81,10 @@ export function AccountDashboard({ onSignIn }: { onSignIn?: () => void } = {}) {
 
   if (!user) {
     return (
- <section className="py-20 min-h-screen bg-gradient-to-b from-slate-50/80 to-white/70 dark:from-transparent dark:to-transparent" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+ <section className="py-20 min-h-screen bg-background" dir={language === 'ar' ? 'rtl' : 'ltr'}>
  <div className="max-w-md mx-auto px-4">
- <div className="rounded-3xl border border-border bg-card p-8 text-center shadow-sm">
- <div className="w-16 h-16 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mx-auto mb-5">
+ <div className="rounded-xl border border-border bg-card p-8 text-center">
+ <div className="w-16 h-16 rounded-xl bg-primary/10 text-primary flex items-center justify-center mx-auto mb-5">
  <Lock className="w-8 h-8" />
             </div>
  <h1 className="text-2xl font-semibold text-foreground mb-3">
@@ -101,7 +101,7 @@ export function AccountDashboard({ onSignIn }: { onSignIn?: () => void } = {}) {
               <button
                 type="button"
                 onClick={onSignIn}
- className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+ className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
               >
                 {t({ ar: 'تسجيل الدخول أو إنشاء حساب', fr: 'Se connecter ou créer un compte', en: 'Sign in or create an account' })}
  <ChevronRight className="w-4 h-4" />
@@ -109,7 +109,7 @@ export function AccountDashboard({ onSignIn }: { onSignIn?: () => void } = {}) {
             ) : (
               <a
                 href="#account"
- className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+ className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
               >
                 {t({ ar: 'تسجيل الدخول أو إنشاء حساب', fr: 'Se connecter ou créer un compte', en: 'Sign in or create an account' })}
  <ChevronRight className="w-4 h-4" />
@@ -128,29 +128,28 @@ export function AccountDashboard({ onSignIn }: { onSignIn?: () => void } = {}) {
   ];
 
   return (
- <section className="py-16 min-h-screen bg-gradient-to-b from-slate-50/80 to-white/70 dark:from-transparent dark:to-transparent" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+ <section className="py-16 min-h-screen bg-background" dir={language === 'ar' ? 'rtl' : 'ltr'}>
  <div className="max-w-6xl mx-auto px-4">
  <div className="flex items-center justify-between mb-8">
           <div>
  <h1 className="text-3xl font-semibold text-foreground">{t({ ar: 'مرحباً', fr: 'Bonjour', en: 'Hello' })} {user.name}</h1>
  <p className="text-sm text-muted-foreground">{user.email}</p>
           </div>
- <button onClick={logout} className="flex items-center gap-2 rounded-full bg-red-500/10 text-red-400 px-5 py-2.5 text-sm font-semibold hover:bg-red-500/20 transition border border-red-500/20">
+ <button onClick={logout} className="flex items-center gap-2 rounded-lg bg-red-500/10 text-red-400 px-5 py-2.5 text-sm font-semibold hover:bg-red-500/20 transition border border-red-500/20">
  <LogOut className="w-4 h-4" /> {t({ ar: 'تسجيل خروج', fr: 'Déconnexion', en: 'Logout' })}
           </button>
         </div>
 
         {subscriptionLoaded && (
           subscriptionActive && subscription ? (
- <div className="relative overflow-hidden rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/12 via-teal-500/5 to-transparent p-5 sm:p-6 mb-6">
- <div className="pointer-events-none absolute -top-16 end-0 h-40 w-40 rounded-full bg-emerald-500/15 blur-3xl" aria-hidden="true" />
+ <div className="rounded-xl border border-border bg-card p-5 sm:p-6 mb-6">
  <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
  <div className="flex items-start gap-4">
- <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-emerald-500/15 text-emerald-500">
+ <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary">
  <Crown className="h-6 w-6" aria-hidden="true" />
                   </span>
                   <div>
- <p className="text-[11px] font-semibold tracking-[0.14em] text-emerald-600 dark:text-emerald-400">
+ <p className="text-[11px] font-semibold text-primary dark:text-primary">
                       {t({ ar: 'اشتراك أدوات AI نشط', fr: 'Abonnement IA actif', en: 'AI subscription active' })}
                     </p>
  <p className="mt-1 text-lg font-semibold text-foreground">{t(subscription.planName)}</p>
@@ -166,7 +165,7 @@ export function AccountDashboard({ onSignIn }: { onSignIn?: () => void } = {}) {
                           : t({ ar: 'اشتراك دائم', fr: 'Abonnement permanent', en: 'Lifetime subscription' })}
                       </span>
                       {subscriptionDays !== null && (
- <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 font-semibold text-emerald-600 dark:text-emerald-400">
+ <span className="rounded-lg bg-primary/10 px-2 py-0.5 font-semibold text-primary dark:text-primary">
                           {t({
                             ar: `${subscriptionDays} يوم متبقٍ`,
                             fr: `${subscriptionDays} jours restants`,
@@ -178,26 +177,25 @@ export function AccountDashboard({ onSignIn }: { onSignIn?: () => void } = {}) {
                   </div>
                 </div>
  <div className="flex flex-wrap gap-2 sm:justify-end">
- <a href="/ai-tools" className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-700">
+ <a href="/ai-tools" className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary/90">
                     {t({ ar: 'استخدم الأدوات', fr: 'Utiliser les outils', en: 'Use the tools' })}
  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </a>
- <a href="/subscription" className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted">
+ <a href="/subscription" className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted">
                     {t({ ar: 'إدارة الاشتراك', fr: 'Gérer', en: 'Manage' })}
                   </a>
                 </div>
               </div>
             </div>
           ) : (
- <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-5 sm:p-6 mb-6">
- <div className="pointer-events-none absolute -top-16 end-0 h-40 w-40 rounded-full bg-primary/10 blur-3xl" aria-hidden="true" />
+ <div className="rounded-xl border border-border bg-card p-5 sm:p-6 mb-6">
  <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
  <div className="flex items-start gap-4">
- <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary">
- <Sparkles className="h-6 w-6" aria-hidden="true" />
+ <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+ <Crown className="h-6 w-6" aria-hidden="true" />
                   </span>
                   <div>
- <p className="text-[11px] font-semibold tracking-[0.14em] text-primary">
+ <p className="text-[11px] font-semibold text-primary">
                       {t({ ar: 'أدوات الذكاء الاصطناعي', fr: 'Outils IA', en: 'AI tools' })}
                     </p>
  <p className="mt-1 text-lg font-semibold text-foreground">
@@ -213,11 +211,11 @@ export function AccountDashboard({ onSignIn }: { onSignIn?: () => void } = {}) {
                   </div>
                 </div>
  <div className="flex flex-wrap gap-2 sm:justify-end">
- <a href="/ai-tools" className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90">
+ <a href="/ai-tools" className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90">
                     {t({ ar: 'جرّب الأدوات', fr: 'Essayer', en: 'Try the tools' })}
  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </a>
- <a href="/subscription" className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted">
+ <a href="/subscription" className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted">
                     {t({ ar: 'عرض الخطط', fr: 'Voir les offres', en: 'View plans' })}
                   </a>
                 </div>
@@ -231,7 +229,7 @@ export function AccountDashboard({ onSignIn }: { onSignIn?: () => void } = {}) {
             const Icon = tabItem.icon;
             return (
               <button key={tabItem.id} onClick={() => setTab(tabItem.id as any)}
- className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all border whitespace-nowrap ${tab === tabItem.id ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted text-foreground/70 border-border hover:bg-muted/80'}`}>
+ className={`flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors border whitespace-nowrap ${tab === tabItem.id ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted text-foreground/70 border-border hover:bg-muted/80'}`}>
  <Icon className="w-4 h-4" /> {tabItem.label}
               </button>
             );
@@ -248,10 +246,10 @@ export function AccountDashboard({ onSignIn }: { onSignIn?: () => void } = {}) {
             ) : orders.map(order => {
               const StatusIcon = statusIcons[order.status] || Clock;
               return (
- <div key={order.id} className="rounded-2xl border border-border bg-card p-5">
+ <div key={order.id} className="rounded-xl border border-border bg-card p-5">
  <div className="flex items-center justify-between mb-3">
  <span className="text-xs text-muted-foreground">#{order.id?.slice(0, 8)}</span>
- <span className={`flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full ${statusColors[order.status] || 'text-muted-foreground bg-muted'}`}>
+ <span className={`flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-lg ${statusColors[order.status] || 'text-muted-foreground bg-muted'}`}>
  <StatusIcon className="w-3.5 h-3.5" /> {order.status}
                     </span>
                   </div>
@@ -279,8 +277,8 @@ export function AccountDashboard({ onSignIn }: { onSignIn?: () => void } = {}) {
         )}
 
         {tab === 'loyalty' && (
- <div className="rounded-2xl border border-amber-500/20 bg-amber-500/5 p-8 text-center">
- <Gift className="w-16 h-16 text-amber-400 mx-auto mb-4" />
+ <div className="rounded-xl border border-border bg-card p-8 text-center">
+ <Gift className="w-16 h-16 text-primary mx-auto mb-4" />
  <p className="text-4xl font-semibold text-foreground mb-2">{loyalty?.points || 0}</p>
  <p className="text-sm text-muted-foreground">{t({ ar: 'نقطة ولاء', fr: 'Points de fidélité', en: 'Loyalty points' })}</p>
  <p className="text-xs text-muted-foreground mt-3">{t({ ar: 'كل 100 د.ج = نقطة واحدة', fr: '100 DZD = 1 point', en: '100 DZD = 1 point' })}</p>

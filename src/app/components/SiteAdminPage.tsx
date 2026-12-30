@@ -260,8 +260,8 @@ export function SiteAdminPage() {
   if (error || !site) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background px-4" dir={language === 'ar' ? 'rtl' : 'ltr'}>
-        <div className="max-w-md rounded-3xl border border-border bg-card p-8 text-center">
-          <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-primary/10 text-primary">
+        <div className="max-w-md rounded-xl border border-border bg-card p-8 text-center">
+          <span className="mx-auto grid h-14 w-14 place-items-center rounded-xl bg-primary/10 text-primary">
             <LayoutDashboard className="h-6 w-6" />
           </span>
           <h1 className="mt-5 text-xl font-black">{t({ ar: 'لوحة إدارة الموقع', fr: 'Tableau de bord du site', en: 'Site dashboard' })}</h1>
@@ -299,7 +299,7 @@ export function SiteAdminPage() {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-4">
           <div>
             <h1 className="text-lg font-black">{t({ ar: 'لوحة إدارة موقعك', fr: 'Tableau de bord de votre site', en: 'Your site dashboard' })}</h1>
             <p className="mt-1 text-xs text-muted-foreground">
@@ -351,7 +351,7 @@ export function SiteAdminPage() {
             ) : (
               <div className="grid gap-3 lg:grid-cols-2">
                 {orders.map((order) => (
-                  <article key={order.id} className="rounded-2xl border border-border bg-card p-4">
+                  <article key={order.id} className="rounded-xl border border-border bg-card p-4">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
                         <h2 className="text-sm font-black">{order.customerName}</h2>
@@ -388,7 +388,7 @@ export function SiteAdminPage() {
             ) : (
               <div className="grid gap-3 lg:grid-cols-2">
                 {leads.map((lead) => (
-                  <article key={lead.id} className="rounded-2xl border border-border bg-card p-4">
+                  <article key={lead.id} className="rounded-xl border border-border bg-card p-4">
                     <div className="flex items-center justify-between gap-2">
                       <h2 className="text-sm font-black">{lead.name}</h2>
                       <span className="text-[11px] text-muted-foreground">{formatDate(lead.createdAt, language)}</span>
@@ -407,7 +407,7 @@ export function SiteAdminPage() {
 
         {tab === 'products' && (
           <section className="mt-5">
-            <div className="rounded-2xl border border-border bg-card p-4">
+            <div className="rounded-xl border border-border bg-card p-4">
               <h2 className="text-sm font-black">{editingId ? t({ ar: 'تعديل المنتج', fr: 'Modifier le produit', en: 'Edit product' }) : t({ ar: 'منتج جديد', fr: 'Nouveau produit', en: 'New product' })}</h2>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 <Field label={t({ ar: 'الاسم', fr: 'Nom', en: 'Name' })} value={draft.name} onChange={(value) => setDraft({ ...draft, name: value })} />
@@ -447,7 +447,7 @@ export function SiteAdminPage() {
             ) : (
               <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {products.map((product) => (
-                  <article key={product.id} className="rounded-2xl border border-border bg-card p-4">
+                  <article key={product.id} className="rounded-xl border border-border bg-card p-4">
                     <div className="flex items-start justify-between gap-2">
                       <h3 className="text-sm font-black">{product.name}</h3>
                       <span className="text-sm font-black text-primary" dir="ltr">{formatMoney(product.price, language)}</span>
@@ -461,7 +461,7 @@ export function SiteAdminPage() {
                       >
                         {t({ ar: 'تعديل', fr: 'Modifier', en: 'Edit' })}
                       </button>
-                      <button type="button" onClick={() => removeProduct(product.id)} className="inline-flex items-center gap-1 rounded-lg border border-rose-500/30 px-3 py-1.5 text-[11px] font-bold text-rose-600">
+                      <button type="button" onClick={() => removeProduct(product.id)} className="inline-flex items-center gap-1 rounded-lg border border-red-500/30 px-3 py-1.5 text-[11px] font-bold text-red-600">
                         <Trash2 className="h-3 w-3" />
                         {t({ ar: 'حذف', fr: 'Supprimer', en: 'Delete' })}
                       </button>
@@ -475,7 +475,7 @@ export function SiteAdminPage() {
 
         {tab === 'content' && (
           <>
-          <section className="mt-5 rounded-2xl border border-primary/30 bg-primary/5 p-5">
+          <section className="mt-5 rounded-xl border border-primary/30 bg-primary/5 p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="flex items-center gap-2 text-sm font-black">
@@ -504,7 +504,7 @@ export function SiteAdminPage() {
             </div>
           </section>
 
-          <section className="mt-5 rounded-2xl border border-border bg-card p-5">
+          <section className="mt-5 rounded-xl border border-border bg-card p-5">
             <h2 className="text-sm font-black">{t({ ar: 'بيانات الموقع', fr: 'Informations du site', en: 'Site details' })}</h2>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               <Field label={t({ ar: 'اسم الموقع', fr: 'Nom du site', en: 'Site name' })} value={content.siteName} onChange={(value) => setContent({ ...content, siteName: value })} />
@@ -540,7 +540,7 @@ export function SiteAdminPage() {
 }
 
 function Empty({ label }: { label: string }) {
-  return <div className="rounded-2xl border border-dashed border-border bg-card p-10 text-center text-sm text-muted-foreground">{label}</div>;
+  return <div className="rounded-xl border border-dashed border-border bg-card p-10 text-center text-sm text-muted-foreground">{label}</div>;
 }
 
 function Field({ label, value, onChange, type = 'text' }: { label: string; value: any; onChange: (value: string) => void; type?: string }) {

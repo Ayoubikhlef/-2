@@ -33,7 +33,7 @@ function StarRating({ value, onChange, readonly = false }: { value: number; onCh
           className={`transition-all duration-150 ${readonly ? '' : 'hover:scale-110'} ${star <= value ? 'text-yellow-400' : 'text-muted-foreground/30'}`}
           aria-label={`${star} star`}
         >
-          <Star className={`w-5 h-5 ${star <= value ? 'fill-yellow-400' : ''}`} />
+          <Star className={`w-5 h-5 ${star <= value ? 'fill-primary text-primary' : ''}`} />
         </button>
       ))}
     </div>
@@ -48,11 +48,7 @@ function ReviewCard({ review }: { review: Review }) {
   });
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="card-copy rounded-2xl border border-border bg-card p-5"
-    >
+    <div className="card-copy rounded-xl border border-border bg-card p-5">
       <div className="flex items-start justify-between gap-3 mb-3">
         <div>
           <p className="font-bold text-base">{review.name}</p>
@@ -61,7 +57,7 @@ function ReviewCard({ review }: { review: Review }) {
         <StarRating value={review.rating} readonly />
       </div>
       <p className="text-sm text-muted-foreground leading-relaxed">{review.comment}</p>
-    </motion.div>
+    </div>
   );
 }
 
@@ -156,13 +152,13 @@ export function Reviews({ productId, onReviewsChange }: ReviewsProps) {
   return (
     <div className="space-y-8">
       {/* Average Rating + Distribution */}
-      <div className="rounded-2xl border border-border bg-gradient-to-br from-card to-muted/30 p-6">
+      <div className="rounded-xl border border-border bg-card p-6">
         <div className="flex flex-col sm:flex-row items-center gap-6">
           <div className="text-center shrink-0">
             <div className="text-5xl font-semibold text-foreground">{avgRating}</div>
             <div className="flex justify-center mt-1" dir="ltr">
               {[1, 2, 3, 4, 5].map((s) => (
-                <Star key={s} className={`w-4 h-4 ${s <= Math.round(avgRating) ? 'text-yellow-400 fill-yellow-400' : 'text-muted-foreground/30'}`} />
+                <Star key={s} className={`w-4 h-4 ${s <= Math.round(avgRating) ? 'text-primary fill-primary' : 'text-muted-foreground/30'}`} />
               ))}
             </div>
             <p className="text-sm text-muted-foreground mt-1">
@@ -181,14 +177,9 @@ export function Reviews({ productId, onReviewsChange }: ReviewsProps) {
               return (
                 <div key={star} className="flex items-center gap-2 text-sm">
                   <span className="w-4 text-right font-medium text-muted-foreground">{star}</span>
-                  <Star className="w-3.5 h-3.5 text-yellow-400 fill-yellow-400 shrink-0" />
+                  <Star className="w-3.5 h-3.5 text-primary fill-primary shrink-0" />
                   <div className="flex-1 h-2.5 rounded-full bg-muted overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: `${pct}%` }}
-                      transition={{ duration: 0.6, ease: 'easeOut' }}
-                      className="h-full rounded-full bg-gradient-to-r from-yellow-400 to-yellow-500"
-                    />
+                    <div className="h-full rounded-full bg-primary" style={{ width: `${pct}%` }} />
                   </div>
                   <span className="w-6 text-right text-muted-foreground">{count}</span>
                 </div>
@@ -199,26 +190,21 @@ export function Reviews({ productId, onReviewsChange }: ReviewsProps) {
       </div>
 
       {/* Review List */}
-      <AnimatePresence mode="popLayout">
-        {loading && reviews.length === 0 ? (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3">
+              {loading && reviews.length === 0 ? (
+          <div className="space-y-3">
             {[1, 2].map((item) => (
-              <div key={item} className="h-24 animate-pulse rounded-2xl border border-border bg-muted/40" />
+              <div key={item} className="h-24 animate-pulse rounded-xl border border-border bg-muted/40" />
             ))}
-          </motion.div>
+          </div>
         ) : reviews.length === 0 ? (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="text-center py-10"
-          >
+          <div className="text-center py-10">
             <Star className="w-12 h-12 mx-auto text-muted-foreground/30 mb-3" />
             <p className="text-muted-foreground">
               {loadError
                 ? t({ ar: 'تعذّر تحميل التقييمات حالياً.', fr: 'Impossible de charger les avis pour le moment.', en: 'Could not load reviews right now.' })
                 : t({ ar: 'لا توجد تقييمات بعد. كن أول من يقيم!', fr: 'Aucun avis pour le moment. Soyez le premier à donner votre avis!', en: 'No reviews yet. Be the first to review!' })}
             </p>
-          </motion.div>
+          </div>
         ) : (
           <div className="space-y-4">
             {reviews.map((review) => (
@@ -226,10 +212,9 @@ export function Reviews({ productId, onReviewsChange }: ReviewsProps) {
             ))}
           </div>
         )}
-      </AnimatePresence>
 
       {/* Add Review Form */}
-      <form onSubmit={handleSubmit} className="rounded-2xl border border-border bg-gradient-to-br from-card to-muted/30 p-6 space-y-5">
+      <form onSubmit={handleSubmit} className="rounded-xl border border-border bg-card p-6 space-y-5">
         <div>
           <h3 className="text-lg font-bold">
             {t({ ar: 'أضف تقييمك', fr: 'Ajouter votre avis', en: 'Add Your Review' })}
@@ -250,7 +235,7 @@ export function Reviews({ productId, onReviewsChange }: ReviewsProps) {
               onChange={(e) => setName(e.target.value)}
               maxLength={50}
               placeholder={t({ ar: 'أدخل اسمك', fr: 'Entrez votre nom', en: 'Enter your name' })}
-              className="w-full rounded-2xl border-2 border-border bg-background px-5 py-3.5 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+              className="w-full rounded-xl border-2 border-border bg-background px-5 py-3.5 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
             />
           </div>
           <div>
@@ -258,7 +243,7 @@ export function Reviews({ productId, onReviewsChange }: ReviewsProps) {
               {t({ ar: 'التقييم', fr: 'Note', en: 'Rating' })}
               <span className="text-destructive mr-1">*</span>
             </label>
-            <div className="flex items-center gap-3 rounded-2xl border-2 border-border bg-background px-5 py-3.5">
+            <div className="flex items-center gap-3 rounded-xl border-2 border-border bg-background px-5 py-3.5">
               <StarRating value={rating} onChange={setRating} />
               {rating > 0 && (
                 <span className="text-sm font-medium text-muted-foreground">
@@ -280,7 +265,7 @@ export function Reviews({ productId, onReviewsChange }: ReviewsProps) {
             rows={3}
             maxLength={500}
             placeholder={t({ ar: 'اكتب تجربتك مع هذا المنتج...', fr: 'Écrivez votre expérience avec ce produit...', en: 'Write about your experience with this product...' })}
-            className="w-full resize-none rounded-2xl border-2 border-border bg-background px-5 py-3.5 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+            className="w-full resize-none rounded-xl border-2 border-border bg-background px-5 py-3.5 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
           />
         </div>
 
@@ -299,7 +284,7 @@ export function Reviews({ productId, onReviewsChange }: ReviewsProps) {
         <button
           type="submit"
           disabled={submitting}
-          className="rounded-2xl bg-primary px-8 py-4 text-primary-foreground font-bold text-base  hover:scale-[1.02] transition-all duration-300 btn-liquid disabled:opacity-50 disabled:cursor-not-allowed"
+          className="rounded-lg bg-primary px-8 py-4 text-primary-foreground font-bold text-base transition-colors hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {submitting
             ? t({ ar: 'جاري الإرسال...', fr: 'Envoi en cours...', en: 'Submitting...' })

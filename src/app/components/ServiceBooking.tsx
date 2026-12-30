@@ -6,7 +6,6 @@ import { getStoredServices, initializeServices } from '../utils/serviceStorage';
 import { defaultServices, getAllServiceOptions, getServiceByValue } from '../data/services';
 import { submitOrderToSheet } from '../utils/googleForm';
 import { toast } from 'sonner';
-import { motion } from 'motion/react';
 import { calculateOrderTotal, getPaymentLabel, type PaymentMethod } from '../utils/paymentProvider';
 import { PaymentMethodSelector } from './PaymentMethodSelector';
 
@@ -174,14 +173,9 @@ export function ServiceBooking() {
   };
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-100px' }}
-      transition={{ duration: 0.6 }}
-      id="booking" className="py-20 bg-gradient-to-br from-slate-50/50 to-gray-100/50 dark:from-transparent dark:to-transparent">
+    <section id="booking" className="py-16 md:py-24 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <div className="text-center mb-12">
           <h2 className="mb-4">
             {t({ ar: 'احجز خدمة', fr: 'Réserver un service', en: 'Book a Service' })}
           </h2>
@@ -191,12 +185,8 @@ export function ServiceBooking() {
         </div>
 
         {submitted && bookingSummary ? (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="max-w-md mx-auto text-center"
-          >
-            <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-2xl shadow-emerald-500/30">
+          <div className="max-w-md mx-auto text-center">
+            <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-primary flex items-center justify-center">
               <CheckCircle className="w-10 h-10 text-white" />
             </div>
             <h3 className="text-2xl font-bold mb-2">
@@ -231,7 +221,7 @@ export function ServiceBooking() {
                 )}
                 <div className="pt-2.5 border-t border-border flex justify-between items-center">
                   <span className="text-muted-foreground">{t({ ar: 'الدفع', fr: 'Paiement', en: 'Payment' })}</span>
-                  <span className="font-medium text-emerald-600">{getPaymentLabel(bookingSummary.paymentMethod, language)}</span>
+                  <span className="font-medium text-primary">{getPaymentLabel(bookingSummary.paymentMethod, language)}</span>
                 </div>
                 {bookingSummary.total > 0 && (
                   <div className="flex justify-between items-center">
@@ -250,13 +240,13 @@ export function ServiceBooking() {
               )}
             </div>
 
-            <button onClick={resetForm} className="bg-primary text-primary-foreground px-8 py-4 rounded-2xl font-bold text-lg hover:bg-primary/90 transition-all">
+            <button onClick={resetForm} className="bg-primary text-primary-foreground px-8 py-4 rounded-xl font-bold text-lg hover:bg-primary/90 transition-all">
               {t({ ar: 'حجز خدمة أخرى', fr: 'Réserver un autre service', en: 'Book another service' })}
             </button>
-          </motion.div>
+          </div>
         ) : (
           <form onSubmit={handleSubmit} className="max-w-2xl mx-auto">
-            <div className="space-y-4 bg-card rounded-2xl border border-border p-6 sm:p-8">
+            <div className="space-y-4 bg-card rounded-xl border border-border p-6 sm:p-8">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="booking-name" className="block text-base font-bold mb-2">
@@ -272,7 +262,7 @@ export function ServiceBooking() {
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       placeholder={t({ ar: 'مثال: أحمد بن علي', fr: 'Ex: Ahmed Ben Ali', en: 'Ex: Ahmed Ben Ali' })}
-                      className="w-full rounded-2xl border-2 border-border bg-background pl-12 pr-5 py-4 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      className="w-full rounded-xl border-2 border-border bg-background pl-12 pr-5 py-4 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                     />
                   </div>
                 </div>
@@ -292,7 +282,7 @@ export function ServiceBooking() {
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
                       placeholder="0674 11 32 90"
-                      className="w-full rounded-2xl border-2 border-border bg-background pl-12 pr-5 py-4 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      className="w-full rounded-xl border-2 border-border bg-background pl-12 pr-5 py-4 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                     />
                   </div>
                 </div>
@@ -311,7 +301,7 @@ export function ServiceBooking() {
                     value={form.wilaya}
                     onChange={(e) => setForm({ ...form, wilaya: e.target.value })}
                     placeholder={t({ ar: 'مثال: وهران', fr: 'Ex: Oran', en: 'Ex: Oran' })}
-                    className="w-full rounded-2xl border-2 border-border bg-background pl-5 py-4 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    className="w-full rounded-xl border-2 border-border bg-background pl-5 py-4 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                   />
                 </div>
                 <div>
@@ -325,7 +315,7 @@ export function ServiceBooking() {
                     value={form.municipality}
                     onChange={(e) => setForm({ ...form, municipality: e.target.value })}
                     placeholder={t({ ar: 'مثال: بني عمار', fr: 'Ex: Ben Amar', en: 'Ex: Ben Amar' })}
-                    className="w-full rounded-2xl border-2 border-border bg-background pl-5 py-4 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    className="w-full rounded-xl border-2 border-border bg-background pl-5 py-4 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                   />
                 </div>
               </div>
@@ -343,7 +333,7 @@ export function ServiceBooking() {
                     onChange={(e) => setForm({ ...form, address: e.target.value })}
                     rows={2}
                     placeholder={t({ ar: 'شارع رقم...', fr: 'Rue numéro...', en: 'Street number...' })}
-                    className="w-full resize-none rounded-2xl border-2 border-border bg-background pl-12 pr-5 py-4 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    className="w-full resize-none rounded-xl border-2 border-border bg-background pl-12 pr-5 py-4 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                   />
                 </div>
               </div>
@@ -358,7 +348,7 @@ export function ServiceBooking() {
                   required
                   value={form.service}
                   onChange={(e) => setForm({ ...form, service: e.target.value })}
-                  className="w-full rounded-2xl border-2 border-border bg-background px-5 py-4 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 appearance-none cursor-pointer"
+                  className="w-full rounded-xl border-2 border-border bg-background px-5 py-4 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 appearance-none cursor-pointer"
                 >
                   <option value="">{t({ ar: '-- اختر الخدمة --', fr: '-- Choisissez --', en: '-- Select --' })}</option>
                    {services.map(cat => (
@@ -380,7 +370,7 @@ export function ServiceBooking() {
                     onChange={(e) => setForm({ ...form, note: e.target.value })}
                     rows={3}
                     placeholder={t({ ar: 'أي تفاصيل إضافية عن الخدمة...', fr: 'Détails supplémentaires sur le service...', en: 'Additional details about the service...' })}
-                    className="w-full resize-none rounded-2xl border-2 border-border bg-background pl-12 pr-5 py-4 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    className="w-full resize-none rounded-xl border-2 border-border bg-background pl-12 pr-5 py-4 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                   />
                 </div>
               </div>
@@ -394,7 +384,7 @@ export function ServiceBooking() {
               <button
                 type="submit"
                 disabled={submitting || !form.paymentMethod}
-                className="w-full rounded-2xl bg-primary px-6 py-5 text-primary-foreground font-bold text-xl shadow-sm hover:shadow-2xl hover:scale-[1.02] transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
+                className="w-full rounded-xl bg-primary px-6 py-5 text-primary-foreground font-bold text-xl transition-colors hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {submitting
                   ? t({ ar: 'جارٍ إرسال الحجز...', fr: 'Envoi en cours...', en: 'Sending booking...' })
@@ -424,6 +414,6 @@ export function ServiceBooking() {
           </form>
         )}
       </div>
-    </motion.section>
+    </section>
   );
 }

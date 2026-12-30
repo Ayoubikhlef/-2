@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'motion/react';
 import {
   ArrowRight,
   Bot,
@@ -20,7 +19,6 @@ import {
   Send,
   Server,
   ShieldCheck,
-  Sparkles,
   Video,
   Wallet,
 } from 'lucide-react';
@@ -440,11 +438,7 @@ export function DigitalServices() {
   const labelClass = 'mb-1.5 block text-sm font-bold';
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-100px' }}
-      transition={{ duration: 0.6 }}
+    <section
       id="digital-services"
       className="relative scroll-mt-24 overflow-hidden bg-muted/30 py-16 dark:bg-background md:py-24"
     >
@@ -454,10 +448,6 @@ export function DigitalServices() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Intro */}
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground">
-            <Sparkles className="h-4 w-4" />
-            {t({ ar: 'حلول رقمية 360°', fr: 'Solutions digitales 360°', en: '360° digital solutions' })}
-          </span>
           <h2 className="mt-5 text-3xl font-semibold leading-tight md:text-5xl">
             {t({
               ar: 'خدمات رقمية ترفع مشروعك إلى المستوى التالي',
@@ -477,7 +467,7 @@ export function DigitalServices() {
             <button
               type="button"
               onClick={() => openQuote()}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:-translate-y-0.5 hover:shadow-xl sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 sm:w-auto"
             >
               {t({ ar: 'اطلب عرض سعر مجاني', fr: 'Demander un devis gratuit', en: 'Request a free quote' })}
               <ArrowRight className="h-4 w-4 rtl:rotate-180" />
@@ -507,7 +497,7 @@ export function DigitalServices() {
             return (
               <div
                 key={item.icon}
-                className="flex items-center gap-3 rounded-2xl border border-border/70 bg-card px-4 py-3 shadow-sm"
+                className="flex items-center gap-3 rounded-2xl border border-border/70 bg-card px-4 py-3"
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
                   <Icon className="h-[18px] w-[18px]" />
@@ -519,7 +509,7 @@ export function DigitalServices() {
         </div>
 
         {/* AI highlight */}
-        <div id="ai-tools-banner" className="mt-8 overflow-hidden rounded-3xl border border-primary/20 bg-primary p-6 text-white shadow-sm md:p-8">
+        <div id="ai-tools-banner" className="mt-8 overflow-hidden rounded-xl border border-primary/20 bg-primary p-6 text-white md:p-8">
           <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
             <div className="flex items-start gap-4">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25">
@@ -559,9 +549,8 @@ export function DigitalServices() {
             <div className="flex shrink-0 flex-col gap-2 sm:flex-row md:items-center">
               <a
                 href="#ai-studio"
-                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white/10 px-5 py-3 text-sm font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/20"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-white/10 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/20"
               >
-                <Sparkles className="h-4 w-4" />
                 {t({ ar: 'جرّب AI Studio', fr: 'Essayer AI Studio', en: 'Try AI Studio' })}
               </a>
               <button
@@ -572,7 +561,7 @@ export function DigitalServices() {
                       services[0]?.bookingValue,
                   )
                 }
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-semibold text-primary shadow-lg transition hover:-translate-y-0.5"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-primary transition-colors"
               >
                 {t({ ar: 'اطلب خدمة AI', fr: 'Demander un service IA', en: 'Request an AI service' })}
                 <ArrowRight className="h-4 w-4 rtl:rotate-180" />
@@ -602,14 +591,14 @@ export function DigitalServices() {
                 type="button"
                 onClick={() => setActiveCategory(category.id)}
                 aria-pressed={isActive}
-                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition sm:text-sm ${
+                className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-xs font-semibold transition sm:text-sm ${
                   isActive
-                    ? 'border-primary bg-primary text-primary-foreground shadow-sm'
+                    ? 'border-primary bg-primary text-primary-foreground'
                     : 'border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-primary'
                 }`}
               >
                 {t(category.label)}
-                <span className={`rounded-full px-1.5 py-0.5 text-[10px] ${isActive ? 'bg-white/20' : 'bg-muted'}`}>
+                <span className={`rounded px-1.5 py-0.5 text-[10px] ${isActive ? 'bg-white/20' : 'bg-muted'}`}>
                   {count}
                 </span>
               </button>
@@ -694,7 +683,7 @@ export function DigitalServices() {
           </div>
 
           {visibleServices.length === 0 && (
-            <div className="rounded-3xl border border-dashed border-border bg-card/60 p-10 text-center">
+            <div className="rounded-xl border border-dashed border-border bg-card/60 p-10 text-center">
               <p className="text-lg font-semibold">
                 {t({ ar: 'لا توجد خدمة مطابقة لبحثك', fr: 'Aucun service ne correspond à votre recherche', en: 'No service matches your search' })}
               </p>
@@ -774,7 +763,7 @@ export function DigitalServices() {
 
         {/* Process + guarantees */}
         <div className="mt-16 grid grid-cols-1 gap-6 md:mt-24 lg:grid-cols-2">
-          <div className="card-copy rounded-3xl border border-border bg-card p-6 shadow-sm md:p-8">
+          <div className="card-copy rounded-xl border border-border bg-card p-6 md:p-8">
             <span className="text-[11px] font-semibold tracking-normal text-primary">
               {t({ ar: '03 — طريقة العمل', fr: '03 — Notre méthode', en: '03 — How we work' })}
             </span>
@@ -797,7 +786,7 @@ export function DigitalServices() {
             </ol>
           </div>
 
-          <div className="card-copy rounded-3xl border border-border bg-gradient-to-br from-primary/5 via-card to-card p-6 shadow-sm md:p-8">
+          <div className="card-copy rounded-xl border border-border bg-card p-6 md:p-8">
             <span className="text-[11px] font-semibold tracking-normal text-primary">
               {t({ ar: '04 — ضماناتنا', fr: '04 — Nos garanties', en: '04 — Our guarantees' })}
             </span>
@@ -857,15 +846,9 @@ export function DigitalServices() {
                       />
                     </button>
                     {isOpen && (
-                      <motion.div
-                        id={`digital-faq-${faq.id}`}
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        transition={{ duration: 0.25 }}
-                        className="overflow-hidden"
-                      >
+                      <div id={`digital-faq-${faq.id}`} className="overflow-hidden">
                         <p className="px-4 pb-4 text-sm leading-relaxed text-muted-foreground">{bidiRanges(t(faq.answer))}</p>
-                      </motion.div>
+                      </div>
                     )}
                   </div>
                 );
@@ -874,12 +857,10 @@ export function DigitalServices() {
           </div>
 
           <div ref={quoteRef} id="digital-quote" className="scroll-mt-24 lg:col-span-3">
-            <div className="card-copy overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
+            <div className="card-copy overflow-hidden rounded-xl border border-border bg-card">
               <div className="relative overflow-hidden bg-primary p-6 text-white sm:p-8">
-                <div aria-hidden="true" className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-white/10 blur-2xl" />
                 <div className="relative">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold ring-1 ring-white/20">
-                    <Sparkles className="h-3.5 w-3.5" />
+                  <span className="text-sm font-semibold text-white/90">
                     {quotePrice
                       ? t({ ar: 'سعر واضح — دفع بعد التسليم', fr: 'Prix clair — paiement à la livraison', en: 'Clear price — pay on delivery' })
                       : t({ ar: 'مجاني وبدون التزام', fr: 'Gratuit et sans engagement', en: 'Free and without obligation' })}
@@ -907,7 +888,7 @@ export function DigitalServices() {
 
               {summary ? (
                 <div className="p-6 text-center sm:p-8">
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 shadow-xl shadow-emerald-500/25">
+                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary">
                     <CheckCircle2 className="h-8 w-8 text-white" />
                   </div>
                   <h4 className="mt-4 text-2xl font-semibold">
@@ -927,7 +908,7 @@ export function DigitalServices() {
                         {t({ ar: 'ملخص الطلب', fr: 'Récapitulatif', en: 'Request summary' })}
                       </span>
                       {summary.reference && (
-                        <span className="rounded-full bg-primary/10 px-2.5 py-1 font-mono text-[11px] font-bold text-primary">
+                        <span className="rounded bg-primary/10 px-2.5 py-1 text-[11px] font-bold text-primary">
                           #{summary.reference}
                         </span>
                       )}
@@ -1188,7 +1169,7 @@ export function DigitalServices() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-4 text-base font-semibold text-primary-foreground shadow-sm transition hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-4 text-base font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
                   >
                     {submitting ? (
                       <>
@@ -1240,6 +1221,6 @@ export function DigitalServices() {
           </div>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

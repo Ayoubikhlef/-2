@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { Gift, Star, TrendingUp, Shield, Zap } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { getLoyalty, addPoints, redeemPoints, type LoyaltyRecord } from '../utils/loyaltyStorage';
-import { motion } from 'motion/react';
 import { toast } from 'sonner';
 import confetti from 'canvas-confetti';
 
@@ -90,14 +89,10 @@ export function LoyaltyCard({ phone, name, amount }: { phone: string; name: stri
   const progressPercent = record ? Math.min((record.points % 100) / 100, 1) * 100 : 0;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="rounded-2xl border border-border bg-card p-6 shadow-2xl"
+    <div      className="rounded-xl border border-border bg-card p-6"
     >
       <div className="flex items-center gap-3 mb-5">
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-yellow-500 to-orange-600 shadow-lg">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary">
           <Gift className="h-6 w-6 text-white" />
         </div>
         <div>
@@ -111,14 +106,14 @@ export function LoyaltyCard({ phone, name, amount }: { phone: string; name: stri
       <div className="mb-5 grid grid-cols-2 gap-3">
         <div className="rounded-xl bg-muted p-3">
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-1">
-            <Star className="h-3.5 w-3.5 text-yellow-400" />
+            <Star className="h-3.5 w-3.5 text-primary" />
             {t({ ar: 'النقاط', fr: 'Points', en: 'Points' })}
           </div>
           <p className="text-2xl font-bold text-foreground">{record?.points ?? 0}</p>
         </div>
         <div className="rounded-xl bg-muted p-3">
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-1">
-            <TrendingUp className="h-3.5 w-3.5 text-emerald-400" />
+            <TrendingUp className="h-3.5 w-3.5 text-primary" />
             {t({ ar: 'المجموع', fr: 'Total dépensé', en: 'Total spent' })}
           </div>
           <p className="text-2xl font-bold text-foreground">
@@ -132,11 +127,11 @@ export function LoyaltyCard({ phone, name, amount }: { phone: string; name: stri
           <span>
             {t({ ar: 'النقاط المتبقية للهدية القادمة', fr: 'Points pour la prochaine récompense', en: 'Points to next reward' })}
           </span>
-          <span className="font-semibold text-yellow-400">{pointsNeeded}</span>
+          <span className="font-semibold text-primary">{pointsNeeded}</span>
         </div>
         <div className="h-2.5 rounded-full bg-muted overflow-hidden">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-yellow-500 to-orange-500 transition-all duration-500"
+            className="h-full rounded-full bg-primary transition-colors"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
@@ -150,10 +145,10 @@ export function LoyaltyCard({ phone, name, amount }: { phone: string; name: stri
       </div>
 
       {record && record.points >= 100 && (
-        <div className="rounded-xl bg-gradient-to-r from-yellow-500/10 to-orange-500/10 border border-yellow-500/20 p-4">
+        <div className="rounded-xl bg-primary/5 border border-primary/20 p-4">
           <div className="flex items-center gap-2 mb-3">
-            <Zap className="h-4 w-4 text-yellow-400" />
-            <span className="text-sm font-semibold text-yellow-300">
+            <Zap className="h-4 w-4 text-primary" />
+            <span className="text-sm font-semibold text-primary">
               {t({ ar: 'استبدال النقاط', fr: 'Échanger des points', en: 'Redeem points' })}
             </span>
           </div>
@@ -161,7 +156,7 @@ export function LoyaltyCard({ phone, name, amount }: { phone: string; name: stri
             <select
               value={redeemAmount}
               onChange={(e) => setRedeemAmount(Number(e.target.value))}
-              className="flex-1 rounded-lg border border-border bg-muted px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-yellow-500"
+              className="flex-1 rounded-lg border border-border bg-muted px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
             >
               {Array.from({ length: Math.floor((record?.points ?? 0) / 100) }, (_, i) => (i + 1) * 100).map((val) => (
                 <option key={val} value={val} className="bg-background text-foreground">
@@ -172,7 +167,7 @@ export function LoyaltyCard({ phone, name, amount }: { phone: string; name: stri
             <button
               onClick={handleRedeem}
               disabled={redeeming}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-yellow-500 to-orange-600 px-4 py-2 text-sm font-semibold text-white hover:from-yellow-400 hover:to-orange-500 disabled:opacity-50 transition-all"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-50 transition-colors"
             >
               <Shield className="h-4 w-4" />
               {redeeming
@@ -193,6 +188,6 @@ export function LoyaltyCard({ phone, name, amount }: { phone: string; name: stri
           })}
         </div>
       )}
-    </motion.div>
+    </div>
   );
 }

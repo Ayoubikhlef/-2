@@ -156,7 +156,7 @@ export function Header() {
             >
               <ShoppingCart className="w-5 h-5 text-foreground/70" />
               {itemCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 bg-primary text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm">
+                <span className="absolute -top-0.5 -right-0.5 bg-primary text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">
                   {itemCount}
                 </span>
               )}
@@ -165,7 +165,7 @@ export function Header() {
             <a
               href={pageHref('#checkout')}
               onClick={handleOrderClick}
-              className="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-lg text-sm font-bold hover:bg-primary/90 transition-all shadow-sm hover:shadow-md hover:shadow-primary/30"
+              className="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-lg text-sm font-bold hover:bg-primary/90 transition-all hover:shadow-md hover:shadow-primary/30"
             >
               {t({ ar: 'اطلب الآن', fr: 'Commander', en: 'Order Now' })}
             </a>
@@ -305,7 +305,7 @@ export function Header() {
                 initial={{ opacity: 0, x: language === 'ar' ? -50 : 50 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: language === 'ar' ? -50 : 50 }}
-                className={`fixed top-0 start-0 end-0 ms-auto w-full max-w-sm h-full bg-white dark:bg-card shadow-2xl z-[var(--z-modal)] overflow-y-auto`}
+                className={`fixed top-0 start-0 end-0 ms-auto w-full max-w-sm h-full bg-white dark:bg-card z-[var(--z-modal)] overflow-y-auto`}
               >
                 <div className="p-6">
                   <div className="flex justify-between items-center mb-6">
@@ -324,7 +324,7 @@ export function Header() {
                   <a
                     href={pageHref('#checkout')}
                     onClick={() => setCartOpen(false)}
-                    className="block mt-6 w-full bg-primary text-white text-center py-3 rounded-lg font-bold hover:bg-primary/90 transition-all shadow-sm"
+                    className="block mt-6 w-full bg-primary text-white text-center py-3 rounded-lg font-bold hover:bg-primary/90 transition-all"
                   >
                     {t({ ar: 'إتمام الطلب', fr: 'Finaliser la commande', en: 'Checkout' })}
                   </a>

@@ -106,9 +106,9 @@ export function ContactForm() {
 
   if (sentId) {
     return (
-      <div className="mx-auto mb-12 max-w-3xl rounded-3xl border border-emerald-500/30 bg-emerald-500/5 p-8 text-center">
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/15">
-          <CheckCircle2 className="h-7 w-7 text-emerald-600 dark:text-emerald-400" />
+      <div className="mx-auto mb-12 max-w-3xl rounded-xl border border-primary/30 bg-primary/5 p-8 text-center">
+        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-primary/15">
+          <CheckCircle2 className="h-7 w-7 text-primary dark:text-primary" />
         </div>
         <h3 className="mb-2 text-xl font-bold">
           {t({ ar: 'تم إرسال رسالتك بنجاح', fr: 'Message envoyé avec succès', en: 'Message sent successfully' })}
@@ -132,7 +132,7 @@ export function ContactForm() {
             href={`https://wa.me/${contact.phoneInternational}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-700"
+            className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-white transition hover:bg-primary"
           >
             <MessageCircle className="h-4 w-4" />
             {t({ ar: 'واتساب', fr: 'WhatsApp', en: 'WhatsApp' })}
@@ -143,7 +143,7 @@ export function ContactForm() {
   }
 
   return (
-    <div className="mx-auto mb-12 max-w-4xl rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-8">
+    <div className="mx-auto mb-12 max-w-4xl rounded-xl border border-border bg-card p-6 sm:p-8">
       <div className="mb-6 text-center">
         <h3 id="contact-form-title" className="mb-2 text-2xl font-semibold">
           {t({ ar: 'أرسل لنا رسالة', fr: 'Envoyez-nous un message', en: 'Send us a message' })}
@@ -159,7 +159,7 @@ export function ContactForm() {
 
       <form onSubmit={handleSubmit} noValidate aria-labelledby="contact-form-title" className="grid gap-4 sm:grid-cols-2">
         {import.meta.env.DEV && (
-          <p className="sm:col-span-2 rounded-xl border border-dashed border-amber-500/40 bg-amber-500/5 px-4 py-2.5 text-xs text-amber-800 dark:text-amber-300">
+          <p className="sm:col-span-2 rounded-xl border border-dashed border-primary/40 bg-primary/5 px-4 py-2.5 text-xs text-primary dark:text-primary">
             {t({
               ar: 'معاينة محلية: إرسال النموذج يُفعّل بعد رفع التحديث. استخدم زر واتساب الآن.',
               fr: "Aperçu local : l'envoi du formulaire sera actif après le déploiement. Utilisez WhatsApp en attendant.",
@@ -266,8 +266,8 @@ export function ContactForm() {
         </div>
 
         {error && (
-          <div role="alert" className="sm:col-span-2 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm">
-            <p className="flex items-start gap-2 font-semibold text-amber-800 dark:text-amber-300">
+          <div role="alert" className="sm:col-span-2 rounded-xl border border-primary/40 bg-primary/10 p-4 text-sm">
+            <p className="flex items-start gap-2 font-semibold text-primary dark:text-primary">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               {error}
             </p>
@@ -275,7 +275,7 @@ export function ContactForm() {
               href={whatsappFallback()}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-emerald-700"
+              className="mt-3 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-bold text-white transition hover:bg-primary"
             >
               <MessageCircle className="h-4 w-4" />
               {t({ ar: 'إرسال عبر واتساب', fr: 'Envoyer via WhatsApp', en: 'Send via WhatsApp' })}
@@ -294,7 +294,7 @@ export function ContactForm() {
           <button
             type="submit"
             disabled={sending}
-            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-primary px-7 py-3 font-bold text-primary-foreground shadow-sm transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-primary px-7 py-3 font-bold text-primary-foreground transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
           >
             {sending ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
             {sending

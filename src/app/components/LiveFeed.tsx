@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
-import { motion, AnimatePresence } from 'motion/react';
 import { ShoppingCart, Bell, Activity } from 'lucide-react';
 import { subscribeAdminRealtime, type LiveOrderEvent } from '../utils/adminRealtime';
 
@@ -32,14 +31,14 @@ export function LiveFeed() {
   }, []);
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-slate-900/80 p-4 shadow-lg">
+    <div className="rounded-xl border border-white/10 bg-slate-900/80 p-4">
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
-          <Activity className="w-4 h-4 text-emerald-400" />
+          <Activity className="w-4 h-4 text-white/80" />
           <h3 className="text-sm font-bold text-white">{t({ ar: 'النشاط المباشر', fr: 'Activité en direct', en: 'Live Activity' })}</h3>
         </div>
         <span className="flex items-center gap-1.5 text-xs text-white/50">
-          <span className={`w-2 h-2 rounded-full ${connected ? 'bg-emerald-400' : 'bg-red-400'}`} />
+          <span className={`w-2 h-2 rounded-lg ${connected ? 'bg-white' : 'bg-red-400'}`} />
           {connected
             ? t({ ar: 'متصل', fr: 'Connecté', en: 'Connected' })
             : t({ ar: 'غير متصل', fr: 'Déconnecté', en: 'Disconnected' })}
@@ -47,17 +46,16 @@ export function LiveFeed() {
       </div>
 
       <div className="flex items-center gap-3 mb-3">
-        <div className="flex-1 rounded-xl bg-emerald-500/10 border border-emerald-500/20 p-3">
-          <p className="text-[10px] text-emerald-400/70">{t({ ar: 'المبيعات الحية', fr: 'Ventes en direct', en: 'Live Sales' })}</p>
-          <p className="text-xl font-bold text-emerald-400">{liveCount}</p>
+        <div className="flex-1 rounded-xl bg-white/5 border border-white/10 p-3">
+          <p className="text-[10px] text-white/60">{t({ ar: 'المبيعات الحية', fr: 'Ventes en direct', en: 'Live Sales' })}</p>
+          <p className="text-xl font-bold text-white">{liveCount}</p>
         </div>
-        <div className="flex-1 rounded-xl bg-blue-500/10 border border-blue-500/20 p-3">
-          <p className="text-[10px] text-blue-400/70">{t({ ar: 'الإشعارات', fr: 'Notifications', en: 'Notifications' })}</p>
-          <p className="text-xl font-bold text-blue-400">{notifications.length}</p>
+        <div className="flex-1 rounded-xl bg-white/5 border border-white/10 p-3">
+          <p className="text-[10px] text-white/70">{t({ ar: 'الإشعارات', fr: 'Notifications', en: 'Notifications' })}</p>
+          <p className="text-xl font-bold text-white">{notifications.length}</p>
         </div>
       </div>
 
-      <AnimatePresence>
         {notifications.length === 0 ? (
           <div className="text-center py-6">
             <ShoppingCart className="w-8 h-8 text-white/10 mx-auto mb-2" />
@@ -66,26 +64,21 @@ export function LiveFeed() {
         ) : (
           <div className="space-y-2 max-h-48 overflow-y-auto">
             {notifications.map((order) => (
-              <motion.div
-                key={order.id}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 20 }}
-                className="flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 p-3"
+              <div
+                key={order.id}                className="flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 p-3"
               >
-                <div className="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
-                  <Bell className="w-4 h-4 text-emerald-400" />
+                <div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center flex-shrink-0">
+                  <Bell className="w-4 h-4 text-white" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold text-white truncate">{order.customer}</p>
                   <p className="text-[10px] text-white/40">{order.phone}</p>
                 </div>
-                <span className="text-sm font-bold text-emerald-400">{order.total.toLocaleString()} د.ج</span>
-              </motion.div>
+                <span className="text-sm font-bold text-white">{order.total.toLocaleString()} د.ج</span>
+              </div>
             ))}
           </div>
         )}
-      </AnimatePresence>
     </div>
   );
 }

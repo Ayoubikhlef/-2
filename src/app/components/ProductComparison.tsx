@@ -33,7 +33,7 @@ export function ProductComparison({ onClose }: Props) {
 
   return (
     <div className="fixed inset-0 z-[var(--z-overlay)] flex items-start justify-center p-4 bg-black/60 overflow-y-auto" onClick={onClose}>
-      <div className="w-full max-w-6xl mt-8 mb-8 rounded-[32px] border border-border bg-card p-6" onClick={e => e.stopPropagation()}>
+      <div className="w-full max-w-6xl mt-8 mb-8 rounded-xl border border-border bg-card p-6" onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-xl font-bold text-foreground">{t({ ar: 'مقارنة المنتجات', fr: 'Comparaison de produits', en: 'Product Comparison' })}</h2>
           <button onClick={onClose} className="p-2 hover:bg-muted rounded-xl transition">
@@ -43,7 +43,7 @@ export function ProductComparison({ onClose }: Props) {
 
         <div className="flex flex-wrap gap-2 mb-6">
           {selected.map(p => (
-            <button key={p.id} onClick={() => toggleProduct(p)} className="flex items-center gap-2 bg-primary/20 text-primary px-3 py-1.5 rounded-full text-sm font-semibold border border-primary/30">
+            <button key={p.id} onClick={() => toggleProduct(p)} className="flex items-center gap-2 bg-primary/20 text-primary px-3 py-1.5 rounded-lg text-sm font-semibold border border-primary/30">
               {language === 'ar' ? p.nameAr : language === 'fr' ? p.nameFr : p.nameEn}
               <X className="w-3.5 h-3.5" />
             </button>
@@ -55,7 +55,7 @@ export function ProductComparison({ onClose }: Props) {
           <div className="flex flex-wrap gap-2 max-h-32 overflow-y-auto">
             {available.map(p => (
               <button key={p.id} onClick={() => toggleProduct(p)} disabled={selected.length >= 4}
-                className="flex items-center gap-1.5 bg-muted text-foreground/70 px-3 py-1.5 rounded-full text-xs font-medium hover:bg-muted/80 transition border border-border disabled:opacity-40">
+                className="flex items-center gap-1.5 bg-muted text-foreground/70 px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-muted/80 transition border border-border disabled:opacity-40">
                 <Plus className="w-3 h-3" /> {language === 'ar' ? p.nameAr : language === 'fr' ? p.nameFr : p.nameEn}
               </button>
             ))}

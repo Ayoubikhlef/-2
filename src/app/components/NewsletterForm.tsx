@@ -54,19 +54,18 @@ export function NewsletterForm() {
   };
 
   return (
-    <section className="w-full py-16 sm:py-20">
+    <section className="w-full py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-gray-700 via-gray-800 to-gray-900 dark:from-gray-800/60 dark:via-gray-900/40 dark:to-gray-950/60 shadow-2xl">
-          <div className="absolute inset-0 bg-grid-white/5 [mask-image:radial-gradient(ellipse_at_center,white,transparent_70%)]" />
+        <div className="relative overflow-hidden rounded-lg bg-primary">
           <div className="relative px-6 py-14 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
             <div className="max-w-xl mx-auto">
-              <div className="flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/15 mb-6 mx-auto">
+              <div className="flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-lg bg-white/10 mb-6 mx-auto">
                 <Mail className="w-7 h-7 sm:w-8 sm:h-8 text-white" />
               </div>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white text-center mb-3 leading-tight">
                 {t({ ar: 'اشترك في نشرتنا البريدية', fr: 'Abonnez-vous à notre newsletter', en: 'Subscribe to our Newsletter' })}
               </h2>
-              <p className="text-blue-100/80 text-base sm:text-lg text-center mb-8 leading-relaxed max-w-lg mx-auto">
+              <p className="text-white/80 text-base sm:text-lg text-center mb-8 leading-relaxed max-w-lg mx-auto">
                 {t({
                   ar: 'احصل على أحدث العروض والخدمات مباشرة إلى بريدك الإلكتروني',
                   fr: 'Recevez les dernières offres et services directement dans votre boîte mail',
@@ -74,29 +73,29 @@ export function NewsletterForm() {
                 })}
               </p>
               {done ? (
-                <div className="flex items-center justify-center gap-3 text-emerald-300 bg-emerald-500/10 rounded-xl px-6 py-4 max-w-md mx-auto">
+                <div className="flex items-center justify-center gap-3 text-white bg-white/10 rounded-lg px-6 py-4 max-w-md mx-auto">
                   <CheckCircle className="w-6 h-6 shrink-0" />
                   <span className="font-semibold">{t({ ar: 'تم الاشتراك بنجاح ✅', fr: 'Inscription réussie ✅', en: 'Subscribed successfully ✅' })}</span>
                 </div>
               ) : (
               <form onSubmit={handleSubmit} className={`flex flex-col sm:flex-row gap-3 sm:gap-4 w-full max-w-md mx-auto ${language === 'ar' ? 'sm:flex-row-reverse' : ''}`}>
                 <div className="relative flex-1 w-full">
-                  <Mail className={`absolute top-1/2 -translate-y-1/2 w-5 h-5 text-blue-300 ${language === 'ar' ? 'right-4' : 'left-4'}`} />
+                  <Mail className={`absolute top-1/2 -translate-y-1/2 w-5 h-5 text-white/70 ${language === 'ar' ? 'right-4' : 'left-4'}`} />
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={t({ ar: 'بريدك الإلكتروني', fr: 'Votre adresse email', en: 'Your email address' })}
-                    className="w-full rounded-xl border-0 bg-white/15 text-white placeholder-blue-200/60 px-12 py-4 text-base outline-none transition focus:bg-white/25 focus:ring-2 focus:ring-white/30"
+                    className="w-full rounded-lg border-0 bg-white/15 text-white placeholder-white/60 px-12 py-4 text-base outline-none transition focus:bg-white/25 focus:ring-2 focus:ring-white/30"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full sm:w-auto rounded-xl bg-white text-blue-700 px-8 py-4 font-bold text-base shadow-lg hover:shadow-xl hover:scale-[1.03] active:scale-[0.97] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto rounded-lg bg-white text-primary px-8 py-4 font-bold text-base transition-colors hover:bg-white/90 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {loading ? (
-                    <span className="w-5 h-5 border-2 border-blue-700 border-t-transparent rounded-full animate-spin" />
+                    <span className="w-5 h-5 border-2 border-primary border-t-transparent rounded-full animate-spin" />
                   ) : (
                     <Send className="w-5 h-5" />
                   )}
@@ -107,7 +106,7 @@ export function NewsletterForm() {
               <button
                 type="button"
                 onClick={() => setShowUnsubscribe(true)}
-                className="mx-auto mt-6 block text-blue-200/70 hover:text-white text-sm underline underline-offset-4 transition"
+                className="mx-auto mt-6 block text-white/80 hover:text-white text-sm underline underline-offset-4 transition"
               >
                 {t({ ar: 'إلغاء الاشتراك', fr: 'Se désinscrire', en: 'Unsubscribe' })}
               </button>
@@ -122,7 +121,7 @@ export function NewsletterForm() {
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="bg-card border border-border rounded-2xl shadow-2xl w-full max-w-md p-6 sm:p-8"
+              className="bg-card border border-border rounded-lg w-full max-w-md p-6 sm:p-8"
             >
               <h3 className="text-xl font-bold mb-4">
                 {t({ ar: 'إلغاء الاشتراك في النشرة', fr: 'Se désinscrire de la newsletter', en: 'Unsubscribe from newsletter' })}
@@ -139,14 +138,14 @@ export function NewsletterForm() {
                   <button
                     type="submit"
                     disabled={unsubLoading}
-                    className="flex-1 rounded-xl bg-destructive text-destructive-foreground px-6 py-3 font-bold hover:opacity-90 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="flex-1 rounded-lg bg-destructive text-destructive-foreground px-6 py-3 font-bold hover:opacity-90 transition disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {unsubLoading ? '...' : t({ ar: 'إلغاء الاشتراك', fr: 'Se désinscrire', en: 'Unsubscribe' })}
                   </button>
                   <button
                     type="button"
                     onClick={() => setShowUnsubscribe(false)}
-                    className="px-6 py-3 rounded-xl border border-border font-semibold hover:bg-muted transition"
+                    className="px-6 py-3 rounded-lg border border-border font-semibold hover:bg-muted transition"
                   >
                     {t({ ar: 'إلغاء', fr: 'Annuler', en: 'Cancel' })}
                   </button>

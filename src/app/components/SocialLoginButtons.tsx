@@ -68,13 +68,13 @@ export function SocialLoginButton({ provider, onClick, isLoading }: SocialLoginB
       type="button"
       onClick={() => onClick(provider)}
       disabled={isLoading}
-      className="group relative flex w-full items-center justify-center gap-3 overflow-hidden rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-white transition-all hover:bg-white/10 hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+      className="group relative flex w-full items-center justify-center gap-3 overflow-hidden rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-white/10 disabled:opacity-50 disabled:cursor-not-allowed"
     >
       <div className="relative z-10 flex items-center gap-2">
         {isLoading ? (
           <Loader2 className="h-4 w-4 animate-spin text-white/80" />
         ) : (
-          <buttonConfig.icon className="h-5 w-5 transition-transform group-hover:scale-110" />
+          <buttonConfig.icon className="h-5 w-5 transition-transform" />
         )}
         {!isLoading && <span>{buttonConfig.label}</span>}
       </div>

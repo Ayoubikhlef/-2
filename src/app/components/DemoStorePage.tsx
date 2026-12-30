@@ -201,10 +201,10 @@ export function DemoStorePage() {
       <div className="bg-slate-950 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-center sm:justify-between gap-2 text-xs sm:text-sm">
           <span className="inline-flex items-center gap-2 font-semibold">
-            <Info className="w-4 h-4 text-amber-400" />
+            <Info className="w-4 h-4 text-white/80" />
             {t({ ar: 'نسخة تجريبية — منتجات وبيانات وهمية', fr: 'Version démo — produits et données fictifs', en: 'Demo version — fictional products and data' })}
           </span>
-          <a href="/create-website" className="inline-flex items-center gap-1.5 font-bold text-amber-400 hover:text-amber-300">
+          <a href="/create-website" className="inline-flex items-center gap-1.5 font-bold text-white/90 hover:text-white">
             {t({ ar: 'أريد متجراً كهذا', fr: 'Je veux une boutique comme celle-ci', en: 'I want a store like this' })}
             <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
           </a>
@@ -227,12 +227,12 @@ export function DemoStorePage() {
           </div>
           <button
             onClick={() => { setStep('cart'); setCartOpen(true); }}
-            className="relative inline-flex items-center gap-2 bg-primary text-white px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-primary/90 transition-all"
+            className="relative inline-flex items-center gap-2 bg-primary text-white px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-primary/90 transition-colors"
           >
             <ShoppingCart className="w-4 h-4" />
             <span className="hidden sm:inline">{t({ ar: 'السلة', fr: 'Panier', en: 'Cart' })}</span>
             {count > 0 && (
-              <span className="absolute -top-1.5 -end-1.5 bg-amber-400 text-slate-900 text-[10px] font-semibold w-5 h-5 rounded-full flex items-center justify-center">
+              <span className="absolute -top-1.5 -end-1.5 bg-primary text-white text-[10px] font-semibold w-5 h-5 rounded-lg flex items-center justify-center">
                 {count}
               </span>
             )}
@@ -241,40 +241,38 @@ export function DemoStorePage() {
       </section>
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-gray-950 via-gray-900 to-gray-800 text-white">
-        <div className="absolute -top-24 -start-24 w-72 h-72 rounded-full bg-primary/25 blur-3xl" />
-        <div className="absolute -bottom-24 -end-24 w-72 h-72 rounded-full bg-sky-500/20 blur-3xl" />
+      <section className="relative overflow-hidden bg-slate-950 text-white">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 grid md:grid-cols-2 gap-8 items-center">
           <div>
-            <span className="inline-block bg-amber-400 text-slate-900 text-xs font-semibold px-3 py-1.5 rounded-full mb-4">
+            <p className="text-sm font-semibold text-white/80 mb-3">
               {t({ ar: 'تخفيضات هذا الأسبوع', fr: 'Promos de la semaine', en: 'This week’s deals' })}
-            </span>
+            </p>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight mb-4">
               {t({ ar: 'كل ما تحتاجه للإعلام الآلي، في مكان واحد', fr: 'Tout l’informatique, au même endroit', en: 'All your tech, in one place' })}
             </h1>
-            <p className="text-blue-100/75 max-w-lg mb-6">
+            <p className="text-white/75 max-w-lg mb-6">
               {t({ ar: 'حواسيب، ملحقات، وطابعات — بضمان، توصيل لكل الولايات، والدفع عند الاستلام.', fr: 'Ordinateurs, accessoires et imprimantes — garantie, livraison partout, paiement à la livraison.', en: 'Computers, accessories and printers — warranty, nationwide delivery, cash on delivery.' })}
             </p>
             <div className="flex flex-wrap gap-3">
               <a
                 href="#demo-products"
                 onClick={(event) => { event.preventDefault(); document.getElementById('demo-products')?.scrollIntoView({ behavior: 'smooth' }); }}
-                className="inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-3 rounded-xl font-bold text-sm hover:bg-white/90 transition-all"
+                className="inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-3 rounded-xl font-bold text-sm hover:bg-white/90 transition-colors"
               >
                 {t({ ar: 'تسوّق الآن', fr: 'Acheter maintenant', en: 'Shop now' })}
                 <ArrowRight className="w-4 h-4 rtl:rotate-180" />
               </a>
-              <div className="inline-flex items-center gap-2 border border-white/20 px-4 py-3 rounded-xl text-xs font-semibold text-blue-100/80">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <div className="inline-flex items-center gap-2 border border-white/20 px-4 py-3 rounded-xl text-xs font-semibold text-white/80">
+                <ShieldCheck className="w-4 h-4 text-white/80" />
                 {t({ ar: 'ضمان سنة كاملة', fr: 'Garantie 1 an', en: '1-year warranty' })}
               </div>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <img src="/products/17.webp" alt="Laptop" className="rounded-2xl object-cover w-full h-40 md:h-48 border border-white/10" loading="lazy" />
-            <img src="/products/07.webp" alt="Mouse" className="rounded-2xl object-cover w-full h-40 md:h-48 border border-white/10" loading="lazy" />
-            <img src="/products/01.webp" alt="Printer" className="rounded-2xl object-cover w-full h-40 md:h-48 border border-white/10" loading="lazy" />
-            <img src="/products/19.webp" alt="PC" className="rounded-2xl object-cover w-full h-40 md:h-48 border border-white/10" loading="lazy" />
+            <img src="/products/17.webp" alt="Laptop" className="rounded-xl object-cover w-full h-40 md:h-48 border border-white/10" loading="lazy" />
+            <img src="/products/07.webp" alt="Mouse" className="rounded-xl object-cover w-full h-40 md:h-48 border border-white/10" loading="lazy" />
+            <img src="/products/01.webp" alt="Printer" className="rounded-xl object-cover w-full h-40 md:h-48 border border-white/10" loading="lazy" />
+            <img src="/products/19.webp" alt="PC" className="rounded-xl object-cover w-full h-40 md:h-48 border border-white/10" loading="lazy" />
           </div>
         </div>
       </section>
@@ -295,7 +293,7 @@ export function DemoStorePage() {
                   key={item.id}
                   onClick={() => setCategory(item.id)}
                   aria-pressed={category === item.id}
-                  className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${category === item.id ? 'bg-primary text-white' : 'bg-muted text-foreground/70 hover:bg-muted/80'}`}
+                  className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-colors ${category === item.id ? 'bg-primary text-white' : 'bg-muted text-foreground/70 hover:bg-muted/80'}`}
                 >
                   {t(item.label)}
                 </button>
@@ -305,9 +303,9 @@ export function DemoStorePage() {
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
             {visibleProducts.map((product) => (
-              <div key={product.id} className="card-copy group bg-white dark:bg-card rounded-2xl border border-border overflow-hidden flex flex-col">
+              <div key={product.id} className="card-copy group bg-white dark:bg-card rounded-xl border border-border overflow-hidden flex flex-col">
                 <div className="relative aspect-square bg-slate-100 dark:bg-background/50 overflow-hidden">
-                  <img src={product.image} alt={t(product.name)} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                  <img src={product.image} alt={t(product.name)} className="w-full h-full object-cover transition-colors " loading="lazy" />
                   {product.badge && (
                     <span className="absolute top-2 start-2 bg-primary text-white text-[10px] font-bold px-2 py-1 rounded-md">
                       {t(product.badge)}
@@ -321,7 +319,7 @@ export function DemoStorePage() {
                 </div>
                 <div className="p-3 md:p-4 flex flex-col flex-1">
                   <div className="flex items-center gap-1 mb-1">
-                    <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                    <Star className="w-3 h-3 fill-primary text-primary" />
                     <span className="text-[10px] font-bold text-muted-foreground">{product.rating}</span>
                   </div>
                   <h3 className="font-bold text-xs sm:text-sm leading-snug mb-1 line-clamp-2">{t(product.name)}</h3>
@@ -335,7 +333,7 @@ export function DemoStorePage() {
                     </div>
                     <button
                       onClick={() => addToCart(product.id)}
-                      className="w-full inline-flex items-center justify-center gap-1.5 bg-primary/10 text-primary hover:bg-primary hover:text-white px-3 py-2 rounded-lg text-xs font-bold transition-all"
+                      className="w-full inline-flex items-center justify-center gap-1.5 bg-primary/10 text-primary hover:bg-primary hover:text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       {t({ ar: 'أضف إلى السلة', fr: 'Ajouter', en: 'Add to cart' })}
@@ -357,7 +355,7 @@ export function DemoStorePage() {
               { icon: ShieldCheck, title: { ar: 'دفع عند الاستلام', fr: 'Paiement à la livraison', en: 'Cash on delivery' }, text: { ar: 'تفحص المنتج قبل الدفع', fr: 'Vérifiez avant de payer', en: 'Check before paying' } },
               { icon: Phone, title: { ar: 'دعم مباشر', fr: 'Support direct', en: 'Direct support' }, text: { ar: phoneDisplay, fr: phoneDisplay, en: phoneDisplay } },
             ].map((item, idx) => (
-              <div key={idx} className="card-copy flex items-center gap-3 bg-white dark:bg-card border border-border rounded-2xl p-4">
+              <div key={idx} className="card-copy flex items-center gap-3 bg-white dark:bg-card border border-border rounded-xl p-4">
                 <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
                   <item.icon className="w-5 h-5 text-primary" />
                 </div>
@@ -369,7 +367,7 @@ export function DemoStorePage() {
             ))}
           </div>
 
-          <div className="mt-6 rounded-2xl bg-slate-950 text-white p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-start">
+          <div className="mt-6 rounded-xl bg-slate-950 text-white p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-start">
             <div>
               <p className="font-semibold text-lg md:text-xl mb-1">{t({ ar: 'أعجبك هذا المتجر؟', fr: 'Cette boutique vous plaît ?', en: 'Like this store?' })}</p>
               <p className="text-sm text-blue-100/70">{t({ ar: 'نصنع لك واحداً مشابهاً بمنتجاتك وألوانك، خلال 10–14 يوماً.', fr: 'Nous créons le vôtre avec vos produits et vos couleurs, en 10–14 jours.', en: 'We build yours with your products and colors, in 10–14 days.' })}</p>
@@ -378,7 +376,7 @@ export function DemoStorePage() {
               href={waLink(demoRequest)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-3 rounded-xl font-bold text-sm hover:bg-white/90 transition-all shrink-0"
+              className="inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-3 rounded-xl font-bold text-sm hover:bg-white/90 transition-colors shrink-0"
             >
               <MessageCircle className="w-4 h-4" />
               {t({ ar: 'اطلب متجرك', fr: 'Demander ma boutique', en: 'Request my store' })}
@@ -391,7 +389,7 @@ export function DemoStorePage() {
       {cartOpen && (
         <div className="fixed inset-0 z-[70]">
           <div className="absolute inset-0 bg-black/50" onClick={() => setCartOpen(false)} aria-hidden="true" />
-          <div className="absolute inset-y-0 end-0 w-full max-w-md bg-white dark:bg-background shadow-2xl flex flex-col">
+          <div className="absolute inset-y-0 end-0 w-full max-w-md bg-white dark:bg-background flex flex-col">
             <div className="flex items-center justify-between p-4 border-b border-border">
               <h3 className="font-semibold">
                 {step === 'checkout'
@@ -452,7 +450,7 @@ export function DemoStorePage() {
                   <button
                     onClick={() => setStep('checkout')}
                     disabled={items.length === 0}
-                    className="w-full bg-primary text-white py-3 rounded-xl font-bold text-sm hover:bg-primary/90 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="w-full bg-primary text-white py-3 rounded-xl font-bold text-sm hover:bg-primary/90 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     {t({ ar: 'إتمام الطلب', fr: 'Passer la commande', en: 'Place order' })}
                   </button>
@@ -463,7 +461,7 @@ export function DemoStorePage() {
             {step === 'checkout' && (
               <>
                 <div className="flex-1 overflow-y-auto p-4 space-y-3">
-                  <div className="rounded-xl bg-amber-500/10 border border-amber-500/20 p-3 text-[11px] text-amber-700 dark:text-amber-400">
+                  <div className="rounded-xl bg-primary/10 border border-primary/20 p-3 text-[11px] text-primary">
                     {t({ ar: 'هذا نموذج تجريبي. لن يتم إرسال أي طلب أو دفع أي مبلغ.', fr: 'Formulaire de démonstration. Aucune commande ni paiement réels.', en: 'Demo form. No real order or payment is sent.' })}
                   </div>
                   <label className="block">
@@ -509,7 +507,7 @@ export function DemoStorePage() {
                     />
                   </label>
                   <div className="rounded-xl border border-primary/30 bg-primary/5 p-3 flex items-center gap-3">
-                    <span className="w-4 h-4 rounded-full border-2 border-primary bg-primary shrink-0" />
+                    <span className="w-4 h-4 rounded-lg border-2 border-primary bg-primary shrink-0" />
                     <div>
                       <p className="text-xs font-bold">{t({ ar: 'الدفع عند الاستلام', fr: 'Paiement à la livraison', en: 'Cash on delivery' })}</p>
                       <p className="text-[11px] text-muted-foreground">{t({ ar: 'تدفع نقداً عند استلام الطلب', fr: 'Vous payez à la réception', en: 'Pay when you receive' })}</p>
@@ -524,7 +522,7 @@ export function DemoStorePage() {
                   </div>
                   <button
                     onClick={submitOrder}
-                    className="w-full bg-primary text-white py-3 rounded-xl font-bold text-sm hover:bg-primary/90 transition-all"
+                    className="w-full bg-primary text-white py-3 rounded-xl font-bold text-sm hover:bg-primary/90 transition-colors"
                   >
                     {t({ ar: 'تأكيد الطلب', fr: 'Confirmer la commande', en: 'Confirm order' })}
                   </button>
@@ -537,8 +535,8 @@ export function DemoStorePage() {
 
             {step === 'success' && (
               <div className="flex-1 flex flex-col items-center justify-center p-6 text-center">
-                <div className="w-16 h-16 rounded-full bg-emerald-500/15 flex items-center justify-center mb-4">
-                  <Check className="w-8 h-8 text-emerald-600" />
+                <div className="w-16 h-16 rounded-lg bg-primary/15 flex items-center justify-center mb-4">
+                  <Check className="w-8 h-8 text-primary" />
                 </div>
                 <h4 className="text-lg font-semibold mb-2">{t({ ar: 'تم استلام طلبك التجريبي', fr: 'Commande démo reçue', en: 'Demo order received' })}</h4>
                 <p className="text-sm text-muted-foreground mb-1">

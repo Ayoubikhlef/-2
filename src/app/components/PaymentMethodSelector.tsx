@@ -9,7 +9,7 @@ interface Props {
   onSelect: (methodId: PaymentMethod) => void;
 }
 
-// Gradient palette and tag per payment method, matching the PaymentMethodsUltra card design.
+// Flat tag per payment method; `colors` is kept for the shared option shape.
 const CARD_STYLE: Record<PaymentMethod, { colors: [string, string]; tag: string }> = {
   cod: { colors: ['#052319', '#14825a'], tag: 'دج' },
   cib: { colors: ['#050a18', '#294b9a'], tag: 'CIB' },
@@ -51,7 +51,7 @@ export function PaymentMethodSelector({ selectedMethod, onSelect }: Props) {
     <PaymentMethodsUltra
       dir={language === 'ar' ? 'rtl' : 'ltr'}
       title={title}
-      hint={t({ ar: 'اسحب البطاقة لتدويرها', fr: 'Glissez la carte pour la faire tourner', en: 'Drag the card to spin it' })}
+      hint={t({ ar: 'اختر طريقة الدفع المناسبة لك', fr: 'Choisissez le moyen de paiement qui vous convient', en: 'Choose the payment method that suits you' })}
       holder={t({ ar: 'اسم الزبون', fr: 'Nom du client', en: 'Your name' })}
       footer={t({
         ar: 'اختر الطريقة المفضلة لديك وسنتواصل معك لتأكيد الدفع',

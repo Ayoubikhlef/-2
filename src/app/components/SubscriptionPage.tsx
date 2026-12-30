@@ -13,7 +13,6 @@ import {
   RefreshCw,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   Upload,
   X,
 } from 'lucide-react';
@@ -447,14 +446,9 @@ export function SubscriptionPage() {
   return (
     <div className="pb-16">
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border bg-gradient-to-br from-indigo-500/12 via-background to-background px-4 pb-12 pt-14">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-0 h-64 w-64 rounded-full bg-indigo-500/15 blur-3xl" />
+      <section className="border-b border-border bg-muted/30 px-4 py-16 md:py-24">
         <div className="relative mx-auto max-w-6xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-indigo-500/25 bg-indigo-500/10 px-4 py-1.5 text-xs font-semibold tracking-normal text-indigo-700 dark:text-indigo-300">
-            <Sparkles className="h-3.5 w-3.5" />
-            {t({ ar: 'اشتراك أدوات الذكاء الاصطناعي', fr: 'Abonnement outils IA', en: 'AI tools subscription' })}
-          </span>
-          <h1 className="mt-5 text-3xl font-bold sm:text-4xl md:text-5xl">
+                    <h1 className="text-3xl font-bold sm:text-4xl md:text-5xl">
             {t({
               ar: 'بعد التجربة المجانية… افتح كل الأدوات',
               fr: 'Après l’essai gratuit… débloquez tous les outils',
@@ -469,7 +463,7 @@ export function SubscriptionPage() {
             })}
           </p>
           {active && (
-            <div className="mx-auto mt-6 inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-bold text-emerald-800 dark:text-emerald-300">
+            <div className="mx-auto mt-6 inline-flex flex-wrap items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary/10 px-4 py-3 text-sm font-bold text-primary dark:text-primary">
               <BadgeCheck className="h-4 w-4" />
               {t({
                 ar: `اشتراكك نشط — ${t(active.planName)} حتى ${formatDate(active.endsAt, language)}`,
@@ -483,7 +477,7 @@ export function SubscriptionPage() {
               <button
                 type="button"
                 onClick={() => setAuthOpen(true)}
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-sm transition hover:bg-primary/90"
+                className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary/90"
               >
                 <Lock className="h-4 w-4" />
                 {t({ ar: 'سجّل الدخول أو أنشئ حساباً', fr: 'Se connecter ou créer un compte', en: 'Sign in or create an account' })}
@@ -499,7 +493,7 @@ export function SubscriptionPage() {
       <div className="mx-auto max-w-6xl px-4">
         {/* Return banner */}
         {returnStatus === 'success' && (
-          <div className="mt-6 flex items-start gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-800 dark:text-emerald-300">
+          <div className="mt-6 flex items-start gap-3 rounded-xl border border-primary/30 bg-primary/10 p-4 text-sm text-primary dark:text-primary">
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" />
             <div>
               <p className="font-bold">{t({ ar: 'تم استلام الدفع', fr: 'Paiement reçu', en: 'Payment received' })}</p>
@@ -512,7 +506,7 @@ export function SubscriptionPage() {
           </div>
         )}
         {returnStatus === 'failed' && (
-          <div className="mt-6 flex items-start gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-800 dark:text-rose-300">
+          <div className="mt-6 flex items-start gap-3 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-800 dark:text-red-300">
             <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
             <div>
               <p className="font-bold">{t({ ar: 'لم يكتمل الدفع', fr: 'Le paiement n’a pas abouti', en: 'Payment was not completed' })}</p>
@@ -526,7 +520,7 @@ export function SubscriptionPage() {
         {/* Account summary */}
         {user && (
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <div className="card-copy rounded-2xl border border-border bg-card p-5">
+            <div className="card-copy rounded-xl border border-border bg-card p-5">
               <div className="flex items-center gap-2 text-sm font-bold">
                 <ShieldCheck className="h-4 w-4 text-primary" />
                 {t({ ar: 'حسابك', fr: 'Votre compte', en: 'Your account' })}
@@ -548,14 +542,14 @@ export function SubscriptionPage() {
                       })}
               </p>
             </div>
-            <div className="card-copy rounded-2xl border border-border bg-card p-5">
+            <div className="card-copy rounded-xl border border-border bg-card p-5">
               <div className="flex items-center gap-2 text-sm font-bold">
                 <Clock3 className="h-4 w-4 text-primary" />
                 {t({ ar: 'صلاحية الاشتراك', fr: 'Validité', en: 'Subscription period' })}
               </div>
               {active ? (
                 <>
-                  <p className="mt-2 text-sm font-bold text-emerald-700 dark:text-emerald-300">
+                  <p className="mt-2 text-sm font-bold text-primary dark:text-primary">
                     {t(active.planName)}
                   </p>
                   <p className="mt-1 text-[11px] text-muted-foreground">
@@ -584,8 +578,8 @@ export function SubscriptionPage() {
             </div>
           )}
           {!loading && plansError && plans.length === 0 && (
-            <div className="col-span-full rounded-2xl border border-amber-500/30 bg-amber-500/10 p-6 text-center">
-              <p className="text-sm font-bold text-amber-800 dark:text-amber-200">
+            <div className="col-span-full rounded-xl border border-primary/30 bg-primary/10 p-6 text-center">
+              <p className="text-sm font-bold text-primary dark:text-primary">
                 {t({
                   ar: 'تعذر تحميل خطط الاشتراك الآن.',
                   fr: 'Impossible de charger les formules pour le moment.',
@@ -602,7 +596,7 @@ export function SubscriptionPage() {
               <button
                 type="button"
                 onClick={() => void loadPlans()}
-                className="mt-4 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-bold text-primary-foreground transition hover:bg-primary/90"
+                className="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-xs font-bold text-primary-foreground transition hover:bg-primary/90"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
                 {t({ ar: 'إعادة المحاولة', fr: 'Réessayer', en: 'Try again' })}
@@ -681,7 +675,7 @@ export function SubscriptionPage() {
         {/* Checkout */}
         <div ref={checkoutBox} className="mt-10 scroll-mt-24">
           {!selected && (
-            <div className="rounded-2xl border border-dashed border-border bg-muted/20 p-6 text-center text-sm text-muted-foreground">
+            <div className="rounded-xl border border-dashed border-border bg-muted/20 p-6 text-center text-sm text-muted-foreground">
               {t({
                 ar: 'اختر خطة أعلاه لعرض طرق الدفع وإتمام الاشتراك.',
                 fr: 'Choisissez une formule ci-dessus pour voir les moyens de paiement.',
@@ -691,7 +685,7 @@ export function SubscriptionPage() {
           )}
 
           {selected && !manual && (
-            <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
+            <div className="overflow-hidden rounded-xl border border-border bg-card">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/30 px-5 py-4">
                 <div>
                   <p className="text-sm font-semibold">
@@ -716,7 +710,7 @@ export function SubscriptionPage() {
                   <PaymentMethodsUltra
                     dir={language === 'ar' ? 'rtl' : 'ltr'}
                     title={t({ ar: 'اختر طريقة الدفع', fr: 'Choisissez le moyen de paiement', en: 'Choose payment method' })}
-                    hint={t({ ar: 'اسحب البطاقة لتدويرها', fr: 'Glissez la carte pour la faire tourner', en: 'Drag the card to spin it' })}
+                    hint={t({ ar: 'اختر طريقة الدفع المناسبة لك', fr: 'Choisissez le moyen de paiement qui vous convient', en: 'Choose the payment method that suits you' })}
                     holder={user?.name?.trim() || t({ ar: 'حساب المشترك', fr: 'Compte client', en: 'Customer account' })}
                     options={paymentOptions}
                     selected={method}
@@ -724,7 +718,7 @@ export function SubscriptionPage() {
                     disabled={checkingOut}
                   />
                   {!chargily && !paypal && !slickpay && !lemonsqueezy && !paddle && (
-                    <p className="mt-3 rounded-xl bg-amber-500/10 p-3 text-[11px] leading-relaxed text-amber-800 dark:text-amber-200">
+                    <p className="mt-3 rounded-xl bg-primary/10 p-3 text-[11px] leading-relaxed text-primary dark:text-primary">
                       {t({
                         ar: 'الدفع بالبطاقة غير مفعّل حالياً. استعمل CCP أو BaridiMob وسيُفعّل اشتراكك بعد مراجعة الوصل.',
                         fr: 'Le paiement par carte n’est pas encore actif. Utilisez CCP ou BaridiMob : l’abonnement sera activé après vérification.',
@@ -734,7 +728,7 @@ export function SubscriptionPage() {
                   )}
                 </div>
 
-                <div className="rounded-2xl border border-border bg-muted/20 p-4">
+                <div className="rounded-xl border border-border bg-muted/20 p-4">
                   <p className="text-xs font-bold tracking-normal text-muted-foreground">
                     {t({ ar: 'ملخص الطلب', fr: 'Récapitulatif', en: 'Order summary' })}
                   </p>
@@ -750,7 +744,7 @@ export function SubscriptionPage() {
                     type="button"
                     onClick={startCheckout}
                     disabled={checkingOut}
-                    className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {checkingOut ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />}
                     {user
@@ -767,12 +761,12 @@ export function SubscriptionPage() {
 
           {/* Manual payment instructions */}
           {manual && (
-            <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-emerald-500/10 px-5 py-4">
+            <div className="overflow-hidden rounded-xl border border-border bg-card">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-primary/10 px-5 py-4">
                 <div className="flex items-center gap-2">
-                  <Receipt className="h-5 w-5 text-emerald-700 dark:text-emerald-300" />
+                  <Receipt className="h-5 w-5 text-primary dark:text-primary" />
                   <div>
-                    <p className="text-sm font-semibold text-emerald-800 dark:text-emerald-300">
+                    <p className="text-sm font-semibold text-primary dark:text-primary">
                       {t({ ar: 'طلب الاشتراك جاهز', fr: 'Demande prête', en: 'Subscription request ready' })}
                     </p>
                     <p className="text-[11px] text-muted-foreground">
@@ -792,7 +786,7 @@ export function SubscriptionPage() {
 
               <div className="grid gap-5 p-5 lg:grid-cols-[1fr_20rem]">
                 <div className="space-y-4">
-                  <div className="rounded-2xl border border-border bg-muted/20 p-4">
+                  <div className="rounded-xl border border-border bg-muted/20 p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <p className="text-[11px] tracking-normal text-muted-foreground">
@@ -844,7 +838,7 @@ export function SubscriptionPage() {
                   </div>
 
                   {!manual.instructions.ccp && !manual.instructions.baridimob && (
-                    <p className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs leading-relaxed text-amber-800 dark:text-amber-200">
+                    <p className="rounded-xl border border-primary/30 bg-primary/10 p-3 text-xs leading-relaxed text-primary dark:text-primary">
                       {t({
                         ar: 'معلومات الحساب البنكي ستُرسل لك على واتساب بعد تأكيد الطلب. أرسل المرجع في الرسالة.',
                         fr: 'Les coordonnées bancaires seront envoyées sur WhatsApp après confirmation. Mentionnez la référence.',
@@ -857,19 +851,19 @@ export function SubscriptionPage() {
                     href={`https://wa.me/${manual.instructions.whatsapp}?text=${encodeURIComponent(whatsappMessage)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-xs font-bold text-emerald-800 transition hover:bg-emerald-500/20 dark:text-emerald-300"
+                    className="inline-flex items-center gap-2 rounded-lg border border-primary/40 bg-primary/10 px-4 py-2 text-xs font-bold text-primary transition hover:bg-primary/20 dark:text-primary"
                   >
                     <Smartphone className="h-4 w-4" />
                     {t({ ar: 'أرسل الوصل على واتساب', fr: 'Envoyer le reçu sur WhatsApp', en: 'Send receipt on WhatsApp' })}
                   </a>
                 </div>
 
-                <div className="rounded-2xl border border-border bg-muted/20 p-4">
+                <div className="rounded-xl border border-border bg-muted/20 p-4">
                   <p className="text-xs font-bold tracking-normal text-muted-foreground">
                     {t({ ar: 'إرفاق وصل الدفع', fr: 'Joindre le reçu', en: 'Attach the receipt' })}
                   </p>
                   {receiptSent ? (
-                    <div className="mt-3 flex items-start gap-2 rounded-xl bg-emerald-500/10 p-3 text-xs text-emerald-800 dark:text-emerald-300">
+                    <div className="mt-3 flex items-start gap-2 rounded-xl bg-primary/10 p-3 text-xs text-primary dark:text-primary">
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
                       <span>
                         {t({ ar: 'تم استلام الوصل. سيُفعّل الاشتراك بعد مراجعة الإدارة.', fr: 'Reçu reçu. L’abonnement sera activé après vérification.', en: 'Receipt received. The subscription will be activated after review.' })}
@@ -896,7 +890,7 @@ export function SubscriptionPage() {
                         type="button"
                         onClick={uploadReceipt}
                         disabled={!receiptFile || receiptBusy}
-                        className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-4 py-2.5 text-xs font-bold text-primary-foreground transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-xs font-bold text-primary-foreground transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {receiptBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
                         {t({ ar: 'إرسال الوصل', fr: 'Envoyer le reçu', en: 'Send receipt' })}
@@ -916,7 +910,7 @@ export function SubscriptionPage() {
         {user && me && me.payments.length > 0 && (
           <div className="mt-10">
             <h2 className="text-lg font-semibold">{t({ ar: 'سجل المدفوعات', fr: 'Historique des paiements', en: 'Payment history' })}</h2>
-            <div className="mt-3 overflow-hidden rounded-2xl border border-border bg-card">
+            <div className="mt-3 overflow-hidden rounded-xl border border-border bg-card">
               {me.payments.map((payment) => (
                 <div key={payment.id} className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 px-4 py-3 text-xs last:border-0">
                   <div className="min-w-0">
@@ -929,12 +923,12 @@ export function SubscriptionPage() {
                   <div className="flex items-center gap-2">
                     <span className="text-[10px] text-muted-foreground">{t(METHOD_LABEL[payment.method] || { ar: payment.method, fr: payment.method, en: payment.method })}</span>
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                      className={`rounded-lg px-2 py-0.5 text-[10px] font-bold ${
                         payment.status === 'paid'
-                          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                          ? 'bg-primary/15 text-primary dark:text-primary'
                           : payment.status === 'pending'
-                            ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
-                            : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
+                            ? 'bg-primary/15 text-primary dark:text-primary'
+                            : 'bg-red-500/15 text-red-700 dark:text-red-300'
                       }`}
                     >
                       {t(STATUS_LABEL[payment.status] || { ar: payment.status, fr: payment.status, en: payment.status })}
@@ -965,7 +959,7 @@ export function SubscriptionPage() {
               text: { ar: 'أي مشكلة في الدفع؟ راسلنا على واتساب.', fr: 'Un souci de paiement ? Écrivez-nous sur WhatsApp.', en: 'A payment problem? Message us on WhatsApp.' },
             },
           ].map((item) => (
-            <div key={item.title.en} className="card-copy rounded-2xl border border-border bg-card p-5">
+            <div key={item.title.en} className="card-copy rounded-xl border border-border bg-card p-5">
               <item.icon className="h-5 w-5 text-primary" />
               <p className="mt-2 text-sm font-bold">{t(item.title)}</p>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{t(item.text)}</p>

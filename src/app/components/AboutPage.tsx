@@ -23,18 +23,15 @@ export function AboutPage() {
   ];
 
   return (
-    <section className="py-16 md:py-20">
+    <section className="py-16 md:py-24">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <span className="inline-block bg-primary/10 text-primary text-sm font-semibold px-4 py-2 rounded-full mb-4">
-            {t({ ar: 'من نحن', fr: 'À propos', en: 'About Us' })}
-          </span>
           <h1 className="text-3xl md:text-4xl font-semibold mb-4">
             {t(content.about.title)}
           </h1>
         </div>
 
-        <div className="card-copy bg-white dark:bg-card rounded-2xl border border-border p-6 md:p-8 space-y-6 shadow-sm">
+        <div className="card-copy bg-white dark:bg-card rounded-xl border border-border p-6 md:p-8 space-y-6">
           <p className="text-lg leading-relaxed text-muted-foreground">
             {t(content.about.content)}
           </p>

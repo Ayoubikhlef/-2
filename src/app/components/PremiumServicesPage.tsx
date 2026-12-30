@@ -11,7 +11,6 @@ import {
   RefreshCw,
   Repeat,
   ShieldCheck,
-  Sparkles,
   TrendingUp,
 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -100,32 +99,32 @@ function ServiceCard({
   ];
 
   return (
-    <article className="card-copy rounded-2xl border border-border bg-card text-card-foreground shadow-sm transition-shadow hover:shadow-md">
+    <article className="card-copy rounded-xl border border-border bg-card text-card-foreground transition-colors hover:border-primary/40">
       <div className="flex flex-col gap-4 p-6">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <h3 className="text-lg font-bold leading-snug">{name}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{shortDesc}</p>
           </div>
-          <span className="shrink-0 rounded-full bg-primary/10 px-3 py-1 text-sm font-semibold text-primary">
+          <span className="shrink-0 rounded-lg bg-primary/10 px-3 py-1 text-sm font-semibold text-primary">
             {t({ ar: 'من', fr: 'Dès', en: 'From' })} {formatPrice(service.prices.basic, language)}
           </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
           {service.implementationTime && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1">
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-muted px-3 py-1">
               <Clock className="h-3.5 w-3.5" />
               {service.implementationTime}
             </span>
           )}
           {service.recurringMonthly && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1">
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-muted px-3 py-1">
               <CreditCard className="h-3.5 w-3.5" />
               {formatPrice(service.recurringMonthly, language)} {t({ ar: '/شهر', fr: '/mois', en: '/month' })}
             </span>
           )}
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1">
+          <span className="inline-flex items-center gap-1.5 rounded-lg bg-muted px-3 py-1">
             <ShieldCheck className="h-3.5 w-3.5" />
             {t({ ar: 'دعم بعد التسليم', fr: 'Suivi après livraison', en: 'Post-delivery support' })}
           </span>
@@ -206,13 +205,9 @@ export function PremiumServicesPage() {
   return (
     <div className="pb-16">
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border bg-gradient-to-br from-primary/10 via-background to-background px-4 pb-14 pt-16">
+      <section className="border-b border-border bg-muted/30 px-4 py-16 md:py-24">
         <div className="mx-auto max-w-6xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-xs font-semibold tracking-normal text-primary">
-            <Sparkles className="h-3.5 w-3.5" />
-            {t({ ar: 'خدمات مميزة', fr: 'Services premium', en: 'Premium services' })}
-          </span>
-          <h1 className="mt-5 text-3xl font-bold sm:text-4xl md:text-5xl">
+          <h1 className="text-3xl font-bold sm:text-4xl md:text-5xl">
             {t({
               ar: 'خدماتنا المميزة لنمو أعمالك',
               fr: 'Nos services premium pour développer votre activité',
@@ -230,14 +225,14 @@ export function PremiumServicesPage() {
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <a
               href="#premium-list"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
             >
               {t({ ar: 'استعرض الخدمات', fr: 'Voir les services', en: 'Browse services' })}
               <ArrowRight className="h-4 w-4" />
             </a>
             <a
               href="/#booking"
-              className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold transition-colors hover:bg-muted"
+              className="inline-flex items-center gap-2 rounded-lg border border-border px-6 py-3 text-sm font-semibold transition-colors hover:bg-muted"
             >
               {t({ ar: 'احجز استشارة', fr: 'Réserver un appel', en: 'Book a consultation' })}
             </a>
@@ -275,7 +270,7 @@ export function PremiumServicesPage() {
                   <h2 className="text-xl font-bold sm:text-2xl">{t(meta.label)}</h2>
                   <p className="text-sm text-muted-foreground">{t(meta.blurb)}</p>
                 </div>
-                <span className="ms-auto rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
+                <span className="ms-auto rounded-lg bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
                   {group.services.length} {t({ ar: 'خدمة', fr: 'services', en: 'services' })}
                 </span>
               </div>
@@ -292,7 +287,7 @@ export function PremiumServicesPage() {
 
       {/* CTA */}
       <section className="mx-auto mt-16 max-w-6xl px-4">
-        <div className="card-copy rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/15 via-card to-card p-8 text-center sm:p-10">
+        <div className="card-copy rounded-xl border border-border bg-card p-8 text-center sm:p-10">
           <h2 className="text-2xl font-bold sm:text-3xl">
             {t({ ar: 'لديك مشروع وتحتاج خطة واضحة؟', fr: 'Un projet en tête ?', en: 'Have a project in mind?' })}
           </h2>
@@ -306,13 +301,13 @@ export function PremiumServicesPage() {
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <a
               href="/#booking"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
             >
               {t({ ar: 'اطلب عرض سعر', fr: 'Demander un devis', en: 'Request a quote' })}
             </a>
             <a
               href="/#digital-services"
-              className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold transition-colors hover:bg-muted"
+              className="inline-flex items-center gap-2 rounded-lg border border-border px-6 py-3 text-sm font-semibold transition-colors hover:bg-muted"
             >
               {t({ ar: 'الخدمات الرقمية', fr: 'Services digitaux', en: 'Digital services' })}
             </a>

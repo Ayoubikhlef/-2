@@ -1,4 +1,3 @@
-import { motion } from 'motion/react';
 import { useLanguage } from '../contexts/LanguageContext';
 import type { Product } from '../data/products';
 
@@ -15,11 +14,7 @@ export function SearchSuggestions({ query, products, onSelect, onClose }: Search
   if (!query.trim() || products.length === 0) return null;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: -8 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -8 }}
-      className="absolute top-full left-0 right-0 mt-2 rounded-2xl border border-border bg-background shadow-2xl overflow-hidden z-50"
+    <div      className="absolute top-full left-0 right-0 mt-2 rounded-xl border border-border bg-background overflow-hidden z-50"
     >
       <div className="p-2 space-y-1 max-h-72 overflow-y-auto">
         {products.map((product) => (
@@ -40,6 +35,6 @@ export function SearchSuggestions({ query, products, onSelect, onClose }: Search
           </button>
         ))}
       </div>
-    </motion.div>
+    </div>
   );
 }

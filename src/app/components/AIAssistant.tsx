@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { X, Send, Bot, Sparkles, ShoppingCart, Copy, Check, Trash2, RefreshCw } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { X, Send, Bot, ShoppingCart, Copy, Check, Trash2, RefreshCw } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useCart } from '../contexts/CartContext';
 import { getStoredProducts } from '../utils/productStorage';
@@ -190,9 +189,9 @@ function TypingIndicator() {
   return (
     <div className="flex justify-start">
       <div className="chat-bubble-assistant flex items-center gap-1 px-4 py-3">
-        <motion.span className="w-2 h-2 rounded-full bg-foreground/40" animate={{ y: [0, -5, 0] }} transition={{ duration: 0.6, repeat: Infinity, delay: 0 }} />
-        <motion.span className="w-2 h-2 rounded-full bg-foreground/40" animate={{ y: [0, -5, 0] }} transition={{ duration: 0.6, repeat: Infinity, delay: 0.15 }} />
-        <motion.span className="w-2 h-2 rounded-full bg-foreground/40" animate={{ y: [0, -5, 0] }} transition={{ duration: 0.6, repeat: Infinity, delay: 0.3 }} />
+        <span className="w-2 h-2 rounded-lg bg-foreground/40"/>
+        <span className="w-2 h-2 rounded-lg bg-foreground/40"/>
+        <span className="w-2 h-2 rounded-lg bg-foreground/40"/>
       </div>
     </div>
   );
@@ -324,36 +323,23 @@ export function AIAssistant() {
 
   return (
     <>
-      <AnimatePresence>
         {!open && showBubble && (
-          <motion.button
-            initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1, y: [0, -8, 0] }}
-            transition={{ y: { duration: 2, repeat: Infinity, ease: 'easeInOut' } }}
-            exit={{ scale: 0, opacity: 0 }}
-            onClick={() => { setOpen(true); setShowBubble(false); }}
+          <button            onClick={() => { setOpen(true); setShowBubble(false); }}
             aria-label={t({ ar: 'المساعد الذكي - تحدث معنا', fr: 'Assistant IA - Discuter', en: 'AI assistant - Chat with us' })}
             title={t({ ar: 'المساعد الذكي', fr: 'Assistant IA', en: 'AI Assistant' })}
-            className="fixed bottom-20 left-6 z-[var(--z-float)] w-14 h-14 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 text-white shadow-xl hover:shadow-2xl hover:scale-110 transition-all flex items-center justify-center"
+            className="fixed bottom-20 left-6 z-[var(--z-float)] w-14 h-14 rounded-xl bg-primary text-white hover:bg-primary/90 transition-colors flex items-center justify-center"
           >
-            <Sparkles className="w-6 h-6" aria-hidden="true" />
-          </motion.button>
+            <Bot className="w-6 h-6" aria-hidden="true" />
+          </button>
         )}
-      </AnimatePresence>
 
-      <AnimatePresence>
         {open && (
-          <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 24, scale: 0.95 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            dir={dir}
-            className="fixed bottom-4 left-4 z-[var(--z-float)] w-[400px] max-w-[calc(100vw-1.5rem)] h-[600px] max-h-[calc(100vh-32px)] rounded-2xl border border-border bg-background shadow-2xl flex flex-col overflow-hidden"
+          <div            dir={dir}
+            className="fixed bottom-4 left-4 z-[var(--z-float)] w-[400px] max-w-[calc(100vw-1.5rem)] h-[600px] max-h-[calc(100vh-32px)] rounded-xl border border-border bg-background flex flex-col overflow-hidden"
           >
             <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-background">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center shadow-sm">
+                <div className="w-8 h-8 rounded-xl bg-primary flex items-center justify-center">
                   <Bot className="w-4 h-4 text-white" />
                 </div>
                 <div>
@@ -382,12 +368,8 @@ export function AIAssistant() {
 
             <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3 scroll-smooth">
               {messages.map((msg, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                <div
+                  key={i}                  className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div className={`group relative max-w-[88%] ${msg.role === 'user' ? 'chat-bubble-user' : 'chat-bubble-assistant'}`}>
                     <div
@@ -409,7 +391,7 @@ export function AIAssistant() {
                             </div>
                             <button
                               onClick={() => addItem({ productId: p.id, quantity: 1, price: p.price, name: p.nameAr || p.nameFr || p.nameEn })}
-                              className="w-7 h-7 rounded-lg bg-primary text-primary-foreground hover:opacity-90 flex items-center justify-center transition-all flex-shrink-0"
+                              className="w-7 h-7 rounded-lg bg-primary text-primary-foreground hover:opacity-90 flex items-center justify-center transition-colors flex-shrink-0"
                             >
                               <ShoppingCart className="w-3.5 h-3.5" />
                             </button>
@@ -424,7 +406,7 @@ export function AIAssistant() {
                           className="p-1 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
                           title={t({ ar: 'نسخ', fr: 'Copier', en: 'Copy' })}
                         >
-                          {copiedId === i ? <Check className="w-3 h-3 text-green-500" /> : <Copy className="w-3 h-3" />}
+                          {copiedId === i ? <Check className="w-3 h-3 text-primary" /> : <Copy className="w-3 h-3" />}
                         </button>
                         {i === messages.length - 1 && !loading && (
                           <button
@@ -438,7 +420,7 @@ export function AIAssistant() {
                       </div>
                     )}
                   </div>
-                </motion.div>
+                </div>
               ))}
               {loading && <TypingIndicator />}
               <div ref={endRef} />
@@ -447,18 +429,14 @@ export function AIAssistant() {
             {messages.length < 2 && (
               <div className="px-4 pb-3 grid grid-cols-2 gap-2">
                 {suggestionCards.map((card, i) => (
-                  <motion.button
-                    key={i}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 * i, duration: 0.3 }}
-                    onClick={() => handleSend(card.prompt)}
-                    className="text-left p-3 rounded-xl border border-border bg-muted/30 hover:bg-muted hover:border-primary/30 transition-all group"
+                  <button
+                    key={i}                    onClick={() => handleSend(card.prompt)}
+                    className="text-left p-3 rounded-xl border border-border bg-muted/30 hover:bg-muted hover:border-primary/30 transition-colors group"
                   >
                     <span className="text-lg">{card.icon}</span>
                     <p className="text-xs font-semibold mt-1 group-hover:text-primary transition-colors">{card.title}</p>
                     <p className="text-[9px] text-muted-foreground mt-0.5">{card.desc}</p>
-                  </motion.button>
+                  </button>
                 ))}
               </div>
             )}
@@ -481,7 +459,7 @@ export function AIAssistant() {
                 <button
                   type="submit"
                   disabled={!input.trim() || loading}
-                  className="w-11 h-11 rounded-xl bg-primary text-primary-foreground flex items-center justify-center hover:opacity-90 transition-all disabled:opacity-30 flex-shrink-0"
+                  className="w-11 h-11 rounded-xl bg-primary text-primary-foreground flex items-center justify-center hover:opacity-90 transition-colors disabled:opacity-30 flex-shrink-0"
                 >
                   <Send className="w-4 h-4" />
                 </button>
@@ -490,9 +468,8 @@ export function AIAssistant() {
                 {t({ ar: 'قد يحدث أخطاء. تحقق من المعلومات المهمة.', fr: 'Peut faire des erreurs. Vérifiez les infos.', en: 'May make mistakes. Verify important info.' })}
               </p>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </>
   );
 }

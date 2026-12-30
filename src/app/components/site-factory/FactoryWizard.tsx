@@ -18,7 +18,6 @@ import {
   Rocket,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   Trash2,
   Wallet,
   X,
@@ -85,7 +84,7 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border border-border bg-muted/20 p-4 sm:p-5">
+    <section className="rounded-xl border border-border bg-muted/20 p-4 sm:p-5">
       <div className="mb-4 flex items-start gap-2.5">
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
           <Icon className="h-4 w-4" />
@@ -674,11 +673,11 @@ export function FactoryWizard({
       <div className={step > 1 ? 'grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]' : ''}>
         <div>
           {/* Stepper */}
-          <div className="mb-5 rounded-2xl border border-border bg-card px-3 py-4 shadow-sm sm:px-6">
+          <div className="mb-5 rounded-xl border border-border bg-card px-3 py-4 sm:px-6">
             <div className="relative flex items-start justify-between gap-1">
-              <div className="absolute inset-x-0 top-4 h-0.5 rounded-full bg-border" />
+              <div className="absolute inset-x-0 top-4 h-0.5 rounded-lg bg-border" />
               <div
-                className="absolute top-4 h-0.5 rounded-full bg-primary transition-all duration-500"
+                className="absolute top-4 h-0.5 rounded-lg bg-primary transition-colors duration-500"
                 style={{ insetInlineStart: 0, width: `${((step - 1) / 3) * 100}%` }}
               />
               {steps.map((item) => {
@@ -694,9 +693,9 @@ export function FactoryWizard({
                     className={`relative z-10 flex flex-1 flex-col items-center gap-1.5 ${done ? 'cursor-pointer' : 'cursor-default'}`}
                   >
                     <span
-                      className={`flex h-8 w-8 items-center justify-center rounded-full border-2 bg-card transition-all ${
+                      className={`flex h-8 w-8 items-center justify-center rounded-lg border-2 bg-card transition-colors ${
                         active
-                          ? 'border-primary bg-primary text-white shadow-md shadow-primary/25'
+                          ? 'border-primary bg-primary text-white shadow-primary/25'
                           : done
                             ? 'border-primary bg-primary/10 text-primary'
                             : 'border-border text-muted-foreground'
@@ -717,9 +716,9 @@ export function FactoryWizard({
             </div>
           </div>
 
-          <div className="rounded-3xl border border-border bg-card p-4 shadow-sm sm:p-6">
+          <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
             {formError && (
-              <div className="mb-4 flex items-start gap-2 rounded-xl bg-rose-500/10 px-3.5 py-3 text-sm font-semibold text-rose-700 dark:text-rose-300">
+              <div className="mb-4 flex items-start gap-2 rounded-xl bg-red-500/10 px-3.5 py-3 text-sm font-semibold text-red-700 dark:text-red-300">
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                 <span className="leading-relaxed">{formError}</span>
               </div>
@@ -739,8 +738,8 @@ export function FactoryWizard({
                     })}
                   </p>
                 </div>
-                <div className="mb-4 flex items-start gap-3 rounded-2xl border border-primary/25 bg-primary/5 p-3.5">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-white shadow-sm shadow-primary/30">
+                <div className="mb-4 flex items-start gap-3 rounded-xl border border-primary/25 bg-primary/5 p-3.5">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-white">
                     <Eye className="h-4 w-4" />
                   </span>
                   <p className="text-xs leading-relaxed text-foreground/80">
@@ -758,9 +757,9 @@ export function FactoryWizard({
                   href="/security-checklist"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mb-4 flex items-center gap-3 rounded-2xl border border-emerald-500/25 bg-emerald-500/5 p-3.5 transition-colors hover:border-emerald-500/50 hover:bg-emerald-500/10"
+                  className="mb-4 flex items-center gap-3 rounded-xl border border-primary/25 bg-primary/5 p-3.5 transition-colors hover:border-primary/50 hover:bg-primary/10"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary dark:text-primary">
                     <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -774,7 +773,7 @@ export function FactoryWizard({
                     </span>
                   </span>
                   <ArrowLeft
-                    className={`h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400 ${language === 'ar' ? 'rotate-180' : ''}`}
+                    className={`h-4 w-4 shrink-0 text-primary dark:text-primary ${language === 'ar' ? 'rotate-180' : ''}`}
                     aria-hidden="true"
                   />
                 </a>
@@ -792,13 +791,13 @@ export function FactoryWizard({
                   />
                 )}
                 {errors.templateSlug && (
-                  <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-rose-500">
+                  <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-red-500">
                     <AlertCircle className="h-3.5 w-3.5" />
                     {errors.templateSlug}
                   </p>
                 )}
                 <div className="mt-5 flex items-start gap-2.5 rounded-xl bg-primary/5 p-4 text-xs leading-relaxed text-foreground/80">
-                  <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                   <p>
                     {t({
                       ar: 'كل القوالب تشمل معاينة مجانية، نطاقاً فرعياً مجانياً، تحسين SEO أساسي، أزرار واتساب وخريطة، وتوليداً تلقائياً للمحتوى.',
@@ -863,10 +862,10 @@ export function FactoryWizard({
                         ))}
                       </select>
                     </Field>
-                    <div className="sm:col-span-2 rounded-2xl border border-primary/25 bg-gradient-to-br from-primary/10 via-primary/[0.04] to-transparent p-3.5">
+                    <div className="sm:col-span-2 rounded-xl border border-border bg-muted/40 p-3.5">
                       <div className="flex items-start gap-2.5">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-white shadow-sm shadow-primary/30">
-                          <Sparkles className="h-4 w-4" />
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-white shadow-primary/30">
+                          <Check className="h-4 w-4" />
                         </span>
                         <div className="min-w-0">
                           <p className="text-xs font-black">
@@ -904,12 +903,12 @@ export function FactoryWizard({
                           type="button"
                           onClick={generateAiCopy}
                           disabled={aiState === 'loading'}
-                          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-primary/25 transition hover:bg-primary/90 disabled:cursor-wait disabled:opacity-60"
+                          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-xs font-bold text-white transition hover:bg-primary/90 disabled:cursor-wait disabled:opacity-60"
                         >
                           {aiState === 'loading' ? (
                             <Loader2 className="h-4 w-4 animate-spin" />
                           ) : (
-                            <Sparkles className="h-4 w-4" />
+                            <Check className="h-4 w-4" />
                           )}
                           {aiState === 'loading'
                             ? t({ ar: 'جارٍ التوليد...', fr: 'Génération...', en: 'Generating...' })
@@ -920,9 +919,9 @@ export function FactoryWizard({
                         <p
                           className={`mt-2 flex items-start gap-1.5 text-[11px] font-medium leading-relaxed ${
                             aiState === 'error'
-                              ? 'text-rose-500'
+                              ? 'text-red-500'
                               : aiState === 'done'
-                                ? 'text-emerald-600 dark:text-emerald-400'
+                                ? 'text-primary dark:text-primary'
                                 : 'text-muted-foreground'
                           }`}
                         >
@@ -1118,7 +1117,7 @@ export function FactoryWizard({
                             key={color}
                             onClick={() => update('primaryColor', color)}
                             aria-label={color}
-                            className={`h-8 w-8 rounded-full transition hover:scale-110 ${
+                            className={`h-8 w-8 rounded-lg transition ${
                               draft.primaryColor.toLowerCase() === color ? 'ring-2 ring-primary ring-offset-2 ring-offset-card' : ''
                             }`}
                             style={{ backgroundColor: color }}
@@ -1166,7 +1165,7 @@ export function FactoryWizard({
 
                 {isServiceTemplate && (
                   <Section
-                    icon={Sparkles}
+                    icon={LayoutTemplate}
                     title={
                       ['portfolio', 'beauty', 'photography', 'wedding', 'dark-gallery', 'minimalist-portfolio', 'elegant-portfolio', 'storyteller', 'bold-portfolio', 'graphic-design', 'video-production', 'photography-studio'].includes(draft.templateSlug)
                         ? t({ ar: 'المشاريع والأعمال', fr: 'Projets & réalisations', en: 'Projects & work' })
@@ -1188,7 +1187,7 @@ export function FactoryWizard({
                             <button
                               type="button"
                               onClick={() => update('services', draft.services.filter((_, itemIndex) => itemIndex !== index))}
-                              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold text-rose-500 hover:bg-rose-500/10"
+                              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold text-red-500 hover:bg-red-500/10"
                             >
                               <Trash2 className="h-3 w-3" />
                               {t({ ar: 'حذف', fr: 'Supprimer', en: 'Remove' })}
@@ -1229,7 +1228,7 @@ export function FactoryWizard({
                       ))}
                     </div>
                     {errors.services && (
-                      <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-rose-500">
+                      <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-red-500">
                         <AlertCircle className="h-3.5 w-3.5" />
                         {errors.services}
                       </p>
@@ -1249,7 +1248,7 @@ export function FactoryWizard({
 
                 {isProductTemplate && (
                   <Section
-                    icon={Sparkles}
+                    icon={LayoutTemplate}
                     title={
                       draft.templateSlug === 'restaurant'
                         ? t({ ar: 'قائمة الطعام', fr: 'Le menu', en: 'The menu' })
@@ -1277,7 +1276,7 @@ export function FactoryWizard({
                             <button
                               type="button"
                               onClick={() => update('products', draft.products.filter((_, itemIndex) => itemIndex !== index))}
-                              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold text-rose-500 hover:bg-rose-500/10"
+                              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold text-red-500 hover:bg-red-500/10"
                             >
                               <Trash2 className="h-3 w-3" />
                               {t({ ar: 'حذف', fr: 'Supprimer', en: 'Remove' })}
@@ -1353,7 +1352,7 @@ export function FactoryWizard({
                       ))}
                     </div>
                     {errors.products && (
-                      <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-rose-500">
+                      <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-red-500">
                         <AlertCircle className="h-3.5 w-3.5" />
                         {errors.products}
                       </p>
@@ -1407,11 +1406,11 @@ export function FactoryWizard({
 
                 <div>
                   <label className="mb-1.5 block text-[13px] font-semibold">
-                    {t({ ar: 'الاسم الفرعي', fr: 'Sous-domaine', en: 'Subdomain' })} <span className="text-rose-500">*</span>
+                    {t({ ar: 'الاسم الفرعي', fr: 'Sous-domaine', en: 'Subdomain' })} <span className="text-red-500">*</span>
                   </label>
                   <div
                     className={`flex items-stretch overflow-hidden rounded-xl border bg-background ${
-                      errors.subdomain ? 'border-rose-400' : 'border-border'
+                      errors.subdomain ? 'border-red-400' : 'border-border'
                     }`}
                     dir="ltr"
                   >
@@ -1447,13 +1446,13 @@ export function FactoryWizard({
                       </div>
                     )}
                     {subdomainState.status === 'checking' && (
-                      <div className="flex items-center gap-2 rounded-xl bg-sky-500/10 px-3.5 py-3 text-xs font-semibold text-sky-700 dark:text-sky-300">
+                      <div className="flex items-center gap-2 rounded-xl bg-primary/10 px-3.5 py-3 text-xs font-semibold text-primary dark:text-primary">
                         <Loader2 className="h-4 w-4 animate-spin" />
                         {t({ ar: 'جاري التحقق من الاسم...', fr: 'Vérification du nom...', en: 'Checking the name...' })}
                       </div>
                     )}
                     {subdomainState.status === 'available' && (
-                      <div className="flex items-start gap-2 rounded-xl bg-emerald-500/10 px-3.5 py-3 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                      <div className="flex items-start gap-2 rounded-xl bg-primary/10 px-3.5 py-3 text-xs font-semibold text-primary dark:text-primary">
                         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
                         <span>
                           {t({ ar: 'الاسم متاح! رابطك سيكون:', fr: 'Nom disponible ! Votre adresse :', en: 'Available! Your address will be:' })}{' '}
@@ -1467,8 +1466,8 @@ export function FactoryWizard({
                       <div
                         className={`rounded-xl px-3.5 py-3 text-xs ${
                           subdomainState.status === 'taken'
-                            ? 'bg-rose-500/10 text-rose-700 dark:text-rose-300'
-                            : 'bg-amber-500/10 text-amber-800 dark:text-amber-200'
+                            ? 'bg-red-500/10 text-red-700 dark:text-red-300'
+                            : 'bg-primary/10 text-primary dark:text-primary'
                         }`}
                       >
                         <div className="flex items-start gap-2 font-semibold">
@@ -1495,7 +1494,7 @@ export function FactoryWizard({
                                 type="button"
                                 key={suggestion}
                                 onClick={() => update('subdomain', suggestion)}
-                                className="rounded-lg border border-rose-500/20 bg-background px-2.5 py-1 font-mono text-[11px] font-bold text-foreground hover:border-primary"
+                                className="rounded-lg border border-red-500/20 bg-background px-2.5 py-1 font-mono text-[11px] font-bold text-foreground hover:border-primary"
                                 dir="ltr"
                               >
                                 {suggestion}
@@ -1506,7 +1505,7 @@ export function FactoryWizard({
                       </div>
                     )}
                     {errors.subdomain && (
-                      <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-rose-500">
+                      <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-red-500">
                         <AlertCircle className="h-3.5 w-3.5" />
                         {errors.subdomain}
                       </p>
@@ -1514,9 +1513,9 @@ export function FactoryWizard({
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-border bg-muted/20 p-4">
+                <div className="rounded-xl border border-border bg-muted/20 p-4">
                   <div className="flex items-center gap-2">
-                    <Lock className="h-4 w-4 text-emerald-500" />
+                    <Lock className="h-4 w-4 text-primary" />
                     <p className="text-sm font-bold">
                       {t({ ar: 'نطاقك الخاص (اختياري)', fr: 'Votre domaine (optionnel)', en: 'Your own domain (optional)' })}
                     </p>
@@ -1610,7 +1609,7 @@ export function FactoryWizard({
                     })}
                   </div>
                   {errors.package && (
-                    <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-rose-500">
+                    <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-red-500">
                       <AlertCircle className="h-3.5 w-3.5" />
                       {errors.package}
                     </p>
@@ -1642,14 +1641,14 @@ export function FactoryWizard({
                     })}
                   </div>
                   {errors.payment && (
-                    <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-rose-500">
+                    <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-red-500">
                       <AlertCircle className="h-3.5 w-3.5" />
                       {errors.payment}
                     </p>
                   )}
                 </div>
 
-                <div className="rounded-2xl border border-border bg-muted/20 p-4">
+                <div className="rounded-xl border border-border bg-muted/20 p-4">
                   <h3 className="mb-2.5 text-sm font-black">{t({ ar: 'تفاصيل الدفع', fr: 'Détails du paiement', en: 'Payment details' })}</h3>
                   <PaymentDetails settings={settings} amount={deposit} paypal={draft.paymentMethod === 'paypal'} slickpay={draft.paymentMethod === 'slickpay'} />
                 </div>
@@ -1679,7 +1678,7 @@ export function FactoryWizard({
                   </span>
                 </label>
                 {errors.terms && (
-                  <p className="flex items-center gap-1.5 text-xs font-medium text-rose-500">
+                  <p className="flex items-center gap-1.5 text-xs font-medium text-red-500">
                     <AlertCircle className="h-3.5 w-3.5" />
                     {errors.terms}
                   </p>
@@ -1707,7 +1706,7 @@ export function FactoryWizard({
                   type="button"
                   onClick={next}
                   disabled={checkingSubdomain}
-                  className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-white shadow-sm shadow-primary/25 transition hover:bg-primary/90 disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-white shadow-primary/25 transition hover:bg-primary/90 disabled:opacity-60"
                 >
                   {checkingSubdomain ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                   {t({ ar: 'التالي', fr: 'Suivant', en: 'Next' })}
@@ -1718,7 +1717,7 @@ export function FactoryWizard({
                   type="button"
                   onClick={submit}
                   disabled={submitting || checkingSubdomain}
-                  className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-white shadow-sm shadow-primary/25 transition hover:bg-primary/90 disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-white shadow-primary/25 transition hover:bg-primary/90 disabled:opacity-60"
                 >
                   {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Rocket className="h-4 w-4" />}
                   {submitting
@@ -1733,7 +1732,7 @@ export function FactoryWizard({
         {step > 1 && (
           <aside className="hidden lg:block">
             <div className="sticky top-24 space-y-4">
-              <div className="rounded-2xl border border-border bg-card p-4 shadow-sm">
+              <div className="rounded-xl border border-border bg-card p-4">
                 <p className="text-sm font-black">{t({ ar: 'ملخص الطلب', fr: 'Résumé', en: 'Summary' })}</p>
                 <dl className="mt-3 space-y-2 text-xs">
                   <div className="flex items-start justify-between gap-3">
@@ -1776,23 +1775,23 @@ export function FactoryWizard({
                   )}
                 </div>
               </div>
-              <div className="rounded-2xl bg-primary/5 p-4 text-xs">
+              <div className="rounded-xl bg-primary/5 p-4 text-xs">
                 <p className="font-bold">{t({ ar: 'لماذا نحن؟', fr: 'Pourquoi nous ?', en: 'Why us?' })}</p>
                 <ul className="mt-2 space-y-2 text-muted-foreground">
                   <li className="flex items-center gap-1.5">
-                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-primary" />
                     {t({ ar: 'معاينة مجانية قبل الدفع', fr: 'Aperçu gratuit avant paiement', en: 'Free preview before payment' })}
                   </li>
                   <li className="flex items-center gap-1.5">
-                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-primary" />
                     {t({ ar: 'نطاق فرعي مجاني', fr: 'Sous-domaine gratuit', en: 'Free subdomain' })}
                   </li>
                   <li className="flex items-center gap-1.5">
-                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-primary" />
                     {t({ ar: 'بدون اشتراك شهري', fr: 'Sans abonnement mensuel', en: 'No monthly subscription' })}
                   </li>
                   <li className="flex items-center gap-1.5">
-                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-primary" />
                     {t({ ar: 'متابعة الطلب برقم مرجعي', fr: 'Suivi par référence', en: 'Track by reference' })}
                   </li>
                 </ul>

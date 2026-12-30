@@ -495,13 +495,13 @@ export default function App() {
 
   if (!maintenanceChecked && hash !== '#hqpanel') {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-gray-800 flex items-center justify-center" dir="rtl">
+      <div className="min-h-screen bg-background flex items-center justify-center" dir="rtl">
         <div className="text-center">
-          <div className="w-20 h-20 mx-auto mb-6 rounded-[24px] bg-white/5 backdrop-blur-xl border border-white/10 flex items-center justify-center">
-            <span className="text-2xl font-black bg-gradient-to-br from-sky-300 to-cyan-500 bg-clip-text text-transparent">AOS</span>
+          <div className="w-20 h-20 mx-auto mb-6 rounded-xl bg-card border border-border flex items-center justify-center">
+            <span className="text-2xl font-black text-primary">AOS</span>
           </div>
-          <div className="w-48 mx-auto h-1.5 rounded-full bg-white/10 overflow-hidden" dir="ltr">
-            <div className="h-full w-1/2 rounded-full bg-gradient-to-r from-sky-500 via-cyan-400 to-indigo-400 animate-[aos-loading_1.2s_ease-in-out_infinite]" />
+          <div className="w-48 mx-auto h-1.5 rounded-full bg-muted overflow-hidden" dir="ltr">
+            <div className="h-full w-1/2 rounded-full bg-primary animate-[aos-loading_1.2s_ease-in-out_infinite]" />
           </div>
         </div>
         <style>{`@keyframes aos-loading { 0% { margin-left: -50%; } 100% { margin-left: 100%; } }`}</style>

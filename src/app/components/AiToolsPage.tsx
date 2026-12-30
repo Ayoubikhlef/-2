@@ -18,7 +18,6 @@ import {
   LogIn,
   Play,
   ShieldCheck,
-  Sparkles,
   Trash2,
   Wand2,
   X,
@@ -256,7 +255,7 @@ function LanguagePicker({
           type="button"
           onClick={() => onChange(code)}
           aria-pressed={value === code}
-          className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold uppercase transition ${
+          className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
             value === code ? 'bg-white text-slate-900' : 'text-white/70 hover:bg-white/10 hover:text-white'
           }`}
         >
@@ -1382,13 +1381,9 @@ export function AiToolsPage() {
   return (
     <div className="pb-16">
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border bg-gradient-to-br from-primary/10 via-background to-background px-4 pb-14 pt-16">
+      <section className="border-b border-border bg-muted/30 px-4 py-16 md:py-24">
         <div className="mx-auto max-w-6xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-xs font-semibold tracking-normal text-sky-700 dark:text-sky-300">
-            <Sparkles className="h-3.5 w-3.5" />
-            {t({ ar: 'أدوات الذكاء الاصطناعي', fr: 'Outils d’IA', en: 'AI tools' })}
-          </span>
-          <h1 className="mt-5 text-3xl font-bold sm:text-4xl md:text-5xl">
+                    <h1 className="text-3xl font-bold sm:text-4xl md:text-5xl">
             {t({
               ar: `${TOOL_COUNT} أداة ذكاء اصطناعي لمتجرك`,
               fr: `${TOOL_COUNT} outils IA pour votre boutique`,
@@ -1406,14 +1401,14 @@ export function AiToolsPage() {
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <a
               href="#ai-tools-grid"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
             >
               {t({ ar: 'اختر أداة وابدأ', fr: 'Choisir un outil', en: 'Choose a tool' })}
               <ArrowRight className="h-4 w-4 rtl:rotate-180" />
             </a>
             <a
               href="/#booking"
-              className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold transition-colors hover:bg-muted"
+              className="inline-flex items-center gap-2 rounded-lg border border-border px-6 py-3 text-sm font-semibold transition-colors hover:bg-muted"
             >
               {t({ ar: 'اطلب التنفيذ الكامل', fr: 'Demander la version complète', en: 'Request the full service' })}
             </a>
@@ -1421,7 +1416,7 @@ export function AiToolsPage() {
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-2">
-              <Wand2 className="h-4 w-4 text-primary" />
+              <Check className="h-4 w-4 text-primary" />
               {t({ ar: `${TOOL_COUNT} أداة جاهزة`, fr: `${TOOL_COUNT} outils prêts`, en: `${TOOL_COUNT} ready tools` })}
             </span>
             <span className="inline-flex items-center gap-2">
@@ -1444,9 +1439,9 @@ export function AiToolsPage() {
       <section className="mx-auto mt-8 max-w-6xl px-4">
         <a
           href="/ai-tools/calculator"
-          className="group flex flex-wrap items-center gap-4 rounded-2xl border border-emerald-500/25 bg-gradient-to-br from-emerald-500/10 via-card to-card p-5 transition hover:border-emerald-500/45 hover:shadow-sm"
+          className="group flex flex-wrap items-center gap-4 rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/40"
         >
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary dark:text-primary">
             <Calculator className="h-5 w-5" />
           </span>
           <div className="min-w-0 flex-1">
@@ -1465,7 +1460,7 @@ export function AiToolsPage() {
               })}
             </p>
           </div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition group-hover:bg-emerald-700">
+          <span className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-bold text-white transition group-hover:bg-primary">
             {t({ ar: 'افتح الحاسبة', fr: 'Ouvrir le calculateur', en: 'Open the calculator' })}
             <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
           </span>
@@ -1476,9 +1471,9 @@ export function AiToolsPage() {
       <section className="mx-auto mt-4 max-w-6xl px-4">
         <a
           href="/subscription"
-          className="group flex flex-wrap items-center gap-4 rounded-2xl border border-indigo-500/25 bg-gradient-to-br from-indigo-500/10 via-card to-card p-5 transition hover:border-indigo-500/45 hover:shadow-sm"
+          className="group flex flex-wrap items-center gap-4 rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/40"
         >
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary dark:text-primary">
             <Crown className="h-5 w-5" />
           </span>
           <div className="min-w-0 flex-1">
@@ -1509,7 +1504,7 @@ export function AiToolsPage() {
                   })}
             </p>
           </div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-indigo-600 px-4 py-2 text-xs font-bold text-white transition group-hover:bg-indigo-700">
+          <span className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-bold text-white transition group-hover:bg-primary">
             {subscribed
               ? t({ ar: 'إدارة الاشتراك', fr: 'Gérer l’abonnement', en: 'Manage subscription' })
               : t({ ar: 'خطط الاشتراك', fr: 'Voir les formules', en: 'View plans' })}
@@ -1532,7 +1527,7 @@ export function AiToolsPage() {
                   <h2 className="text-xl font-bold sm:text-2xl">{t(group.label)}</h2>
                   <p className="text-sm text-muted-foreground">{t(group.blurb)}</p>
                 </div>
-                <span className="ms-auto rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
+                <span className="ms-auto rounded-lg bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
                   {group.tools.length} {t({ ar: 'أدوات', fr: 'outils', en: 'tools' })}
                 </span>
               </div>
@@ -1576,8 +1571,8 @@ export function AiToolsPage() {
       {/* Workspace */}
       <div ref={workspaceRef} id="ai-tool-workspace" className="mx-auto mt-14 max-w-6xl scroll-mt-24 px-4">
         {!activeTool ? (
-          <div className="rounded-3xl border border-dashed border-border bg-card/60 p-10 text-center">
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+          <div className="rounded-xl border border-dashed border-border bg-card/60 p-10 text-center">
+            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 text-primary">
               <Wand2 className="h-7 w-7" />
             </span>
             <h2 className="mt-4 text-xl font-bold">
@@ -1592,32 +1587,28 @@ export function AiToolsPage() {
             </p>
           </div>
         ) : (
-          <div className="overflow-hidden rounded-3xl border border-primary/20 bg-card shadow-sm">
-            <div className="relative overflow-hidden bg-gradient-to-br from-gray-900 via-gray-800 to-gray-700 p-6 text-white sm:p-8">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-white/10 blur-2xl"
-              />
+          <div className="overflow-hidden rounded-xl border border-border bg-card">
+            <div className="relative overflow-hidden bg-slate-950 p-6 text-white sm:p-8">
               <div className="relative flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div className="flex items-start gap-4">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/25">
                     {ActiveIcon && <ActiveIcon className="h-6 w-6" />}
                   </span>
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <h2 className="text-xl font-semibold md:text-2xl">{t(activeTool.name)}</h2>
                       {activeTool.badge && (
-                        <span className="rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold ring-1 ring-white/20">
+                        <span className="rounded bg-white/15 px-2.5 py-1 text-[10px] font-bold ring-1 ring-white/20">
                           {t(activeTool.badge)}
                         </span>
                       )}
                       <span
-                        className={`rounded-full px-2.5 py-1 text-[10px] font-bold ring-1 ${
+                        className={`rounded-lg px-2.5 py-1 text-[10px] font-bold ring-1 ${
                           accessMode === 'subscribed'
-                            ? 'bg-emerald-400/15 text-emerald-200 ring-emerald-300/30'
+                            ? 'bg-primary/15 text-primary ring-primary/30'
                             : used
-                              ? 'bg-amber-400/15 text-amber-200 ring-amber-300/30'
-                              : 'bg-emerald-400/15 text-emerald-200 ring-emerald-300/30'
+                              ? 'bg-primary/15 text-primary ring-primary/30'
+                              : 'bg-primary/15 text-primary ring-primary/30'
                         }`}
                       >
                         {accessMode === 'subscribed'
@@ -1651,8 +1642,8 @@ export function AiToolsPage() {
               <div className="p-6 sm:p-8 lg:border-e lg:border-border">
                 {showGuestPaywall && !videoTool ? (
                   <div className="space-y-4">
-                    <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm">
-                      <div className="flex items-center gap-2 font-bold text-amber-700 dark:text-amber-300">
+                    <div className="rounded-xl border border-primary/30 bg-primary/10 p-4 text-sm">
+                      <div className="flex items-center gap-2 font-bold text-primary dark:text-primary">
                         <Lock className="h-4 w-4" />
                         {t({
                           ar: 'استعملت التجربة المجانية لهذه الأداة',
@@ -1671,14 +1662,14 @@ export function AiToolsPage() {
                         <button
                           type="button"
                           onClick={() => setAuthOpen(true)}
-                          className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground transition hover:bg-primary/90"
+                          className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-bold text-primary-foreground transition hover:bg-primary/90"
                         >
                           <LogIn className="h-3.5 w-3.5" />
                           {t({ ar: 'تسجيل الدخول / إنشاء حساب', fr: 'Connexion / créer un compte', en: 'Sign in / create account' })}
                         </button>
                         <a
                           href="/subscription"
-                          className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-xs font-bold transition hover:bg-muted"
+                          className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-xs font-bold transition hover:bg-muted"
                         >
                           <Crown className="h-3.5 w-3.5" />
                           {t({ ar: 'خطط الاشتراك', fr: 'Voir les abonnements', en: 'View plans' })}
@@ -1695,8 +1686,8 @@ export function AiToolsPage() {
                   </div>
                 ) : showMemberPaywall && !videoTool ? (
                   <div className="space-y-4">
-                    <div className="rounded-2xl border border-indigo-500/30 bg-indigo-500/10 p-4 text-sm">
-                      <div className="flex items-center gap-2 font-bold text-indigo-700 dark:text-indigo-300">
+                    <div className="rounded-xl border border-primary/30 bg-primary/10 p-4 text-sm">
+                      <div className="flex items-center gap-2 font-bold text-primary dark:text-primary">
                         <Crown className="h-4 w-4" />
                         {t({
                           ar: 'انتهت معاينتك المجانية',
@@ -1714,7 +1705,7 @@ export function AiToolsPage() {
                       <div className="mt-3 flex flex-wrap gap-2">
                         <a
                           href="/subscription"
-                          className="inline-flex items-center gap-2 rounded-full bg-indigo-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-indigo-700"
+                          className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-bold text-white transition hover:bg-primary"
                         >
                           <Crown className="h-3.5 w-3.5" />
                           {t({ ar: 'اختر خطة واشترك', fr: 'Choisir une formule', en: 'Choose a plan' })}
@@ -1722,7 +1713,7 @@ export function AiToolsPage() {
                         </a>
                         <a
                           href="/ai-tools/calculator"
-                          className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-xs font-bold transition hover:bg-muted"
+                          className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-xs font-bold transition hover:bg-muted"
                         >
                           <Calculator className="h-3.5 w-3.5" />
                           {t({ ar: 'الحاسبة مجانية دائماً', fr: 'Calculateur toujours gratuit', en: 'Calculator stays free' })}
@@ -1749,12 +1740,12 @@ export function AiToolsPage() {
                         {t({ ar: 'تفاصيل الطلب', fr: 'Détails de la demande', en: 'Request details' })}
                       </p>
                       <span
-                        className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${
+                        className={`rounded px-2.5 py-1 text-[10px] font-bold ${
                           accessMode === 'subscribed'
-                            ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                            ? 'bg-primary/15 text-primary dark:text-primary'
                             : used
-                              ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'
-                              : 'bg-primary/10 text-sky-700 dark:text-sky-300'
+                              ? 'bg-primary/15 text-primary dark:text-primary'
+                              : 'bg-primary/10 text-primary dark:text-primary'
                         }`}
                       >
                         {accessMode === 'subscribed'
@@ -1766,8 +1757,7 @@ export function AiToolsPage() {
                     </div>
 
                     {used && accessMode === 'preview' && (
-                      <div className="mb-4 flex items-start gap-2 rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-3 text-[11px] leading-relaxed text-indigo-800 dark:text-indigo-200">
-                        <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                      <div className="mb-4 flex items-start gap-2 rounded-xl border border-primary/30 bg-primary/10 p-3 text-[11px] leading-relaxed text-primary dark:text-primary">
                         <span>
                           {t({
                             ar: 'هذه معاينتك الإضافية الوحيدة بعد التجربة. بعدها تحتاج اشتراكاً لمتابعة التوليد.',
@@ -1779,7 +1769,7 @@ export function AiToolsPage() {
                     )}
 
                     {activeTool.needsImage && (
-                      <div className="mb-5 rounded-2xl border-2 border-dashed border-border bg-muted/30 p-4">
+                      <div className="mb-5 rounded-xl border-2 border-dashed border-border bg-muted/30 p-4">
                         <div className="flex items-center gap-2 text-sm font-bold">
                           <ImageUp className="h-4 w-4 text-primary" />
                           {t({
@@ -1801,7 +1791,7 @@ export function AiToolsPage() {
                               className="h-28 w-28 rounded-xl border border-border object-cover"
                             />
                             <div className="min-w-0">
-                              <p className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                              <p className="inline-flex items-center gap-1.5 text-xs font-bold text-primary dark:text-primary">
                                 <CheckCircle2 className="h-3.5 w-3.5" />
                                 {t({
                                   ar:
@@ -1915,7 +1905,7 @@ export function AiToolsPage() {
                     )}
 
                                         {activeTool.id === 'landing-page' && (
-                      <div className="mb-5 rounded-2xl border border-primary/20 bg-primary/5 p-4">
+                      <div className="mb-5 rounded-xl border border-primary/20 bg-primary/5 p-4">
                         <p className="text-sm font-bold text-foreground">
                           {t({
                             ar: 'التصميم يتولّد تلقائياً',
@@ -1977,8 +1967,8 @@ export function AiToolsPage() {
                     )}
 
                     {videoTool && (showGuestPaywall || showMemberPaywall) ? (
-                      <div className="mt-5 rounded-2xl border border-indigo-500/30 bg-indigo-500/10 p-4">
-                        <p className="flex items-center gap-2 text-sm font-bold text-indigo-800 dark:text-indigo-200">
+                      <div className="mt-5 rounded-xl border border-primary/30 bg-primary/10 p-4">
+                        <p className="flex items-center gap-2 text-sm font-bold text-primary dark:text-primary">
                           <Crown className="h-4 w-4" />
                           {t({
                             ar: 'الرندر والتصدير مجانيان، لكن الكتابة بالذكاء الاصطناعي تحتاج حساباً',
@@ -1998,7 +1988,7 @@ export function AiToolsPage() {
                             <button
                               type="button"
                               onClick={() => setAuthOpen(true)}
-                              className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground transition hover:bg-primary/90"
+                              className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-bold text-primary-foreground transition hover:bg-primary/90"
                             >
                               <LogIn className="h-3.5 w-3.5" />
                               {t({ ar: 'تسجيل الدخول', fr: 'Se connecter', en: 'Sign in' })}
@@ -2006,7 +1996,7 @@ export function AiToolsPage() {
                           )}
                           <a
                             href="/subscription"
-                            className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-xs font-bold transition hover:bg-muted"
+                            className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-xs font-bold transition hover:bg-muted"
                           >
                             <Crown className="h-3.5 w-3.5" />
                             {t({ ar: 'خطط الاشتراك', fr: 'Voir les formules', en: 'View plans' })}
@@ -2045,7 +2035,7 @@ export function AiToolsPage() {
                           disabled={loading || uploading}
                           className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
                         >
-                          {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
+                          {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
                           {loading
                             ? t({ ar: 'جارٍ التوليد…', fr: 'Génération…', en: 'Generating…' })
                             : videoTool
@@ -2125,7 +2115,7 @@ export function AiToolsPage() {
                         onClick={() => void copyResult()}
                         className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-xs font-bold transition hover:bg-muted"
                       >
-                        {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
+                        {copied ? <Check className="h-3.5 w-3.5 text-primary" /> : <Copy className="h-3.5 w-3.5" />}
                         {copied
                           ? t({ ar: 'تم النسخ', fr: 'Copié', en: 'Copied' })
                           : result.tool === 'landing-page'
@@ -2149,10 +2139,9 @@ export function AiToolsPage() {
                 {videoTool ? (
                   <div className="mt-4 space-y-4">
                     {result?.tool === 'product-video' && (
-                      <div className="rounded-2xl border border-primary/25 bg-primary/5 p-4">
+                      <div className="rounded-xl border border-primary/25 bg-primary/5 p-4">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <p className="inline-flex items-center gap-2 text-xs font-bold text-primary">
-                            <Sparkles className="h-3.5 w-3.5" />
                             {t({
                               ar: 'نص الفيديو من الذكاء الاصطناعي',
                               fr: 'Texte de la vidéo par IA',
@@ -2187,8 +2176,8 @@ export function AiToolsPage() {
                     )}
 
                     {!videoImage ? (
-                      <div className="rounded-2xl border border-dashed border-border bg-muted/20 p-8 text-center">
-                        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                      <div className="rounded-xl border border-dashed border-border bg-muted/20 p-8 text-center">
+                        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 text-primary">
                           <ImageUp className="h-7 w-7" />
                         </span>
                         <p className="mt-3 text-sm font-bold">
@@ -2205,7 +2194,7 @@ export function AiToolsPage() {
                     ) : (
                       <>
                         <div
-                          className={`mx-auto w-full overflow-hidden rounded-2xl border border-border bg-black shadow-sm ${
+                          className={`mx-auto w-full overflow-hidden rounded-xl border border-border bg-black ${
                             videoFormat === 'reel'
                               ? 'max-w-[270px]'
                               : videoFormat === 'square'
@@ -2239,16 +2228,16 @@ export function AiToolsPage() {
                         </div>
 
                         {videoRendering && (
-                          <div className="h-1.5 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(videoProgress * 100)}>
+                          <div className="h-1.5 overflow-hidden rounded-lg bg-muted" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(videoProgress * 100)}>
                             <div
-                              className="h-full rounded-full bg-primary transition-[width] duration-200"
+                              className="h-full rounded-lg bg-primary transition-[width] duration-200"
                               style={{ width: `${Math.max(3, Math.round(videoProgress * 100))}%` }}
                             />
                           </div>
                         )}
 
                         {videoNotice && (
-                          <p className="flex items-start gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs font-bold leading-relaxed text-amber-800 dark:text-amber-200">
+                          <p className="flex items-start gap-2 rounded-xl border border-primary/40 bg-primary/10 p-3 text-xs font-bold leading-relaxed text-primary dark:text-primary">
                             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                             <span>{videoNotice}</span>
                           </p>
@@ -2262,7 +2251,7 @@ export function AiToolsPage() {
                         )}
 
                         {videoExport && (
-                          <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-3">
+                          <div className="rounded-xl border border-primary/30 bg-primary/5 p-3">
                             <video
                               key={videoExport.url}
                               src={videoExport.url}
@@ -2275,7 +2264,7 @@ export function AiToolsPage() {
                               <a
                                 href={videoExport.url}
                                 download={videoExport.filename}
-                                className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-emerald-700"
+                                className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-bold text-white transition hover:bg-primary"
                               >
                                 <Download className="h-3.5 w-3.5" />
                                 {t({
@@ -2292,7 +2281,7 @@ export function AiToolsPage() {
                                     videoExport.filename.replace(/\.(mp4|webm)$/i, '-cover.jpg'),
                                   )
                                 }
-                                className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-xs font-bold transition hover:bg-muted"
+                                className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-xs font-bold transition hover:bg-muted"
                               >
                                 <Download className="h-3.5 w-3.5" />
                                 {t({ ar: 'تنزيل الغلاف', fr: 'Télécharger la couverture', en: 'Download the cover' })}
@@ -2315,7 +2304,7 @@ export function AiToolsPage() {
                     )}
 
                     {result?.mock && (
-                      <p className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs font-bold text-amber-700 dark:text-amber-300">
+                      <p className="rounded-xl border border-primary/30 bg-primary/10 p-3 text-xs font-bold text-primary dark:text-primary">
                         {t({
                           ar: 'نص الفيديو هذا نسخة تجريبية من الخادم ولم يستهلك تجربتك.',
                           fr: 'Ce texte est un exemple de démonstration ; votre essai n’a pas été consommé.',
@@ -2324,8 +2313,8 @@ export function AiToolsPage() {
                       </p>
                     )}
                     {lastPreview && accessMode !== 'subscribed' && (
-                      <div className="rounded-2xl border border-indigo-500/30 bg-indigo-500/10 p-4">
-                        <p className="flex items-center gap-2 text-sm font-bold text-indigo-800 dark:text-indigo-200">
+                      <div className="rounded-xl border border-primary/30 bg-primary/10 p-4">
+                        <p className="flex items-center gap-2 text-sm font-bold text-primary dark:text-primary">
                           <Crown className="h-4 w-4" />
                           {t({
                             ar: 'هذه كانت معاينتك المجانية الأخيرة',
@@ -2342,7 +2331,7 @@ export function AiToolsPage() {
                         </p>
                         <a
                           href="/subscription"
-                          className="mt-3 inline-flex items-center gap-2 rounded-full bg-indigo-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-indigo-700"
+                          className="mt-3 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-bold text-white transition hover:bg-primary"
                         >
                           <Crown className="h-3.5 w-3.5" />
                           {t({ ar: 'عرض خطط الاشتراك', fr: 'Voir les formules', en: 'View subscription plans' })}
@@ -2419,10 +2408,10 @@ export function AiToolsPage() {
                             src="/landing-preview.html"
                             sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
                             referrerPolicy="no-referrer"
-                            className="h-[70vh] min-h-[480px] max-h-[820px] w-full rounded-2xl border border-border bg-white shadow-sm"
+                            className="h-[70vh] min-h-[480px] max-h-[820px] w-full rounded-xl border border-border bg-white"
                           />
                         ) : (
-                          <div className="rounded-2xl border border-border bg-muted/30 p-4">
+                          <div className="rounded-xl border border-border bg-muted/30 p-4">
                             <pre
                               dir={result.language === 'ar' ? 'rtl' : 'ltr'}
                               className="max-h-[560px] overflow-auto whitespace-pre-wrap break-words font-sans text-sm leading-relaxed"
@@ -2437,7 +2426,7 @@ export function AiToolsPage() {
                           })}
                         </p>
                         {!images[result.tool] && (
-                          <p className="mt-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs font-bold text-amber-700 dark:text-amber-300">
+                          <p className="mt-2 rounded-xl border border-primary/30 bg-primary/10 p-3 text-xs font-bold text-primary dark:text-primary">
                             {t({
                               ar: 'صورة المنتج غير محفوظة في هذه المعاينة (تبقى في المتصفح فقط). ارفعها من جديد ليظهر المنتج في الصفحة المولّدة.',
                               fr: 'La photo du produit n’est pas conservée dans cet aperçu (elle reste dans le navigateur). Importez-la à nouveau pour l’afficher sur la page générée.',
@@ -2447,7 +2436,7 @@ export function AiToolsPage() {
                         )}
                       </>
                     ) : (
-                      <div className="rounded-2xl border border-border bg-muted/30 p-4">
+                      <div className="rounded-xl border border-border bg-muted/30 p-4">
                         <pre
                           dir={result.language === 'ar' ? 'rtl' : 'ltr'}
                           className="max-h-[560px] overflow-auto whitespace-pre-wrap break-words font-sans text-sm leading-relaxed"
@@ -2455,7 +2444,7 @@ export function AiToolsPage() {
                       </div>
                     )}
                     {result.mock && (
-                      <p className="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs font-bold text-amber-700 dark:text-amber-300">
+                      <p className="mt-3 rounded-xl border border-primary/30 bg-primary/10 p-3 text-xs font-bold text-primary dark:text-primary">
                         {t({
                           ar: 'هذه نسخة تجريبية من الخادم ولم تستهلك تجربتك المجانية.',
                           fr: 'Ceci est un exemple de démonstration du serveur ; votre essai gratuit n’a pas été consommé.',
@@ -2464,8 +2453,8 @@ export function AiToolsPage() {
                       </p>
                     )}
                     {lastPreview && accessMode !== 'subscribed' && (
-                      <div className="mt-3 rounded-2xl border border-indigo-500/30 bg-indigo-500/10 p-4">
-                        <p className="flex items-center gap-2 text-sm font-bold text-indigo-800 dark:text-indigo-200">
+                      <div className="mt-3 rounded-xl border border-primary/30 bg-primary/10 p-4">
+                        <p className="flex items-center gap-2 text-sm font-bold text-primary dark:text-primary">
                           <Crown className="h-4 w-4" />
                           {t({
                             ar: 'هذه كانت معاينتك المجانية الأخيرة',
@@ -2482,7 +2471,7 @@ export function AiToolsPage() {
                         </p>
                         <a
                           href="/subscription"
-                          className="mt-3 inline-flex items-center gap-2 rounded-full bg-indigo-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-indigo-700"
+                          className="mt-3 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-bold text-white transition hover:bg-primary"
                         >
                           <Crown className="h-3.5 w-3.5" />
                           {t({ ar: 'عرض خطط الاشتراك', fr: 'Voir les formules', en: 'View subscription plans' })}
@@ -2493,22 +2482,22 @@ export function AiToolsPage() {
                     <div className="mt-4 flex flex-wrap gap-2">
                       <a
                         href="/#booking"
-                        className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground transition hover:bg-primary/90"
+                        className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-bold text-primary-foreground transition hover:bg-primary/90"
                       >
                         {t({ ar: 'أريد النسخة الاحترافية', fr: 'Je veux la version pro', en: 'I want the pro version' })}
                         <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
                       </a>
                       <a
                         href="#ai-tools-grid"
-                        className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-xs font-bold transition hover:bg-muted"
+                        className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-xs font-bold transition hover:bg-muted"
                       >
                         {t({ ar: 'أداة أخرى', fr: 'Un autre outil', en: 'Another tool' })}
                       </a>
                     </div>
                   </div>
                 ) : (
-                  <div className="mt-4 rounded-2xl border border-dashed border-border bg-muted/20 p-8 text-center">
-                    <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                  <div className="mt-4 rounded-xl border border-dashed border-border bg-muted/20 p-8 text-center">
+                    <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
                       <Wand2 className="h-6 w-6" />
                     </span>
                     <p className="mt-3 text-sm font-bold">
@@ -2541,7 +2530,7 @@ export function AiToolsPage() {
 
       {/* Closing CTA */}
       <section className="mx-auto mt-16 max-w-6xl px-4">
-        <div className="rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/15 via-card to-card p-8 text-center sm:p-10">
+        <div className="rounded-xl border border-border bg-card p-8 text-center sm:p-10">
           <h2 className="text-2xl font-bold sm:text-3xl">
             {t({ ar: 'تحتاج النتيجة منفذة بالكامل؟', fr: 'Besoin du résultat entièrement réalisé ?', en: 'Need the result fully done for you?' })}
           </h2>
@@ -2555,13 +2544,13 @@ export function AiToolsPage() {
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <a
               href="/#booking"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
             >
               {t({ ar: 'اطلب عرضاً', fr: 'Demander un devis', en: 'Request a quote' })}
             </a>
             <a
               href="/premium-services"
-              className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold transition-colors hover:bg-muted"
+              className="inline-flex items-center gap-2 rounded-lg border border-border px-6 py-3 text-sm font-semibold transition-colors hover:bg-muted"
             >
               {t({ ar: 'الخدمات المميزة', fr: 'Services premium', en: 'Premium services' })}
             </a>

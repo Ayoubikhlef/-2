@@ -49,20 +49,17 @@ export function OpenStatusBadge({ variant = 'compact', className = '' }: Props) 
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold ${
+      className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold ${
         status.open
-          ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
+          ? 'bg-primary/10 text-primary'
           : 'bg-muted text-muted-foreground'
       } ${variant === 'full' ? 'text-sm' : ''} ${className}`}
       title={label}
     >
       <span className="relative flex h-2 w-2" aria-hidden="true">
-        {status.open && (
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
-        )}
         <span
           className={`relative inline-flex h-2 w-2 rounded-full ${
-            status.open ? 'bg-emerald-500' : 'bg-slate-400'
+            status.open ? 'bg-primary' : 'bg-muted-foreground'
           }`}
         />
       </span>

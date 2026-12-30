@@ -5,12 +5,12 @@ export function PrivacyPage() {
   const { t } = useLanguage();
 
   return (
-    <section className="py-20 bg-gradient-to-b from-white/80 to-slate-50/70 dark:from-transparent dark:to-transparent">
+    <section className="py-16 md:py-24 bg-background">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <h1 className="text-4xl font-bold mb-8 text-center">
           {t({ ar: 'سياسة الخصوصية', fr: 'Politique de confidentialité', en: 'Privacy Policy' })}
         </h1>
-        <div className="bg-card rounded-3xl border border-border p-4 sm:p-6 lg:p-8 space-y-6 text-muted-foreground leading-relaxed">
+        <div className="bg-card rounded-xl border border-border p-4 sm:p-6 lg:p-8 space-y-6 text-muted-foreground leading-relaxed">
           <p>{t({ ar: `نحن في ${brand.name} نأخذ خصوصيتك على محمل الجد. توضح هذه السياسة كيفية جمع واستخدام وحماية معلوماتك الشخصية.`, fr: `Chez ${brand.name}, nous prenons votre vie privée au sérieux. Cette politique explique comment nous collectons et protégeons vos données.`, en: `At ${brand.name}, we take your privacy seriously. This policy explains how we collect and protect your data.` })}</p>
           <div>
             <h2 className="text-xl font-bold text-foreground mb-3">{t({ ar: 'المعلومات التي نجمعها', fr: 'Informations collectées', en: 'Information We Collect' })}</h2>

@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { ShoppingBag, Calendar, CheckCircle } from 'lucide-react';
 
@@ -92,19 +91,12 @@ export function LiveActivity() {
     };
   }, []);
 
-  return (
-    <AnimatePresence>
-      {visible && current && (
-        <motion.div
-          initial={{ opacity: 0, y: 50, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 30, scale: 0.95 }}
-          transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-          className="fixed bottom-6 left-6 z-[var(--z-float)] max-w-sm rounded-2xl border border-white/10 bg-slate-950/95 p-4 shadow-2xl flex items-center gap-3 text-white"
+  return visible && current ? (
+        <div          className="fixed bottom-6 left-6 z-[var(--z-float)] max-w-sm rounded-xl border border-white/10 bg-slate-950/95 p-4 flex items-center gap-3 text-white"
           dir={language === 'ar' ? 'rtl' : 'ltr'}
         >
-          <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-md ${
-            current.type === 'purchase' ? 'bg-blue-600' : 'bg-amber-500'
+          <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white ${
+            current.type === 'purchase' ? 'bg-primary' : 'bg-primary'
           }`}>
             {current.type === 'purchase' ? (
               <ShoppingBag className="h-5 w-5" />
@@ -116,36 +108,34 @@ export function LiveActivity() {
             <p className="text-sm leading-relaxed text-slate-100">
               {language === 'ar' ? (
                 <>
-                  قام <span className="font-bold text-blue-400">{current.name.ar}</span> من{' '}
+                  قام <span className="font-bold text-white">{current.name.ar}</span> من{' '}
                   <span className="font-bold text-slate-300">{current.location.ar}</span>{' '}
                   {current.type === 'purchase' ? 'بشراء' : 'بحجز'}{' '}
-                  <span className="font-bold text-yellow-400">{current.item.ar}</span> للتو!
+                  <span className="font-bold text-white">{current.item.ar}</span> للتو!
                 </>
               ) : language === 'fr' ? (
                 <>
-                  <span className="font-bold text-blue-400">{current.name.fr}</span> de{' '}
+                  <span className="font-bold text-white">{current.name.fr}</span> de{' '}
                   <span className="font-bold text-slate-300">{current.location.fr}</span> a{' '}
                   {current.type === 'purchase' ? 'acheté' : 'réservé'}{' '}
-                  <span className="font-bold text-yellow-400">{current.item.fr}</span> !
+                  <span className="font-bold text-white">{current.item.fr}</span> !
                 </>
               ) : (
                 <>
-                  <span className="font-bold text-blue-400">{current.name.en}</span> from{' '}
+                  <span className="font-bold text-white">{current.name.en}</span> from{' '}
                   <span className="font-bold text-slate-300">{current.location.en}</span>{' '}
                   {current.type === 'purchase' ? 'purchased' : 'booked'}{' '}
-                  <span className="font-bold text-yellow-400">{current.item.en}</span>!
+                  <span className="font-bold text-white">{current.item.en}</span>!
                 </>
               )}
             </p>
             <div className="flex items-center gap-1.5 mt-1">
-              <CheckCircle className="h-3 w-3 text-green-500" />
+              <CheckCircle className="h-3 w-3 text-white/70" />
               <span className="text-[10px] text-slate-400 font-medium">
                 {current.timeAgo[language as 'ar' | 'fr' | 'en']} • {language === 'ar' ? 'تم التأكيد' : language === 'fr' ? 'Vérifié' : 'Verified'}
               </span>
             </div>
           </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
+        </div>
+      ) : null;
 }

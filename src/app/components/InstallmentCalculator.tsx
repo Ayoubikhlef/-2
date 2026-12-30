@@ -25,7 +25,7 @@ export function InstallmentCalculator({ price }: Props) {
         <div className="flex gap-1">
           {[3, 6, 9, 12].map(m => (
             <button key={m} onClick={() => setMonths(m)}
-              className={`px-3 py-1 rounded-full text-xs font-semibold transition ${months === m ? 'bg-primary text-white' : 'bg-slate-800 text-white/60 hover:bg-slate-700'}`}>
+              className={`px-3 py-1 rounded-lg text-xs font-semibold transition ${months === m ? 'bg-primary text-white' : 'bg-slate-800 text-white/60 hover:bg-slate-700'}`}>
               {m}
             </button>
           ))}

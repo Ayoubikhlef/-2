@@ -49,10 +49,10 @@ export function ProductGallery({ images, name }: ProductGalleryProps) {
         />
         {allImages.length > 1 && (
           <>
-            <button onClick={prev} className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/40 text-white hover:bg-black/60 transition">
+            <button onClick={prev} className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-lg bg-black/40 text-white hover:bg-black/60 transition">
               <ChevronLeft className="w-5 h-5" />
             </button>
-            <button onClick={next} className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/40 text-white hover:bg-black/60 transition">
+            <button onClick={next} className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-lg bg-black/40 text-white hover:bg-black/60 transition">
               <ChevronRight className="w-5 h-5" />
             </button>
           </>

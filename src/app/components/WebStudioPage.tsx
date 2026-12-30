@@ -16,7 +16,6 @@ import {
   ShieldCheck,
   ShoppingBag,
   Smartphone,
-  Sparkles,
   Truck,
   Wrench,
 } from 'lucide-react';
@@ -218,19 +217,10 @@ export function WebStudioPage() {
     <div className="bg-background">
       {/* Hero */}
       <section className="relative overflow-hidden pt-12 pb-16 md:pt-16 md:pb-24">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute top-[-20%] right-[-10%] w-[45%] h-[55%] rounded-full bg-primary/10 blur-[110px]" />
-          <div className="absolute bottom-[-25%] left-[-10%] w-[45%] h-[55%] rounded-full bg-sky-400/10 blur-[110px]" />
-        </div>
-
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div>
-              <span className="inline-flex items-center gap-2 bg-primary/10 text-primary text-xs sm:text-sm font-bold px-4 py-2 rounded-full mb-5">
-                <Sparkles className="w-4 h-4" />
-                {t({ ar: 'إنشاء المواقع والمتاجر · جيجل وكل الجزائر', fr: 'Création de sites & boutiques · Jijel et toute l’Algérie', en: 'Websites & stores · Jijel and all Algeria' })}
-              </span>
-
+              
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.15] mb-5">
                 {t({ ar: 'موقع إلكتروني يحوّل الزوار إلى عملاء', fr: 'Un site web qui transforme les visiteurs en clients', en: 'A website that turns visitors into customers' })}
               </h1>
@@ -252,14 +242,14 @@ export function WebStudioPage() {
                   }))}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 bg-primary text-white px-6 py-3.5 rounded-xl text-sm sm:text-base font-bold hover:bg-primary/90 transition-all shadow-sm"
+                  className="inline-flex items-center justify-center gap-2 bg-primary text-white px-6 py-3.5 rounded-xl text-sm sm:text-base font-bold hover:bg-primary/90 transition-colors"
                 >
                   <MessageCircle className="w-5 h-5" />
                   {t({ ar: 'تواصل عبر WhatsApp', fr: 'Discuter sur WhatsApp', en: 'Chat on WhatsApp' })}
                 </a>
                 <button
                   onClick={() => scrollTo('pricing')}
-                  className="inline-flex items-center justify-center gap-2 bg-white dark:bg-card border border-border px-6 py-3.5 rounded-xl text-sm sm:text-base font-bold hover:border-primary/40 hover:text-primary transition-all"
+                  className="inline-flex items-center justify-center gap-2 bg-white dark:bg-card border border-border px-6 py-3.5 rounded-xl text-sm sm:text-base font-bold hover:border-primary/40 hover:text-primary transition-colors"
                 >
                   {t({ ar: 'اطّلع على الأسعار', fr: 'Voir les tarifs', en: 'See pricing' })}
                   <ArrowRight className="w-4 h-4 rtl:rotate-180" />
@@ -278,16 +268,16 @@ export function WebStudioPage() {
 
             {/* Preview mockup */}
             <div className="relative">
-              <div className="rounded-2xl border border-border bg-white dark:bg-card shadow-2xl shadow-black/10 overflow-hidden">
+              <div className="rounded-xl border border-border bg-white dark:bg-card shadow-black/10 overflow-hidden">
                 <div className="flex items-center gap-2 px-4 py-3 border-b border-border bg-gray-50 dark:bg-card/50">
-                  <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                  <span className="w-2.5 h-2.5 rounded-lg bg-muted-foreground/30" />
+                  <span className="w-2.5 h-2.5 rounded-lg bg-muted-foreground/30" />
+                  <span className="w-2.5 h-2.5 rounded-lg bg-muted-foreground/30" />
                   <div className="ms-3 flex-1 rounded-md bg-white dark:bg-card border border-border px-3 py-1 text-[10px] sm:text-xs text-muted-foreground truncate">
                     aos-tech.store
                   </div>
                 </div>
-                <div className="p-4 sm:p-5 bg-gradient-to-br from-slate-50 to-gray-100 dark:from-slate-900 dark:to-slate-800">
+                <div className="p-4 sm:p-5 bg-muted/40">
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-2">
                       <div className="w-7 h-7 rounded-lg bg-primary flex items-center justify-center text-white text-[10px] font-semibold">AOS</div>
@@ -302,7 +292,7 @@ export function WebStudioPage() {
                   <div className="grid grid-cols-3 gap-2 sm:gap-3">
                     {[0, 1, 2].map((i) => (
                       <div key={i} className="rounded-xl bg-white dark:bg-card border border-border p-2">
-                        <div className={`h-12 sm:h-16 rounded-lg mb-2 bg-gradient-to-br ${i === 0 ? 'from-blue-200 to-blue-400' : i === 1 ? 'from-emerald-200 to-emerald-400' : 'from-amber-200 to-amber-400'}`} />
+                        <div className={`h-12 sm:h-16 rounded-lg mb-2 bg-muted`} />
                         <div className="h-1.5 w-3/4 rounded bg-muted mb-1" />
                         <div className="h-1.5 w-1/2 rounded bg-muted" />
                         <div className="mt-2 h-4 rounded-md bg-primary/10" />
@@ -314,17 +304,17 @@ export function WebStudioPage() {
                       <div className="h-1.5 w-20 rounded bg-muted" />
                       <div className="h-1.5 w-14 rounded bg-muted" />
                     </div>
-                    <span className="text-[9px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-md">
+                    <span className="text-[9px] font-bold text-primary dark:text-primary bg-primary/10 px-2 py-1 rounded-md">
                       {t({ ar: 'الدفع عند الاستلام', fr: 'Paiement à la livraison', en: 'Cash on delivery' })}
                     </span>
                   </div>
                 </div>
               </div>
 
-              <div className="absolute -bottom-5 -start-3 sm:-start-6 bg-white dark:bg-card border border-border rounded-xl shadow-xl px-4 py-3">
+              <div className="absolute -bottom-5 -start-3 sm:-start-6 bg-white dark:bg-card border border-border rounded-xl px-4 py-3">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-500/15 flex items-center justify-center">
-                    <Globe className="w-4 h-4 text-emerald-600" />
+                  <div className="w-8 h-8 rounded-lg bg-primary/15 flex items-center justify-center">
+                    <Globe className="w-4 h-4 text-primary" />
                   </div>
                   <div>
                     <p className="text-[10px] text-muted-foreground leading-none mb-1">{t({ ar: 'موقع مباشر', fr: 'Site en ligne', en: 'Live site' })}</p>
@@ -338,7 +328,7 @@ export function WebStudioPage() {
       </section>
 
       {/* Why a website */}
-      <section className="py-14 md:py-20 bg-gray-50 dark:bg-card/40 border-y border-border">
+      <section className="py-16 md:py-24 bg-gray-50 dark:bg-card/40 border-y border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10 md:mb-12">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold mb-3">
@@ -372,7 +362,7 @@ export function WebStudioPage() {
                 text: { ar: 'Facebook قد يوقف الحساب. الموقع واسم النطاق ملكك، ولا يمكن لأحد إيقافهما.', fr: 'Facebook peut suspendre un compte. Le site et le domaine vous appartiennent.', en: 'Facebook can suspend an account. Your site and domain are yours.' },
               },
             ].map((item, idx) => (
-              <div key={idx} className="card-copy bg-white dark:bg-card rounded-2xl border border-border p-5 md:p-6">
+              <div key={idx} className="card-copy bg-white dark:bg-card rounded-xl border border-border p-5 md:p-6">
                 <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
                   <item.icon className="w-5 h-5 text-primary" />
                 </div>
@@ -385,13 +375,10 @@ export function WebStudioPage() {
       </section>
 
       {/* Pricing */}
-      <section id="pricing" className="py-14 md:py-20 scroll-mt-20">
+      <section id="pricing" className="py-16 md:py-24 scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <span className="inline-block bg-primary/10 text-primary text-sm font-semibold px-4 py-2 rounded-full mb-4">
-              {t({ ar: 'الأسعار', fr: 'Tarifs', en: 'Pricing' })}
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold mb-3">
+                        <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold mb-3">
               {t({ ar: 'أسعار واضحة، بلا مفاجآت', fr: 'Des prix clairs, sans surprise', en: 'Clear pricing, no surprises' })}
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
@@ -415,16 +402,16 @@ export function WebStudioPage() {
                     }
                   }}
                   aria-pressed={active}
-                  className={`card-copy text-start rounded-2xl border-2 p-5 md:p-6 transition-all relative cursor-pointer ${active ? 'border-primary bg-primary/[0.04] shadow-sm' : 'border-border bg-white dark:bg-card hover:border-primary/40'}`}
+                  className={`card-copy text-start rounded-xl border-2 p-5 md:p-6 transition-colors relative cursor-pointer ${active ? 'border-primary bg-primary/[0.04]' : 'border-border bg-white dark:bg-card hover:border-primary/40'}`}
                 >
                   {item.popular && (
-                    <span className="absolute -top-3 end-4 bg-primary text-white text-[10px] font-bold px-3 py-1 rounded-full">
+                    <span className="absolute -top-3 end-4 bg-primary text-white text-[10px] font-bold px-3 py-1 rounded-lg">
                       {t({ ar: 'الأكثر طلباً', fr: 'Le plus demandé', en: 'Most popular' })}
                     </span>
                   )}
                   <div className="flex items-center justify-between mb-2">
                     <h3 className="font-semibold text-lg">{t(item.name)}</h3>
-                    <span className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${active ? 'border-primary bg-primary' : 'border-border'}`}>
+                    <span className={`w-5 h-5 rounded-lg border-2 flex items-center justify-center ${active ? 'border-primary bg-primary' : 'border-border'}`}>
                       {active && <Check className="w-3 h-3 text-white" />}
                     </span>
                   </div>
@@ -439,7 +426,7 @@ export function WebStudioPage() {
                   <ul className="space-y-2">
                     {item.features.map((feature, idx) => (
                       <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm">
-                        <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                         <span className="text-muted-foreground leading-snug">{t(feature)}</span>
                       </li>
                     ))}
@@ -451,7 +438,7 @@ export function WebStudioPage() {
 
           {/* Extras + total */}
           <div className="grid lg:grid-cols-5 gap-5">
-            <div className="card-copy lg:col-span-3 bg-white dark:bg-card rounded-2xl border border-border p-5 md:p-6">
+            <div className="card-copy lg:col-span-3 bg-white dark:bg-card rounded-xl border border-border p-5 md:p-6">
               <h3 className="font-bold mb-1">{t({ ar: 'خيارات إضافية', fr: 'Options', en: 'Add-ons' })}</h3>
               <p className="text-xs text-muted-foreground mb-4">
                 {t({ ar: 'الخيارات المشمولة في الباقة المتكاملة لا تُحتسب مرتين.', fr: 'Les options déjà incluses dans Pro ne sont pas facturées deux fois.', en: 'Options already included in Pro are not charged twice.' })}
@@ -466,7 +453,7 @@ export function WebStudioPage() {
                       onClick={() => !included && toggleExtra(extra.id)}
                       disabled={included}
                       aria-pressed={checked}
-                      className={`flex items-center gap-3 rounded-xl border p-3 text-start transition-all ${included ? 'border-emerald-500/30 bg-emerald-500/5 cursor-default' : checked ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/40'}`}
+                      className={`flex items-center gap-3 rounded-xl border p-3 text-start transition-colors ${included ? 'border-primary/30 bg-primary/5 cursor-default' : checked ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/40'}`}
                     >
                       <span className={`w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 ${checked ? 'bg-primary border-primary' : 'border-border'}`}>
                         {checked && <Check className="w-3 h-3 text-white" />}
@@ -482,7 +469,7 @@ export function WebStudioPage() {
               </div>
             </div>
 
-            <div className="card-copy lg:col-span-2 rounded-2xl border-2 border-primary bg-primary text-white p-5 md:p-6 flex flex-col">
+            <div className="card-copy lg:col-span-2 rounded-xl border-2 border-primary bg-primary text-white p-5 md:p-6 flex flex-col">
               <p className="text-xs font-semibold text-white/70 mb-1">{t({ ar: 'تقديرك', fr: 'Votre estimation', en: 'Your estimate' })}</p>
               <p className="text-sm font-bold mb-4">{t(tier.name)}</p>
 
@@ -512,7 +499,7 @@ export function WebStudioPage() {
                 href={waLink(quoteMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-auto inline-flex items-center justify-center gap-2 bg-white text-primary px-5 py-3 rounded-xl font-bold text-sm hover:bg-white/90 transition-all"
+                className="mt-auto inline-flex items-center justify-center gap-2 bg-white text-primary px-5 py-3 rounded-xl font-bold text-sm hover:bg-white/90 transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
                 {t({ ar: 'اطلب هذا العرض', fr: 'Demander ce devis', en: 'Request this quote' })}
@@ -526,7 +513,7 @@ export function WebStudioPage() {
       </section>
 
       {/* Process */}
-      <section className="py-14 md:py-20 bg-gray-50 dark:bg-card/40 border-y border-border">
+      <section className="py-16 md:py-24 bg-gray-50 dark:bg-card/40 border-y border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold mb-3">
@@ -542,9 +529,9 @@ export function WebStudioPage() {
               { n: '01', icon: MessageCircle, title: { ar: 'تشاور', fr: 'Échange', en: 'Discussion' }, text: { ar: 'مكالمة 30 دقيقة: النشاط، الهدف، والمحتوى المتوفر.', fr: '30 min : activité, objectif et contenu disponible.', en: '30 min: business, goal, existing content.' } },
               { n: '02', icon: CreditCard, title: { ar: 'عرض سعر + 50%', fr: 'Devis + 50 %', en: 'Quote + 50%' }, text: { ar: 'عرض مكتوب، وبعد الموافقة 50% مقدماً للانطلاق.', fr: 'Devis écrit, puis 50 % à la commande.', en: 'Written quote, then 50% to start.' } },
               { n: '03', icon: LayoutDashboard, title: { ar: 'تصميم + برمجة', fr: 'Design + dev', en: 'Design + build' }, text: { ar: 'تتابع التقدم كل 2–3 أيام وتقدّم ملاحظاتك.', fr: 'Vous suivez l’avancement tous les 2–3 jours.', en: 'You follow progress every 2–3 days.' } },
-              { n: '04', icon: Sparkles, title: { ar: 'تسليم + تكوين', fr: 'Livraison + formation', en: 'Launch + training' }, text: { ar: 'نشر الموقع، تكوين لمدة ساعة، و50% المتبقية.', fr: 'Mise en ligne, formation 1h, solde de 50 %.', en: 'Go live, 1h training, remaining 50%.' } },
+              { n: '04', icon: Globe, title: { ar: 'تسليم + تكوين', fr: 'Livraison + formation', en: 'Launch + training' }, text: { ar: 'نشر الموقع، تكوين لمدة ساعة، و50% المتبقية.', fr: 'Mise en ligne, formation 1h, solde de 50 %.', en: 'Go live, 1h training, remaining 50%.' } },
             ].map((step, idx) => (
-              <div key={idx} className="card-copy relative bg-white dark:bg-card rounded-2xl border border-border p-5 md:p-6">
+              <div key={idx} className="card-copy relative bg-white dark:bg-card rounded-xl border border-border p-5 md:p-6">
                 <span className="absolute top-4 end-4 text-3xl font-semibold text-primary/10">{step.n}</span>
                 <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
                   <step.icon className="w-5 h-5 text-primary" />
@@ -558,16 +545,12 @@ export function WebStudioPage() {
       </section>
 
       {/* Proof */}
-      <section className="py-14 md:py-20">
+      <section className="py-16 md:py-24">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="card-copy rounded-3xl border border-border bg-white dark:bg-card overflow-hidden">
+          <div className="card-copy rounded-xl border border-border bg-white dark:bg-card overflow-hidden">
             <div className="grid md:grid-cols-2">
               <div className="p-6 md:p-8">
-                <span className="inline-flex items-center gap-2 text-xs font-bold text-emerald-600 bg-emerald-500/10 px-3 py-1.5 rounded-full mb-4">
-                  <Check className="w-3.5 h-3.5" />
-                  {t({ ar: 'عمل حقيقي', fr: 'Réalisation', en: 'Real work' })}
-                </span>
-                <h3 className="text-xl md:text-2xl font-semibold mb-3">
+                                <h3 className="text-xl md:text-2xl font-semibold mb-3">
                   {t({ ar: 'المتجر الذي تتصفحه الآن', fr: 'La boutique que vous consultez', en: 'The store you are browsing' })}
                 </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-5">
@@ -578,17 +561,17 @@ export function WebStudioPage() {
                   })}
                 </p>
                 <div className="flex flex-wrap items-center gap-4">
-                  <a href="#products" className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3 transition-all">
+                  <a href="#products" className="inline-flex items-center gap-2 text-sm font-bold text-primary transition-colors">
                     {t({ ar: 'تصفح المتجر', fr: 'Voir la boutique', en: 'View the store' })}
                     <ArrowRight className="w-4 h-4 rtl:rotate-180" />
                   </a>
-                  <a href="#demo" className="inline-flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-300 hover:text-primary transition-all">
+                  <a href="#demo" className="inline-flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-300 hover:text-primary transition-colors">
                     {t({ ar: 'جرّب متجراً تجريبياً', fr: 'Tester une boutique démo', en: 'Try a demo store' })}
                     <ArrowRight className="w-4 h-4 rtl:rotate-180" />
                   </a>
                 </div>
               </div>
-              <div className="bg-gradient-to-br from-primary/10 via-sky-500/10 to-emerald-500/10 p-6 md:p-8 flex items-center">
+              <div className="bg-muted/40 p-6 md:p-8 flex items-center">
                 <div className="grid grid-cols-2 gap-3 w-full">
                   {[
                     { icon: ShoppingBag, label: { ar: 'الطلبات + السلة', fr: 'Commandes + panier', en: 'Orders + cart' } },
@@ -609,7 +592,7 @@ export function WebStudioPage() {
       </section>
 
       {/* FAQ */}
-      <section className="pb-14 md:pb-20">
+      <section className="pb-16 md:pb-24">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-center mb-8">
             {t({ ar: 'أسئلة يتكرر طرحها', fr: 'Questions fréquentes', en: 'Frequently asked questions' })}
@@ -618,7 +601,7 @@ export function WebStudioPage() {
             {faqs.map((faq, idx) => {
               const open = openFaq === idx;
               return (
-                <div key={idx} className="card-copy rounded-2xl border border-border bg-white dark:bg-card overflow-hidden">
+                <div key={idx} className="card-copy rounded-xl border border-border bg-white dark:bg-card overflow-hidden">
                   <button
                     onClick={() => setOpenFaq(open ? null : idx)}
                     aria-expanded={open}
@@ -642,14 +625,12 @@ export function WebStudioPage() {
       {/* Final CTA */}
       <section className="pb-16 md:pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-gray-950 via-gray-900 to-gray-800 p-7 md:p-12 text-center">
-            <div className="absolute -top-24 -start-24 w-72 h-72 rounded-full bg-primary/20 blur-3xl" />
-            <div className="absolute -bottom-24 -end-24 w-72 h-72 rounded-full bg-sky-500/20 blur-3xl" />
+          <div className="relative overflow-hidden rounded-xl bg-slate-950 p-7 md:p-12 text-center">
             <div className="relative">
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-white mb-3">
                 {t({ ar: 'لديك محل؟ لنمنحه موقعاً هذا الشهر', fr: 'Vous avez un commerce ? Donnons-lui un site ce mois-ci', en: 'Got a business? Let’s get it online this month' })}
               </h2>
-              <p className="text-blue-100/70 max-w-xl mx-auto mb-7 text-sm sm:text-base">
+              <p className="text-white/70 max-w-xl mx-auto mb-7 text-sm sm:text-base">
                 {t({ ar: 'تشاور مجاني + تحليل مجاني لظهورك على Google، دون أي التزام.', fr: 'Audit gratuit de votre présence Google, sans engagement.', en: 'Free audit of your Google presence, no strings attached.' })}
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -661,21 +642,21 @@ export function WebStudioPage() {
                   }))}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-white text-slate-900 px-6 py-3.5 rounded-xl font-bold text-sm hover:bg-white/90 transition-all"
+                  className="inline-flex items-center gap-2 bg-white text-slate-900 px-6 py-3.5 rounded-xl font-bold text-sm hover:bg-white/90 transition-colors"
                 >
                   <MessageCircle className="w-5 h-5" />
                   {t({ ar: 'احجز التشاور المجاني', fr: 'Réserver l’audit gratuit', en: 'Book the free audit' })}
                 </a>
                 <a
                   href={`tel:${settings.contact.phone}`}
-                  className="inline-flex items-center gap-2 border border-white/20 text-white px-6 py-3.5 rounded-xl font-bold text-sm hover:bg-white/10 transition-all"
+                  className="inline-flex items-center gap-2 border border-white/20 text-white px-6 py-3.5 rounded-xl font-bold text-sm hover:bg-white/10 transition-colors"
                   dir="ltr"
                 >
                   <Phone className="w-4 h-4" />
                   {phoneDisplay}
                 </a>
               </div>
-              <div className="mt-6 flex items-center justify-center gap-2 text-xs text-blue-200/50">
+              <div className="mt-6 flex items-center justify-center gap-2 text-xs text-white/50">
                 <MapPin className="w-3.5 h-3.5" />
                 {t(settings.contact.address)}
               </div>

@@ -318,11 +318,7 @@ export function SecurityChecklistPage() {
 
           <div className="mt-7 flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.16em] text-primary">
-                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                VIBE CODING
-              </span>
-              <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+              <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
                 {t({
                   ar: 'قائمة الحماية لمتجرك',
                   fr: 'La liste de protection de votre boutique',
@@ -338,7 +334,7 @@ export function SecurityChecklistPage() {
               </p>
             </div>
 
-            <div className="w-full max-w-sm rounded-2xl border border-border bg-background p-5">
+            <div className="w-full max-w-sm rounded-xl border border-border bg-background p-5">
               <div className="flex items-baseline justify-between gap-3">
                 <span className="text-sm font-bold">
                   {t({ ar: 'تقدّمك', fr: 'Votre progression', en: 'Your progress' })}
@@ -416,7 +412,7 @@ export function SecurityChecklistPage() {
           {steps.map((step, index) => (
             <div
               key={step}
-              className="rounded-2xl border border-border bg-card p-4"
+              className="rounded-xl border border-border bg-card p-4"
             >
               <span className="grid h-7 w-7 place-items-center rounded-lg bg-primary/10 text-xs font-extrabold text-primary">
                 {index + 1}
@@ -439,7 +435,7 @@ export function SecurityChecklistPage() {
             })}
           </h2>
           <span
-            className="rounded-full border border-border bg-card px-3 py-1 text-xs font-bold text-muted-foreground"
+            className="rounded-lg border border-border bg-card px-3 py-1 text-xs font-bold text-muted-foreground"
             dir="ltr"
           >
             {done.size} / {total}
@@ -453,15 +449,15 @@ export function SecurityChecklistPage() {
             return (
               <article
                 key={item.id}
-                className={`flex h-full flex-col rounded-2xl border bg-card p-5 transition-colors ${
-                  isDone ? 'border-emerald-500/50' : 'border-border'
+                className={`flex h-full flex-col rounded-xl border bg-card p-5 transition-colors ${
+                  isDone ? 'border-primary/50' : 'border-border'
                 }`}
               >
                 <div className="flex items-start gap-3">
                   <span
                     className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${
                       isDone
-                        ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                        ? 'bg-primary/10 text-primary'
                         : 'bg-primary/10 text-primary'
                     }`}
                   >
@@ -480,7 +476,7 @@ export function SecurityChecklistPage() {
                         {item.title[lang]}
                       </h3>
                       {isDone && (
-                        <span className="shrink-0 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-extrabold text-emerald-700 dark:text-emerald-300">
+                        <span className="shrink-0 rounded bg-primary/10 px-2 py-0.5 text-[11px] font-extrabold text-primary">
                           {t({ ar: 'منجز', fr: 'Fait', en: 'Done' })}
                         </span>
                       )}
@@ -493,7 +489,7 @@ export function SecurityChecklistPage() {
 
                 <div className="mt-4 rounded-xl border border-border bg-muted/40 p-3">
                   <div className="flex items-center justify-between gap-2 pb-2">
-                    <span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
+                    <span className="text-xs font-semibold text-muted-foreground">
                       {t({ ar: 'الأمر', fr: 'Commande', en: 'Prompt' })}
                     </span>
                     <button
@@ -532,7 +528,7 @@ export function SecurityChecklistPage() {
                   aria-pressed={isDone}
                   className={`mt-3 inline-flex items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition-colors ${
                     isDone
-                      ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/15 dark:text-emerald-300'
+                      ? 'border-primary/40 bg-primary/10 text-primary hover:bg-primary/15'
                       : 'border-border bg-background text-muted-foreground hover:border-primary/40 hover:text-foreground'
                   }`}
                 >
@@ -552,7 +548,7 @@ export function SecurityChecklistPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
-        <div className="rounded-3xl border border-border bg-card p-6 sm:p-8">
+        <div className="rounded-xl border border-border bg-card p-6 sm:p-8">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
             <div className="max-w-2xl">
               <h2 className="text-xl font-extrabold">

@@ -24,16 +24,18 @@
   --switch-background: #cbd5e1;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  /* One interface family for AR/FR/EN, one Latin display partner, one mono for figures. */
-  --font-ui: 'IBM Plex Sans Arabic', 'IBM Plex Sans', 'Segoe UI', 'Arial', sans-serif;
-  --font-display-family: 'Bricolage Grotesque', 'IBM Plex Sans Arabic', 'Segoe UI', sans-serif;
-  --font-mono-family: 'JetBrains Mono', 'Cascadia Mono', 'Courier New', monospace;
+  /* One interface family for AR/FR/EN everywhere; no display or mono partner. */
+  --font-ui: 'IBM Plex Sans Arabic', 'Segoe UI', 'Arial', sans-serif;
+  --font-stack: var(--font-ui);
+  --font-display-family: var(--font-ui);
+  --font-mono-family: var(--font-ui);
   --ring: #0b5ed7;
+  /* One accent per theme; every token points at the same brand blue. */
   --chart-1: #0b5ed7;
-  --chart-2: #3b82f6;
-  --chart-3: #f59e0b;
-  --chart-4: #6366f1;
-  --chart-5: #ec4899;
+  --chart-2: #0b5ed7;
+  --chart-3: #0b5ed7;
+  --chart-4: #0b5ed7;
+  --chart-5: #0b5ed7;
   --radius: 0.875rem;
   --sidebar: #f5f5f5;
   --sidebar-foreground: #1e293b;
@@ -63,8 +65,8 @@
   --popover-foreground: #e8eefb;
   --primary: #0b5ed7;
   --primary-foreground: #ffffff;
-  --secondary: #1e40af;
-  --secondary-foreground: #dfe9ff;
+  --secondary: #0b5ed7;
+  --secondary-foreground: #ffffff;
   --muted: #101b30;
   --muted-foreground: #93a4c0;
   --accent: #0b5ed7;
@@ -73,14 +75,14 @@
   --destructive-foreground: #ffffff;
   --border: #1b2a45;
   --input: #0c1526;
-  --ring: #3b82f6;
+  --ring: #0b5ed7;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --chart-1: #3b82f6;
-  --chart-2: #22d3ee;
-  --chart-3: #6366f1;
-  --chart-4: #0ea5e9;
-  --chart-5: #818cf8;
+  --chart-1: #0b5ed7;
+  --chart-2: #0b5ed7;
+  --chart-3: #0b5ed7;
+  --chart-4: #0b5ed7;
+  --chart-5: #0b5ed7;
   --sidebar: #070c18;
   --sidebar-foreground: #e8eefb;
   --sidebar-primary: #0b5ed7;
@@ -133,6 +135,17 @@
   --font-sans: var(--font-ui);
   --font-display: var(--font-display-family);
   --font-mono: var(--font-mono-family);
+  /* Flat single-accent palette (legacy utility names alias the brand blue). */
+  --color-primary-dark: var(--primary);
+  --color-primary-light: var(--primary);
+  --color-secondary: var(--primary);
+  --color-secondary-dark: var(--primary);
+  --color-accent: var(--primary);
+  --color-accent-hover: var(--primary);
+  --color-brand-blue: var(--primary);
+  --color-brand-cyan: var(--primary);
+  --color-brand-teal: var(--primary);
+  --color-brand-purple: var(--primary);
 }
 
 @layer base {
@@ -214,6 +227,32 @@
     font-size: var(--text-base);
     font-weight: 500;
     line-height: 1.5;
+  }
+}
+
+/* One family for every element, overriding the legacy base stack. */
+html *:not(svg):not(path) {
+  font-family: var(--font-ui);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-ui);
+}
+
+/* Keep base headings readable in dark mode; Tailwind utilities (text-white, etc.) still win. */
+@layer base {
+  .dark h1,
+  .dark h2,
+  .dark h3,
+  .dark h4,
+  .dark h5,
+  .dark h6 {
+    color: var(--foreground);
   }
 }
 

@@ -11,7 +11,7 @@ export function Cart() {
   if (items.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-16 text-center">
-        <div className="w-20 h-20 bg-muted rounded-full flex items-center justify-center mb-4">
+        <div className="w-20 h-20 bg-muted rounded-lg flex items-center justify-center mb-4">
           <ShoppingCart className="w-10 h-10 text-muted-foreground" />
         </div>
         <p className="text-muted-foreground font-medium">
@@ -29,7 +29,7 @@ export function Cart() {
       {items.map((item) => (
         <div
           key={item.productId}
-          className="flex flex-wrap items-center justify-between bg-card p-4 rounded-lg border border-border hover:border-primary/30 transition-all"
+          className="flex flex-wrap items-center justify-between bg-card p-4 rounded-lg border border-border hover:border-primary/30 transition-colors"
         >
           <div className="flex-1">
             <h4 className="font-semibold truncate">{item.name}</h4>

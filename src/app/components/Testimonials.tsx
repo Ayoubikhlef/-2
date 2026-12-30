@@ -1,5 +1,4 @@
 import { Star, Quote } from 'lucide-react';
-import { motion } from 'motion/react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { brand } from '../config/brand';
 
@@ -7,7 +6,6 @@ interface Testimonial {
   name: string;
   role: { ar: string; fr: string; en: string };
   text: { ar: string; fr: string; en: string };
-  color: string;
 }
 
 const TESTIMONIALS: Testimonial[] = [
@@ -19,7 +17,6 @@ const TESTIMONIALS: Testimonial[] = [
       fr: 'J\'ai commandé une imprimante multifonction, livrée en 2 jours. Service très professionnel.',
       en: 'Ordered a multifunction printer, delivered in 2 days with cash on delivery. Very professional.',
     },
-    color: 'from-blue-500 to-cyan-500',
   },
   {
     name: 'سارة مرابط',
@@ -29,7 +26,6 @@ const TESTIMONIALS: Testimonial[] = [
       fr: 'Achat d\'un ordinateur portable, très bon conseil avant achat. Qualité garantie.',
       en: 'Bought a laptop with accessories; got great advice before buying. Real warranty.',
     },
-    color: 'from-cyan-500 to-blue-600',
   },
   {
     name: 'مهدي زروقي',
@@ -39,7 +35,6 @@ const TESTIMONIALS: Testimonial[] = [
       fr: 'Réparation express de mon PC. Prix clairs, aucun surprise. Je recommande.',
       en: 'Fast PC repair, transparent pricing, no surprises. Highly recommended.',
     },
-    color: 'from-indigo-500 to-blue-500',
   },
   {
     name: 'خديجة بن يوسف',
@@ -49,7 +44,6 @@ const TESTIMONIALS: Testimonial[] = [
       fr: 'Bureau entièrement équipé chez eux. Installation faite, équipe réactive.',
       en: 'Fully equipped my office: printers, supplies, installation service. Responsive team.',
     },
-    color: 'from-sky-500 to-cyan-600',
   },
 ];
 
@@ -57,43 +51,27 @@ export function Testimonials() {
   const { t } = useLanguage();
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.6 }}
-      id="testimonials"
-      className="relative py-20"
-    >
+    <section id="testimonials" className="relative py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <span className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground mb-4">
-            <Quote className="w-4 h-4" />
-            {t({ ar: 'آراء عملائنا', fr: 'Avis de nos clients', en: 'Client Reviews' })}
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-semibold mb-4 text-foreground">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl sm:text-4xl font-semibold mb-3 text-foreground">
             {t({ ar: 'ثقة العملاء هي رأس مالنا', fr: 'La confiance, notre capital', en: 'Trust is our capital' })}
           </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+          <p className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto">
             {t({ ar: `مئات العملاء عبر 69 ولاية يثقون في ${brand.name}`, fr: `Des centaines de clients dans 69 wilayas nous font confiance`, en: `Hundreds of customers across 69 wilayas trust ${brand.name}` })}
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {TESTIMONIALS.map((item, i) => (
-            <motion.div
+          {TESTIMONIALS.map((item) => (
+            <div
               key={item.name}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              whileHover={{ y: -6 }}
-              className="card-copy group relative flex flex-col rounded-3xl border border-border bg-card p-6 shadow-lg hover:shadow-2xl hover:shadow-primary/10 hover:border-primary/40 transition-all duration-300"
+              className="card-copy group relative flex flex-col rounded-xl border border-border bg-card p-6"
             >
-              <Quote className="absolute top-5 left-5 w-8 h-8 text-primary/15 group-hover:text-primary/30 transition-colors" />
+              <Quote className="absolute top-5 left-5 w-8 h-8 text-primary/15" />
               <div className="flex items-center gap-1 mb-4">
                 {Array.from({ length: 5 }).map((_, s) => (
-                  <Star key={s} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                  <Star key={s} className="w-4 h-4 fill-primary text-primary" />
                 ))}
               </div>
               <p className="text-sm leading-relaxed text-muted-foreground mb-6 flex-1">
@@ -108,10 +86,10 @@ export function Testimonials() {
                   <p className="text-[11px] text-muted-foreground truncate">{t(item.role)}</p>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

@@ -1,5 +1,4 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
-import { motion } from 'motion/react';
 import { Package, Truck, CheckCircle, XCircle, Search } from 'lucide-react';
 import { toast } from 'sonner';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -17,10 +16,10 @@ const statusIcons: Record<OrderStatus, typeof Package> = {
 };
 
 const statusColors: Record<OrderStatus, string> = {
-  new: 'from-blue-500 to-blue-600',
-  processing: 'from-amber-500 to-orange-600',
-  completed: 'from-green-500 to-emerald-600',
-  cancelled: 'from-red-500 to-rose-600',
+  new: 'bg-primary',
+  processing: 'bg-primary',
+  completed: 'bg-primary',
+  cancelled: 'bg-red-500',
 };
 
 const statusLabels = {
@@ -30,10 +29,10 @@ const statusLabels = {
 };
 
 const statusBadgeClasses: Record<OrderStatus, string> = {
-  new: 'bg-blue-500/15 text-blue-600 dark:text-blue-400 ring-1 ring-blue-500/30',
-  processing: 'bg-amber-500/15 text-amber-600 dark:text-amber-400 ring-1 ring-amber-500/30',
-  completed: 'bg-green-500/15 text-green-600 dark:text-green-400 ring-1 ring-green-500/30',
-  cancelled: 'bg-red-500/15 text-red-500 dark:text-red-400 ring-1 ring-red-500/30',
+  new: 'bg-primary/10 text-primary',
+  processing: 'bg-primary/10 text-primary',
+  completed: 'bg-primary/10 text-primary',
+  cancelled: 'bg-red-500/10 text-red-600 dark:text-red-400',
 };
 
 function Stepper({ status }: { status: OrderStatus }) {
@@ -52,22 +51,19 @@ function Stepper({ status }: { status: OrderStatus }) {
         return (
           <div key={step} className="flex items-center flex-1 last:flex-none">
             <div className="flex flex-col items-center">
-              <motion.div
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ delay: idx * 0.15, type: 'spring', stiffness: 200 }}
-                className={`relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shadow-lg transition-all duration-500 ${
+              <div
+                className={`relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center transition-colors ${
                   isCancelledStep
-                    ? 'bg-gradient-to-br from-red-500 to-rose-600 ring-2 ring-red-300/50'
+                    ? 'bg-red-500 ring-2 ring-red-500/20'
                     : isActive
-                      ? `bg-gradient-to-br ${statusColors[step]} ring-2 ring-white/20`
+                      ? 'bg-primary ring-2 ring-primary/20'
                       : 'bg-muted ring-1 ring-border'
                 }`}
               >
                 <Icon className={`w-5 h-5 sm:w-6 sm:h-6 transition-colors ${
                   isActive || isCancelledStep ? 'text-white' : 'text-muted-foreground'
                 }`} />
-              </motion.div>
+              </div>
               <span className={`mt-2 text-xs sm:text-sm font-semibold transition-colors duration-300 ${
                 isCancelledStep
                   ? 'text-red-500 dark:text-red-400'
@@ -82,15 +78,9 @@ function Stepper({ status }: { status: OrderStatus }) {
             {!isLast && (
               <div className="flex-1 mx-2 sm:mx-4 relative">
                 <div className="h-1 bg-muted rounded-full overflow-hidden">
-                  <motion.div
-                    initial={{ width: '0%' }}
-                    animate={{ width: isActive ? '100%' : '0%' }}
-                    transition={{ duration: 0.6, delay: idx * 0.2 }}
-                    className={`h-full rounded-full ${
-                      isCancelledStep
-                        ? 'bg-gradient-to-r from-red-500 to-rose-600'
-                        : 'bg-primary'
-                    }`}
+                  <div
+                    className={`h-full rounded-full ${isCancelledStep ? 'bg-red-500' : 'bg-primary'}`}
+                    style={{ width: isActive ? '100%' : '0%' }}
                   />
                 </div>
               </div>
@@ -102,14 +92,9 @@ function Stepper({ status }: { status: OrderStatus }) {
       {isCancelled && (
         <div className="flex items-center ml-2 sm:ml-4">
           <div className="flex flex-col items-center">
-            <motion.div
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ delay: 0.4, type: 'spring', stiffness: 200 }}
-              className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shadow-lg bg-gradient-to-br from-red-500 to-rose-600 ring-2 ring-red-300/50"
-            >
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center bg-red-500 ring-2 ring-red-500/20">
               <XCircle className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-            </motion.div>
+            </div>
             <span className="mt-2 text-xs sm:text-sm font-semibold text-red-500 dark:text-red-400">
               {statusLabels[language].cancelled}
             </span>
@@ -128,12 +113,7 @@ function OrderCard({ order }: { order: OrderRecord }) {
   );
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="bg-card rounded-2xl shadow-lg border border-border overflow-hidden"
-    >
+    <div className="bg-card rounded-xl border border-border overflow-hidden">
       <div className="p-6 sm:p-8 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -197,7 +177,7 @@ function OrderCard({ order }: { order: OrderRecord }) {
 
         <div className="flex items-center justify-between pt-4 border-t border-border">
           <div className="flex items-center gap-2">
-            <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-bold tracking-normal ${
+            <span className={`inline-flex items-center rounded-lg px-3 py-1 text-xs font-bold ${
               order.status === 'cancelled'
                 ? 'bg-red-500/15 text-red-500 dark:text-red-400 ring-1 ring-red-500/30'
                 : order.status === 'completed'
@@ -217,7 +197,7 @@ function OrderCard({ order }: { order: OrderRecord }) {
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -315,14 +295,7 @@ export function OrderTracking() {
   }, [orderId, t]);
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-100px' }}
-      transition={{ duration: 0.6 }}
-      id="order-tracking"
-      className="scroll-mt-24 py-20 bg-gradient-to-b from-white/80 to-slate-50/70 dark:from-transparent dark:to-transparent"
-    >
+    <section id="order-tracking" className="scroll-mt-24 py-16 md:py-24 bg-muted/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="mb-4">
@@ -350,13 +323,13 @@ export function OrderTracking() {
                   fr: 'Entrez le numéro de commande',
                   en: 'Enter order ID',
                 })}
-                className="w-full pl-12 pr-4 py-3.5 bg-card border border-border rounded-2xl focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all text-base shadow-lg"
+                className="w-full pl-12 pr-4 py-3.5 bg-card border border-border rounded-xl focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all text-base shadow-lg"
               />
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="px-8 py-3.5 bg-primary text-primary-foreground rounded-2xl font-bold hover:bg-primary/90 transition-all transform hover:scale-105 active:scale-95 disabled:opacity-50 disabled:hover:scale-100 shadow-lg flex items-center gap-2"
+              className="px-8 py-3.5 bg-primary text-primary-foreground rounded-lg font-bold hover:bg-primary/90 transition-colors disabled:opacity-50 flex items-center gap-2"
             >
               {loading ? (
                 <svg className="animate-spin w-5 h-5" viewBox="0 0 24 24" fill="none">
@@ -386,7 +359,7 @@ export function OrderTracking() {
                   })}
                 </p>
               </div>
-              <span className="inline-flex items-center rounded-full bg-primary/10 text-primary px-3 py-1 text-xs font-bold">
+              <span className="inline-flex items-center rounded-lg bg-primary/10 text-primary px-3 py-1 text-xs font-bold">
                 {recentOrders.length}
               </span>
             </div>
@@ -399,10 +372,10 @@ export function OrderTracking() {
                     key={record.id}
                     type="button"
                     onClick={() => handleSelectOrder(record)}
-                    className="group flex w-full items-center justify-between gap-4 rounded-2xl border border-border bg-card px-4 py-3 text-start shadow-sm transition-all hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                    className="group flex w-full items-center justify-between gap-4 rounded-xl border border-border bg-card px-4 py-3 text-start transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <span className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-1 text-[11px] font-bold tracking-normal ${statusBadgeClasses[record.status]}`}>
+                      <span className={`inline-flex shrink-0 items-center rounded px-2.5 py-1 text-[11px] font-bold ${statusBadgeClasses[record.status]}`}>
                         {statusLabels[language][record.status]}
                       </span>
                       <div className="min-w-0">
@@ -451,6 +424,6 @@ export function OrderTracking() {
           </div>
         )}
       </div>
-    </motion.section>
+    </section>
   );
 }

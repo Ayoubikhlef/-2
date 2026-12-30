@@ -5,7 +5,6 @@ import type { Product } from '../data/products';
 import { getStoredProducts } from '../utils/productStorage';
 import { getWishlist, toggleWishlist, clearWishlist } from '../utils/wishlistStorage';
 import { useCart } from '../contexts/CartContext';
-import { motion, AnimatePresence } from 'motion/react';
 
 export function Wishlist() {
   const { t, language } = useLanguage();
@@ -54,12 +53,7 @@ export function Wishlist() {
   };
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-100px' }}
-      transition={{ duration: 0.6 }}
-      id="wishlist" className="py-20 bg-gradient-to-b from-slate-50/80 to-white/80 dark:from-transparent dark:to-transparent">
+    <section id="wishlist" className="py-16 md:py-24 bg-muted/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
           <div>
@@ -78,7 +72,7 @@ export function Wishlist() {
           {wishlistItems.length > 0 && (
             <button
               onClick={handleClear}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-semibold text-muted-foreground hover:bg-muted transition-all"
+              className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-5 py-3 text-sm font-semibold text-muted-foreground hover:bg-muted transition-colors"
             >
               <Trash2 className="w-4 h-4" />
               {t({ ar: 'مسح المفضلة', fr: 'Vider la liste', en: 'Clear wishlist' })}
@@ -87,7 +81,7 @@ export function Wishlist() {
         </div>
 
         {wishlistItems.length === 0 ? (
-          <div className="rounded-[32px] border border-border bg-card p-12 text-center shadow-lg">
+          <div className="rounded-xl border border-border bg-card p-12 text-center">
             <Heart className="mx-auto mb-6 w-12 h-12 text-primary" />
             <h3 className="text-2xl font-bold mb-3">
               {t({ ar: 'لا يوجد عناصر بعد', fr: 'Aucun article pour le moment', en: 'No items yet' })}
@@ -101,7 +95,7 @@ export function Wishlist() {
             </p>
             <a
               href="#products"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-all"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
             >
               {t({ ar: 'عرض المنتجات', fr: 'Voir les produits', en: 'View products' })}
               <ArrowRightCircle className="w-4 h-4" />
@@ -110,56 +104,52 @@ export function Wishlist() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {wishlistItems.map((product) => (
-              <AnimatePresence key={product.id}>
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  className="card-copy group overflow-hidden rounded-3xl border border-border bg-card shadow-lg transition-all hover:shadow-2xl"
-                >
-                  <div className="relative h-56 overflow-hidden bg-muted">
-                    <img
-                      src={product.image}
-                      alt={language === 'ar' ? product.nameAr : language === 'fr' ? product.nameFr : product.nameEn}
-                      className="h-full w-full object-contain p-6 transition-transform duration-500 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                    <div className="absolute right-4 top-4 rounded-full bg-background/90 p-2 shadow-sm">
-                      <button
-                        onClick={() => handleToggle(product.id)}
-                        aria-label={t({ ar: 'إزالة من المفضلة', fr: 'Retirer des favoris', en: 'Remove from wishlist' })}
-                        className="text-red-500 hover:text-red-600"
-                      >
-                        <Heart className="w-5 h-5" />
-                      </button>
-                    </div>
+              <div
+                key={product.id}
+                className="card-copy group overflow-hidden rounded-xl border border-border bg-card"
+              >
+                <div className="relative h-56 overflow-hidden bg-muted">
+                  <img
+                    src={product.image}
+                    alt={language === 'ar' ? product.nameAr : language === 'fr' ? product.nameFr : product.nameEn}
+                    className="h-full w-full object-contain p-6"
+                    loading="lazy"
+                  />
+                  <div className="absolute right-4 top-4 rounded-lg bg-background/90 p-2">
+                    <button
+                      onClick={() => handleToggle(product.id)}
+                      aria-label={t({ ar: 'إزالة من المفضلة', fr: 'Retirer des favoris', en: 'Remove from wishlist' })}
+                      className="text-red-500 hover:text-red-600"
+                    >
+                      <Heart className="w-5 h-5" />
+                    </button>
                   </div>
-                  <div className="p-6">
-                    <h3 className="text-xl font-bold mb-2">
-                      {language === 'ar' ? product.nameAr : language === 'fr' ? product.nameFr : product.nameEn}
-                    </h3>
-                    <p className="text-sm text-muted-foreground mb-4">
-                      {language === 'ar' ? product.descAr : language === 'fr' ? product.descFr : product.descEn}
-                    </p>
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="font-bold text-lg text-primary">
-                        {product.price.toLocaleString()} د.ج
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => handleOrder(product)}
-                        className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-all"
-                      >
-                        {t({ ar: 'اطلب الآن', fr: 'Commander', en: 'Order' })}
-                      </button>
-                    </div>
+                </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-bold mb-2">
+                    {language === 'ar' ? product.nameAr : language === 'fr' ? product.nameFr : product.nameEn}
+                  </h3>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    {language === 'ar' ? product.descAr : language === 'fr' ? product.descFr : product.descEn}
+                  </p>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-bold text-lg text-primary">
+                      {product.price.toLocaleString()} د.ج
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleOrder(product)}
+                      className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+                    >
+                      {t({ ar: 'اطلب الآن', fr: 'Commander', en: 'Order' })}
+                    </button>
                   </div>
-                </motion.div>
-              </AnimatePresence>
+                </div>
+              </div>
             ))}
           </div>
         )}
       </div>
-    </motion.section>
+    </section>
   );
 }

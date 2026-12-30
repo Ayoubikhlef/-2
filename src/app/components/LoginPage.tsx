@@ -678,7 +678,7 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
   const errorBlock = error ? (
     <div
       role="alert"
-      className="flex items-start gap-2.5 rounded-2xl border border-red-500/25 bg-red-500/[0.08] px-3.5 py-3 text-[12.5px] leading-6 text-red-300"
+      className="flex items-start gap-2.5 rounded-xl border border-red-500/25 bg-red-500/[0.08] px-3.5 py-3 text-[12.5px] leading-6 text-red-300"
     >
       <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
       <span>{error}</span>
@@ -710,7 +710,7 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
 
       {/* Subtle light background. */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,#f7f7f7_0%,#ececec_55%,#e2e2e2_100%)]" />
+        <div className="absolute inset-0 bg-[#ececec]" />
       </div>
 
       <div
@@ -1074,7 +1074,7 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
 
           {mode === 'registered' && (
             <div className="aos-auth-panel mt-5 flex flex-col items-center gap-4 text-center">
-              <span className="grid h-14 w-14 place-items-center rounded-2xl border border-emerald-400/30 bg-emerald-500/10 text-emerald-300 shadow-[0_0_30px_-6px_rgba(16,185,129,.6)]">
+              <span className="grid h-14 w-14 place-items-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
                 <Check className="h-7 w-7" strokeWidth={2.5} aria-hidden="true" />
               </span>
               <p className="text-[14px] leading-6 text-emerald-300">
@@ -1148,7 +1148,7 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
 
           {mode === 'forgot-sent' && (
             <div className="aos-auth-panel mt-5 flex flex-col items-center gap-4 text-center">
-              <span className="grid h-14 w-14 place-items-center rounded-2xl border border-sky-400/30 bg-sky-500/10 text-sky-300 shadow-[0_0_30px_-6px_rgba(56,189,248,.6)]">
+              <span className="grid h-14 w-14 place-items-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
                 <Mail className="h-7 w-7" aria-hidden="true" />
               </span>
               <p className="text-[14px] leading-6 text-sky-200">
@@ -1256,7 +1256,7 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                   setMode('forgot');
                   setError('');
                 }}
-                className="aos-auth-sweep flex h-11 items-center justify-center rounded-2xl bg-gradient-to-r from-blue-600 to-sky-500 px-6 text-[14px] font-bold text-white shadow-[0_14px_30px_-14px_rgba(37,99,235,.95)] transition hover:-translate-y-0.5"
+                className="flex h-11 items-center justify-center rounded-xl bg-primary px-6 text-[14px] font-bold text-white transition-colors hover:bg-primary/90"
               >
                 {t({ ar: 'طلب رابط جديد', fr: 'Demander un nouveau lien', en: 'Request a new link' })}
               </button>
@@ -1305,8 +1305,8 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                     })}
                   </p>
                 </div>
-                <span className="ms-auto flex shrink-0 items-center gap-1.5 rounded-full border-2 border-[#323232] bg-[#e8f7ee] px-2 py-1 text-[9.5px] font-bold text-[#1f7a45]">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#1f7a45]" aria-hidden="true" />
+                <span className="ms-auto flex shrink-0 items-center gap-1.5 rounded border-2 border-[#323232] bg-[#e8f7ee] px-2 py-1 text-[9.5px] font-bold text-[#1f7a45]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#1f7a45]" aria-hidden="true" />
                   {t({ ar: 'نشط', fr: 'Actif', en: 'Active' })}
                 </span>
               </div>

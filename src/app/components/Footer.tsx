@@ -42,10 +42,10 @@ export function Footer() {
               <a href={contact.facebookUrl} target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-lg bg-muted flex items-center justify-center hover:bg-primary transition-colors" aria-label="Facebook">
                 <Facebook className="w-4 h-4" />
               </a>
-              <a href={`tel:${contact.phone}`} className="w-9 h-9 rounded-lg bg-muted flex items-center justify-center hover:bg-green-600 transition-colors" aria-label="Phone">
+              <a href={`tel:${contact.phone}`} className="w-9 h-9 rounded-lg bg-muted flex items-center justify-center hover:bg-primary transition-colors" aria-label="Phone">
                 <Phone className="w-4 h-4" />
               </a>
-              <a href={`mailto:${contact.email}`} className="w-9 h-9 rounded-lg bg-muted flex items-center justify-center hover:bg-orange-500 transition-colors" aria-label="Email">
+              <a href={`mailto:${contact.email}`} className="w-9 h-9 rounded-lg bg-muted flex items-center justify-center hover:bg-primary transition-colors" aria-label="Email">
                 <Mail className="w-4 h-4" />
               </a>
             </div>
@@ -60,56 +60,47 @@ export function Footer() {
               {s.footerQuickLinks.map((link, idx) => (
                 <li key={idx}>
                   <a href={pageHref(link.href)} className="text-muted-foreground hover:text-foreground text-sm transition-colors flex items-center gap-2">
-                    <span className="w-1 h-1 rounded-full bg-primary shrink-0" />
                     {t(link.label)}
                   </a>
                 </li>
               ))}
               <li>
                 <a href={pageHref('#digital-services')} className="text-foreground/70 font-medium hover:text-primary text-sm transition-colors flex items-center gap-2">
-                  <span className="w-1 h-1 rounded-full bg-violet-500 shrink-0" />
                   {t({ ar: 'الخدمات الرقمية وAI', fr: 'Services digitaux & IA', en: 'Digital & AI services' })}
                 </a>
               </li>
               <li>
                 <a href="/create-website" className="text-primary font-semibold hover:text-primary/80 text-sm transition-colors flex items-center gap-2">
-                  <span className="w-1 h-1 rounded-full bg-primary shrink-0" />
                   {t({ ar: 'إنشاء المواقع', fr: 'Création de sites', en: 'Web design' })}
                 </a>
               </li>
               <li>
                 <a href="/premium-services" className="text-primary font-semibold hover:text-primary/80 text-sm transition-colors flex items-center gap-2">
-                  <span className="w-1 h-1 rounded-full bg-primary shrink-0" />
                   {t({ ar: 'الخدمات المميزة', fr: 'Services premium', en: 'Premium services' })}
                 </a>
               </li>
               <li>
                 <a href="/ai-tools" className="text-foreground/70 font-medium hover:text-primary text-sm transition-colors flex items-center gap-2">
-                  <span className="w-1 h-1 rounded-full bg-sky-500 shrink-0" />
                   {t({ ar: '14 أداة ذكاء اصطناعي', fr: '14 outils IA', en: '14 AI tools' })}
                 </a>
               </li>
               <li>
-                <a href="/ai-tools/calculator" className="text-emerald-600 dark:text-emerald-300 font-semibold hover:text-emerald-500 text-sm transition-colors flex items-center gap-2">
-                  <span className="w-1 h-1 rounded-full bg-emerald-500 shrink-0" />
+                <a href="/ai-tools/calculator" className="text-muted-foreground hover:text-foreground text-sm transition-colors flex items-center gap-2">
                   {t({ ar: 'حاسبة أرباح المتجر', fr: 'Calculateur de bénéfices', en: 'Store profit calculator' })}
                 </a>
               </li>
               <li>
-                <a href="/security-checklist" className="text-emerald-600 dark:text-emerald-300 font-semibold hover:text-emerald-500 text-sm transition-colors flex items-center gap-2">
-                  <span className="w-1 h-1 rounded-full bg-emerald-500 shrink-0" />
+                <a href="/security-checklist" className="text-muted-foreground hover:text-foreground text-sm transition-colors flex items-center gap-2">
                   {t({ ar: 'قائمة VIBE CODING — الحماية', fr: 'Liste VIBE CODING — sécurité', en: 'VIBE CODING security list' })}
                 </a>
               </li>
               <li>
-                <a href="/subscription" className="text-indigo-600 dark:text-indigo-300 font-semibold hover:text-indigo-500 text-sm transition-colors flex items-center gap-2">
-                  <span className="w-1 h-1 rounded-full bg-indigo-500 shrink-0" />
+                <a href="/subscription" className="text-muted-foreground hover:text-foreground text-sm transition-colors flex items-center gap-2">
                   {t({ ar: 'اشتراك أدوات الذكاء الاصطناعي', fr: 'Abonnement outils IA', en: 'AI tools subscription' })}
                 </a>
               </li>
               <li>
                 <a href="/login" className="text-muted-foreground hover:text-foreground text-sm transition-colors flex items-center gap-2">
-                  <span className="w-1 h-1 rounded-full bg-primary shrink-0" />
                   {t({ ar: 'تسجيل الدخول', fr: 'Connexion', en: 'Sign in' })}
                 </a>
               </li>
@@ -131,7 +122,6 @@ export function Footer() {
               ].map((item, idx) => (
                 <li key={idx}>
                   <a href={pageHref(item.href)} className="text-muted-foreground hover:text-foreground text-sm transition-colors flex items-center gap-2">
-                    <span className="w-1 h-1 rounded-full bg-primary shrink-0" />
                     {t(item.label)}
                   </a>
                 </li>

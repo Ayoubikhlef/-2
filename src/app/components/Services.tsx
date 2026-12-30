@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { Printer, FileText, Calendar, Wifi, Server, FileCheck, Zap, Shield, Globe, ArrowRight, Brain, TrendingUp } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { getSiteContent } from '../utils/siteContentStorage';
-import { motion } from 'motion/react';
 
 const cardIcons = [Printer, FileText, Calendar, Wifi, Server, Brain, Zap, TrendingUp];
 const digiIcons = [FileCheck, Zap, Shield];
@@ -18,19 +17,10 @@ export function Services() {
   }, []);
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-100px' }}
-      transition={{ duration: 0.6 }}
-      id="services" className="py-16 md:py-20"
-    >
+    <section id="services" className="py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12 md:mb-14">
-          <span className="inline-flex items-center rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground mb-4">
-            {t({ ar: 'خدماتنا', fr: 'Nos Services', en: 'Our Services' })}
-          </span>
-          <h2 className="text-3xl md:text-4xl font-semibold mb-4">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-semibold mb-3">
             {t(content.services.title)}
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">
@@ -38,20 +28,16 @@ export function Services() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {content.services.cards.map((service, index) => {
             const Icon = cardIcons[index] || Printer;
             const image = service.image?.trim();
             return (
-              <motion.div
+              <div
                 key={service.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1, duration: 0.5 }}
-                className="group card-copy bg-white dark:bg-card rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-border overflow-hidden"
+                className="group card-copy bg-card rounded-xl border border-border overflow-hidden"
               >
-                <div className={`relative h-40 sm:h-48 overflow-hidden ${image ? '' : `bg-gradient-to-br ${service.color || 'from-blue-500 to-blue-600'}`}`}>
+                <div className={`relative h-40 sm:h-48 overflow-hidden ${image ? '' : 'bg-muted'}`}>
                   {image ? (
                     <img
                       src={image}
@@ -60,36 +46,32 @@ export function Services() {
                       height={450}
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover"
                     />
                   ) : (
                     <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
-                      <Icon className="h-16 w-16 text-white/90" />
+                      <Icon className="h-16 w-16 text-primary/40" />
                     </div>
                   )}
-                  <div className="absolute top-4 left-4 bg-background p-3 rounded-xl">
+                  <div className="absolute top-4 left-4 bg-background p-3 rounded-lg">
                     <Icon className="w-6 h-6 text-primary" />
                   </div>
                 </div>
 
-                <div className="p-5 md:p-6">
+                <div className="p-6">
                   <h3 className="text-lg font-bold mb-2">{service.title[language]}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{service.description[language]}</p>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
 
           {content.services.digitizationItems.map((item, index) => {
             const Icon = digiIcons[index] || FileCheck;
             return (
-              <motion.div
+              <div
                 key={`dig-${index}`}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1, duration: 0.5 }}
-                className="group card-copy bg-white dark:bg-card rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-border overflow-hidden"
+                className="group card-copy bg-card rounded-xl border border-border overflow-hidden"
               >
                 <div className="relative h-40 sm:h-48 bg-muted/50 overflow-hidden">
                   {item.image ? (
@@ -100,40 +82,34 @@ export function Services() {
                       height={450}
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover"
                     />
                   ) : (
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-16 h-16 bg-card border border-border rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                        <Icon className="w-8 h-8 text-white" />
+                      <div className="w-16 h-16 bg-card border border-border rounded-lg flex items-center justify-center">
+                        <Icon className="w-8 h-8 text-primary" />
                       </div>
                     </div>
                   )}
-                  <div className="absolute top-4 left-4 bg-background p-3 rounded-xl">
+                  <div className="absolute top-4 left-4 bg-background p-3 rounded-lg">
                     <Icon className="w-6 h-6 text-primary" />
                   </div>
                 </div>
-                <div className="p-5 md:p-6">
+                <div className="p-6">
                   <h3 className="text-lg font-bold mb-2">{item.title[language]}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{item.description[language]}</p>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>
 
-        <motion.a
+        <a
           href="/create-website"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="group relative mt-6 flex flex-col items-start gap-4 overflow-hidden rounded-2xl bg-primary p-6 text-primary-foreground shadow-sm transition-all hover:shadow-xl sm:flex-row sm:items-center sm:justify-between md:p-8"
+          className="group relative mt-6 flex flex-col items-start gap-4 overflow-hidden rounded-xl bg-primary p-6 text-primary-foreground sm:flex-row sm:items-center sm:justify-between md:p-8"
         >
-          
-          
           <div className="relative flex items-start gap-4">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-foreground/10 ring-1 ring-primary-foreground/25">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary-foreground/10">
               <Globe className="h-6 w-6" />
             </span>
             <div>
@@ -149,12 +125,12 @@ export function Services() {
               </p>
             </div>
           </div>
-          <span className="relative inline-flex shrink-0 items-center gap-2 rounded-xl bg-primary-foreground px-5 py-3 text-sm font-semibold text-primary transition group-hover:bg-primary-foreground/90">
+          <span className="relative inline-flex shrink-0 items-center gap-2 rounded-lg bg-primary-foreground px-5 py-3 text-sm font-semibold text-primary">
             {t({ ar: 'أنشئ موقعك الآن', fr: 'Créez votre site', en: 'Create your website' })}
             <ArrowRight className="h-4 w-4 rtl:rotate-180" />
           </span>
-        </motion.a>
+        </a>
       </div>
-    </motion.section>
+    </section>
   );
 }

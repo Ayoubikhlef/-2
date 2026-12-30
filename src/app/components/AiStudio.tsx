@@ -11,7 +11,6 @@ import {
   Package,
   RefreshCw,
   ShieldCheck,
-  Sparkles,
   Wand2,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -459,20 +458,20 @@ export function AiStudio({ onRequestService, cvServiceValue, contentServiceValue
     }
     if (status.mock) {
       return {
-        className: 'bg-amber-400/15 text-amber-200 ring-amber-300/30',
-        icon: <Sparkles className="h-3 w-3" />,
+        className: 'bg-primary/15 text-primary ring-primary/30',
+        icon: <AlertCircle className="h-3 w-3" />,
         label: t({ ar: 'وضع تجريبي', fr: 'Mode démo', en: 'Demo mode' }),
       };
     }
     if (status.available) {
       return {
-        className: 'bg-emerald-400/15 text-emerald-200 ring-emerald-300/30',
+        className: 'bg-primary/15 text-primary ring-primary/30',
         icon: <Check className="h-3 w-3" />,
         label: t({ ar: 'متاح الآن', fr: 'Disponible', en: 'Available' }),
       };
     }
     return {
-      className: 'bg-amber-400/15 text-amber-200 ring-amber-300/30',
+      className: 'bg-primary/15 text-primary ring-primary/30',
       icon: <AlertCircle className="h-3 w-3" />,
       label: t({ ar: 'قيد التفعيل', fr: 'En activation', en: 'Being activated' }),
     };
@@ -481,13 +480,12 @@ export function AiStudio({ onRequestService, cvServiceValue, contentServiceValue
   return (
     <section
       id="ai-studio"
-      className="mt-10 scroll-mt-24 overflow-hidden rounded-3xl border border-primary/20 bg-card shadow-sm"
+      className="mt-10 scroll-mt-24 overflow-hidden rounded-xl border border-border bg-card"
     >
-      <div className="relative overflow-hidden bg-gradient-to-br from-gray-900 via-gray-800 to-gray-700 p-6 text-white sm:p-8">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
+      <div className="relative overflow-hidden bg-slate-950 p-6 text-white sm:p-8">
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex items-start gap-4">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/25">
               <Wand2 className="h-6 w-6" />
             </span>
             <div>
@@ -495,7 +493,7 @@ export function AiStudio({ onRequestService, cvServiceValue, contentServiceValue
                 <h3 className="text-xl font-semibold md:text-2xl">
                   {t({ ar: 'AI Studio — جرّب التوليد الآن', fr: 'AI Studio — testez la génération', en: 'AI Studio — try generation now' })}
                 </h3>
-                <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold ring-1 ${statusBadge.className}`}>
+                <span className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-[10px] font-bold ring-1 ${statusBadge.className}`}>
                   {statusBadge.icon}
                   {statusBadge.label}
                 </span>
@@ -518,7 +516,7 @@ export function AiStudio({ onRequestService, cvServiceValue, contentServiceValue
                 type="button"
                 onClick={() => setOutputLang(code)}
                 aria-pressed={outputLang === code}
-                className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold uppercase transition ${
+                className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
                   outputLang === code ? 'bg-white text-slate-900' : 'text-white/70 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -543,7 +541,7 @@ export function AiStudio({ onRequestService, cvServiceValue, contentServiceValue
                   aria-pressed={isActive}
                   className={`inline-flex items-center gap-2 rounded-xl border-2 px-3 py-2 text-xs font-semibold transition sm:text-sm ${
                     isActive
-                      ? 'border-primary bg-primary text-primary-foreground shadow-sm'
+                      ? 'border-primary bg-primary text-primary-foreground'
                       : 'border-border bg-background text-muted-foreground hover:border-primary/40 hover:text-primary'
                   }`}
                 >
@@ -600,7 +598,7 @@ export function AiStudio({ onRequestService, cvServiceValue, contentServiceValue
           </div>
 
           {error && (
-            <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-800 dark:text-amber-200">
+            <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-primary/30 bg-primary/10 p-3 text-sm text-primary dark:text-primary">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <div>
                 <p className="leading-relaxed">{error}</p>
@@ -620,7 +618,7 @@ export function AiStudio({ onRequestService, cvServiceValue, contentServiceValue
             type="button"
             onClick={handleGenerate}
             disabled={loading}
-            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3.5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3.5 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
           >
             {loading ? (
               <>
@@ -642,7 +640,7 @@ export function AiStudio({ onRequestService, cvServiceValue, contentServiceValue
           </button>
 
           <p className="mt-3 flex items-start gap-1.5 text-[11px] leading-relaxed text-muted-foreground">
-            <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
+            <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
             {t({
               ar: 'لا نخزّن مدخلاتك في قاعدة بياناتنا. تُعالج فقط لتوليد النص. لا تكتب معلومات حساسة.',
               fr: 'Vos saisies ne sont pas stockées dans notre base. Elles servent uniquement à générer le texte. N’écrivez pas de données sensibles.',
@@ -656,12 +654,12 @@ export function AiStudio({ onRequestService, cvServiceValue, contentServiceValue
             <div className="flex h-full flex-col">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-primary/10 px-2.5 py-1 text-[10px] font-semibold text-primary dark:text-primary">
                     <Check className="h-3 w-3" />
                     {t({ ar: 'جاهز', fr: 'Prêt', en: 'Ready' })}
                   </span>
                   {result.mock && (
-                    <span className="rounded-full bg-amber-500/10 px-2.5 py-1 text-[10px] font-semibold text-amber-700 dark:text-amber-300">
+                    <span className="rounded-lg bg-primary/10 px-2.5 py-1 text-[10px] font-semibold text-primary dark:text-primary">
                       {t({ ar: 'وضع تجريبي', fr: 'Mode démo', en: 'Demo mode' })}
                     </span>
                   )}
@@ -671,7 +669,7 @@ export function AiStudio({ onRequestService, cvServiceValue, contentServiceValue
                   onClick={copyResult}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-semibold transition hover:border-primary/40 hover:text-primary"
                 >
-                  {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Clipboard className="h-3.5 w-3.5" />}
+                  {copied ? <Check className="h-3.5 w-3.5 text-primary" /> : <Clipboard className="h-3.5 w-3.5" />}
                   {copied
                     ? t({ ar: 'تم النسخ', fr: 'Copié', en: 'Copied' })
                     : t({ ar: 'نسخ النص', fr: 'Copier', en: 'Copy text' })}
@@ -680,7 +678,7 @@ export function AiStudio({ onRequestService, cvServiceValue, contentServiceValue
 
               <div
                 dir={result.language === 'ar' ? 'rtl' : 'ltr'}
-                className="mt-3 max-h-[520px] min-h-[220px] flex-1 overflow-y-auto whitespace-pre-wrap rounded-2xl border border-border bg-background p-4 text-sm leading-relaxed"
+                className="mt-3 max-h-[520px] min-h-[220px] flex-1 overflow-y-auto whitespace-pre-wrap rounded-xl border border-border bg-background p-4 text-sm leading-relaxed"
               >
                 {isolateLtrRuns(result.text)}
               </div>
@@ -714,9 +712,8 @@ export function AiStudio({ onRequestService, cvServiceValue, contentServiceValue
               </div>
             </div>
           ) : (
-            <div className="flex h-full min-h-[320px] flex-col items-center justify-center rounded-2xl border-2 border-dashed border-border bg-background/60 p-8 text-center">
-              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                <Sparkles className="h-7 w-7" />
+            <div className="flex h-full min-h-[320px] flex-col items-center justify-center rounded-xl border-2 border-dashed border-border bg-background/60 p-8 text-center">
+              <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 text-primary">
               </span>
               <h4 className="mt-4 text-lg font-semibold">
                 {t({ ar: 'نتيجتك تظهر هنا', fr: 'Votre résultat apparaîtra ici', en: 'Your result appears here' })}

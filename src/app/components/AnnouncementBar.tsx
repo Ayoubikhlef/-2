@@ -13,19 +13,14 @@ export function AnnouncementBar() {
   const all = ITEMS.map((item) => t(item));
 
   return (
-    <div className="relative z-[var(--z-chrome)] overflow-hidden border-b border-border bg-muted text-muted-foreground py-2 select-none">
-      <div className="flex w-max animate-[aos-marquee_30s_linear_infinite]">
-        {[0, 1].map(dup => (
-          <div key={dup} className="flex shrink-0" aria-hidden={dup === 1}>
-            {all.map((msg, idx) => (
-              <span key={`${dup}-${idx}`} className="mx-8 flex items-center gap-2 whitespace-nowrap text-xs sm:text-sm font-medium">
-                {msg}
-              </span>
-            ))}
-          </div>
+    <div className="relative z-[var(--z-chrome)] border-b border-border bg-muted text-muted-foreground py-2">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-1 px-4 text-xs sm:text-sm font-medium">
+        {all.map((msg, idx) => (
+          <span key={idx} className="flex items-center gap-2">
+            {msg}
+          </span>
         ))}
       </div>
-      <style>{`@keyframes aos-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }`}</style>
     </div>
   );
 }

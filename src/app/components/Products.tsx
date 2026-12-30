@@ -610,9 +610,9 @@ export function Products() {
     : '';
 
   return (
-    <section id="products" aria-busy={loading || undefined} className="py-20 bg-gradient-to-b from-white/80 to-slate-50/70 dark:from-transparent dark:to-transparent">
+    <section id="products" aria-busy={loading || undefined} className="py-16 md:py-24 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <div className="text-center mb-12">
           <h2 className="mb-4">
             {t({ ar: 'منتجات الإعلام الآلي', fr: 'Produits informatiques', en: 'IT Products' })}
           </h2>
@@ -624,7 +624,7 @@ export function Products() {
         {loading ? (
           <SkeletonGrid />
         ) : products.length === 0 ? (
-          <div className="mx-auto max-w-xl rounded-3xl border border-border bg-card/70 px-6 py-14 text-center shadow-sm">
+          <div className="mx-auto max-w-xl rounded-xl border border-border bg-card/70 px-6 py-14 text-center">
             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
               <Store className="h-7 w-7" />
             </div>
@@ -722,7 +722,7 @@ export function Products() {
               <SlidersHorizontal className="w-4 h-4" />
               {t({ ar: 'الفلاتر', fr: 'Filtres', en: 'Filters' })}
               {activeFilterCount > 0 && (
-                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[11px] font-bold text-primary-foreground">
+                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded bg-primary px-1 text-[11px] font-bold text-primary-foreground">
                   {activeFilterCount}
                 </span>
               )}
@@ -739,7 +739,7 @@ export function Products() {
                   role="tab"
                   aria-selected={activeCategory === key}
                   onClick={() => setActiveCategory(key)}
-                  className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all ${
+                  className={`px-5 py-2.5 rounded-lg text-sm font-semibold transition-all ${
                     activeCategory === key
                       ? 'bg-primary text-primary-foreground'
                       : 'bg-card border border-border text-muted-foreground hover:border-primary hover:text-primary'
@@ -874,7 +874,7 @@ export function Products() {
                     aria-current={page === item ? 'page' : undefined}
                     className={`inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-2 text-sm font-semibold transition sm:h-10 sm:min-w-10 ${
                       page === item
-                        ? 'bg-primary text-primary-foreground shadow-sm'
+                        ? 'bg-primary text-primary-foreground'
                         : 'border border-border bg-card text-foreground hover:bg-muted'
                     }`}
                   >
@@ -915,7 +915,7 @@ export function Products() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ type: 'spring', duration: 0.5 }}
-            className="w-full sm:max-w-4xl aos-sheet rounded-t-[28px] sm:rounded-[32px] border border-border bg-background shadow-2xl"
+            className="w-full sm:max-w-4xl aos-sheet rounded-t-xl sm:rounded-xl border border-border bg-background shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative">
@@ -1017,7 +1017,7 @@ export function Products() {
                     closeProductDetails();
                     setTimeout(() => openOrderModal(product!), 100);
                   }}
-                  className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-3 transition-all shadow-sm btn-liquid"
+                  className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-3 transition-all btn-liquid"
                 >
                   <ShoppingCart className="w-5 h-5" />
                   {t({ ar: 'اطلب الآن', fr: 'Commander maintenant', en: 'Order Now' })}
@@ -1126,7 +1126,7 @@ export function Products() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.6 }}
-                    className="max-w-md mx-auto rounded-3xl border border-border bg-gradient-to-br from-card to-muted/50 p-6 mb-10 text-right shadow-lg"
+                    className="max-w-md mx-auto rounded-xl border border-border bg-card p-6 mb-10 text-right"
                     dir="auto"
                   >
                     <div className="flex items-center gap-3 mb-5 pb-4 border-b border-border">
@@ -1163,7 +1163,7 @@ export function Products() {
                   >
                     <button
                       onClick={closeOrderModal}
-                      className="inline-flex items-center justify-center gap-3 rounded-full bg-primary px-10 py-5 text-primary-foreground font-bold text-xl shadow-xl shadow-primary/30 hover:shadow-2xl hover:shadow-primary/40 hover:scale-105 transition-all duration-300 btn-liquid"
+                      className="inline-flex items-center justify-center gap-3 rounded-lg bg-primary px-8 py-4 text-primary-foreground font-bold text-lg transition-colors hover:bg-primary/90 btn-liquid"
                     >
                       <Heart className="w-6 h-6" />
                       {t({ ar: 'شكراً، تم ✓', fr: 'Merci ✓', en: 'Thank you ✓' })}
@@ -1175,13 +1175,13 @@ export function Products() {
               /* 📝 Order Form */
               <form onSubmit={handleOrderSubmit}>
                 {/* Header + compact product summary */}
-                <div className="relative px-5 sm:px-8 pt-6 sm:pt-8 pb-6 border-b border-border bg-gradient-to-br from-primary/[0.04] to-transparent safe-area-top">
+                <div className="relative px-5 sm:px-8 pt-6 sm:pt-8 pb-6 border-b border-border bg-muted/30 safe-area-top">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0 flex-1">
-                      <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-semibold mb-3">
+                      <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-primary">
                         <ShoppingCart className="w-4 h-4" />
                         {t({ ar: 'نموذج طلب', fr: 'Formulaire de commande', en: 'Order Form' })}
-                      </div>
+                      </p>
 
                       {/* Compact summary: image · name · price */}
                       <div className="flex items-center gap-3 mb-3">
@@ -1418,11 +1418,11 @@ export function Products() {
                   </div>
 
                   {/* Right: Order Summary Sidebar */}
-                  <div className="min-w-0 p-6 sm:p-8 border-t lg:border-t-0 lg:border-s border-border bg-gradient-to-b from-muted/30 to-background">
+                  <div className="min-w-0 p-6 sm:p-8 border-t lg:border-t-0 lg:border-s border-border bg-muted/20">
                     <div className="sticky top-8 space-y-6">
                       <div>
                         <div className="flex items-center gap-3 mb-5">
-                          <div className="w-10 h-10 rounded-2xl bg-primary text-primary-foreground flex items-center justify-center shadow-sm">
+                          <div className="w-10 h-10 rounded-2xl bg-primary text-primary-foreground flex items-center justify-center">
                             <ShoppingCart className="w-5 h-5" />
                           </div>
                           <p className="text-lg font-bold">{t({ ar: 'ملخص الطلب', fr: 'Résumé', en: 'Order Summary' })}</p>
@@ -1533,7 +1533,7 @@ export function Products() {
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="hidden sm:block w-full rounded-2xl bg-primary px-6 py-5 text-primary-foreground font-bold text-xl shadow-sm hover:shadow-2xl hover:shadow-primary/30 hover:scale-[1.02] transition-all duration-300 btn-liquid disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
+                        className="hidden sm:block w-full rounded-2xl bg-primary px-6 py-5 text-primary-foreground font-bold text-xl hover:shadow-2xl hover:shadow-primary/30 hover:scale-[1.02] transition-all duration-300 btn-liquid disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
                       >
                         {submitting
                           ? t({ ar: 'جارٍ إرسال الطلب...', fr: 'Envoi en cours...', en: 'Sending order...' })
@@ -1552,7 +1552,7 @@ export function Products() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full rounded-2xl bg-primary px-6 py-4 min-h-[52px] text-primary-foreground font-bold text-lg shadow-sm transition-all duration-300 btn-liquid disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="w-full rounded-2xl bg-primary px-6 py-4 min-h-[52px] text-primary-foreground font-bold text-lg transition-all duration-300 btn-liquid disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     {submitting
                       ? t({ ar: 'جارٍ إرسال الطلب...', fr: 'Envoi en cours...', en: 'Sending order...' })
