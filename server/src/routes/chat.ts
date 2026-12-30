@@ -1,6 +1,7 @@
 import { Router, Request, Response } from 'express';
 import { z } from 'zod';
 import { processMessage } from '../services/ai';
+import { answerSiteQuestion } from '../services/siteAssistant';
 import { semanticSearch, isReady } from '../services/rag';
 
 export const chatRouter = Router();
@@ -15,6 +16,22 @@ chatRouter.post('/', async (req: Request, res: Response) => {
     const { message, language } = chatSchema.parse(req.body);
 
     const lang = language || ( /[\u0600-\u06FF]/.test(message) ? 'ar' : /[a-z]/i.test(message) ? 'en' : 'fr' );
+
+    // Local site knowledge: template queries (every matching template) and
+    // simple site questions are answered without touching the product index.
+    try {
+      const siteAnswer = await answerSiteQuestion(message, lang);
+      if (siteAnswer) {
+        return res.json({
+          reply: siteAnswer.reply,
+          products: [],
+          templates: siteAnswer.templates || [],
+          type: siteAnswer.kind === 'templates' ? 'templates' : 'site',
+        });
+      }
+    } catch {
+      // Local knowledge failed; continue with the normal flow.
+    }
 
     if (isReady()) {
       const results = await semanticSearch(message, 5);

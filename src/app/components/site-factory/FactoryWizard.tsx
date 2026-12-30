@@ -110,7 +110,43 @@ export function FactoryWizard({
 }) {
   const { t, language } = useLanguage();
   const [step, setStep] = useState(1);
-  const [draft, setDraft] = useState<Draft>(() => emptyDraft(language));
+  // Preselect from /create-website?template=<slug> (and ?package=<slug>).
+  const urlTemplateSlug = useMemo(() => {
+    try {
+      return (new URLSearchParams(window.location.search).get('template') || '').trim();
+    } catch {
+      return '';
+    }
+  }, []);
+  const urlPackageSlug = useMemo(() => {
+    try {
+      return (new URLSearchParams(window.location.search).get('package') || '').trim();
+    } catch {
+      return '';
+    }
+  }, []);
+  const [draft, setDraft] = useState<Draft>(() => {
+    const base = emptyDraft(language);
+    if (urlTemplateSlug) {
+      const template = config.templates.find((item) => item.slug === urlTemplateSlug && item.isActive !== false);
+      if (template) {
+        base.templateSlug = template.slug;
+        base.primaryColor = template.accent;
+      }
+    }
+    if (urlPackageSlug) {
+      const pack = config.packages.find((item) => item.slug === urlPackageSlug);
+      if (pack) base.packageSlug = pack.slug;
+    }
+    return base;
+  });
+  // When arriving via ?template=<slug>, scroll to the wizard so the
+  // preselected template is visible.
+  useEffect(() => {
+    if (!urlTemplateSlug) return;
+    const element = document.getElementById('factory-wizard');
+    if (element) element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [urlTemplateSlug]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState('');
   const [subdomainState, setSubdomainState] = useState<SubdomainState>({ status: 'idle' });

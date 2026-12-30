@@ -4,6 +4,9 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { useCart } from '../contexts/CartContext';
 import { getStoredProducts } from '../utils/productStorage';
 import { api, getAccessToken } from '../utils/api';
+import { answerSiteQuestion } from '../ai/siteKnowledge';
+import type { TemplateMatch } from '../ai/templateSearch';
+import type { SiteLink } from '../ai/siteKnowledge';
 
 function loadProducts() {
   return getStoredProducts([]).filter((product) => !product.hidden);
@@ -46,32 +49,34 @@ interface ChatMsg {
   role: 'user' | 'assistant';
   text: string;
   products?: ProductResult[];
+  templates?: TemplateMatch[];
+  templateTotal?: number;
+  links?: SiteLink[];
 }
 
 const infoResponses: Record<string, Record<string, string>> = {
   ar: {
     payment: 'نقبل **الدفع عند الاستلام** (Cash on Delivery) في جميع أنحاء الجزائر 🇩🇿\n\nتدفع نقداً عند استلام طلبك — لا حاجة لبطاقة بنكية.',
-    shipping: 'نوصل لجميع ولايات الجزائر 🇩🇿\n\n- المدة: **2-5 أيام عمل** حسب منطقتك\n- التكلفة: حسب الوزن والمسافة',
+    shipping: 'نوصل لجميع ولايات الجزائر 🇩🇿\n\n- المدة: **1-3 أيام عمل** حسب منطقتك\n- التكلفة: حسب الوزن والمسافة',
     warranty: 'جميع منتجاتنا عليها **ضمان رسمي** ✅\n\nالتفاصيل موجودة في صفحة كل منتج. للاستفسار، تواصل معنا.',
-    hours: '🕐 **مواعيد العمل:**\n\n- السبت → الخميس: 9:00 صباحاً – 6:00 مساءً\n- الجمعة: إجازة\n\nاتصل بنا عبر الهاتف أو الواتساب.',
-    default: 'كيف أقدر أساعدك؟ 😊\n\nاكتب اسم منتج أو اسأل عن:\n- 💳 **الدفع**\n- 🚚 **الشحن والتوصيل**\n- 🛡️ **الضمان**\n- 🕐 **ساعات العمل**',
+    hours: '🕐 **مواعيد العمل:**\n\n- السبت → الخميس: 08:00 - 19:00\n- الجمعة: إجازة\n\nاتصل بنا عبر الهاتف أو الواتساب.',
+    default: 'كيف أقدر أساعدك؟ 😊\n\nاكتب اسم منتج أو اسأل عن:\n- 💳 **الدفع**\n- 🚚 **الشحن والتوصيل**\n- 🛡️ **الضمان**\n- 🕐 **ساعات العمل**\n- ❓ **أي شيء عن الموقع**',
   },
   fr: {
     payment: 'Nous acceptons le **paiement à la livraison** (Cash on Delivery) dans toute l\'Algérie 🇩🇿\n\nPayez en espèces à la réception.',
-    shipping: 'Livraison dans toutes les wilayas 🇩🇿\n\n- Délai: **2-5 jours ouvrables**\n- Frais: selon poids et distance',
+    shipping: 'Livraison dans toutes les wilayas 🇩🇿\n\n- Délai : **1-3 jours ouvrables** selon votre région\n- Frais : selon poids et distance',
     warranty: 'Tous nos produits ont une **garantie officielle** ✅\n\nContactez-nous pour plus d\'infos.',
-    hours: '🕐 **Horaires:**\n\n- Samedi → Jeudi: 9h-18h\n- Vendredi: Fermé',
-    default: 'Comment puis-je vous aider? 😊\n\nCherchez un produit ou demandez:\n- 💳 **Paiement**\n- 🚚 **Livraison**\n- 🛡️ **Garantie**\n- 🕐 **Horaires**',
+    hours: '🕐 **Horaires :**\n\n- Samedi → Jeudi: 08:00 - 19:00\n- Vendredi: Fermé',
+    default: 'Comment puis-je vous aider ? 😊\n\nCherchez un produit ou demandez :\n- 💳 **Paiement**\n- 🚚 **Livraison**\n- 🛡️ **Garantie**\n- 🕐 **Horaires**\n- ❓ **Tout ce qui concerne le site**',
   },
   en: {
     payment: 'We accept **Cash on Delivery** throughout Algeria 🇩🇿\n\nPay cash when you receive your order.',
-    shipping: 'Delivery to all wilayas 🇩🇿\n\n- Duration: **2-5 business days**\n- Cost: based on weight and distance',
+    shipping: 'Delivery to all wilayas 🇩🇿\n\n- Duration: **1-3 business days** depending on your area\n- Cost: based on weight and distance',
     warranty: 'All products have **official warranty** ✅\n\nDetails on each product page.',
-    hours: '🕐 **Working hours:**\n\n- Saturday → Thursday: 9AM–6PM\n- Friday: Closed',
-    default: 'How can I help? 😊\n\nSearch for a product or ask about:\n- 💳 **Payment**\n- 🚚 **Shipping**\n- 🛡️ **Warranty**\n- 🕐 **Hours**',
+    hours: '🕐 **Working hours:**\n\n- Saturday → Thursday: 08:00 - 19:00\n- Friday: Closed',
+    default: 'How can I help? 😊\n\nSearch for a product or ask about:\n- 💳 **Payment**\n- 🚚 **Shipping**\n- 🛡️ **Warranty**\n- 🕐 **Hours**\n- ❓ **Anything about the site**',
   },
 };
-
 function renderMarkdown(text: string): string {
   let html = text
     .replace(/&/g, '&amp;')
@@ -231,9 +236,9 @@ export function AIAssistant() {
   useEffect(() => {
     if (open && messages.length === 0) {
       const g = {
-        ar: '👋 مرحباً بك في **المساعد الذكي للمتجر**!\n\nأقدر أساعدك في:\n- 🔍 البحث عن منتجات\n- 💳 الدفع والشحن\n- 🛡️ الضمان وساعات العمل\n\nاكتب سؤالك أو اختر من الاقتراحات 👇',
-        fr: '👋 Bienvenue sur **l\'assistant intelligent de la boutique** !\n\nJe peux vous aider avec :\n- 🔍 Recherche de produits\n- 💳 Paiement et livraison\n- 🛡️ Garantie et horaires\n\nPosez votre question ou choisissez une suggestion 👇',
-        en: '👋 Welcome to the **store smart assistant**!\n\nI can help you with:\n- 🔍 Product search\n- 💳 Payment & shipping\n- 🛡️ Warranty & hours\n\nAsk your question or pick a suggestion 👇',
+        ar: '👋 مرحباً بك في **المساعد الذكي**!\n\nأقدر أساعدك في:\n- 🔍 البحث عن منتجات\n- 🧩 القوالب الجاهزة\n- 💳 الدفع والتوصيل\n- ❓ أي شيء عن الموقع\n\nاكتب سؤالك أو اختر من الاقتراحات 👇',
+        fr: '👋 Bienvenue sur **l\'assistant intelligent** !\n\nJe peux vous aider avec :\n- 🔍 Recherche de produits\n- 🧩 Modèles prêts\n- 💳 Paiement et livraison\n- ❓ Tout ce qui concerne le site\n\nPosez votre question ou choisissez une suggestion 👇',
+        en: '👋 Welcome to the **AI assistant**!\n\nI can help you with:\n- 🔍 Product search\n- 🧩 Ready templates\n- 💳 Payment & shipping\n- ❓ Anything about the site\n\nAsk your question or pick a suggestion 👇',
       };
       setMessages([{ role: 'assistant', text: g[language] }]);
     }
@@ -258,6 +263,25 @@ export function AIAssistant() {
     if (textareaRef.current) { textareaRef.current.style.height = 'auto'; }
 
     const lang = getLang(text);
+
+    // Local site knowledge first: templates (with every matching template)
+    // and site questions are answered without a network call.
+    try {
+      const siteAnswer = await answerSiteQuestion(text, lang);
+      if (siteAnswer) {
+        setMessages(prev => [...prev, {
+          role: 'assistant',
+          text: siteAnswer.reply,
+          templates: siteAnswer.templates,
+          templateTotal: siteAnswer.templateTotal,
+          links: siteAnswer.links,
+        }]);
+        setLoading(false);
+        return;
+      }
+    } catch {
+      // Local knowledge failed; fall through to the server.
+    }
 
     try {
       const data = await api.post<{ reply: string; products: any[]; type: string }>('/chat', { message: text, language: lang });
@@ -296,31 +320,30 @@ export function AIAssistant() {
 
   const suggestionCards = [
     {
-      icon: '🔍',
-      title: t({ ar: 'ابحث عن منتج', fr: 'Chercher un produit', en: 'Search products' }),
+      icon: '🧩',
+      title: t({ ar: 'قوالب جاهزة', fr: 'Modèles prêts', en: 'Ready templates' }),
+      desc: t({ ar: 'أعين لي قوالب لمخبزة', fr: 'Donnez-moi des modèles de boulangerie', en: 'Give me bakery templates' }),
+      prompt: t({ ar: 'قوالب لمخبزة', fr: 'Modèles de boulangerie', en: 'Bakery templates' }),
+    },
+    {
+      icon: '❓',
+      title: t({ ar: 'كل شيء في الموقع', fr: 'Tout sur le site', en: 'Everything about the site' }),
+      desc: t({ ar: 'ما الذي يمكنك أن تجيب عنه؟', fr: 'Qu\'est-ce que vous voulez savoir ?', en: 'What should I tell you?' }),
+      prompt: t({ ar: 'ما الذي يمكنك أن تجيب عنه؟', fr: 'Qu\'est-ce que vous voulez savoir ?', en: 'What should I tell you?' }),
+    },
+    {
+      icon: '🛒',
+      title: t({ ar: 'البحث عن منتج', fr: 'Chercher un produit', en: 'Search products' }),
       desc: t({ ar: 'طابعة، ماوس، كيبورد...', fr: 'Imprimante, souris, clavier...', en: 'Printer, mouse, keyboard...' }),
       prompt: t({ ar: 'أريد طابعة', fr: 'Je cherche une imprimante', en: 'I need a printer' }),
     },
     {
       icon: '💳',
-      title: t({ ar: 'طرق الدفع', fr: 'Moyens de paiement', en: 'Payment methods' }),
-      desc: t({ ar: 'كاش عند الاستلام', fr: 'Cash à la livraison', en: 'Cash on delivery' }),
-      prompt: t({ ar: 'كيف أدفع؟', fr: 'Comment payer?', en: 'How to pay?' }),
-    },
-    {
-      icon: '🚚',
-      title: t({ ar: 'الشحن', fr: 'Livraison', en: 'Shipping' }),
-      desc: t({ ar: 'الجزائر كلها', fr: 'Toute l\'Algérie', en: 'All Algeria' }),
-      prompt: t({ ar: 'مدة التوصيل', fr: 'Délai de livraison', en: 'Delivery time' }),
-    },
-    {
-      icon: '🛡️',
-      title: t({ ar: 'الضمان', fr: 'Garantie', en: 'Warranty' }),
-      desc: t({ ar: 'ضمان رسمي', fr: 'Garantie officielle', en: 'Official warranty' }),
-      prompt: t({ ar: 'هل فيه ضمان؟', fr: 'Y a-t-il une garantie?', en: 'Is there warranty?' }),
+      title: t({ ar: 'الدفع والتوصيل', fr: 'Paiement et livraison', en: 'Payment & shipping' }),
+      desc: t({ ar: 'كاش، واتساب، وأسعار التوصيل', fr: 'Cash, WhatsApp, delivery fees', en: 'Cash, WhatsApp, delivery fees' }),
+      prompt: t({ ar: 'كيف أدفع والتوصيل؟', fr: 'Comment payer et livrer ?', en: 'How to pay and deliver?' }),
     },
   ];
-
   return (
     <>
         {!open && showBubble && (
@@ -376,6 +399,51 @@ export function AIAssistant() {
                       className={`text-sm leading-relaxed ${msg.role === 'user' ? 'text-primary-foreground' : 'text-foreground'}`}
                       dangerouslySetInnerHTML={{ __html: renderMarkdown(msg.text) }}
                     />
+                    {msg.templates && msg.templates.length > 0 && (
+                      <div className="mt-3 space-y-2 border-t border-border pt-2">
+                        {msg.templates.map((tpl) => (
+                          <div key={tpl.slug} className="rounded-xl border border-border bg-muted/50 p-3">
+                            <p className="text-sm font-semibold">{tpl.name}</p>
+                            {tpl.description && <p className="text-xs text-muted-foreground">{tpl.description}</p>}
+                            <p className="text-[10px] text-muted-foreground">{tpl.categoryLabel}</p>
+                            <div className="mt-2 flex flex-wrap gap-2">
+                              <a
+                                href={tpl.previewUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-xs rounded-lg border border-border bg-background px-3 py-1.5 hover:bg-muted transition-colors"
+                              >
+                                {t({ ar: 'معاينة', fr: 'Aperçu', en: 'Preview' })}
+                              </a>
+                              <a
+                                href={tpl.useUrl}
+                                className="text-xs rounded-lg border border-border bg-background px-3 py-1.5 hover:bg-muted transition-colors"
+                              >
+                                {t({ ar: 'استخدم القالب', fr: 'Utiliser le modèle', en: 'Use template' })}
+                              </a>
+                            </div>
+                          </div>
+                        ))}
+                        {msg.templateTotal && msg.templates.length < msg.templateTotal && (
+                          <p className="text-[10px] text-muted-foreground">
+                            {t({ ar: 'و', fr: 'et', en: 'and' })} {msg.templateTotal - msg.templates.length} {t({ ar: 'قالب آخر', fr: 'modèle restant', en: 'more template' })}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                    {msg.links && msg.links.length > 0 && (
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {msg.links.map((link) => (
+                          <a
+                            key={link.href}
+                            href={link.href}
+                            className="text-[10px] rounded-lg border border-border bg-muted/50 px-2.5 py-1 text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors"
+                          >
+                            {link.label}
+                          </a>
+                        ))}
+                      </div>
+                    )}
                     {msg.products && msg.products.length > 0 && (
                       <div className={`mt-3 space-y-1.5 border-t pt-2 ${msg.role === 'user' ? 'border-white/20' : 'border-border'}`}>
                         {msg.products.map((p) => (

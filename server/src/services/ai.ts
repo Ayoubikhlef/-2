@@ -22,7 +22,8 @@ export interface ProductResult {
 export interface ChatResponse {
   reply: string;
   matchedProducts: ProductResult[];
-  type: 'products' | 'greeting' | 'info' | 'unknown';
+  type: 'products' | 'greeting' | 'info' | 'unknown' | 'templates' | 'site';
+  templates?: unknown[];
 }
 
 const greetings: Record<string, string[]> = {

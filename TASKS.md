@@ -347,3 +347,13 @@ enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still incl
 - [x] Owner follow-up: restored the animated hero background (`TechHeroBackground` canvas/grid/scan + `hero-readability` veil) in `Hero.tsx` when no admin bg image is set; verified light/dark desktop+mobile screenshots (`shots/hero-*.png`).
 - [x] Restored the top announcement bar marquee animation in `AnnouncementBar.tsx` (RTL-safe duplicate track, 30s loop, reduced-motion opt-out).
 - [ ] Owner reviews screenshots; commit/push intended files only (do not commit owner-dirty `package.json`, `package-lock.json`, `src/styles/tailwind.css`, `.agents/*`, `public/*.html`, `skills-lock.json`, or untracked dirs).
+
+## 2026-12-30 later - AI assistant site-wide answers + template search
+- [x] Added client template search (`src/app/ai/templateSearch.ts`) that returns every matching template for niche queries (pharmacy/bakery/clinic/...).
+- [x] Added client site knowledge (`src/app/ai/siteKnowledge.ts`) for services/digital/AI tools/subscriptions/site-factory/pricing/contact/delivery/payment/warranty/FAQ/security/account/policies.
+- [x] Updated `AIAssistant.tsx` to answer site/template questions locally, render template preview/use links, and keep product/chat fallbacks.
+- [x] Added `/create-website?template=<slug>` preselect in `FactoryWizard.tsx`.
+- [x] Added server-side template/site answer path (`server/src/services/siteAssistant.ts`, `server/src/routes/chat.ts`, `server/src/services/ai.ts`).
+- [x] Verified: vite build pass; server tsc pass; root tsc only pre-existing capture-error.ts; template search smoke test (pharmacy/bakery/clinic/dental) passed.
+- [ ] Manual browser smoke in running dev server: ask "قوالب لصيدلية" / "قوالب لمخبزة" / site questions and confirm rendered template cards + links on desktop/mobile.
+- [ ] Consider expanding server siteAssistant to full parity with client siteKnowledge (currently covers templates + basic site facts).
