@@ -1305,10 +1305,7 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                     })}
                   </p>
                 </div>
-                <span className="ms-auto flex shrink-0 items-center gap-1.5 rounded border-2 border-[#323232] bg-[#e8f7ee] px-2 py-1 text-[9.5px] font-bold text-[#1f7a45]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#1f7a45]" aria-hidden="true" />
-                  {t({ ar: 'نشط', fr: 'Actif', en: 'Active' })}
-                </span>
+
               </div>
 
               <ul className="relative mt-3.5 grid grid-cols-2 gap-2">
