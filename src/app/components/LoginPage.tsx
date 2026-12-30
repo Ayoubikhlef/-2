@@ -878,23 +878,80 @@ export function LoginPage({ onClose, onAuthenticated }: { onClose: () => void; o
                       {t({ ar: 'نسيت كلمة المرور؟', fr: 'Mot de passe oublié ?', en: 'Forgot password?' })}
                     </button>
 
-                    <label className="flex cursor-pointer select-none items-center gap-2 text-[13px] font-semibold text-[#555]">
+                    {/* From Uiverse.io by KhaledMatalkah - https://uiverse.io/KhaledMatalkah/tame-owl-66
+                        MIT License, Copyright (c) KhaledMatalkah */}
+                    <style>{`
+                      .remember-uiv-checkbox {
+                        display: inline-flex;
+                        align-items: center;
+                        cursor: pointer;
+                        user-select: none;
+                        font-size: 13px;
+                        font-weight: 600;
+                        color: #555;
+                        transition: color 0.3s;
+                      }
+                      .remember-uiv-checkbox input[type="checkbox"] {
+                        position: absolute;
+                        opacity: 0;
+                        width: 1px;
+                        height: 1px;
+                        pointer-events: none;
+                      }
+                      .remember-uiv-checkbox .remember-uiv-checkmark {
+                        width: 24px;
+                        height: 24px;
+                        border: 2px solid #333;
+                        border-radius: 4px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        margin-inline-end: 10px;
+                        transition: background-color 0.3s, border-color 0.3s, transform 0.3s;
+                        transform-style: preserve-3d;
+                        background-color: #fff;
+                        flex-shrink: 0;
+                      }
+                      .remember-uiv-checkbox .remember-uiv-checkmark::before {
+                        content: "\\2713";
+                        font-size: 16px;
+                        color: transparent;
+                        transition: color 0.3s, transform 0.3s;
+                        line-height: 1;
+                      }
+                      .remember-uiv-checkbox input[type="checkbox"]:checked + .remember-uiv-checkmark {
+                        background-color: #333;
+                        border-color: #333;
+                        transform: scale(1.1) rotateZ(360deg) rotateY(360deg);
+                      }
+                      .remember-uiv-checkbox input[type="checkbox"]:checked + .remember-uiv-checkmark::before {
+                        color: #fff;
+                      }
+                      .remember-uiv-checkbox:hover {
+                        color: #666;
+                      }
+                      .remember-uiv-checkbox:hover .remember-uiv-checkmark {
+                        border-color: #666;
+                        background-color: #f0f0f0;
+                        transform: scale(1.05);
+                      }
+                      .remember-uiv-checkbox input[type="checkbox"]:focus-visible + .remember-uiv-checkmark {
+                        box-shadow: 0 0 3px 2px rgba(0, 0, 0, 0.2);
+                        outline: none;
+                      }
+                      .remember-uiv-checkbox .remember-uiv-checkmark,
+                      .remember-uiv-checkbox input[type="checkbox"]:checked + .remember-uiv-checkmark {
+                        transition: background-color 1.3s, border-color 1.3s, color 1.3s, transform 0.3s;
+                      }
+                    `}</style>
+                    <label className="remember-uiv-checkbox">
                       <input
+                        name="remember-me"
                         type="checkbox"
                         checked={remember}
                         onChange={(event) => setRemember(event.target.checked)}
-                        className="peer sr-only"
                       />
-                      <span
-                        aria-hidden="true"
-                        className={`grid h-[18px] w-[18px] place-items-center rounded-[4px] border-2 transition peer-focus-visible:ring-2 peer-focus-visible:ring-[#2d8cf0]/40 ${
-                          remember
-                            ? 'border-[#323232] bg-[#323232]'
-                            : 'border-[#323232] bg-white'
-                        }`}
-                      >
-                        {remember && <Check className="h-3 w-3 text-white" strokeWidth={3} />}
-                      </span>
+                      <span className="remember-uiv-checkmark" aria-hidden="true"></span>
                       {t({ ar: 'تذكرني', fr: 'Se souvenir de moi', en: 'Remember me' })}
                     </label>
                   </div>
