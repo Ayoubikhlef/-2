@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 import { ArrowRight, Phone, Globe } from 'lucide-react';
 import { getSiteContent } from '../utils/siteContentStorage';
 import { getSiteSettings } from '../utils/siteSettingsStorage';
+import { TechHeroBackground } from './TechHeroBackground';
 
 export function Hero() {
   const { t } = useLanguage();
@@ -20,21 +21,28 @@ export function Hero() {
 
   return (
     <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center overflow-hidden bg-background">
-      {hasBgImage && (
-        <div className="absolute inset-0">
-          <img
-            src={content.hero.bgImage}
-            alt=""
-            width={1920}
-            height={1080}
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-slate-950/55" />
-        </div>
-      )}
+      <div className="absolute inset-0">
+        {hasBgImage ? (
+          <>
+            <img
+              src={content.hero.bgImage}
+              alt=""
+              width={1920}
+              height={1080}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-slate-950/55" />
+          </>
+        ) : (
+          <>
+            <TechHeroBackground />
+            <div className="hero-readability absolute inset-0" />
+          </>
+        )}
+      </div>
 
       {/* Content */}
       <div className="relative w-full px-4 sm:px-6 lg:px-8 py-16 md:py-24">
