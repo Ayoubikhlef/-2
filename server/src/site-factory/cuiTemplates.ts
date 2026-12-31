@@ -17,8 +17,7 @@ export interface CuiTemplateDetail {
   fonts: string[];
 }
 
-export const CUI_TEMPLATES: TemplateSeed[] = [
-  {
+export const CUI_TEMPLATES: TemplateSeed[] = [  {
     slug: "cui-ai",
     category: "saas",
     accent: "#f7b765",
@@ -29,8 +28,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage produit IA — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A page for an AI day assistant in amber on near-black. Loose notes sort themselves into a day you can use. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-vet",
     category: "medical",
     accent: "#8a2a12",
@@ -41,8 +39,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage clinique vétérinaire — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "An animal clinic page with separate waiting rooms for dogs and cats, prices for common visits and questions to ask. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-architect",
     category: "agency",
     accent: "#7d3420",
@@ -53,8 +50,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage studio d'architecture — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "An architecture studio page in stone and rust, with a sample wall whose light follows the hour you choose. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-bakery",
     category: "bakery",
     accent: "#3a1a15",
@@ -65,8 +61,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage boulangerie — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A bakery page in deep red with croissants you can bite, and pastries that fly into a box of six to collect. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-barber",
     category: "beauty",
     accent: "#5d4c41",
@@ -77,8 +72,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage barbier — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A barbershop page with a price list, a booking calendar and a turning pole. Booking a chair stamps a paper ticket. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-tailor",
     category: "fashion",
     accent: "#2a1b13",
@@ -89,8 +83,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage tailleur sur mesure — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A bespoke tailor's page where lapel, buttons, pockets, lining and cloth redraw the jacket in front of you. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-bike-workshop",
     category: "service",
     accent: "#ff5340",
@@ -101,8 +94,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage atelier vélo — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A bicycle workshop page with a wheel you can true. Tighten the right spokes until it runs straight. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-bookshop",
     category: "store",
     accent: "#17153b",
@@ -113,8 +105,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage librairie — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A bookshop page that begins with a full shelf. Pull a book by its spine and it turns its cover to you. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-hotel",
     category: "hotel",
     accent: "#33382a",
@@ -125,8 +116,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage hôtel boutique — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A lakeside hotel page in olive and cream, with rooms to leaf through and a calendar that adds up your nights. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-campsite",
     category: "travel",
     accent: "#ffb59a",
@@ -137,8 +127,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage camping — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A campsite page with a meadow you can choose from. Drag the sun and see which pitch has morning light and which has shade. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-garage",
     category: "automotive",
     accent: "#ecf522",
@@ -149,8 +138,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage réparation automobile — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A tyre and car repair page in black and acid yellow, with a wheel that rolls as you scroll and prices for each wheel size. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-climbing-gym",
     category: "fitness",
     accent: "#d6a262",
@@ -161,8 +149,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage salle d'escalade — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A climbing gym page with this week's wall on it. Pick a grade and the route lights up, hold by hold. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-coffee",
     category: "restaurant",
     accent: "#b5400e",
@@ -173,8 +160,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage café — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A coffee bar page with chunky type and loose beans, a drinks list, a table request and a stamp card. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dentist",
     category: "medical",
     accent: "#a3c6e2",
@@ -185,8 +171,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage clinique dentaire — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A dental clinic page in pale blue with an implant shown in parts, treatments and prices, a family plan and booking. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-fashion",
     category: "fashion",
     accent: "#f6fafc",
@@ -197,8 +182,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage mode — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "An outerwear shop page where the temperature you choose changes the jacket, the snow and the light. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-fintech",
     category: "saas",
     accent: "#4d7cff",
@@ -209,8 +193,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage fintech — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A bank card page in cobalt and amber, where the card breaks into squares as you scroll and some of them fly to the till when you pay. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-florist",
     category: "store",
     accent: "#1f3a2c",
@@ -221,8 +204,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage fleuriste — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A flower shop page where you pick stems one by one, watch the jar fill up and have the bunch tied in kraft paper. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-furniture",
     category: "store",
     accent: "#43270f",
@@ -233,8 +215,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage magasin de meubles — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "An armchair maker's page in sage green, with chairs that drop in behind the brand name and change fabric. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-grocer",
     category: "store",
     accent: "#f8cf3c",
@@ -245,8 +226,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage épicerie — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A grocery page with shelves to walk through, a crate you fill for Thursday pickup and a weekly farm box in sizes you can compare. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-cleaning",
     category: "cleaning",
     accent: "#0f1d3a",
@@ -257,8 +237,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage nettoyage à domicile — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A home cleaning page with a price calculator and before and after sliders. A cloth wipes the dust off the first photo, or follows your pointer. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-cinema",
     category: "visual",
     accent: "#ffc25c",
@@ -269,8 +248,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage cinéma indépendant — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A cinema page lit by one projector. Pick a film and its cut-paper scene is thrown onto the screen; choose a time and your seats. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-kindergarten",
     category: "education",
     accent: "#12382a",
@@ -281,8 +259,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage école maternelle — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A kindergarten page made of wooden blocks. Build with them at the top, and the same shapes hold the day, the rooms and the fees. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-law",
     category: "lawyer",
     accent: "#0a2036",
@@ -293,8 +270,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage cabinet d'avocats — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A law firm page in navy with an engraved statue of Justice, papers that sort themselves into folders and a clear list of fees. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-museum",
     category: "visual",
     accent: "#ff6f55",
@@ -305,8 +281,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage musée — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A museum page about creatures too small to see. Turn a glass skeleton, slide the magnification and book a time to visit. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-festival",
     category: "events",
     accent: "#ffc940",
@@ -317,8 +292,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage festival de musique — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A forest festival page. Tap the sun to set it, and the line-up, the tickets and the colours turn to night. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-music-school",
     category: "education",
     accent: "#12352a",
@@ -329,8 +303,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage école de musique — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A music school page with a paper roll running through it. Punch a hole and it becomes a note. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-night-train",
     category: "travel",
     accent: "#ffab7d",
@@ -341,8 +314,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage train de nuit — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A night train page seen from your berth. Pull the blind and the country runs past the window until morning. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-charity",
     category: "nonprofit",
     accent: "#a3e79b",
@@ -353,8 +325,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage association à but non lucratif — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A well-repair charity page with what each gift pays for, a well that fills as you give and a way to report a dry one. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-course",
     category: "education",
     accent: "#ff8420",
@@ -365,8 +336,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage cours en ligne — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "An evening school page for drawing, lettering, photo and print, with six courses you can try in small exercises before you buy. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-swim-lido",
     category: "fitness",
     accent: "#ffb35c",
@@ -377,8 +347,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage piscine en plein air — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A page for an outdoor pool that is mostly water. Swim down it and the lane line keeps you company. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-pasta-bar",
     category: "restaurant",
     accent: "#b06a1c",
@@ -389,8 +358,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage bar à pâtes — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A pasta bar page that extrudes its own menu. Change the die and the dough comes out in another shape. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-plant-shop",
     category: "store",
     accent: "#7fae84",
@@ -401,8 +369,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage boutique de plantes — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A plant shop page from pressed leaf to living pot. Tell it how much light you have and the right plants stand up. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-plumber",
     category: "service",
     accent: "#16282a",
@@ -413,8 +380,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage plomberie et chauffage — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A plumber's page with a copper pipe that is laid as you scroll. Turn the last valve and the booking form opens. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-pottery-studio",
     category: "store",
     accent: "#6f86b8",
@@ -425,8 +391,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage atelier de poterie — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A pottery studio page where you dip the bowl yourself. The glaze runs, the kiln door shuts, and the colour that comes out is not the one that went in. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-realestate",
     category: "realestate",
     accent: "#f3bd8f",
@@ -437,8 +402,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage immobilier — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "An estate agent's page for houses seen after sunset. Move the evening along and the sky and windows change. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-restaurant",
     category: "restaurant",
     accent: "#a01620",
@@ -449,8 +413,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage restaurant — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A burger restaurant page in dark red with a page-wide title, the grill menu and a lunch deal. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-saas",
     category: "saas",
     accent: "#0b7568",
@@ -461,8 +424,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage SaaS — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A page for club membership software with a live sign-up demo, a price by member count and hand-drawn scenes. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-logistics",
     category: "company",
     accent: "#cf4315",
@@ -473,8 +435,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage expédition et logistique — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A shipping line's page with a crane that stacks your order and prices it, and a ship that sails its route as you scroll. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-skincare",
     category: "beauty",
     accent: "#5f6f45",
@@ -485,8 +446,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage soins de la peau — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A skincare page with a cream surface you can smear, a jar that opens as you scroll and a three-step routine to build. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-travel",
     category: "travel",
     accent: "#9c4527",
@@ -497,8 +457,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage voyages en petits groupes — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A small-group travel page with trips to filter, and a van you drag along one day's road. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-devtool",
     category: "saas",
     accent: "#dde5ff",
@@ -509,8 +468,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage éditeur de logiciels — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A page for a small software maker in pixel type on dark navy, with 3D cubes that build the word you type. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-stationer",
     category: "store",
     accent: "#15204a",
@@ -521,8 +479,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage papeterie — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A stationery shop page with a tray of ink. Drop colours, pull a comb through them and have your own pattern wrapped around a notebook. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-gym",
     category: "gym",
     accent: "#0b5ed7",
@@ -533,8 +490,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage musculation — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A barbell gym page in black and grey. Choosing classes loads plates onto the bar and adds up the monthly price. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-tea-house",
     category: "restaurant",
     accent: "#5f8f80",
@@ -545,8 +501,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage salon de thé — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A tea house page that steeps while you read. Every tea has its own water, its own time and its own colour. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-watch-repair",
     category: "service",
     accent: "#5c0d1c",
@@ -557,8 +512,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage réparation de montres — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A watch repair page with an open movement in the middle. Take it apart by scrolling, and put it back by scrolling up. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-spa",
     category: "beauty",
     accent: "#3b1a12",
@@ -569,8 +523,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "Page d'atterrissage yoga et spa — modèle page d'atterrissage AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A yoga and sound bath studio page in sand and rust, with a breathing guide, a class timetable and prices. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-pricing-scoops",
     category: "pricing",
     accent: "#cfe3a8",
@@ -581,8 +534,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page tarifs - By the scoop — modèle page de tarifs AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Pricing you stack yourself. Every feature is a scoop, and the cone bends a little more with each one. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-pricing-ember",
     category: "pricing",
     accent: "#c93f0d",
@@ -593,8 +545,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page tarifs - Ember cards — modèle page de tarifs AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Two wide project packages, one glowing like a coal, with switches that add work, time and price as you flip them. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-pricing-folders",
     category: "pricing",
     accent: "#aef4cd",
@@ -605,8 +556,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page tarifs - Folder tabs — modèle page de tarifs AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A pricing page made of three coloured folders standing at different heights in a drawer. Pull one up to read it, then compare everything in the table below. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-pricing-forest",
     category: "pricing",
     accent: "#0f443d",
@@ -617,8 +567,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page tarifs - Forest ledger — modèle page de tarifs AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A deep green pricing page with a lime middle plan and a calculator that shows what you keep of each payment. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-pricing-meadow",
     category: "pricing",
     accent: "#d8371c",
@@ -629,8 +578,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page tarifs - Meadow plans — modèle page de tarifs AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A pricing page in a painted meadow. Choose how many people you are and that many poppies come up in the field. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-pricing-neon",
     category: "pricing",
     accent: "#ffd23f",
@@ -641,8 +589,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page tarifs - Neon outline — modèle page de tarifs AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Four plans drawn as neon outlines on black. Move your team size and the light runs to the plan that fits. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-pricing-oxblood",
     category: "pricing",
     accent: "#2b0c13",
@@ -653,8 +600,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page tarifs - Oxblood serif — modèle page de tarifs AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A tall serif pricing page on oxblood, with a ribbon that unfurls over the yearly price and questions that open like a letter. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-pricing-painted",
     category: "pricing",
     accent: "#9b3520",
@@ -665,8 +611,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page tarifs - Painted plan — modèle page de tarifs AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A quiet cream pricing page where watercolour blooms across whichever plan you look at. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-pricing-flight",
     category: "pricing",
     accent: "#8a5a2b",
@@ -677,8 +622,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page tarifs - Paper plane to rocket — modèle page de tarifs AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A usage slider that turns a paper plane into a balloon, an airship, a jet and a rocket, each with its own plan and row of the table. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-pricing-canal",
     category: "pricing",
     accent: "#1b2340",
@@ -689,8 +633,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page tarifs - Rise a level — modèle page de tarifs AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Pricing as a flight of canal locks. Add people to your team and the boat is lifted into the next plan. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-pricing-columns",
     category: "pricing",
     accent: "#f7b52c",
@@ -701,8 +644,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page tarifs - Ruled columns — modèle page de tarifs AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Four ruled columns that stay on top while you scroll the comparison, with a usage slider that points to the right plan. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-pricing-tickets",
     category: "pricing",
     accent: "#0c1236",
@@ -713,8 +655,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page tarifs - Ticket counter — modèle page de tarifs AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Conference passes as real tickets. Switch the pass, choose how many, and tear the stub to check out. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-pricing-violet",
     category: "pricing",
     accent: "#5010dd",
@@ -725,8 +666,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page tarifs - Ultraviolet plans — modèle page de tarifs AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A bold violet pricing page where a longer commitment slides the price down, with add-ons that go straight onto the total. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-habit-knit",
     category: "dashboard",
     accent: "#3c1148",
@@ -737,8 +677,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "écran d'application - A row a day — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A habit tracker that knits. Every day you keep adds a row, and the year becomes a scarf. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-agenda",
     category: "dashboard",
     accent: "#615d48",
@@ -749,8 +688,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "tableau de bord - Big number agenda — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "An agenda led by enormous day numbers. Drag to plan, and free time shows itself as a shape between the meetings. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-player-sleeve",
     category: "dashboard",
     accent: "#22302d",
@@ -761,8 +699,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "écran d'application - Big sleeve — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A pink music page with half a green record, a huge artist name and a track list that turns the disc to its groove. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-tides",
     category: "dashboard",
     accent: "#07332f",
@@ -773,8 +710,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "tableau de bord - Brass tides — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A harbour dashboard where the tide is worked out in front of you. Turn the day forward and six wheels add up to one wave. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-car",
     category: "dashboard",
     accent: "#ff8a3d",
@@ -785,8 +721,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "tableau de bord - Charging bay — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A car screen in black and ice blue with a little electric van. Plug it in, set how far you want to go and watch it fill. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-climate",
     category: "dashboard",
     accent: "#e8701a",
@@ -797,8 +732,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "tableau de bord - Climate wall — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A black wall panel for heat, power and water, with a thermostat made of a hundred fine lines you can comb with your finger. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-clinic",
     category: "dashboard",
     accent: "#f8d968",
@@ -809,8 +743,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "tableau de bord - Clinic day — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A doctor's day in butter yellow, pink and lime: patients, visits and notes, all changing with the patient you pick. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-weather-dots",
     category: "dashboard",
     accent: "#0891b2",
@@ -821,8 +754,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "écran d'application - Dot weather — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Weather on black, drawn only with white dots. Clouds gather, rain falls and the sun burns through as you scrub the day. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-split-abacus",
     category: "dashboard",
     accent: "#96093f",
@@ -833,8 +765,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "écran d'application - Fair share — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A bill splitter with an abacus. Slide the beads and everybody's share moves until it comes out even. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-island",
     category: "dashboard",
     accent: "#1b3df2",
@@ -845,8 +776,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "tableau de bord - Floating island — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A trip planner around a floating piece of mountain land. Turn it, choose a trail and the path lights up on the ground. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-house-plan",
     category: "dashboard",
     accent: "#d9694f",
@@ -857,8 +787,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "tableau de bord - Floor plan — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "An office floor seen from above in the evening. See who sits where, book a desk, and its lamp comes on. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-market",
     category: "dashboard",
     accent: "#252038",
@@ -869,8 +798,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "tableau de bord - Flower auction — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Live prices at a flower auction in soft light: candles, bids and lots, with a clock that runs down until somebody buys. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-focus",
     category: "dashboard",
     accent: "#8fdac6",
@@ -881,8 +809,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "tableau de bord - Focus blocks — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A week planner in apricot and sea green on deep petrol, with a timer that drains the block you are working on and fills your week. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-player-dial",
     category: "dashboard",
     accent: "#f0440c",
@@ -893,8 +820,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "écran d'application - Hard dial — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A dark music player that feels like a machined object: a heavy dial, soft buttons and one orange light. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-harvest",
     category: "dashboard",
     accent: "#83a63f",
@@ -905,8 +831,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "tableau de bord - Harvest overview — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A tea estate's morning on one screen: lots, tastings and weather laid over a misty hillside that changes with the hour. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-bees",
     category: "dashboard",
     accent: "#2c1531",
@@ -917,8 +842,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "tableau de bord - Hive minder — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A beekeeper's screen where the frame of comb is the chart. Cells fill with honey through the season and a tap shows what each one holds. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-invoices",
     category: "dashboard",
     accent: "#a6f02c",
@@ -929,8 +853,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "tableau de bord - Invoice desk — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A dark invoice desk with a notched panel. Pick an invoice, send a reminder or mark it paid, and every total follows. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-cues",
     category: "dashboard",
     accent: "#54618f",
@@ -941,8 +864,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "tableau de bord - Lights, go — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A show control screen for one evening. Press go and the bars fly, the lights change and the clock knows how late you are. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-moon",
     category: "dashboard",
     accent: "#d8361b",
@@ -953,8 +875,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "tableau de bord - Moon almanac — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A sky almanac with one huge date, the moon as it stands tonight and small instruments for planets, sunrise and tides. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-kitchen",
     category: "dashboard",
     accent: "#13202e",
@@ -965,8 +886,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "écran d'application - On the rail — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A kitchen screen for a full Friday night. Tickets slide along the rail and the dishes that belong together finish together. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-house",
     category: "dashboard",
     accent: "#3b1d0f",
@@ -977,8 +897,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "tableau de bord - Open house — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A small house with its roof off. Switch a lamp or warm a room and you see it happen inside the model. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-parcel",
     category: "dashboard",
     accent: "#ffd02e",
@@ -989,8 +908,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "tableau de bord - Parcel route — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Parcels on the way across a hand-drawn city map. Pick one and its route is traced street by street to the door. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-board",
     category: "dashboard",
     accent: "#3f63c9",
@@ -1001,8 +919,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "tableau de bord - Pastel board — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A pastel project board where cards tilt as you carry them, columns make room, and it all works from the keyboard too. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-synth-patch",
     category: "dashboard",
     accent: "#7a2c2f",
@@ -1013,8 +930,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "écran d'application - Patch bay — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "An oxblood synthesizer with patch cables. Pull a cable from one socket to another and you hear and see what changed. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-inbox-holes",
     category: "dashboard",
     accent: "#2c4a7d",
@@ -1025,8 +941,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "écran d'application - Pigeonholes — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "An inbox shaped like a mail room. Letters arrive as envelopes and you throw them into the right pigeonhole, or read them first. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-synth-deck",
     category: "dashboard",
     accent: "#ff5a24",
@@ -1037,8 +952,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "écran d'application - Pocket sampler — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A pocket sampler you can play. Tap the pads, record a loop over sixteen steps and turn the knobs while it runs. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-tanks",
     category: "dashboard",
     accent: "#075c46",
@@ -1049,8 +963,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "tableau de bord - Portholes — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A stock screen of round glass gauges filled with liquid. Turn the days forward, see which one runs dry first and order in time. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-player-stack",
     category: "dashboard",
     accent: "#d9f0b4",
@@ -1061,8 +974,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "écran d'application - Record crate — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A crate of records you flick through with a finger. Pull one up and the room takes its colours. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-payday",
     category: "dashboard",
     accent: "#d3fa58",
@@ -1073,8 +985,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "tableau de bord - Renewals desk — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Every subscription the office pays for, dark with lime. Drag a renewal date, switch one off and the year's total answers. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-solar",
     category: "dashboard",
     accent: "#4a2c93",
@@ -1085,8 +996,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "tableau de bord - Shadow hours — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A home solar dashboard laid out round a sundial. Move the shadow and the whole house follows the sun. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-player-sides",
     category: "dashboard",
     accent: "#20303c",
@@ -1097,8 +1007,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "écran d'application - Side A, side B — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A record player split into a dark and a light half by a lightning line. Flip the record and the whole room changes sides. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-breath",
     category: "dashboard",
     accent: "#4f9c97",
@@ -1109,8 +1018,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "tableau de bord - Slow morning — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A wellbeing screen split into a light day and a dark night half, with a breathing exercise that moves everything at once. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-gloss",
     category: "dashboard",
     accent: "#0891b2",
@@ -1121,8 +1029,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "tableau de bord - Studio monochrome — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A project screen in black, white and chrome, with a wire coil that winds up as the work gets finished. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-trail",
     category: "dashboard",
     accent: "#d3f36b",
@@ -1133,8 +1040,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "tableau de bord - Summit log — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A climbing log around a mountain drawn in contour lines. Turn it, follow the route and see how each camp felt. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-seat-sun",
     category: "dashboard",
     accent: "#7c3441",
@@ -1145,8 +1051,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "écran d'application - Sunny side — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Pick a train seat by its sunlight. Drag through the journey and watch the light move over the seats. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-training",
     category: "dashboard",
     accent: "#f2523d",
@@ -1157,8 +1062,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "tableau de bord - Training log — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A training dashboard in white, black and warm yellow, where honeycomb cells fill as you tick off the day's workout. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-garden-wheel",
     category: "dashboard",
     accent: "#ffd93b",
@@ -1169,8 +1073,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "tableau de bord - Turn to April — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A garden planner on a paper wheel. Turn it to the month and it tells you what to sow, plant and pick. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-chat-orb",
     category: "dashboard",
     accent: "#e8ee72",
@@ -1181,8 +1084,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "écran d'application - Voice orb — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A dark assistant with one glowing orb that listens, thinks and answers, and a conversation you can really start. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-storm",
     category: "dashboard",
     accent: "#232741",
@@ -1193,8 +1095,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "tableau de bord - Wind watch — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A wind forecast for turbine crews, inside the weather. Drag through the day and clouds, rain, lightning and rotors follow. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dash-loom",
     category: "dashboard",
     accent: "#c1432b",
@@ -1205,284 +1106,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "tableau de bord - Woven week — modèle tableau de bord AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A studio's hours woven into cloth. Each project is a colour of yarn, each day a band, and lifting a thread shows where the time went. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
-    slug: "cui-game-animals",
-    category: "game",
-    accent: "#1f4438",
-    sortOrder: -901,
-    name: { ar: "AOS Tech Store - لعبة - Animal beds", fr: "AOS Tech Store - jeu - Animal beds", en: "AOS Tech Store - Animal beds: Game" },
-    description: {
-      ar: "لعبة - Animal beds — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "jeu - Animal beds — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "A soft logic puzzle: give every sleepy animal a bed of exactly the right size until the whole floor is covered. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
-    slug: "cui-game-blocks",
-    category: "game",
-    accent: "#3b2b26",
-    sortOrder: -900,
-    name: { ar: "AOS Tech Store - لعبة - Block tray", fr: "AOS Tech Store - jeu - Block tray", en: "AOS Tech Store - Block tray: Game" },
-    description: {
-      ar: "لعبة - Block tray — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "jeu - Block tray — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "A small block puzzle you can really play: drag the three pieces onto the board, fill rows and columns, keep it empty. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
-    slug: "cui-game-colours",
-    category: "game",
-    accent: "#2a2350",
-    sortOrder: -899,
-    name: { ar: "AOS Tech Store - لعبة - Colour islands", fr: "AOS Tech Store - jeu - Colour islands", en: "AOS Tech Store - Colour islands: Game" },
-    description: {
-      ar: "لعبة - Colour islands — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "jeu - Colour islands — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "A colour game on small islands: mix paint drop by drop until it matches the shore, with as few drops as you can. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
-    slug: "cui-game-brew",
-    category: "game",
-    accent: "#d6a588",
-    sortOrder: -898,
-    name: { ar: "AOS Tech Store - شاشة لعبة - Copper still", fr: "AOS Tech Store - écran de jeu - Copper still", en: "AOS Tech Store - Copper still: Game screen" },
-    description: {
-      ar: "شاشة لعبة - Copper still — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "écran de jeu - Copper still — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "A crafting screen around a copper still. Drop in what you gathered, mind the heat and catch the potion as it drips. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
-    slug: "cui-game-stitch",
-    category: "game",
-    accent: "#9a4a14",
-    sortOrder: -897,
-    name: { ar: "AOS Tech Store - لعبة - Cross stitch", fr: "AOS Tech Store - jeu - Cross stitch", en: "AOS Tech Store - Cross stitch: Game" },
-    description: {
-      ar: "لعبة - Cross stitch — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "jeu - Cross stitch — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "An embroidery hoop you fill stitch by stitch. Follow the numbers in the margin and a small picture appears in thread. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
-    slug: "cui-game-avatar",
-    category: "game",
-    accent: "#4a2224",
-    sortOrder: -896,
-    name: { ar: "AOS Tech Store - لعبة - Dress the hero", fr: "AOS Tech Store - jeu - Dress the hero", en: "AOS Tech Store - Dress the hero: Game" },
-    description: {
-      ar: "لعبة - Dress the hero — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "jeu - Dress the hero — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "A character screen in a night forest: change hat, coat, boots and companion, and the hero tries each one on. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
-    slug: "cui-game-backpack",
-    category: "game",
-    accent: "#2a1b16",
-    sortOrder: -895,
-    name: { ar: "AOS Tech Store - لعبة - Field notebook", fr: "AOS Tech Store - jeu - Field notebook", en: "AOS Tech Store - Field notebook: Game" },
-    description: {
-      ar: "لعبة - Field notebook — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "jeu - Field notebook — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "A game inventory drawn in a ring-bound notebook. Drag things around the page, look at them closely and combine two into a third. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
-    slug: "cui-game-mancala",
-    category: "game",
-    accent: "#0a1557",
-    sortOrder: -894,
-    name: { ar: "AOS Tech Store - لعبة - Forty-eight stones", fr: "AOS Tech Store - jeu - Forty-eight stones", en: "AOS Tech Store - Forty-eight stones: Game" },
-    description: {
-      ar: "لعبة - Forty-eight stones — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "jeu - Forty-eight stones — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "Mancala against the computer. Scoop a cup, drop the glass stones one by one around the board and collect more than half. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
-    slug: "cui-game-cards",
-    category: "game",
-    accent: "#15163f",
-    sortOrder: -893,
-    name: { ar: "AOS Tech Store - شاشة لعبة - Hand of four", fr: "AOS Tech Store - écran de jeu - Hand of four", en: "AOS Tech Store - Hand of four: Game screen" },
-    description: {
-      ar: "شاشة لعبة - Hand of four — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "écran de jeu - Hand of four — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "A card table with a hand to play. Fan the cards, drag one onto the cloth and watch the round play out, or build your own deck. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
-    slug: "cui-game-pond",
-    category: "game",
-    accent: "#2b1259",
-    sortOrder: -892,
-    name: { ar: "AOS Tech Store - لعبة - Hook a duck", fr: "AOS Tech Store - jeu - Hook a duck", en: "AOS Tech Store - Hook a duck: Game" },
-    description: {
-      ar: "لعبة - Hook a duck — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "jeu - Hook a duck — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "A ring of little boats goes round the pond. Lower the hook at the right moment and lift one out. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
-    slug: "cui-game-map",
-    category: "game",
-    accent: "#c9472a",
-    sortOrder: -891,
-    name: { ar: "AOS Tech Store - شاشة لعبة - Island of squares", fr: "AOS Tech Store - écran de jeu - Island of squares", en: "AOS Tech Store - Island of squares: Game screen" },
-    description: {
-      ar: "شاشة لعبة - Island of squares — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "écran de jeu - Island of squares — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "A level map laid out as a spiral board. Throw the dice of your progress, hop to the next square and peek into each one. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
-    slug: "cui-game-results",
-    category: "game",
-    accent: "#dc2333",
-    sortOrder: -890,
-    name: { ar: "AOS Tech Store - شاشة لعبة - Last lap", fr: "AOS Tech Store - écran de jeu - Last lap", en: "AOS Tech Store - Last lap: Game screen" },
-    description: {
-      ar: "شاشة لعبة - Last lap — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "écran de jeu - Last lap — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "The screen after the race. Tin cars roll onto the podium, the times count up and your best lap drives again beside you. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
-    slug: "cui-game-pegs",
-    category: "game",
-    accent: "#360634",
-    sortOrder: -889,
-    name: { ar: "AOS Tech Store - لعبة - Last peg standing", fr: "AOS Tech Store - jeu - Last peg standing", en: "AOS Tech Store - Last peg standing: Game" },
-    description: {
-      ar: "لعبة - Last peg standing — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "jeu - Last peg standing — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "Peg solitaire on a glossy board. Jump, take, and see how few you can leave. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
-    slug: "cui-game-league",
-    category: "game",
-    accent: "#4a3022",
-    sortOrder: -888,
-    name: { ar: "AOS Tech Store - لعبة - League podium", fr: "AOS Tech Store - jeu - League podium", en: "AOS Tech Store - League podium: Game" },
-    description: {
-      ar: "لعبة - League podium — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "jeu - League podium — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "A weekly league where three podium blocks rise and players overtake each other when you earn points. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
-    slug: "cui-game-path",
-    category: "game",
-    accent: "#2a2550",
-    sortOrder: -887,
-    name: { ar: "AOS Tech Store - لعبة - Lesson path", fr: "AOS Tech Store - jeu - Lesson path", en: "AOS Tech Store - Lesson path: Game" },
-    description: {
-      ar: "لعبة - Lesson path — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "jeu - Lesson path — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "A learning game home with a winding path of lessons, a mascot that cheers, and a short lesson you can really play. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
-    slug: "cui-game-heroes",
-    category: "game",
-    accent: "#f787ad",
-    sortOrder: -886,
-    name: { ar: "AOS Tech Store - شاشة لعبة - Nested heroes", fr: "AOS Tech Store - écran de jeu - Nested heroes", en: "AOS Tech Store - Nested heroes: Game screen" },
-    description: {
-      ar: "شاشة لعبة - Nested heroes — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "écran de jeu - Nested heroes — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "A character picker made of nesting dolls. Twist one open to find the next hero inside, with their powers painted on the shell. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
-    slug: "cui-game-market",
-    category: "game",
-    accent: "#f0bb4c",
-    sortOrder: -885,
-    name: { ar: "AOS Tech Store - لعبة - Night market stall", fr: "AOS Tech Store - jeu - Night market stall", en: "AOS Tech Store - Night market stall: Game" },
-    description: {
-      ar: "لعبة - Night market stall — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "jeu - Night market stall — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "A potion stall you can shop at. Weigh the coin, haggle once, and watch the shelf empty. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
-    slug: "cui-game-skittles",
-    category: "game",
-    accent: "#a5e5e2",
-    sortOrder: -884,
-    name: { ar: "AOS Tech Store - لعبة - Nine down", fr: "AOS Tech Store - jeu - Nine down", en: "AOS Tech Store - Nine down: Game" },
-    description: {
-      ar: "لعبة - Nine down — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "jeu - Nine down — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "A lane, a wooden ball and nine pins. Flick it with a curve and watch them argue about falling. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
-    slug: "cui-game-ladder",
-    category: "game",
-    accent: "#55cc4b",
-    sortOrder: -883,
-    name: { ar: "AOS Tech Store - لعبة - One letter at a time", fr: "AOS Tech Store - jeu - One letter at a time", en: "AOS Tech Store - One letter at a time: Game" },
-    description: {
-      ar: "لعبة - One letter at a time — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "jeu - One letter at a time — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "Turn one word into another by changing a single letter each step. Every rung has to be a real word. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
-    slug: "cui-game-match",
-    category: "game",
-    accent: "#1f2c52",
-    sortOrder: -882,
-    name: { ar: "AOS Tech Store - لعبة - Pairs", fr: "AOS Tech Store - jeu - Pairs", en: "AOS Tech Store - Pairs: Game" },
-    description: {
-      ar: "لعبة - Pairs — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "jeu - Pairs — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "A calm memory game with sixteen drawn cards in blue, butter and white. Turn two, find the pairs, beat your own time. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
-    slug: "cui-game-title",
-    category: "game",
-    accent: "#123f3e",
-    sortOrder: -881,
-    name: { ar: "AOS Tech Store - شاشة لعبة - Paper stage", fr: "AOS Tech Store - écran de jeu - Paper stage", en: "AOS Tech Store - Paper stage: Game screen" },
-    description: {
-      ar: "شاشة لعبة - Paper stage — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "écran de jeu - Paper stage — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "A title screen built like a paper theatre. The curtain lifts on the last place you saved, and every menu entry changes the set. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
-    slug: "cui-game-chest",
-    category: "game",
-    accent: "#cbe39c",
-    sortOrder: -880,
-    name: { ar: "AOS Tech Store - شاشة لعبة - Puzzle box", fr: "AOS Tech Store - écran de jeu - Puzzle box", en: "AOS Tech Store - Puzzle box: Game screen" },
-    description: {
-      ar: "شاشة لعبة - Puzzle box — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "écran de jeu - Puzzle box — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "A reward screen in a wooden puzzle box. Slide the panels in the right order and it opens on what you won. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
-    slug: "cui-game-quests",
-    category: "game",
-    accent: "#2b211a",
-    sortOrder: -879,
-    name: { ar: "AOS Tech Store - لعبة - Quest log", fr: "AOS Tech Store - jeu - Quest log", en: "AOS Tech Store - Quest log: Game" },
-    description: {
-      ar: "لعبة - Quest log — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "jeu - Quest log — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "A traveller's log on worn paper: health, weather, goals and notes, stamped and crossed off by hand. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
+  },  {
     slug: "cui-roof-cat",
     category: "game",
     accent: "#5d4f43",
@@ -1493,32 +1117,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "jeu - Roof cat — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A quiet black and cream game about a cat on the roofs at night. Jump from chimney to chimney and catch falling stars. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
-    slug: "cui-game-tangram",
-    category: "game",
-    accent: "#02262c",
-    sortOrder: -877,
-    name: { ar: "AOS Tech Store - لعبة - Seven pieces", fr: "AOS Tech Store - jeu - Seven pieces", en: "AOS Tech Store - Seven pieces: Game" },
-    description: {
-      ar: "لعبة - Seven pieces — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "jeu - Seven pieces — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "The old puzzle with seven pieces. Drag, turn and flip them into the shape; they click together when they fit. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
-    slug: "cui-game-dialogue",
-    category: "game",
-    accent: "#f3b34c",
-    sortOrder: -876,
-    name: { ar: "AOS Tech Store - شاشة لعبة - Shadow talk", fr: "AOS Tech Store - écran de jeu - Shadow talk", en: "AOS Tech Store - Shadow talk: Game screen" },
-    description: {
-      ar: "شاشة لعبة - Shadow talk — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "écran de jeu - Shadow talk — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "A dialogue screen played by shadow puppets. Choose what to say and the other puppet leans in, laughs or turns away. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
+  },  {
     slug: "cui-planet-post",
     category: "game",
     accent: "#24476b",
@@ -1529,56 +1128,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "jeu - Small planet post — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A tiny round planet to run around with the mail. Jump over ponds, throw letters into the right boxes and beat the sunset. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
-    slug: "cui-game-streak",
-    category: "game",
-    accent: "#172028",
-    sortOrder: -874,
-    name: { ar: "AOS Tech Store - لعبة - Streak flame", fr: "AOS Tech Store - jeu - Streak flame", en: "AOS Tech Store - Streak flame: Game" },
-    description: {
-      ar: "لعبة - Streak flame — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "jeu - Streak flame — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "A streak screen with a living flame that grows by the day, a week to tick off and a freeze that turns it blue. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
-    slug: "cui-game-morris",
-    category: "game",
-    accent: "#33478f",
-    sortOrder: -873,
-    name: { ar: "AOS Tech Store - لعبة - Three in a line", fr: "AOS Tech Store - jeu - Three in a line", en: "AOS Tech Store - Three in a line: Game" },
-    description: {
-      ar: "لعبة - Three in a line — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "jeu - Three in a line — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "Nine men's morris against a patient computer. Make a line of three and take a stone. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
-    slug: "cui-game-skills",
-    category: "game",
-    accent: "#0b3b2a",
-    sortOrder: -872,
-    name: { ar: "AOS Tech Store - شاشة لعبة - Trained tree", fr: "AOS Tech Store - écran de jeu - Trained tree", en: "AOS Tech Store - Trained tree: Game screen" },
-    description: {
-      ar: "شاشة لعبة - Trained tree — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "écran de jeu - Trained tree — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "A skill tree that is a real tree. Spend a point and a shoot grows along the wire, opens its leaves and bears the skill as fruit. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
-    slug: "cui-game-lobby",
-    category: "game",
-    accent: "#4050a6",
-    sortOrder: -871,
-    name: { ar: "AOS Tech Store - شاشة لعبة - Waiting carousel", fr: "AOS Tech Store - écran de jeu - Waiting carousel", en: "AOS Tech Store - Waiting carousel: Game screen" },
-    description: {
-      ar: "شاشة لعبة - Waiting carousel — قالب لعبة من AOS Tech Store بتصميم متجاوب وحركات وتفاعلات جاهزة للتخصيص. للتواصل: 0674113290 · ayoub.office.services@gmail.com · الجزائر.",
-      fr: "écran de jeu - Waiting carousel — modèle jeu AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
-      en: "A lobby where the players ride a carousel until everybody is ready. Pick your animal, invite friends and start the round. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
-    },
-  },
-  {
+  },  {
     slug: "cui-sunlit-speaker",
     category: "hero",
     accent: "#ffe2ad",
@@ -1589,8 +1139,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Afternoon sound — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A speaker standing in afternoon light. Drag the sun and the shadow walks along the wall, press play and the cones breathe. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-pinwheel-field",
     category: "hero",
     accent: "#0b1f4b",
@@ -1601,8 +1150,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Any wind will do — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A field of paper pinwheels that catch the wind of your pointer. Sweep across and a wave of turning goes through them. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-ascii-horizon",
     category: "hero",
     accent: "#9ea8d9",
@@ -1613,8 +1161,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - ASCII horizon — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "An AI platform hero with a pastel sky of shifting ASCII characters above the dark curve of a planet, and four product figures. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-bloom-landscape",
     category: "hero",
     accent: "#26392f",
@@ -1625,8 +1172,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Bloom landscape — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A wellness hero over a sunlit alpine meadow, with a soft serif headline and three small feature tiles. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-brush-script",
     category: "hero",
     accent: "#e2451f",
@@ -1637,8 +1183,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Brush script — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "An agency hero in heavy orange capitals on black, with white brush lettering written across it. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-fibre-optic",
     category: "hero",
     accent: "#ffcf3a",
@@ -1649,8 +1194,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Bundle of light — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A light grey hero with a thick bundle of glass fibres whose tips glow and send light where you point. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-stained-light",
     category: "hero",
     accent: "#d4102f",
@@ -1661,8 +1205,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Coloured light — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A hero that is a window. Move the sun and its coloured light travels over the wall and across the words. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-creative-word",
     category: "hero",
     accent: "#d4ff2a",
@@ -1673,8 +1216,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Creative word — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A design studio hero with one lime word running off both edges behind the headline, and a burst of fine lines on a ring. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-curved-gallery",
     category: "hero",
     accent: "#db2777",
@@ -1685,8 +1227,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Curved gallery — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "An architecture hero with project photos drifting along a curve under a small, quiet title. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-raked-sand",
     category: "hero",
     accent: "#26361f",
@@ -1697,8 +1238,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Drawn in sand — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Fine sand and three stones. Your pointer is the rake, and the lines flow round whatever stands in their way. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-wave-cut",
     category: "hero",
     accent: "#0c3341",
@@ -1709,8 +1249,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Eight blocks — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A sea printed in eight colours that slide into place and start to roll. Change the wind, or print it again at dawn, noon or dusk. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-zoetrope-hero",
     category: "hero",
     accent: "#2a0f33",
@@ -1721,8 +1260,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Faster, and it runs — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A drum of still drawings and a row of slots. Spin it fast enough and the animal inside begins to run. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-stem-vases",
     category: "hero",
     accent: "#db2777",
@@ -1733,8 +1271,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Five stems — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A dark hero with steel tubes full of wild flowers. The stems sway when you pass, and you can lift one out and place it elsewhere. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-paper-plane",
     category: "hero",
     accent: "#2145d6",
@@ -1745,8 +1282,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Fold and throw — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A flat sheet folds itself into a plane, step by step under your scroll or finger. Then you throw it. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dye-fold",
     category: "hero",
     accent: "#24409c",
@@ -1757,8 +1293,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Fold, tie, dip — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A folded cloth goes into the dye and opens as a pattern nobody has seen. Fold it differently and dip again. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-giant-saas",
     category: "hero",
     accent: "#11795f",
@@ -1769,8 +1304,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Giant SaaS — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A team software hero with the word SYNC in page-wide black letters and a tilted tablet showing the app dashboard in front of them. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-giant-word",
     category: "hero",
     accent: "#e6c7a0",
@@ -1781,8 +1315,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Giant word — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A black timber cabin standing in front of the giant word UMBRA, with two marker dots on the building and a card of project facts. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-glow-star",
     category: "hero",
     accent: "#2b2010",
@@ -1793,8 +1326,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Glow star — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A crypto and fintech hero in near-black and gold, with a glowing star and two small price cards. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-moss-word",
     category: "hero",
     accent: "#17303f",
@@ -1805,8 +1337,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Growing word — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A tiled roof under a blue sky with one giant word of living moss growing on its ridge. Stroke it and the grass bends, hold and flowers come up. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-glass-breath",
     category: "hero",
     accent: "#ffc27a",
@@ -1817,8 +1348,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Hold your breath — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Press and hold to blow a glass. Let go and it cools into the lamp on sale. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-keycap",
     category: "hero",
     accent: "#3b1500",
@@ -1829,8 +1359,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Keycap — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A B2B hero built around one glossy orange key. Click it, or hold Ctrl on your keyboard, and it goes down. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-kinetic-dough",
     category: "hero",
     accent: "#7d1128",
@@ -1841,8 +1370,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Know your dough — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A cherry red hero with a headline made of dough: press it flat, pull it, roll a pin over it, and watch it rise again. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-lab-mark",
     category: "hero",
     accent: "#db2777",
@@ -1853,8 +1381,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Lab mark — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A fashion label hero in cool grey, with a lowercase wordmark, a figure in black and vertical type. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-landscape-app",
     category: "hero",
     accent: "#14352c",
@@ -1865,8 +1392,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Landscape app — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A finance app hero: a phone and its cards floating over dark green hills, with a centred headline and one button. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-type-icons",
     category: "hero",
     accent: "#f0431c",
@@ -1877,8 +1403,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Letters and things — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A wide black headline where some letters have been swapped for things you can press: a heart, a star, a pill, a waving flag. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-balloon-rise",
     category: "hero",
     accent: "#1a2552",
@@ -1889,8 +1414,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Lighter than morning — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Hold to give it flame and it goes up, let go and it sinks. The whole landscape opens below you. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-poster-lines",
     category: "hero",
     accent: "#ff6f4b",
@@ -1901,8 +1425,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Lines that trade places — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A vermilion exhibition hero with nothing but giant serif words. The words slide along their lines to make room for the one you read. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-liquid-metal",
     category: "hero",
     accent: "#db2777",
@@ -1913,8 +1436,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Liquid metal — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A product hero with a piece of liquid metal in front of a huge black word. It bends towards the pointer and reflects the room. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-little-crew",
     category: "hero",
     accent: "#4f8a4c",
@@ -1925,8 +1447,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Little crew — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Five soft little characters standing in a row under the headline. They watch your pointer, blink, and hop when you press them. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-culture-snake",
     category: "hero",
     accent: "#ff6db3",
@@ -1937,8 +1458,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Loose ribbon — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A cream editorial hero with a bright ribbon that winds behind and in front of the words as you move. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-synth-type",
     category: "hero",
     accent: "#1a1d33",
@@ -1949,8 +1469,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Machine letters — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A technical hero with a name built from rounded machine letters that take themselves apart and come together again. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-star-atlas",
     category: "hero",
     accent: "#0c0f31",
@@ -1961,8 +1480,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Night atlas — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A hero with a turning map of the night sky. Drag it through the hours and the constellations of the season draw themselves. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-puppet-strings",
     category: "hero",
     accent: "#3f5a70",
@@ -1973,8 +1491,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - On strings — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A theatre hero with a wooden puppet on strings. Move the crossbar and it walks, waves and bows in front of its giant name. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-swiss-letter",
     category: "hero",
     accent: "#0f2a22",
@@ -1985,8 +1502,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - One big letter — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A dark green hero with one giant pink letter that works like a dial. Turn it and headline, grid and text are set again. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-wood-plane",
     category: "hero",
     accent: "#14291f",
@@ -1997,8 +1513,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - One clean shaving — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A tool hero you can use: push the plane along the board and a long thin curl of wood rolls up out of it. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-orbit-portrait",
     category: "hero",
     accent: "#e4553a",
@@ -2009,8 +1524,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Orbit portrait — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A brand studio hero with a black and white portrait in the middle and five service labels that sway along a ring around it. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-parted-lines",
     category: "hero",
     accent: "#0b2a22",
@@ -2021,8 +1535,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Parted field — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A deep green hero filled with thousands of straw-coloured strokes that part around the name and close again behind your hand. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-page-peel",
     category: "hero",
     accent: "#90caec",
@@ -2033,8 +1546,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Peel the page — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A calm sky blue hero whose corner peels up like paper. Pull it to find what is printed underneath. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-pendulum-line",
     category: "hero",
     accent: "#007c3d",
@@ -2045,8 +1557,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Pendulum drawing — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A hero drawn by two swinging pendulums. Pull them, let go and a new figure grows until the swing dies away. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-portrait-card",
     category: "hero",
     accent: "#db2777",
@@ -2057,8 +1568,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Portrait card — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A freelancer hero on one card: a portrait that breaks out of the frame, a two-tone headline and three short numbers. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-profile-letters",
     category: "hero",
     accent: "#db2777",
@@ -2069,8 +1579,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Profile letters — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A beauty hero with a profile portrait standing in front of a pale, page-wide word. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-knot-hero",
     category: "hero",
     accent: "#101a44",
@@ -2081,8 +1590,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Pull to tie — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "One thick rope across the screen and a loose knot in the middle. Pull either end and it draws tight. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-volta-hero",
     category: "hero",
     accent: "#ff6d1f",
@@ -2093,8 +1601,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Refuses to sit still — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A loud orange hero with a wordmark made of soft letters. Grab one, throw it, and it climbs back into line. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-word-room",
     category: "hero",
     accent: "#db2777",
@@ -2105,8 +1612,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Room of words — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A black and white room with a word on every wall. Look around, walk through the door and the next room says something new. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-anamorph-hero",
     category: "hero",
     accent: "#22085c",
@@ -2117,8 +1623,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Seen from the side — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A smear of colour on a table and a mirror cylinder in the middle. In the mirror the smear is a picture. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-serif-cards",
     category: "hero",
     accent: "#8fd9ac",
@@ -2129,8 +1634,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Serif cards — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A SaaS hero with a serif headline, a portrait and small product cards joined by thin lines. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-spaced-ring",
     category: "hero",
     accent: "#1043ee",
@@ -2141,8 +1645,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Spaced ring — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A deep blue hero with a glowing ring and a brand name spaced across the full width, for a VPN or a tech product. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-spaces-serif",
     category: "hero",
     accent: "#db2777",
@@ -2153,8 +1656,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Spaces serif — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A property hero with a tall serif headline running behind a modern house. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-super-hero",
     category: "hero",
     accent: "#1b2350",
@@ -2165,8 +1667,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Sticker words — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A yellow hero with two words stuck on like labels. Peel them off, throw them and the sentence changes. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-studio-strip",
     category: "hero",
     accent: "#db2777",
@@ -2177,8 +1678,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Studio strip — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "An architecture studio hero: a very large grotesk title on warm white, with a strip of project photos rising along the bottom. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-sunset-heroes",
     category: "hero",
     accent: "#f2412a",
@@ -2189,8 +1689,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Sunset heroes — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A brand studio hero: figures against a red sunset, a full-width condensed title and pen marks drawn around single words. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-cut-folder",
     category: "hero",
     accent: "#173a5e",
@@ -2201,8 +1700,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - The folder — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A pink hero with one see-through red folder standing in the light. Open it and the work slides out. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-kaleido-hero",
     category: "hero",
     accent: "#2433b8",
@@ -2213,8 +1711,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Turned glass — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A hero you turn like a kaleidoscope. Glass pieces tumble, the mirrors make a flower of them and the headline takes its colours. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-sofa-stage",
     category: "hero",
     accent: "#17402f",
@@ -2225,8 +1722,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Turning sofa — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A furniture hero with a giant name and one sofa in front that you can turn, press and cover in another fabric. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-big-serif",
     category: "hero",
     accent: "#4a0f22",
@@ -2237,8 +1733,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Type on the move — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A cream hero set in one enormous serif. The letters get fat, thin, tall and sharp where you point. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-word-window",
     category: "hero",
     accent: "#1f2b24",
@@ -2249,8 +1744,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Word window — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A quiet hero where the letter O of the word Grove is a tall window that opens onto a photo of a waterfall in a green gorge. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-shape-words",
     category: "hero",
     accent: "#2b2033",
@@ -2261,8 +1755,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Words and shapes — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A headline set among simple shapes on a sunset gradient. Each shape is a tiny machine that turns, opens or rolls when you come near. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-semaphore-type",
     category: "hero",
     accent: "#6d110f",
@@ -2273,8 +1766,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Words on arms — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Type a word and a row of signal towers waves it out. Each one waits for the one before. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-ribbon-gallery",
     category: "hero",
     accent: "#25263a",
@@ -2285,8 +1777,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Work on a ribbon — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A pale hero with ten drawn prints on one long ribbon that twists through the space. Drag it, scroll it, bring one to the front. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-ink-script",
     category: "hero",
     accent: "#ffc31f",
@@ -2297,8 +1788,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section hero - Written in ink — modèle section hero AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A yellow hero with the name written across it in one thick black stroke. Hold the pen and draw your own ending. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-app-download",
     category: "section",
     accent: "#ffd447",
@@ -2309,8 +1799,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section téléchargement d'application - App rise — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A tide app shown on a tilted phone whose cards rise off the glass, with store buttons and a QR drawing. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-integrations",
     category: "section",
     accent: "#ee5a45",
@@ -2321,8 +1810,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section intégrations - App shelf — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "App icons lined up on shelves that fade into the dark, with a search that brings the right one forward. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-team-badges",
     category: "section",
     accent: "#f08a72",
@@ -2333,8 +1821,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section équipe - Badges on a line — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "The team as name badges clipped to a line. Give one a push and they all swing, or pull one down to read the back. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-bento",
     category: "section",
     accent: "#ff4a1c",
@@ -2345,8 +1832,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section fonctionnalités - Bento grid — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Four feature tiles around a round turbine badge: drifting chips, a needle gauge, a line that draws itself and a price figure that counts up. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-bento-tools",
     category: "section",
     accent: "#ffcf94",
@@ -2357,8 +1843,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section fonctionnalités - Black tools — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Six dark tiles with one matte black object each. Move over them and light finds the object in the dark. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-about-plan",
     category: "section",
     accent: "#8fbcff",
@@ -2369,8 +1854,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section à propos - Blueprint about — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A charcoal about page built on a drawing grid, with a cream and blue title, facts you can move around the plan, and a bridge that bends as you scroll. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-sticky-story",
     category: "section",
     accent: "#2f1a0d",
@@ -2381,8 +1865,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section collection - Bookshelf — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A shelf of cloth-bound books. Pick one and it slides out to show its cover while its neighbours lean into the gap. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-contact-ball",
     category: "section",
     accent: "#ff9c82",
@@ -2393,8 +1876,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section contact - Bouncing dot — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A black contact page where a white ball hops along the giant letters and lands in the field you are filling in. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-lost-glass",
     category: "section",
     accent: "#1c2926",
@@ -2405,8 +1887,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page 404 - Broken pane — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A 404 page behind a pane of glass. Tap to crack it, and the message is in the hole you made. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-footer-fire",
     category: "section",
     accent: "#2b1a10",
@@ -2417,8 +1898,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section pied de page - Campfire footer — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "An orange footer with cut-out flames and a small creature sitting behind the name, poking the fire. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-docs-catalogue",
     category: "section",
     accent: "#ff5a3c",
@@ -2429,8 +1909,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page documentation - Card catalogue — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A documentation page with a drawer of cards. Riffle to what you need and the card becomes the page. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-case-study",
     category: "section",
     accent: "#e5eb9d",
@@ -2441,8 +1920,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section études de cas - Case cards — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Case studies as tall photo cards with the results on them. Click a card to flip it and read the story, or use the arrows to move along. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-login-dodge",
     category: "section",
     accent: "#ffc440",
@@ -2453,8 +1931,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section connexion - Catch the button — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A sign-in form whose button runs away until the fields are filled in properly. Then it comes back and holds still. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-shop-grid",
     category: "section",
     accent: "#c4643c",
@@ -2465,8 +1942,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section boutique - Chair shop — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A small chair shop with filters. Adding a chair throws a copy of it into the bag. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-chat-reviews",
     category: "section",
     accent: "#43130f",
@@ -2477,8 +1953,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section témoignages - Chat reviews — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Reviews as a chat. Ask one of the questions, typing dots appear, and then an owner's answer pops in. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-product-jar",
     category: "section",
     accent: "#2a130c",
@@ -2489,8 +1964,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page produit - Chili jar — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A shop page for a jar of chili crisp with a heat slider that warms the whole page from mild to very hot. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-about-serif",
     category: "section",
     accent: "#9c2a1f",
@@ -2501,8 +1975,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section à propos - Collected papers — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A cream and red about page set like a magazine, with a printed ribbon of the studio name that runs as you scroll. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-configurator",
     category: "section",
     accent: "#c4532f",
@@ -2513,8 +1986,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section configurateur - Colour picker — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A cap you can recolour, patch and letter, with the dyes on a curved wire of beads. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-community",
     category: "section",
     accent: "#ff5a36",
@@ -2525,8 +1997,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section communauté - Community orbit — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Members, pets and a cactus circling a join form. Add your name and your initial drops into the ring. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-contact-giant",
     category: "section",
     accent: "#cf1430",
@@ -2537,8 +2008,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section contact - Contact in capitals — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "CONTACT in letters as tall as the page, with a green sheet sliding over them that holds the form. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-cookie-drawers",
     category: "section",
     accent: "#d6a04e",
@@ -2549,8 +2019,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section consentement cookies - Cookie drawers — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Cookie consent as a small cabinet. Each purpose is a drawer you can look into before you leave it open or push it shut. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-about-numbers",
     category: "section",
     accent: "#d3126a",
@@ -2561,8 +2030,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section à propos - Counted out — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A black about page counted in huge thin numerals, each opening onto one part of the work. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-project-stack",
     category: "section",
     accent: "#2536e6",
@@ -2573,8 +2041,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section portfolio - Curved gallery — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Posters on a curved wall that seems to go around you. Drag it to look along six years of work. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-steps",
     category: "section",
     accent: "#bf4c28",
@@ -2585,8 +2052,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section fonctionnement - Curved steps — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Three steps along one curved line that draws itself when it comes into view. Click a step to move the line to that stop. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-signup-key",
     category: "section",
     accent: "#1a2458",
@@ -2597,8 +2063,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section formulaire d'inscription - Cut your own key — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A sign-up form that cuts a key while you type your password. A better password makes a more complicated key. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-schedule",
     category: "section",
     accent: "#58f0b4",
@@ -2609,8 +2074,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section horaires - Day schedule — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A three-day conference programme on mint green, with day tabs and talks that open in place. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-newsletter",
     category: "section",
     accent: "#f7b516",
@@ -2621,8 +2085,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section newsletter - Dispatch signup — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A newsletter signup with a dog who follows the pointer, and a paper plane that flies off when you subscribe. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-sign-in",
     category: "section",
     accent: "#b3341d",
@@ -2633,8 +2096,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section connexion - Dithered sign-in — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A sign-in page with a plain form on one side and a dithered black and white landscape on the other. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-donate",
     category: "section",
     accent: "#223a57",
@@ -2645,8 +2107,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section dons - Donate panel — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A donation panel over a two-tone forest photo. The more you give, the more line-drawn trees grow on the hill. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-halftone-lab",
     category: "section",
     accent: "#ffc71f",
@@ -2657,8 +2118,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page studio d'impression - Dot by dot — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A print studio page with a picture made of dots. Turn the screen angle, change the ink and lift the magnifier to see how it is built. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-location",
     category: "section",
     accent: "#0c3127",
@@ -2669,8 +2129,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section emplacements - Dot map — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Places on a dotted map of Europe. Choose one and the map moves to it and opens its card. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-globe",
     category: "section",
     accent: "#ff9a52",
@@ -2681,8 +2140,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section présence mondiale - Dotted globe — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A dotted globe you can drag, with routes that arc between six ports. Pick a city and it turns there and shows its label. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-order-lines",
     category: "section",
     accent: "#0d1b45",
@@ -2693,8 +2151,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section suivi de commande - Down the line — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Order tracking drawn like an old railway timetable. Every stop is a line, time runs sideways, and your parcel travels the diagonal. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-print-editions",
     category: "section",
     accent: "#1c2352",
@@ -2705,8 +2162,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section boutique - Editions of fifty — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A black print shop where every poster is drawn by a rule. Turn a dial, your own number of the edition is printed and lands on the wall. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-about-split",
     category: "section",
     accent: "#8c1c1a",
@@ -2717,8 +2173,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section à propos - Editorial about — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "An about page in deep red on cream, with an editorial layout and rows of large type sliding against each other. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-faq",
     category: "section",
     accent: "#ff6f50",
@@ -2729,8 +2184,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section FAQ - Ember FAQ — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Questions on dark rows with an ember glow that spreads along the one you open. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-freight-lanes",
     category: "section",
     accent: "#1f2b28",
@@ -2741,8 +2195,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section formulaire de devis - Every load moves — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A freight order on a paper waybill beside a motorway junction at first light. Choose from and to and your truck takes the right slip road. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-login-parade",
     category: "section",
     accent: "#c0311f",
@@ -2753,8 +2206,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section connexion - Everyone in — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A quiet sign-in page with a line of drawn people walking past behind the form. They stop and look when you type. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-feature-penknife",
     category: "section",
     accent: "#1b2242",
@@ -2765,8 +2217,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section fonctionnalités - Everything folds out — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A pocket knife for a list of features. Each blade is one thing the product does, and it opens with a click you can almost feel. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-exploded",
     category: "section",
     accent: "#ffb45e",
@@ -2777,8 +2228,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section pièces du produit - Exploded view — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A lantern that comes apart into seven labelled pieces as you scroll, drawn in thin lines. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-image-trail",
     category: "section",
     accent: "#e4472b",
@@ -2789,8 +2239,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section portfolio - Falling portfolio — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Project cards standing on a wheel. Turn it and each one clicks into place with its title. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-voices-fan",
     category: "section",
     accent: "#10232b",
@@ -2801,8 +2250,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section témoignages - Fan of voices — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Customer words on cards held like a hand of playing cards. Fan them, draw one and it turns to face you. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-feature-tabs",
     category: "section",
     accent: "#1b2a2a",
@@ -2813,8 +2261,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section fonctionnalités - Feature tabs — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A horizontal accordion of photos. Opening a column widens the view onto a scene instead of stretching the picture. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-video",
     category: "section",
     accent: "#ff8a1f",
@@ -2825,8 +2272,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section vidéo - Film orbit — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Short films on a spiral of bent frames that winds out of a point of light. Drag to spin it, and click a frame to play. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-contact-map",
     category: "section",
     accent: "#141a3a",
@@ -2837,8 +2283,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section contact - Find the door — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A contact page over a city map at night. Choose how you come, and the way to the door draws itself as the town stands up in 3D. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-ingredients",
     category: "section",
     accent: "#a30f2d",
@@ -2849,8 +2294,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section saveurs - Flavour switch — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A smoothie with fruit floating round it. Switch the flavour and the drink, the fruit and the page change colour. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-article-flipbook",
     category: "section",
     accent: "#131a42",
@@ -2861,8 +2305,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page article - Flip book — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "An article with a flip book at its heart. Run your thumb over the corner and the drawings begin to move. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-gallery",
     category: "section",
     accent: "#d9f24a",
@@ -2873,8 +2316,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section galerie - Floating gallery — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Travel photos floating at different depths around a title. Click one and it flies up to full size. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-product-carousel",
     category: "section",
     accent: "#059669",
@@ -2885,8 +2327,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section produits - Focus carousel — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Ceramics in a carousel where the centre piece is sharp and the rest fall out of focus. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-membership-card",
     category: "section",
     accent: "#8b3a3f",
@@ -2897,8 +2338,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section adhésion - Foil card — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A metal membership card that tilts and catches the light as you move. Click or drag it to turn it over. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-fold-out",
     category: "section",
     accent: "#201b5e",
@@ -2909,8 +2349,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section programme - Folded programme — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A programme printed on one long sheet. Pull its corner and it opens fold by fold, each panel with one day of the festival. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-press",
     category: "section",
     accent: "#059669",
@@ -2921,8 +2360,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section presse - Front page — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Press coverage as folded newspapers thrown onto a pile, one front page for each mention. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-full-menu",
     category: "section",
     accent: "#d8432b",
@@ -2933,8 +2371,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section menu - Full-screen menu — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A full-screen menu in heavy capitals, where a small photo opens inside the line you point at. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-bento-toys",
     category: "section",
     accent: "#e2492f",
@@ -2945,8 +2382,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section fonctionnalités - Gadget shelf — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A white grid of little gadgets with short bold lines. Every one of them works: keys click, dials turn, a screen says hello. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-about-giant",
     category: "section",
     accent: "#ffc36b",
@@ -2957,8 +2393,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section à propos - Giant about — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Giant lowercase letters on black with pictures passing behind and in front of them, and one line that draws the way you work. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-checkout-giant",
     category: "section",
     accent: "#7a694f",
@@ -2969,8 +2404,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section paiement - Giant checkout — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A checkout set like a fashion magazine, with one huge cropped word and a receipt that prints itself as you fill it in. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-gift-card",
     category: "section",
     accent: "#451a20",
@@ -2981,8 +2415,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section carte cadeau - Gift card section — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A gift card that shows the amount and note you choose, then slides into a red envelope and gets tied with a ribbon. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dock-nav",
     category: "section",
     accent: "#059669",
@@ -2993,8 +2426,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section navigation - Glass dock — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A navigation dock in milky glass with two-tone icons, a sliding highlight and a plus button that opens. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-pricing",
     category: "section",
     accent: "#059669",
@@ -3005,8 +2437,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section tarifs - Glass pricing — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Three plans on dark glass that bends the word behind it, with a monthly and yearly switch that rolls the prices. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-results",
     category: "section",
     accent: "#131a2e",
@@ -3017,8 +2448,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section résultats - Glowing bars — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Four glowing blue bars with the results of a project, which regrow when you switch client. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-product-spice",
     category: "section",
     accent: "#3a0524",
@@ -3029,8 +2459,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page produit - Grind your own — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A spice shop product page where you mix the tin yourself. Pour, watch the heaps grow and grind them together. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-security",
     category: "section",
     accent: "#0d3036",
@@ -3041,8 +2470,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section sécurité - Guarded cube — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A security section with a guarded glass cube that turns bots away and lets people through. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-footer-half",
     category: "section",
     accent: "#ff6a3d",
@@ -3053,8 +2481,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section pied de page - Half a wordmark — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A footer with a wordmark that sinks behind the bottom edge and rises when you come near, letter by letter. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-feedback-barometer",
     category: "section",
     accent: "#86aed0",
@@ -3065,8 +2492,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section retours - How's the weather — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A feedback form with a barometer. Turn the needle from storm to very dry, say why in one line and the sky behind it agrees. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-footer-washing",
     category: "section",
     accent: "#0b2760",
@@ -3077,8 +2503,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section pied de page - Hung out to dry — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A footer with the washing out. The links hang on the line and the wind goes through them. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-impact",
     category: "section",
     accent: "#1f2b22",
@@ -3089,8 +2514,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section impact - Impact board — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Impact numbers and nature photos on a split-flap board. Pick forest, river or soil and it turns over tile by tile. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-values-himmeli",
     category: "section",
     accent: "#10264a",
@@ -3101,8 +2525,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section valeurs - In balance — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Company values as a hanging straw mobile. Touch one and all the others have to find a new balance. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-about-lens",
     category: "section",
     accent: "#059669",
@@ -3113,8 +2536,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section à propos - Into focus — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "An about page for an eye clinic that starts out of focus. Turn the lens and the words and pictures become sharp. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-journal",
     category: "section",
     accent: "#ff5b2e",
@@ -3125,8 +2547,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section blog - Journal grid — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A magazine-style blog grid with one lead story, filters by type and photos that move a little on hover. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-footer-sun",
     category: "section",
     accent: "#ffd6a0",
@@ -3137,8 +2558,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section pied de page - Last light — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A footer with a huge striped sun going down into the sea. It knows how much of the page is left and says good night. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-manifesto",
     category: "section",
     accent: "#d4512a",
@@ -3149,8 +2569,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section à propos - Lit manifesto — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A short statement that lights up word by word as you scroll, with small photos set in the line like words. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-bento-robot",
     category: "section",
     accent: "#ffc46b",
@@ -3161,8 +2580,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section fonctionnalités - Little helper — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A feature grid for a small desk robot that looks at you, shows moods and explains itself. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-workflow",
     category: "section",
     accent: "#1fc46b",
@@ -3173,8 +2591,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section automatisation - Live workflow — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "An automation shown as connected boxes. Run it and the active path lights up step by step. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-loan-calculator",
     category: "section",
     accent: "#e6f3b0",
@@ -3185,8 +2602,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section calculateur - Loan calculator — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A mortgage calculator with price, deposit and years, and a chart that splits each payment into loan and interest. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-logo-wall",
     category: "section",
     accent: "#059669",
@@ -3197,8 +2613,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section preuve sociale - Logo wall — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Client logos as round discs that fall in, bump into each other and settle. You can push them around. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-lookbook",
     category: "section",
     accent: "#b3202c",
@@ -3209,8 +2624,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section lookbook - Lookbook stack — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Fashion photos as five stacked strips. Point at one and it opens while the others close up. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-lost-monster",
     category: "section",
     accent: "#28264a",
@@ -3221,8 +2635,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page 404 - Lost and fluffy — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A 404 page with a fluffy creature standing in for the zero. Stroke it and it helps you find the way home. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-not-found",
     category: "section",
     accent: "#2545f5",
@@ -3233,8 +2646,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section 404 - Lost page — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A 404 page made of giant numbers that fill the screen and shift around as you move. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-big-footer",
     category: "section",
     accent: "#2a0c2e",
@@ -3245,8 +2657,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section pied de page - Loud footer — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A loud footer for a hot sauce brand: a page-wide name, moving flames and a cat that ducks when your pointer comes close. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-maintenance-marbles",
     category: "section",
     accent: "#14274a",
@@ -3257,8 +2668,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page maintenance - Marble works — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A page for when the site is closed for repairs. Marbles run the track, each one a finished job, and you may drop some in. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-footer",
     category: "section",
     accent: "#a9dcf6",
@@ -3269,8 +2679,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section pied de page - Meadow footer — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A footer where the brand name grows out of a green meadow under a drifting sky. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-mega-menu",
     category: "section",
     accent: "#059669",
@@ -3281,8 +2690,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section navigation - Mega menu — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A furniture shop mega menu with photo tiles and short lists. The panel slides between topics, and goes three levels deep on a phone. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-team-shapes",
     category: "section",
     accent: "#cb2612",
@@ -3293,8 +2701,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section équipe - Members in shapes — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A red and white team page where every member stands in front of a shape of their own, and the shapes rearrange as you filter. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-speed-chart",
     category: "section",
     accent: "#c8f44d",
@@ -3305,8 +2712,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section analytique - Metric tiles — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Fitness numbers in bright tiles: bars, a gauge and a pulse line that redraw for the week or the month. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-about-leaf",
     category: "section",
     accent: "#2f6b48",
@@ -3317,8 +2723,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section à propos - Misted window — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A soft green about page with giant words on a misted greenhouse window. Wipe the glass and the plants behind it come into view. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-daily-paper",
     category: "section",
     accent: "#1b2430",
@@ -3329,8 +2734,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section journal - Morning edition — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A front page that is really a newspaper. Turn the page by its corner, fold it, and read one story at a time. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-horizontal-gallery",
     category: "section",
     accent: "#9c3a24",
@@ -3341,8 +2745,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section galerie - Museum strip — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Public-domain paintings from The Met in one long row, with the painter's years changing under the centred one. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-menu-blind",
     category: "section",
     accent: "#0c4034",
@@ -3353,8 +2756,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section menu complet - Next stop — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A full screen menu on a cloth destination blind. Every link you point at rolls past until its name is in the window. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-stats",
     category: "section",
     accent: "#257d4c",
@@ -3365,8 +2767,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section statistiques - Number blocks — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Big numbers in colour blocks that fit together like a puzzle, with digits that roll into place like an odometer. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-stats-threads",
     category: "section",
     accent: "#9c2c1d",
@@ -3377,8 +2778,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section chiffres - Numbers in thread — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Four numbers drawn with one thread between nails. Change the year and the thread finds its way to the new figure. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-recipe-scale",
     category: "section",
     accent: "#0f7a43",
@@ -3389,8 +2789,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section recette - On the scale — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A recipe that weighs itself. Change the number of guests and the pans of the scale fill, tip and come back to level. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-single-plan",
     category: "section",
     accent: "#ff5a1f",
@@ -3401,8 +2800,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section prix unique - One plan — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Two licences on dark cards in an orange folder. Switch between solo and team and the cards trade places. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-cta-dominoes",
     category: "section",
     accent: "#ffe94a",
@@ -3413,8 +2811,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section appel à l'action - One push — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "One button, and it is the first domino. Press it and the row runs all the way round to your sign-up form. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-careers",
     category: "section",
     accent: "#04252d",
@@ -3425,8 +2822,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section carrières - Open roles — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Open roles in a plain, filterable list on a sheet of folded card that catches the light. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-services",
     category: "section",
     accent: "#a4552b",
@@ -3437,8 +2833,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section services - Opening services — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A numbered list of services where one row is always open, showing its photo and details. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-contact-bottle",
     category: "section",
     accent: "#05222a",
@@ -3449,8 +2844,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section formulaire de contact - Out with the tide — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A contact form that goes to sea. Write, and your note is rolled, corked and carried out past the buoy. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-bento-pastel",
     category: "section",
     accent: "#ffd34a",
@@ -3461,8 +2855,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section fonctionnalités - Pastel kit — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Six pastel tiles for a card-making app, each showing one small job being done. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-roadmap-quilt",
     category: "section",
     accent: "#2d2899",
@@ -3473,8 +2866,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section feuille de route - Patch by patch — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A product roadmap sewn as a quilt. Finished work is stitched in, the next patches are pinned, and ideas are still on the table. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-checkout-card",
     category: "section",
     accent: "#e4532f",
@@ -3485,8 +2877,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section paiement - Pay with care — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A small checkout where the card you type on is there in front of you, turning over when you reach the last field. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-contact",
     category: "section",
     accent: "#f1532f",
@@ -3497,8 +2888,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section contact - Phone contact — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A contact form beside a red telephone handset hanging on a springy cord you can pull. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-compare-table",
     category: "section",
     accent: "#2f2320",
@@ -3509,8 +2899,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section tarifs - Plan table — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A plan comparison table in soft colours. The column under the pointer lights up all the way down. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-podcast",
     category: "section",
     accent: "#ffc91f",
@@ -3521,8 +2910,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section podcast - Podcast shelf — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Four podcast shows with hand-drawn animal hosts who move while they talk, and a working player. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-rsvp-pop",
     category: "section",
     accent: "#3a1b51",
@@ -3533,8 +2921,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section invitation - Pop-up card — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "An invitation that opens like a pop-up card. A paper garden stands up from the fold, and your answer adds a lantern to it. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-product-detail",
     category: "section",
     accent: "#22301f",
@@ -3545,8 +2932,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section boutique - Product detail — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A product page for one bottle: turn it to read the label, choose a scent and size, and add it to the bag. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-ai-prompt",
     category: "section",
     accent: "#1f2a22",
@@ -3557,8 +2943,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section IA - Prompt box — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A prompt box with a soft moving glow. Click a ready-made question and it types itself in, then send it to get an answer. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-status-seismo",
     category: "section",
     accent: "#143a2e",
@@ -3569,8 +2954,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page statut - Quiet needle — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A status page kept by a seismograph. A calm service draws a flat line, trouble shakes the pen, and you can drag back through ninety days. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-values",
     category: "section",
     accent: "#14493c",
@@ -3581,8 +2965,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section valeurs - Quiet values — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Six company values in green on pale yellow, each with a small plant that grows when you read it. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-price-slider",
     category: "section",
     accent: "#8b9cff",
@@ -3593,8 +2976,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section tarifs à l'usage - Receipt pricing — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Usage pricing on a paper receipt. Move the slider and the total rolls while the lines are recalculated. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-disk-stack",
     category: "section",
     accent: "#5b4132",
@@ -3605,8 +2987,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section journal des modifications - Release disks — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A changelog kept on floppy disks. Fan them out, pull one and push it into the drive to read what changed. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-timeline-rings",
     category: "section",
     accent: "#0d4030",
@@ -3617,8 +2998,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section chronologie - Ring by ring — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A company history told by the rings of a tree. Wide ones were good years, and you can walk from the bark to the core. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-voices-rainbow",
     category: "section",
     accent: "#2a2431",
@@ -3629,8 +3009,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section témoignages - Rows of praise — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Kind words in rows of soft colour that glide past in opposite directions and stop when you reach for one. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-rub-out",
     category: "section",
     accent: "#ee5530",
@@ -3641,8 +3020,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section déclaration - Rubbed out — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A paragraph you can rub away. The eraser leaves crumbs and a ghost of the words, and a better sentence is written underneath. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-footer-chart",
     category: "section",
     accent: "#ffcb9e",
@@ -3653,8 +3031,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section pied de page - Safe harbour — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A footer drawn as a sea chart. A lighthouse sweeps over the links, soundings show the depth and the tide rises with the hour. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-culture",
     category: "section",
     accent: "#ffc91a",
@@ -3665,8 +3042,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section culture - Scrapbook — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A wall of taped photos with yellow doodles. Pull one off to look at it, and the tape sticks again. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-founder-letter",
     category: "section",
     accent: "#b69878",
@@ -3677,8 +3053,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section mot du fondateur - Sealed letter — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A folded letter from the founder, held shut by a wax seal. Break the wax and it unfolds and signs itself. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-search-overlay",
     category: "section",
     accent: "#b9471c",
@@ -3689,8 +3064,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section recherche - Search palette — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A search palette over a quiet dashboard, with results grouped and highlighted as you type, all from the keyboard. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-contact-mail",
     category: "section",
     accent: "#4a1734",
@@ -3701,8 +3075,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section contact - Send it off — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A plum contact page where your message folds into an airmail envelope, gets a postmark and flies off through the letters. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-cv-letterpress",
     category: "section",
     accent: "#c9230d",
@@ -3713,8 +3086,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page CV - Set in type — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A CV set in movable type. Pick what the reader is looking for and the lines are taken apart and set again to fit. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-seat-picker",
     category: "section",
     accent: "#1c5747",
@@ -3725,8 +3097,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section réservation - Shady seat — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A train seat picker that knows where the sun is. Drag through the journey and see which seats stay in the shade. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-team",
     category: "section",
     accent: "#f22d6f",
@@ -3737,8 +3108,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section équipe - Shape team — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Team portraits in bold pink shapes that turn and change form as you point at each person. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-hotspots",
     category: "section",
     accent: "#33241a",
@@ -3749,8 +3119,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section shop the look - Shop the room — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A living room photo with points on the furniture. Choose one and the camera moves in and opens its price. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-code-entry",
     category: "section",
     accent: "#2a2109",
@@ -3761,8 +3130,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section vérification - Six digits — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A six digit code field that takes its time to feel right. Digits drop in like type, a wrong code shakes loose and a right one locks. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-upload-fills",
     category: "section",
     accent: "#1d1a28",
@@ -3773,8 +3141,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section kit d'interface - Six ways to wait — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Progress bars with a character of their own: sand, thread, rain, tiles, ink and light. Drop a file and choose how to wait. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-slide-buttons",
     category: "section",
     accent: "#20346f",
@@ -3785,8 +3152,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section kit d'interface - Slide to do it — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Six sliders that behave like things: a kettle, a plug, a match, a bolt, a stamp and a curtain. Slide and it is done. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-notify-bells",
     category: "section",
     accent: "#0c3a29",
@@ -3797,8 +3163,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section notifications - Someone rang — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Notifications as a row of bells on springs. Each one swings longer the more it matters. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-big-quote",
     category: "section",
     accent: "#059669",
@@ -3809,8 +3174,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section témoignages - Speaker quote — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "One long customer quote with a portrait beside it, and small faces to switch between speakers. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-cta",
     category: "section",
     accent: "#059669",
@@ -3821,8 +3185,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section appel à l'action - Spotlight CTA — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A closing call to action on a dark stage, lit by a single spotlight that swings in and settles on the words. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-faq-bellows",
     category: "section",
     accent: "#8a6432",
@@ -3833,8 +3196,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section FAQ - Squeeze the answer out — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Frequently asked questions in the pleats of a squeezebox. Pull one open and the others fold up tight. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-card-stack",
     category: "section",
     accent: "#2a3832",
@@ -3845,8 +3207,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section services - Stacking cards — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Large service cards that slide over each other as you scroll, each resting a moment before the next. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-booking",
     category: "section",
     accent: "#14323b",
@@ -3857,8 +3218,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section réservation - Stay picker — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A stay picker: choose dates on a calendar and the price of each room rolls to the new total. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-quote-form",
     category: "section",
     accent: "#f0a92b",
@@ -3869,8 +3229,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section formulaire de devis - Step by step — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A painter's quote form in steps. Paint rises in the side panel with each step, and the estimate counts as you answer. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-changelog",
     category: "section",
     accent: "#ff3358",
@@ -3881,8 +3240,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section feuille de route - Step roadmap — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A product roadmap as a staircase of four dark metal steps. The step you choose glows red hot, and the heat walks over to it. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-reviews-wall",
     category: "section",
     accent: "#ffce3a",
@@ -3893,8 +3251,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section témoignages - Sticky reviews — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Customer reviews as sticky notes thrown onto a pile. Drag one away or deal the next. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-about-studio",
     category: "section",
     accent: "#059669",
@@ -3905,8 +3262,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section à propos - Studio skyline — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "The words The Studio standing on a skyline of project photos that rise and fall under the pointer. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-awards",
     category: "section",
     accent: "#e2552d",
@@ -3917,8 +3273,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section récompenses - Swinging badge — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Awards shown on a badge hanging from a lanyard. Pick a year and the badge swings and changes. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-settings-switchboard",
     category: "section",
     accent: "#0f3327",
@@ -3929,8 +3284,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page paramètres - Switchboard — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Notification settings as an old switchboard. Plug a cord from what happens to where you want to hear it. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-size-guide",
     category: "section",
     accent: "#f7b718",
@@ -3941,8 +3295,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section guide des tailles - Tape and chalk — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A size guide on the cutting table. Pull the tape around the shirt, watch the pattern pieces grow and get the size that fits. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-countdown",
     category: "section",
     accent: "#ec4128",
@@ -3953,8 +3306,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section compte à rebours - Tear-off countdown — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "An event countdown on tear-off paper. Every second the top sheet peels away. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-pattern-tiles",
     category: "section",
     accent: "#17203a",
@@ -3965,8 +3317,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section fonctionnalités - Tile maker — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A wall of simple coloured tiles that turn into a new pattern with every press. Pick shapes and colours, then take the pattern with you. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-dashboard-peek",
     category: "section",
     accent: "#0c3626",
@@ -3977,8 +3328,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section visite produit - Tilted dashboard — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A water-quality dashboard laid out on a tilted plane, with cards that lift as you reach them. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-developer",
     category: "section",
     accent: "#ffdc2e",
@@ -3989,8 +3339,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section développeurs - Tilted editor — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A tilted code editor for an API, with a printed shipping label sliding out as the result of the call. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-voices-cans",
     category: "section",
     accent: "#3b1b0b",
@@ -4001,8 +3350,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section avis - Tin can talk — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Customer voices along a taut string between two cans. Pick a person, pull the string tight and the words arrive. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-ticket-stubs",
     category: "section",
     accent: "#123b30",
@@ -4013,8 +3361,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section événements - Torn tickets — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A row of torn paper tickets in loud colours. Drag through the season and tear one off to keep your seat. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-product-glasses",
     category: "section",
     accent: "#2a130a",
@@ -4025,8 +3372,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page produit - Try the lens — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A product page for one pair of sunglasses. Look through the lens and the world behind changes colour. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-music-box",
     category: "section",
     accent: "#7c3040",
@@ -4037,8 +3383,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section créateur de musique - Turn the handle — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A music box you fill yourself. Put pins on the strip, turn the handle and it plays your tune. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-vase-lathe",
     category: "section",
     accent: "#3c0a16",
@@ -4049,8 +3394,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page produit - Turned by hand — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A shop page where you shape the vase yourself. Pull its outline in or out and the glass turns on the wheel in front of you. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-lost-tiles",
     category: "section",
     accent: "#0c3b2c",
@@ -4061,8 +3405,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page 404 - Turned tiles — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A wall of giant fours and zeros. Turn the tiles until 404 becomes a path that leads home. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-menu",
     category: "section",
     accent: "#20280f",
@@ -4073,8 +3416,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section menu - Turning menu — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A restaurant menu as a wheel of plates. Turn it and the dish, its name and its price change. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-magazine",
     category: "section",
     accent: "#e2452b",
@@ -4085,8 +3427,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section éditoriale - Turning spread — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "An open magazine with vertical headlines. Drag a corner and the page turns. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-lost-plug",
     category: "section",
     accent: "#ff6a3d",
@@ -4097,8 +3438,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "page 404 - Unplugged — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A 404 page with a cable that has come loose. Drag the plug into the socket and the lights come back on. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-before-after",
     category: "section",
     accent: "#f0730f",
@@ -4109,8 +3449,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section comparaison - Versus — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A versus section that sets two products against each other as an orange and a blue sphere, fact by fact. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-waitlist",
     category: "section",
     accent: "#ff8a2b",
@@ -4121,8 +3460,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section liste d'attente - Waitlist section — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A waitlist page before dawn, with a slow ribbon of light and your place in line after you join. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-footer-forest",
     category: "section",
     accent: "#ffc978",
@@ -4133,8 +3471,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section pied de page - Watchtower — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A footer that is a forest at dusk with a watchtower. Its lamp sweeps through the fog and lights the link you reach for. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-footer-hills",
     category: "section",
     accent: "#26303a",
@@ -4145,8 +3482,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section pied de page - Wordmark in the grass — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A footer with a sky, a green hill and the brand name standing in the grass, which bends in the wind. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-work-index",
     category: "section",
     accent: "#e2401b",
@@ -4157,8 +3493,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section portfolio - Work index — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A list of project names in heavy capitals. The one you point at turns black and its photo follows the cursor. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-cart-basket",
     category: "section",
     accent: "#ffb45c",
@@ -4169,8 +3504,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section panier - Woven as you shop — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A shopping basket that weaves itself higher with every item. When it reaches the rim, delivery is free. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-gift-cloth",
     category: "section",
     accent: "#2d1026",
@@ -4181,8 +3515,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section options cadeaux - Wrapped in one cloth — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "Gift wrapping without paper. Choose a cloth, and it folds itself round the box and ties its own knot. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-timeline",
     category: "section",
     accent: "#33101a",
@@ -4193,8 +3526,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section chronologie - Year dial — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A company history on a large dial. Turn it past the fixed needle and the big year rolls over while the story changes with it. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-box-stack",
     category: "section",
     accent: "#22334a",
@@ -4205,8 +3537,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section bilan annuel - Year in boxes — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A year in review as a pile of cardboard boxes. One falls for every month, with what was packed inside, and you can throw them about. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-onboarding-path",
     category: "section",
     accent: "#ffc72e",
@@ -4217,8 +3548,7 @@ export const CUI_TEMPLATES: TemplateSeed[] = [
       fr: "section intégration - Yellow path — modèle section AOS Tech Store, responsive avec animations et interactions prêtes à personnaliser. Contact : 0674113290 · ayoub.office.services@gmail.com · Algérie.",
       en: "A short questionnaire on black where one yellow line draws the way from question to question. AOS Tech Store edition — rebranded and ready to customize, with phone 0674113290, email ayoub.office.services@gmail.com, Algeria.",
     },
-  },
-  {
+  },  {
     slug: "cui-login-cubes",
     category: "section",
     accent: "#0d3331",

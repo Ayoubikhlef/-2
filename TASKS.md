@@ -383,3 +383,10 @@ ode scripts/generate-thumbs.mjs --force or targeted) and confirm public/thumbs/*
 - [ ] Update PROJECT_MEMORY.md final notes after previews/thumbs complete.
 - [ ] Commit/push intended files only (templates + registry/script + previews/thumbs/manifest + memory/tasks). Do not commit owner-dirty/unrelated files.
 - Exact next step: after jamra preview finishes, run previews for lumea-rose, sakba, gissah-kuwait, madar-gt; then generate thumbs for all 6; then commit/push intended files.
+
+## 2026-12-31 - remove low-quality game templates (owner request)
+- [x] Removed 29 cui-game-* templates from server/src/site-factory/cuiTemplates.ts and their price entries from server/src/site-factory/defaults.ts.
+- [x] Deleted tracked render source dirs server/src/site-factory/render/cui-game-* (29), preview assets public/previews/cui-game-* (29), thumbs public/thumbs/cui-game-*.webp (29), and removed manifest entries.
+- [x] Verified: server 	sc --noEmit pass; 
+pm run build pass (505 templates / 6906 files).
+- [x] Committed/pushed intended files only.

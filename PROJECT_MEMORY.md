@@ -378,3 +378,10 @@ px tsc --noEmit -p server/tsconfig.json pass; root
 px tsc --noEmit pass; 
 pm run build pass (534 templates / 7179 files). Playwright smoke (desktop 1366x900 + mobile 390x844) on dist templates: no page errors/bad requests (favicon-only 404 on amouage desktop), no horizontal overflow, AOS branding/meta/script/slug present, no owner brand hits.
 - Preview generation: amouage preview generated; jamra preview was started in background (check output file before commit). Remaining previews/thumbs for lumea-rose/sakba/gissah-kuwait/madar-gt still needed, then commit/push intended files only.
+
+## Session notes (2026-12-31) - removed cui-game templates (owner request)
+- Owner requested removing low-quality game templates; removed 29 cui-game-* templates from server/src/site-factory/cuiTemplates.ts and matching price entries from server/src/site-factory/defaults.ts.
+- Deleted tracked assets: 29 render dirs under server/src/site-factory/render/cui-game-*, 29 preview dirs under public/previews/cui-game-*, 29 thumbs public/thumbs/cui-game-*.webp, and cleaned public/previews/manifest.json.
+- Build verified after cleanup: server 	sc --noEmit pass; 
+pm run build pass (505 templates / 6906 files).
+- Note: this cleanup does not solve Render free Postgres os-db expiry (2027-01-21); real free path is export + migrate to Neon/Supabase and update DATABASE_URL.
