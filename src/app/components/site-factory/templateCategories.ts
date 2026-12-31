@@ -142,6 +142,10 @@ export const THREE_D_SLUGS = new Set([
   'aos-paper-to-pixels',
   'aos-workshop-diorama',
   'lens-grid',
+  'iris-perfume-turn',
+  'book-archive',
+  'savanna-coach-booking',
+  'lumea-rose',
 ]);
 
 export function isThreeDTemplate(slug: string): boolean {

@@ -1,0 +1,525 @@
+@font-face {
+  font-family: aos-display;
+  font-display: swap;
+  src: url(assets/aos-display.ttf);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    bold 16px Arial,
+    aos-display,
+    sans-serif;
+  background: #0e0f12;
+  color: #11161a;
+}
+button {
+  background: none;
+  font: inherit;
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+button:hover {
+  opacity: 0.68;
+}
+header,
+nav,
+.logo,
+.controls,
+.audio,
+.stats,
+.switch,
+.choice {
+  display: flex;
+  align-items: center;
+}
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+  padding: 3.6vh 4%;
+  justify-content: space-between;
+  transition: color 0.35s;
+  font-size: 0.9rem;
+}
+header.dark {
+  color: white;
+  background: linear-gradient(#0009, transparent);
+}
+nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 3vw;
+}
+nav button {
+  position: relative;
+  white-space: nowrap;
+}
+nav .active:after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+  bottom: -7px;
+  left: calc(50% - 10px);
+}
+.logo {
+  font-size: clamp(1rem, 1.45vw, 1.4rem);
+  gap: 8px;
+  direction: rtl;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.logo svg {
+  width: clamp(26px, 2.4vw, 36px);
+  flex-shrink: 0;
+}
+.controls {
+  gap: 22px;
+  direction: ltr;
+}
+.audio {
+  gap: 9px;
+}
+.audio i {
+  height: 16px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.audio b {
+  background: currentColor;
+  width: 2px;
+  height: 40%;
+}
+.audio b:nth-child(2) {
+  height: 100%;
+  animation-delay: -0.45s;
+}
+.audio b:nth-child(3) {
+  height: 67%;
+  animation-delay: -0.3s;
+}
+.audio b:nth-child(4) {
+  height: 88%;
+  animation-delay: -0.2s;
+}
+.playing b {
+  animation: wave 0.5s alternate infinite;
+}
+@keyframes wave {
+  to {
+    height: 13%;
+  }
+}
+#lang {
+  border-right: 1px solid #8888;
+  padding-right: 22px;
+}
+#drive {
+  height: 310svh;
+}
+.stage,
+.scene {
+  height: 100svh;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+}
+.stage {
+  background: #e3e6e7;
+}
+.slide,
+.wall,
+.floor,
+.scene img,
+.shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.wall {
+  background:
+    linear-gradient(
+      154deg,
+      #aeb4b788,
+      transparent 28%,
+      #fff8 28.4%,
+      transparent 43%,
+      #fff6 43.6%,
+      transparent 60%
+    ),
+    radial-gradient(ellipse at 58% 71%, white 0%, var(--bg) 63%, #bcc3c6 115%);
+  filter: blur(5px);
+  transform: scale(1.03);
+}
+.floor {
+  top: 68%;
+  background:
+    radial-gradient(ellipse 65% 28% at 50% 0%, #fff, #fff0),
+    linear-gradient(#b4b9bb, var(--bg) 22%, #f7f7f7 40%);
+  box-shadow:
+    0 -3px 15px #fff,
+    0 -1px 2px white;
+}
+.night {
+  color: white;
+}
+.night .wall {
+  background:
+    repeating-linear-gradient(90deg, #ffffff08 0 1px, transparent 1px 6px),
+    radial-gradient(ellipse at 50% 70%, #6c5346, #101114 75%);
+}
+.night .floor {
+  background: linear-gradient(#47372d, #101114 26%);
+  box-shadow: 0 -2px 14px #ff7f40;
+}
+.type {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  width: 89%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  direction: ltr;
+}
+.type svg {
+  display: block;
+  width: 100%;
+  height: min(18vw, 24svh);
+  filter: drop-shadow(0 3px 1px #0003);
+}
+.make {
+  position: absolute;
+  bottom: 112%;
+  width: 100%;
+  letter-spacing: 0.48em;
+  font: bold clamp(14px, 1.45vw, 28px) Arial;
+  letter-spacing: 0.45em;
+  text-indent: 0.45em;
+}
+.auto {
+  position: absolute;
+  top: 59%;
+  left: 50%;
+  width: min(62vw, 105svh);
+  transform: translate(-50%, -50%);
+}
+.auto img {
+  display: block;
+  width: 100%;
+  position: relative;
+}
+.auto:before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 1%;
+  width: 98%;
+  height: 20%;
+  background: #0009;
+  filter: blur(1.4vw);
+  border-radius: 100%;
+}
+.auto img + img {
+  position: absolute;
+  top: 97%;
+  transform: scaleY(-1);
+  opacity: 0.32;
+  filter: blur(2px);
+  mask-image: linear-gradient(transparent 65%, black);
+}
+.info,
+.stats,
+.switch {
+  position: absolute;
+  bottom: 6%;
+  z-index: 2;
+}
+.info {
+  right: 4%;
+  text-align: right;
+}
+.info h1 {
+  font-size: clamp(21px, 2.15vw, 44px);
+  margin: 0 0 5px;
+  letter-spacing: -0.04em;
+}
+.info button {
+  font-size: 0.9rem;
+  border-bottom: 1px solid;
+}
+.stats {
+  left: 4%;
+  gap: 2.6vw;
+  direction: ltr;
+  text-align: center;
+}
+.stats b {
+  font-size: clamp(21px, 2vw, 42px);
+  letter-spacing: -0.05em;
+}
+.stats span {
+  display: block;
+  font-size: 0.83rem;
+  margin-top: 6px;
+  opacity: 0.8;
+}
+.switch {
+  left: 50%;
+  transform: translateX(-50%);
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+.choice {
+  gap: 5px;
+  direction: ltr;
+}
+.choice button {
+  width: 36px;
+  height: 28px;
+  position: relative;
+}
+.choice button:before {
+  content: "";
+  position: absolute;
+  inset: 12px 0;
+  background: currentColor;
+  opacity: 0.22;
+}
+.choice .active:before {
+  opacity: 1;
+}
+.side {
+  position: absolute;
+  top: 57%;
+  width: 50px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  z-index: 3;
+}
+.side:before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+#prev {
+  left: 2%;
+}
+#prev:before {
+  transform: rotate(-135deg);
+}
+#next {
+  right: 2%;
+}
+#tunnel {
+  height: 205svh;
+}
+.scene {
+  color: white;
+}
+.scene img {
+  object-fit: cover;
+}
+.shade {
+  background: linear-gradient(transparent 45%, #000c);
+}
+.caption {
+  position: absolute;
+  bottom: 10%;
+  inset-inline-start: 6%;
+  max-width: 88%;
+}
+h2 {
+  font-size: clamp(32px, 4vw, 80px);
+  margin: 0;
+}
+.caption p {
+  font-size: 1.1rem;
+}
+.caption button {
+  padding: 12px 25px;
+  border: 1px solid #fff;
+  border-radius: 40px;
+}
+#garage {
+  min-height: 100svh;
+  padding: 15vh 5vw 8vh;
+  color: white;
+  background: radial-gradient(ellipse at center, #313339, #0e0f12 75%);
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  margin: 6vh 0;
+  gap: 2vw;
+}
+.row button {
+  flex: 1;
+  opacity: 0.55;
+  padding: 2vw 0;
+  border-bottom: 2px solid #ffffff40;
+}
+.row button:hover,
+.row .active {
+  opacity: 1;
+  border-color: white;
+}
+.row img {
+  width: 100%;
+  height: 15vw;
+  object-fit: contain;
+  transition: transform 0.4s;
+}
+.row button:hover img {
+  transform: translateY(-8px);
+}
+.row b {
+  display: block;
+  margin: 1em 0;
+  font-size: 1.3vw;
+}
+.detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.detail .stats {
+  position: static;
+}
+.detail h3 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+.detail button {
+  border-bottom: 1px solid;
+}
+footer {
+  font-size: 0.8rem;
+  color: #b5bac2;
+  margin-top: 9vh;
+}
+@media (max-aspect-ratio: 1/1) {
+  .auto {
+    width: 90vw;
+    top: 50%;
+  }
+  .type {
+    width: 95%;
+    top: 35%;
+  }
+  .floor {
+    top: 56%;
+  }
+  .side {
+    top: 61%;
+  }
+  .info {
+    bottom: 29%;
+    width: 100%;
+    right: 0;
+    text-align: center;
+  }
+  .stats {
+    bottom: 15%;
+    left: 0;
+    width: 100%;
+    justify-content: space-evenly;
+  }
+  .switch {
+    bottom: 3%;
+  }
+  header {
+    padding: 2vh 5%;
+  }
+  nav {
+    top: 10svh;
+    gap: 8vw;
+    font-size: 0.82rem;
+  }
+  .logo {
+    font-size: 1rem;
+  }
+  .logo svg {
+    width: 26px;
+  }
+  .row {
+    flex-direction: column;
+    margin: 3vh 0;
+  }
+  .row img {
+    width: 46%;
+    height: 23vw;
+  }
+  .row button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .row b {
+    font-size: 0.85rem;
+  }
+  .detail {
+    flex-direction: column;
+    text-align: center;
+  }
+  #garage {
+    padding-top: 18svh;
+  }
+  .make {
+    bottom: 125%;
+  }
+  .scene img {
+    object-fit: contain;
+    background: #08090a;
+  }
+  .caption p {
+    font-size: 1rem;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  header {
+    padding: 1vh 3%;
+    font-size: 0.78rem;
+  }
+  .logo {
+    font-size: 0.9rem;
+  }
+  .logo svg {
+    width: 22px;
+  }
+  .info,
+  .stats,
+  .switch {
+    bottom: 2%;
+  }
+  .info h1,
+  .stats b {
+    font-size: 17px;
+  }
+  .stats span,
+  .info button,
+  .switch {
+    font-size: 0.75rem;
+  }
+  .switch {
+    gap: 0;
+  }
+  .auto {
+    width: 90svh;
+  }
+}

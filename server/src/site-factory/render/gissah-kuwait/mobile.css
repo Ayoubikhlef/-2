@@ -1,0 +1,146 @@
+.ticker{--offset:0px}
+.ribbon{position:relative;translate:var(--offset) 0;animation:ribbon 30s linear infinite}
+@keyframes ribbon{to{transform:translateX(-100%)}}
+@media(max-width:1080px){
+  header{font-size:1rem}
+  .nav{gap:1.65rem}
+  .note-copy{right:5%;width:39%}
+  .buy{gap:1rem}
+  .foot-links{gap:1.4rem}
+  .hero-copy h1{font-size:3.45rem}
+  #tagline{font-size:1rem;margin:.2rem 0 1rem}
+  .picker{width:196px}
+}
+@media(max-width:900px),(max-aspect-ratio:1/1){
+  .nav,.search-btn{display:none}
+  .mobile-menu{display:grid;font-size:1.28rem;justify-self:start;grid-column:1;grid-row:1;margin-right:-10px}
+  header{height:80px}
+  header .logo{grid-column:2;grid-row:1}
+  .utilities{grid-column:3;grid-row:1;gap:0}
+  .utilities .icon-btn{font-size:1rem}
+  #sound{position:absolute;right:36px;padding:0}
+  #sound:before{display:none}
+  .language{font-size:.9rem;padding:0 .42rem}
+  .foot-links{gap:1.4rem;flex-wrap:wrap;justify-content:center}
+  footer{flex-direction:column;gap:1.7rem;padding:2.5rem var(--gutter)}
+  .hero-copy{max-width:38vw}
+  .actions .cta,.buy .cta{min-width:136px;padding-inline:1.35rem}
+  .actions>*,.buy .cta{height:46px}
+}
+@media(max-height:610px) and (orientation:landscape){
+  .screen{min-height:360px;--edge:5svh;--middle:51%;--flacon:56svh}
+  .letters{top:38%}
+  .hero-copy h1,.hero-copy h1:lang(en){font-size:2rem}
+  #tagline{font-size:.92rem;line-height:1.35;margin:.2rem 0 .6rem}
+  .hero-copy{width:33%}
+  header{height:60px}
+  header .logo img{width:70px}
+  .actions>*,.buy .cta{height:40px;font-size:.95rem}
+  .actions .cta,.buy .cta{padding-inline:1rem;min-width:124px}
+  .picker{width:145px}
+  .page-line{margin-top:.6rem;font-size:.85rem}
+  .scroll i{height:20px}
+  .press{font-size:.85rem;top:-6%}
+  #layers{font-size:2.65rem}
+  .layer button{padding:.33rem 0;font-size:1.1rem}
+  .layer p:after{height:.4rem}
+  .layer p{font-size:.95rem}
+  #layersList{margin:.7rem 0}
+  .buy{gap:.6rem;font-size:.95rem}
+  #currentName{font-size:1rem;margin:0}
+  .note-copy{width:42%;right:3%}
+  .choose h3{font-size:2rem}
+}
+@media(max-aspect-ratio:1/1),(max-width:700px) and (orientation:portrait){
+  :root{--gutter:6vw}
+  .screen{min-height:630px;--flacon:min(42svh,72vw);--middle:34.8%;--edge:3svh}
+  .landscape{object-position:center 50%}
+  .world{bottom:31%;mask-image:linear-gradient(#000 77%,transparent)}
+  .shadow,.waves{top:calc(50.4% + var(--flacon)*.55)}
+  .hero-copy{max-width:none;right:0;left:0;top:59%;width:100%;bottom:auto;text-align:center;padding:0 4vw}
+  .hero-copy h1{font-size:clamp(2.85rem,6.9svh,5.5rem);line-height:1.24}
+  .hero-copy h1:lang(en){font-size:clamp(2.45rem,min(11vw,6.5svh),5rem)}
+  #tagline,#tagline:lang(en){margin:.3rem auto clamp(.7rem,2.1svh,1.6rem);max-width:95%;font-size:clamp(1rem,min(4.1vw,2svh),1.4rem);line-height:1.45}
+  .actions{justify-content:center}
+  .actions>*{height:clamp(46px,6svh,60px)}
+  .actions .cta{min-width:165px}
+  .letters{top:33.5%}
+  .word{width:calc(48.8% - var(--flacon)*.13)}
+  .word.left{left:1.2%}.word.right{right:1.2%}
+  .picker{width:auto;bottom:3.2%;left:50%;translate:-50% 0}
+  .selectors{gap:1.4rem}
+  .selectors button{width:clamp(48px,7.3svh,78px);aspect-ratio:.87}
+  .page-line,.scroll{display:none}
+  .press{font-size:.87rem;gap:.45rem;left:104%;top:8%}
+  .press i{width:15px;height:15px}
+  .editorial{background:linear-gradient(165deg,var(--pale),#fafaf6 65%)}
+  .note-copy{right:auto;width:84%;top:69%;max-width:600px;left:50%;transform:translate(-50%,-50%)}
+  .orbit{left:50%;top:26.1%;width:min(63vw,34svh);transform:scaleX(1.12)}
+  .guide{opacity:.7}
+  .macro{mask-image:linear-gradient(0deg,transparent 56%,black)}
+  .macro img{width:100%;height:50%}
+  .giant{bottom:60%;left:7%;font-size:18vw}
+  #currentName{font-size:1rem;margin-bottom:.3rem}
+  #layers{font-size:clamp(2.6rem,5.8svh,5.2rem)}
+  #layersList{margin:1.5svh 0 2.45svh}
+  .layer button{padding:1.1svh 0;font-size:clamp(1.2rem,2.48svh,1.75rem)}
+  .layer p{font-size:clamp(1rem,2svh,1.2rem)}
+  .layer p:after{height:1.5svh}
+  .buy{justify-content:space-between}
+}
+@media(max-width:800px) and (orientation:portrait){
+  header .logo img{width:77px}
+  .products{flex-direction:column;min-height:800px;height:113svh}
+  .portal img,.product:nth-child(2) img{object-position:22% 46%;scale:1.03}
+  .product:after{background:linear-gradient(270deg,#0109159e,transparent 70%);border-right:0;border-bottom:1px solid #fff3}
+  .choose{padding:0 var(--gutter);justify-content:center;align-items:flex-start}
+  .choose h3,.choose h3:lang(en){font-size:clamp(2rem,8vw,3.6rem)}
+  .choose h3:lang(en){font-size:min(6.4vw,2.8rem)}
+  .product .favorite{top:5px;right:9px}
+  .product .action{grid-template-rows:1fr}
+  .product .cta{background:none;border-radius:0;min-width:0;height:auto;padding:.15rem 0 .3rem;color:white;border-bottom:1px solid #fff9;margin-top:.8rem;font-size:.95rem}
+  .choose .desc{font-size:.95rem}
+}
+@media(max-width:700px){
+  #finder{padding:4rem var(--gutter);min-height:76svh}
+  .rosette{width:135vw;inset-inline-end:-67%;opacity:.12}
+  .quiz-top{font-size:1.1rem}
+  #quiz h2{font-size:clamp(2.2rem,9.6vw,3.5rem);margin:1.6rem auto}
+  .choices{flex-direction:column;gap:1rem}
+  .option{flex-direction:row;width:100%;gap:1.6rem;font-size:1.2rem;text-align:start}
+  .option .dish{width:clamp(72px,22vw,110px)}
+  .foot-links{gap:1.25rem}
+  #panel{padding:3.3rem 1.5rem 2rem}
+  #panel .row-link img{width:70px}
+  #panel .row-link{gap:.55rem}
+  .row-link small{font-size:.9rem}
+  .wave{scale:.8}
+  .buy{font-size:1rem}
+}
+@media(max-height:756px) and (orientation:portrait){
+  .hero-copy{top:56.6%}
+  .screen{--flacon:38svh;--middle:33.2%}
+  .hero-copy h1{font-size:2.6rem}
+  .actions>*{height:42px}
+  .picker{bottom:2.7%}
+  .selectors button{height:52px}
+  header{height:66px}
+  .note-copy{top:70%}
+  .orbit{top:24.5%;width:30svh}
+  #layers{font-size:2.25rem}
+  #layersList{margin:1svh 0 1.5svh}
+  .layer button{padding:.7svh 0}
+  #tagline{font-size:.945rem}
+  .buy{gap:.6rem}
+}
+@media (max-width:360px){
+  #sound{right:29px}
+  .utilities .icon-btn{width:35px}
+  .press{font-size:.78rem}
+  .note-copy{width:90%}
+  .choose .desc{font-size:.86rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+  .hero-copy,.picker,.letters,.scenery,.drift{animation:none!important}
+}

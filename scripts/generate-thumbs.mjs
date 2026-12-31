@@ -69,8 +69,31 @@ const server = createServer((req, res) => {
     res.writeHead(404).end();
     return;
   }
+  const info = statSync(file);
+  const range = req.headers.range;
+  if (range) {
+    const match = /bytes=(\d*)-(\d*)/.exec(range);
+    let start = match && match[1] ? Number(match[1]) : 0;
+    let end = match && match[2] ? Number(match[2]) : info.size - 1;
+    if (!Number.isFinite(start) || !Number.isFinite(end) || start > end || start >= info.size) {
+      res.writeHead(416, { 'Content-Range': `bytes */${info.size}` }).end();
+      return;
+    }
+    end = Math.min(end, info.size - 1);
+    res.writeHead(206, {
+      'Content-Type': MIME[extname(file).toLowerCase()] || 'application/octet-stream',
+      'Accept-Ranges': 'bytes',
+      'Content-Range': `bytes ${start}-${end}/${info.size}`,
+      'Content-Length': end - start + 1,
+      'Cache-Control': 'no-store',
+    });
+    createReadStream(file, { start, end }).pipe(res);
+    return;
+  }
   res.writeHead(200, {
     'Content-Type': MIME[extname(file).toLowerCase()] || 'application/octet-stream',
+    'Accept-Ranges': 'bytes',
+    'Content-Length': info.size,
     'Cache-Control': 'no-store',
   });
   createReadStream(file).pipe(res);
@@ -158,6 +181,63 @@ try {
           { timeout: 15000 },
         ).catch(() => null);
         await page.waitForTimeout(1800);
+      }
+      if (slug === 'iris-perfume-turn') {
+        // WebGL bottle + flower textures finish before the page leaves its wait state.
+        await page.waitForFunction(
+          () => !document.body.classList.contains('wait'),
+          null,
+          { timeout: 20000 },
+        ).catch(() => null);
+        await page.waitForTimeout(400);
+      }
+      if (slug === 'vell-lookbook') {
+        await page.waitForFunction(
+          () => document.getElementById('wait')?.classList.contains('gone'),
+          null,
+          { timeout: 15000 },
+        ).catch(() => null);
+        await page.waitForTimeout(200);
+      }
+      if (slug === 'book-archive') {
+        await page.waitForFunction(
+          () => document.getElementById('load')?.classList.contains('done'),
+          null,
+          { timeout: 30000 },
+        ).catch(() => null);
+        await page.waitForTimeout(300);
+      }
+      if (slug === 'savanna-coach-booking') {
+        // Three.js scene and embedded textures initialize behind the loader.
+        await page.waitForFunction(
+          () => !document.getElementById('load') && document.body.classList.contains('ready'),
+          null,
+          { timeout: 30000 },
+        ).catch(() => null);
+        await page.waitForTimeout(400);
+      }
+      if (slug === 'freight-services-hero') {
+        await page.waitForFunction(
+          () => {
+            const video = document.getElementById('clip');
+            return !video || video.readyState >= 2;
+          },
+          null,
+          { timeout: 15000 },
+        ).catch(() => null);
+        await page.waitForTimeout(200);
+      }
+      if (slug === 'cross-border') {
+        await page.waitForFunction(
+          () => {
+            const hero = document.getElementById('hero');
+            const hc = document.getElementById('hc');
+            return !hero || (hero.classList.contains('loaded') && hc?.classList.contains('show'));
+          },
+          null,
+          { timeout: 10000 },
+        ).catch(() => null);
+        await page.waitForTimeout(250);
       }
       await page.waitForTimeout(200);
       const png = await page.screenshot({ type: 'png' });

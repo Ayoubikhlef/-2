@@ -60,7 +60,33 @@ const server = createServer((req, res) => {
   if (file !== DIST && !file.startsWith(DIST + sep)) { res.writeHead(403).end(); return; }
   try { if (statSync(file).isDirectory()) file = join(file, 'index.html'); } catch { res.writeHead(404).end(); return; }
   if (!existsSync(file)) { res.writeHead(404).end(); return; }
-  res.writeHead(200, { 'Content-Type': MIME[extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+  const info = statSync(file);
+  const range = req.headers.range;
+  if (range) {
+    const match = /bytes=(\d*)-(\d*)/.exec(range);
+    let start = match && match[1] ? Number(match[1]) : 0;
+    let end = match && match[2] ? Number(match[2]) : info.size - 1;
+    if (!Number.isFinite(start) || !Number.isFinite(end) || start > end || start >= info.size) {
+      res.writeHead(416, { 'Content-Range': `bytes */${info.size}` }).end();
+      return;
+    }
+    end = Math.min(end, info.size - 1);
+    res.writeHead(206, {
+      'Content-Type': MIME[extname(file).toLowerCase()] || 'application/octet-stream',
+      'Accept-Ranges': 'bytes',
+      'Content-Range': `bytes ${start}-${end}/${info.size}`,
+      'Content-Length': end - start + 1,
+      'Cache-Control': 'no-store',
+    });
+    createReadStream(file, { start, end }).pipe(res);
+    return;
+  }
+  res.writeHead(200, {
+    'Content-Type': MIME[extname(file).toLowerCase()] || 'application/octet-stream',
+    'Accept-Ranges': 'bytes',
+    'Content-Length': info.size,
+    'Cache-Control': 'no-store',
+  });
   createReadStream(file).pipe(res);
 });
 await new Promise((done) => server.listen(0, '127.0.0.1', done));
@@ -162,6 +188,43 @@ async function waitForCanvas(page) {
     return canvases.some((c) => c.width > 0 && c.height > 0);
   }, { timeout: 8000 }).catch(() => {});
   await page.waitForTimeout(1000);
+}
+
+async function waitForTemplateReady(page, slug) {
+  if (slug === 'portale') await waitForIntro(page);
+  if (slug === 'volta-haus') await page.waitForFunction(() => document.querySelector('#veil')?.classList.contains('go'), null, { timeout: 30000 }).catch(() => {});
+  if (is3d(slug)) await waitForCanvas(page);
+  if (slug === 'iris-perfume-turn') {
+    await page.waitForFunction(() => !document.body.classList.contains('wait'), null, { timeout: 20000 }).catch(() => {});
+    await page.waitForTimeout(400);
+  }
+  if (slug === 'vell-lookbook') {
+    await page.waitForFunction(() => document.getElementById('wait')?.classList.contains('gone'), null, { timeout: 15000 }).catch(() => {});
+    await page.waitForTimeout(300);
+  }
+  if (slug === 'book-archive') {
+    await page.waitForFunction(() => document.getElementById('load')?.classList.contains('done'), null, { timeout: 30000 }).catch(() => {});
+    await page.waitForTimeout(500);
+  }
+  if (slug === 'savanna-coach-booking') {
+    await page.waitForFunction(() => !document.getElementById('load') && document.body.classList.contains('ready'), null, { timeout: 30000 }).catch(() => {});
+    await page.waitForTimeout(500);
+  }
+  if (slug === 'freight-services-hero') {
+    await page.waitForFunction(() => {
+      const video = document.getElementById('clip');
+      return !video || video.readyState >= 2;
+    }, null, { timeout: 15000 }).catch(() => {});
+    await page.waitForTimeout(300);
+  }
+  if (slug === 'cross-border') {
+    await page.waitForFunction(() => {
+      const hero = document.getElementById('hero');
+      const hc = document.getElementById('hc');
+      return !hero || (hero.classList.contains('loaded') && hc?.classList.contains('show'));
+    }, null, { timeout: 10000 }).catch(() => {});
+    await page.waitForTimeout(300);
+  }
 }
 
 async function autoScroll(page) {
@@ -268,7 +331,7 @@ function encodeWebm(input, output) {
   ], 'ffmpeg webm');
 }
 
-const is3d = (slug) => /3d|orbit|diorama|globe|neural|aos-/.test(slug) || ['ascend', 'nova', 'mercury', 'voltrix', 'aeris', 'prism', 'portale', 'slhtte', 'oat-ember', 'vestra', 'harlow-barbershop', 'copperline-gym', 'krung-travel', 'aero-drift-sneaker', 'lumen-wick-candle', 'maison-verrel-rail', 'perle-dress-rail', 'virtualfit-tryon', 'velia-creative-ai', 'rovin-chrome-footer', 'harborlux-summit', 'cave-ostara-cheese', 'maison-levain-bakery', 'halden-peaks-alpine', 'ember-bun-burger', 'seoul-street-menu', 'ember-wick-scents', 'haven-smart-home', 'kerbside-streetwear', 'aperture-row-camera', 'orvel-fragrance-store', 'bloom-ai-hero', 'nexova-404-planet', 'n07-parka-3d-dashboard', 'atelia-spatial-closet', 'volta-haus', 'fivefold'].includes(slug);
+const is3d = (slug) => /3d|orbit|diorama|globe|neural|aos-/.test(slug) || ['ascend', 'nova', 'mercury', 'voltrix', 'aeris', 'prism', 'portale', 'slhtte', 'oat-ember', 'vestra', 'harlow-barbershop', 'copperline-gym', 'krung-travel', 'aero-drift-sneaker', 'lumen-wick-candle', 'maison-verrel-rail', 'perle-dress-rail', 'virtualfit-tryon', 'velia-creative-ai', 'rovin-chrome-footer', 'harborlux-summit', 'cave-ostara-cheese', 'maison-levain-bakery', 'halden-peaks-alpine', 'ember-bun-burger', 'seoul-street-menu', 'ember-wick-scents', 'haven-smart-home', 'kerbside-streetwear', 'aperture-row-camera', 'orvel-fragrance-store', 'bloom-ai-hero', 'nexova-404-planet', 'n07-parka-3d-dashboard', 'atelia-spatial-closet', 'volta-haus', 'fivefold', 'lens-grid', 'iris-perfume-turn', 'book-archive', 'savanna-coach-booking', 'lumea-rose'].includes(slug);
 
 const rows = [];
 let browser;
@@ -319,9 +382,7 @@ try {
         await fullPage.waitForLoadState('load', { timeout: 15000 }).catch(() => {});
         await fullPage.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
         await preparePage(fullPage);
-        if (slug === 'portale') await waitForIntro(fullPage);
-        if (slug === 'volta-haus') await fullPage.waitForFunction(() => document.querySelector('#veil')?.classList.contains('go'), null, { timeout: 30000 }).catch(() => {});
-        if (is3d(slug)) await waitForCanvas(fullPage);
+        await waitForTemplateReady(fullPage, slug);
         try {
           await captureFullPage(fullPage, full);
         } catch (e) {
@@ -351,9 +412,7 @@ try {
       await page.waitForLoadState('load', { timeout: 15000 }).catch(() => {});
       await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
       await preparePage(page);
-      if (slug === 'portale') await waitForIntro(page);
-      if (slug === 'volta-haus') await page.waitForFunction(() => document.querySelector('#veil')?.classList.contains('go'), null, { timeout: 30000 }).catch(() => {});
-      if (is3d(slug)) await waitForCanvas(page);
+      await waitForTemplateReady(page, slug);
 
       const { durationMs } = await autoScroll(page);
 

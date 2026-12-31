@@ -2921,6 +2921,20 @@ const ACCENTS: Record<string, [string, string]> = {
   'atelia-spatial-closet': ['#70655e', '#1a120c'],
   'n07-parka-3d-dashboard': ['#36607f', '#1b4361'],
   'lens-grid': ['#0b5ed7', '#12171C'],
+  'loamy-garden-workwear': ['#b3121d', '#ece8e6'],
+  'iris-perfume-turn': ['#5e0b26', '#efe9dc'],
+  'vell-lookbook': ['#16191f', '#e9f0f7'],
+  'book-archive': ['#ffd21f', '#000000'],
+  'savanna-coach-booking': ['#4d3528', '#efdccb'],
+  'freight-services-hero': ['#2f63ff', '#111111'],
+  'cross-border': ['#ffda00', '#0a1f2b'],
+  'workwear-store': ['#874839', '#cac2b6'],
+  'amouage': ['#9c27b0', '#1a1a2e'],
+  'jamra': ['#b45309', '#1c1917'],
+  'lumea-rose': ['#e75480', '#1c1917'],
+  'sakba': ['#0e7490', '#082f3a'],
+  'gissah-kuwait': ['#0369a1', '#082f49'],
+  'madar-gt': ['#475569', '#1a1a2e'],
   bistro: ['#9f1239', '#1c1917'],
   agency: ['#f43f5e', '#111827'],
   cleaning: ['#0ea5e9', '#0f172a'],
@@ -2929,7 +2943,7 @@ const ACCENTS: Record<string, [string, string]> = {
 
 const cache = new Map<string, RenderedSite>();
 
-const CUSTOM_DEMO_SLUGS = new Set(['mohbuild-orbit','sabq-running','finlo-ar-glass','nabd','ascend','nova','mercury','voltrix','aeris','prism','portale','slhtte','oat-ember','volta-haus','landed','callie','gymlife','html5up-dimension','html5up-editorial','html5up-eventually','html5up-phantom','html5up-spectral','photolook','shionhouse','startbootstrap-agency','startbootstrap-grayscale','templatemo-572','templatemo-588-ebook-landing','templatemo-611-maison-doree','templatemo-559-zay-shop','templatemo-571-hexashop','templatemo-574-mexant','templatemo-575-leadership-event','templatemo-577-liberty-market','templatemo-428-kool-store','templatemo-599-noir-fashion','templatemo-582-tale-seo-agency','templatemo-587-tiya-golf-club','templatemo-593-personal-shape','templatemo-591-villa-agency','templatemo-631','timezone','fivefold','vestra','harlow-barbershop','copperline-gym','krung-travel','jack-3d-portfolio','aero-drift-sneaker','lumen-wick-candle','maison-verrel-rail','perle-dress-rail','virtualfit-tryon','velia-creative-ai','rovin-chrome-footer','harborlux-summit','cave-ostara-cheese','maison-levain-bakery','halden-peaks-alpine','ember-bun-burger','seoul-street-menu','ember-wick-scents','haven-smart-home','kerbside-streetwear','aperture-row-camera','orvel-fragrance-store','bloom-ai-hero','nexova-404-planet','n07-parka-3d-dashboard','atelia-spatial-closet','aos-devices-orbit','aos-circuit-city','aos-delivery-globe','aos-neural','aos-paper-to-pixels','aos-workshop-diorama','lens-grid',...CUI_TEMPLATES.map((template) => template.slug)]);
+const CUSTOM_DEMO_SLUGS = new Set(['mohbuild-orbit','sabq-running','finlo-ar-glass','nabd','ascend','nova','mercury','voltrix','aeris','prism','portale','slhtte','oat-ember','volta-haus','landed','callie','gymlife','html5up-dimension','html5up-editorial','html5up-eventually','html5up-phantom','html5up-spectral','photolook','shionhouse','startbootstrap-agency','startbootstrap-grayscale','templatemo-572','templatemo-588-ebook-landing','templatemo-611-maison-doree','templatemo-559-zay-shop','templatemo-571-hexashop','templatemo-574-mexant','templatemo-575-leadership-event','templatemo-577-liberty-market','templatemo-428-kool-store','templatemo-599-noir-fashion','templatemo-582-tale-seo-agency','templatemo-587-tiya-golf-club','templatemo-593-personal-shape','templatemo-591-villa-agency','templatemo-631','timezone','fivefold','vestra','harlow-barbershop','copperline-gym','krung-travel','jack-3d-portfolio','aero-drift-sneaker','lumen-wick-candle','maison-verrel-rail','perle-dress-rail','virtualfit-tryon','velia-creative-ai','rovin-chrome-footer','harborlux-summit','cave-ostara-cheese','maison-levain-bakery','halden-peaks-alpine','ember-bun-burger','seoul-street-menu','ember-wick-scents','haven-smart-home','kerbside-streetwear','aperture-row-camera','orvel-fragrance-store','bloom-ai-hero','nexova-404-planet','n07-parka-3d-dashboard','atelia-spatial-closet','aos-devices-orbit','aos-circuit-city','aos-delivery-globe','aos-neural','aos-paper-to-pixels','aos-workshop-diorama','lens-grid','loamy-garden-workwear','iris-perfume-turn','vell-lookbook','book-archive','savanna-coach-booking','freight-services-hero','cross-border','workwear-store','amouage','jamra','lumea-rose','sakba','gissah-kuwait','madar-gt',...CUI_TEMPLATES.map((template) => template.slug)]);
 
 export const DEMO_SLUGS = Array.from(
   new Set([

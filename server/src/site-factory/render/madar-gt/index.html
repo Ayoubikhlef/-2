@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>AOS Tech Store — معرض السيارات الرياضية</title>
+  <meta name="description" content="معرض سيارات رياضية تفاعلي من AOS Tech Store: تنقّل بين السيارات، مرّر عبر النفق، ثم اختر سيارة في صالة العرض لمقارنة مواصفاتها.">
+  <meta name="author" content="AOS Tech Store">
+<script>window.__AOS_SITE__={"siteName": "AOS Tech Store", "tagline": "Digital services, AI tools and web solutions", "description": "AOS Tech Store (Ayoub Office Services) in El Milia, Jijel: websites and online stores, AI tools, digital services, office services and tech products.", "category": "business", "phone": "0674113290", "whatsapp": "213674113290", "email": "ayoub.office.services@gmail.com", "address": "Grand Boulevard, El Milia, Jijel 18300", "city": "El Milia, Jijel", "hours": "Sat - Thu: 08:00 - 19:00", "currency": "DA ", "language": "en", "products": [], "services": []};window.__AOS_TEMPLATE_SLUG__="madar-gt";</script>
+  <link rel="stylesheet" href="base.css" /><link
+    href="motion.css"
+    rel="stylesheet"
+  />
+  </head>
+  <header>
+    <button class="logo" onclick="go(0)">
+      <svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
+        <path d="M18 2 34 18 18 34 2 18Z" fill="none" stroke="currentColor" stroke-width="3" />
+        <path d="M18 10 26 18 18 26 10 18Z" />
+      </svg>AOS Tech Store
+    </button>
+    <nav>
+      <button onclick="go(0)"></button><button onclick="jump('tunnel')"></button
+      ><button onclick="hall()"></button>
+    </nav>
+    <div class="controls">
+      <button id="lang">EN</button
+      ><button class="audio" aria-pressed="false">
+        <i><b></b><b></b><b></b><b></b><b></b></i><span></span>
+      </button>
+    </div>
+  </header>
+  <main>
+    <section id="drive">
+      <div class="stage">
+        <div id="slides"></div>
+        <button class="side" id="prev"></button
+        ><button class="side" id="next"></button>
+        <div class="info">
+          <h1 dir="auto"></h1>
+          <button onclick="inspect()"></button>
+        </div>
+        <div class="stats"></div>
+        <div class="switch">
+          <div class="choice"></div>
+          <span></span>
+        </div>
+      </div>
+    </section>
+    <section id="tunnel">
+      <div class="scene">
+        <canvas></canvas>
+        <div class="rear">
+          <img src="assets/rear.webp" alt="بوغاتي شيرون" /><img
+            src="assets/rear.webp"
+            alt=""
+          />
+        </div>
+        <div class="shade"></div>
+        <div class="caption">
+          <h2></h2>
+          <p></p>
+          <div class="pick"></div>
+          <button
+            onclick="
+              selected = 2;
+              details();
+              jump('garage');
+            "
+          ></button>
+        </div>
+      </div>
+    </section>
+    <section id="garage">
+      <h2></h2>
+      <div class="row"></div>
+      <div class="detail"></div>
+      <footer></footer>
+    </section>
+  </main>
+  <script src="app.js"></script>
+  <script src="tunnel.js"></script>
+  <script src="motion.js"></script>
+</html>

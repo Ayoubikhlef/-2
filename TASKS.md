@@ -362,3 +362,24 @@ enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still incl
 - [x] Verified: vite build pass; server tsc pass; root tsc only pre-existing capture-error.ts; template search smoke test (pharmacy/bakery/clinic/dental) passed.
 - [ ] Manual browser smoke in running dev server: ask "قوالب لصيدلية" / "قوالب لمخبزة" / site questions and confirm rendered template cards + links on desktop/mobile.
 - [ ] Consider expanding server siteAssistant to full parity with client siteKnowledge (currently covers templates + basic site facts).
+
+## 2026-12-31 - 6 new Arabic RTL templates + registration/publish prep
+- [x] Localized 6 new templates in server/src/site-factory/render/: mouage, jamra, lumea-rose, sakba, gissah-kuwait, madar-gt (AOS Tech Store branding, AOS links/contact metadata, no owner branding/links; preserved motion/content).
+- [x] lumea-rose: patched Three.js flacon label to AOS TECH STORE (kept ROSÉ), kept root self-contained index.html.
+- [x] jamra: renamed window.Jamra -> window.AOS, storage keys -> os.saved / os.cart.v1.
+- [x] gissah-kuwait: replaced logo with AOS wordmark SVG, removed owner product URLs, replaced gissah-valley key with os-valley.
+- [x] madar-gt: renamed font to os-display.ttf and updated CSS/font refs; adjusted logo sizing for long brand.
+- [x] Registered 6 templates in server/src/site-factory/defaults.ts (entries + sortOrder -1091..-1086 + asset prices), demo.ts (ACCENTS + CUSTOM_DEMO_SLUGS), ender/static-demo.ts, service.ts (FEATURED_TOP_SLUGS), src/app/components/site-factory/FactoryShared.tsx (icons), 	emplateCategories.ts (lumea-rose added to THREE_D_SLUGS), scripts/generate-previews.mjs (lumea-rose in is3d).
+- [x] Fixed sakba broken placeholder image (img without src) by setting default ssets/pomegranate-sm.webp.
+- [x] Verification: server 
+px tsc --noEmit -p server/tsconfig.json pass; root 
+px tsc --noEmit pass; 
+pm run build pass (534 templates / 7179 files).
+- [x] Playwright smoke (desktop 1366x900 + mobile 390x844) on built /templates/<slug>/ for all 6: no page errors, no broken requests (favicon ignored), no horizontal overflow, AOS branding/meta/script/slug present, no owner brand hits. amouage desktop had only favicon 404 in console. sakba broken placeholder fixed and re-verified by build copy.
+- [ ] Generate previews (
+ode scripts/generate-previews.mjs --slug ...) for the 6 new templates and confirm public/previews/manifest.json updated (amouage done; jamra running in background; remaining: lumea-rose, sakba, gissah-kuwait, madar-gt).
+- [ ] Generate thumbs for the 6 new templates (
+ode scripts/generate-thumbs.mjs --force or targeted) and confirm public/thumbs/*.
+- [ ] Update PROJECT_MEMORY.md final notes after previews/thumbs complete.
+- [ ] Commit/push intended files only (templates + registry/script + previews/thumbs/manifest + memory/tasks). Do not commit owner-dirty/unrelated files.
+- Exact next step: after jamra preview finishes, run previews for lumea-rose, sakba, gissah-kuwait, madar-gt; then generate thumbs for all 6; then commit/push intended files.

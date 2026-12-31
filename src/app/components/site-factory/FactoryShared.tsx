@@ -271,6 +271,20 @@ const TEMPLATE_ICONS: Record<string, typeof CreditCard> = {
   'aos-paper-to-pixels': Box,
   'aos-workshop-diorama': Box,
   'lens-grid': Box,
+  'loamy-garden-workwear': ShoppingBag,
+  'iris-perfume-turn': Box,
+  'vell-lookbook': ShoppingBag,
+  'book-archive': Box,
+  'savanna-coach-booking': Box,
+  'freight-services-hero': Globe,
+  'cross-border': Globe,
+  'workwear-store': ShoppingBag,
+  'amouage': ShoppingBag,
+  'jamra': Receipt,
+  'lumea-rose': ShoppingBag,
+  'sakba': ShoppingBag,
+  'gissah-kuwait': ShoppingBag,
+  'madar-gt': Box,
 };
 
 // Maps the extended templates to one of the six designed preview layouts.

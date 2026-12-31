@@ -80,11 +80,31 @@ export interface CreateSiteInput {
  * Defaults / settings
  * ---------------------------------------------------------------------- */
 
+const FEATURED_TOP_SLUGS = new Set([
+  'lens-grid',
+  'loamy-garden-workwear',
+  'iris-perfume-turn',
+  'vell-lookbook',
+  'book-archive',
+  'savanna-coach-booking',
+  'freight-services-hero',
+  'cross-border',
+  'workwear-store',
+  'amouage',
+  'jamra',
+  'lumea-rose',
+  'sakba',
+  'gissah-kuwait',
+  'madar-gt',
+]);
+
 export async function ensureSiteFactoryDefaults(): Promise<void> {
   for (const template of TEMPLATES) {
     await prisma.siteTemplate.upsert({
       where: { slug: template.slug },
-      update: {},
+      // The newest imported showcase templates must stay first even on databases
+      // where an earlier row (e.g. lens-grid) was seeded before their sortOrder changed.
+      update: FEATURED_TOP_SLUGS.has(template.slug) ? { sortOrder: template.sortOrder } : {},
       create: {
         slug: template.slug,
         nameAr: template.name.ar,
