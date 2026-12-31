@@ -24,6 +24,11 @@ type UnlockRecord = {
 };
 
 const TOKEN_RE = /^[a-f0-9]{24,64}$/;
+const FREE_TEMPLATE_EMAILS = new Set(['ayoubikhlef112@gmail.com']);
+
+export function isFreeTemplateEmail(email?: string | null): boolean {
+  return FREE_TEMPLATE_EMAILS.has(String(email || '').trim().toLowerCase());
+}
 
 function settingKey(token: string) { return `tpl_unlock_${token}`; }
 function nowIso() { return new Date().toISOString(); }
@@ -76,9 +81,9 @@ export async function templateExists(slug: string): Promise<boolean> {
   return Boolean(row);
 }
 
-export async function createTemplateUnlock(slug: string, action: Action, amount: number): Promise<UnlockRecord> {
+export async function createTemplateUnlock(slug: string, action: Action, amount: number, paid = false): Promise<UnlockRecord> {
   const token = randomToken();
-  const rec: UnlockRecord = { token, slug, action, paid: false, invoiceId: null, amount, createdAt: nowIso() };
+  const rec: UnlockRecord = { token, slug, action, paid, invoiceId: null, amount, createdAt: nowIso(), ...(paid ? { paidAt: nowIso() } : {}) };
   await prisma.setting.create({ data: { key: settingKey(token), value: JSON.stringify(rec) } });
   return rec;
 }

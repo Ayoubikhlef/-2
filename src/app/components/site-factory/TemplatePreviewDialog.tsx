@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Copy, Download, ExternalLink, Monitor, Smartphone, X, Lock, Loader2 } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { getAccessToken } from '../../utils/api';
 import { templateDescription, templateName, type FactoryTemplate } from './factoryUtils';
 import { CATEGORY_LABELS, CATEGORY_TINT, displayCategory } from './templateCategories';
 import { getPreviewVersion } from './previewManifest';
@@ -19,15 +20,22 @@ async function fetchUnlock(token: string) {
 }
 
 async function startCheckout(slug: string, action: Action) {
+  const token = getAccessToken();
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  if (token) headers['Authorization'] = `Bearer ${token}`;
   const res = await fetch('/api/site-factory/public/templates/' + encodeURIComponent(slug) + '/checkout', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
+    credentials: 'include',
     body: JSON.stringify({ action }),
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok || !data?.checkoutUrl) throw new Error(data?.error || 'checkout_error');
-  storeToken(slug, data.token);
+  if (!res.ok) throw new Error(data?.error || 'checkout_error');
+  if (data?.token) storeToken(slug, data.token);
+  if (data?.paid) return data as { ok: boolean; paid: boolean; token: string; slug: string; action: Action; prompt?: string };
+  if (!data?.checkoutUrl) throw new Error(data?.error || 'checkout_error');
   window.location.href = data.checkoutUrl;
+  return null;
 }
 
 export function TemplatePreviewDialog({
@@ -192,8 +200,39 @@ export function TemplatePreviewDialog({
           }
         } catch { /* fall through to checkout */ }
       }
-      // Not paid -> go to SlickPay
-      await startCheckout(template.slug, action);
+      // Not paid -> checkout (or free for owner email)
+      const res = await startCheckout(template.slug, action);
+      if (res && (res as any).paid) {
+        setPaid(true);
+        if ((res as any).token) storeToken(template.slug, (res as any).token);
+        if (action === 'download') {
+          const dlToken = (res as any).token || '';
+          const a = document.createElement('a');
+          a.href = `/api/site-factory/public/templates/${encodeURIComponent(template.slug)}/download?token=${encodeURIComponent(dlToken)}`;
+          a.download = '';
+          document.body.appendChild(a); a.click(); a.remove();
+          setMsg(t({ ar: 'بدأ التحميل.', fr: 'Téléchargement lancé.', en: 'Download started.' }));
+          markDone('download');
+        } else {
+          const prompt = (res as any).prompt || '';
+          if (prompt) {
+            await navigator.clipboard.writeText(prompt);
+            markDone('prompt');
+            setMsg(t({ ar: 'تم نسخ البرومبت.', fr: 'Prompt copié.', en: 'Prompt copied.' }));
+          } else if ((res as any).token) {
+            const pRes = await fetch(`/api/site-factory/public/templates/${encodeURIComponent(template.slug)}/prompt?token=${encodeURIComponent((res as any).token)}`);
+            const pData = await pRes.json().catch(() => ({}));
+            if (pData?.prompt) {
+              await navigator.clipboard.writeText(pData.prompt);
+              markDone('prompt');
+              setMsg(t({ ar: 'تم نسخ البرومبت.', fr: 'Prompt copié.', en: 'Prompt copied.' }));
+            } else {
+              setPromptError(true);
+              setMsg(t({ ar: 'تعذر تحميل البرومبت.', fr: 'Impossible de charger le prompt.', en: 'Could not load prompt.' }));
+            }
+          }
+        }
+      }
     } catch (err: any) {
       const code = String(err?.message || '');
       if (action === 'prompt') setPromptError(true);

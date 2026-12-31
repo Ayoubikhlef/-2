@@ -3,7 +3,7 @@ import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
 import { prisma } from '../utils/prisma';
 import { AppError, BadRequest } from '../utils/errors';
-import { requireAuth, requireRole } from '../middleware/auth';
+import { optionalAuth, requireAuth, requireRole, type AuthRequest } from '../middleware/auth';
 import * as factory from '../site-factory/service';
 import { isCloudflareConfigured } from '../site-factory/cloudflare';
 import { isPaypalConfigured } from '../services/paypal';
@@ -372,13 +372,28 @@ const templateCheckoutSchema = z.object({
   action: z.enum(['prompt','download']).default('prompt'),
 });
 
-siteFactoryRouter.post('/public/templates/:slug/checkout', writeLimiter, async (req: Request, res: Response) => {
-  if (!isSlickpayConfigured()) return res.status(503).json({ error: 'SlickPay is not configured', code: 'slickpay_not_configured' });
+async function authEmail(req: AuthRequest): Promise<string | null> {
+  if (!req.userId) return null;
+  const u = await prisma.user.findUnique({ where: { id: req.userId }, select: { email: true } });
+  return u?.email ?? null;
+}
+
+siteFactoryRouter.post('/public/templates/:slug/checkout', writeLimiter, optionalAuth, async (req: AuthRequest, res: Response) => {
   const slug = tplAssets.assertTemplateSlug(String(req.params.slug || ''));
   const exists = await tplAssets.templateExists(slug);
   if (!exists) return res.status(404).json({ error: 'Template not found', code: 'template_not_found' });
   const { action } = parseBody(templateCheckoutSchema, req.body || {});
   const amount = await tplAssets.getTemplateAssetPrice(slug);
+
+  // Owner free access (specific email only)
+  if (tplAssets.isFreeTemplateEmail(await authEmail(req))) {
+    const unlock = await tplAssets.createTemplateUnlock(slug, action, 0, true);
+    const payload: any = { ok: true, paid: true, free: true, token: unlock.token, slug, action, amount: 0 };
+    if (action === 'prompt') payload.prompt = tplAssets.buildTemplatePrompt(slug);
+    return res.json(payload);
+  }
+
+  if (!isSlickpayConfigured()) return res.status(503).json({ error: 'SlickPay is not configured', code: 'slickpay_not_configured' });
   const unlock = await tplAssets.createTemplateUnlock(slug, action, amount);
 
   const base = (process.env.PUBLIC_SITE_URL || 'https://aos-tech.store').replace(/\/+$/, '');
@@ -407,16 +422,25 @@ siteFactoryRouter.get('/public/templates/unlock/:token', publicLimiter, async (r
   res.json(payload);
 });
 
-siteFactoryRouter.get('/public/templates/:slug/prompt', publicLimiter, async (req: Request, res: Response) => {
+siteFactoryRouter.get('/public/templates/:slug/prompt', publicLimiter, optionalAuth, async (req: AuthRequest, res: Response) => {
   const slug = tplAssets.assertTemplateSlug(String(req.params.slug || ''));
+  if (tplAssets.isFreeTemplateEmail(await authEmail(req))) {
+    return res.json({ ok: true, slug, prompt: tplAssets.buildTemplatePrompt(slug) });
+  }
   const token = String(req.query.token || '');
   const rec = await tplAssets.getUnlock(token);
   if (!rec || !rec.paid || rec.slug !== slug) return res.status(402).json({ error: 'Payment required', code: 'payment_required' });
   res.json({ ok: true, slug, prompt: tplAssets.buildTemplatePrompt(slug) });
 });
 
-siteFactoryRouter.get('/public/templates/:slug/download', publicLimiter, async (req: Request, res: Response) => {
+siteFactoryRouter.get('/public/templates/:slug/download', publicLimiter, optionalAuth, async (req: AuthRequest, res: Response) => {
   const slug = tplAssets.assertTemplateSlug(String(req.params.slug || ''));
+  if (tplAssets.isFreeTemplateEmail(await authEmail(req))) {
+    const file = await tplAssets.buildTemplateDownload(slug);
+    res.setHeader('Content-Type', file.contentType);
+    res.setHeader('Content-Disposition', 'attachment; filename="' + file.filename.replace(/[^a-zA-Z0-9._-]/g,'-') + '"');
+    return res.send(file.body);
+  }
   const token = String(req.query.token || '');
   const rec = await tplAssets.getUnlock(token);
   if (!rec || !rec.paid || rec.slug !== slug) return res.status(402).json({ error: 'Payment required', code: 'payment_required' });
