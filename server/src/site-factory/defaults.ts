@@ -128,6 +128,18 @@ export const TEMPLATES: TemplateSeed[] = [
     },
   },
   {
+    slug: 'lens-grid',
+    category: 'business',
+    accent: '#0b5ed7',
+    sortOrder: 6,
+    name: { ar: 'AOS - عدسة الشبكة', fr: 'AOS - Lens Grid', en: 'AOS - Lens Grid' },
+    description: {
+      ar: 'قالب AOS Tech Store تفاعلي 3D: عدسة كروية وشبكة لا نهائية تعرض المنتجات والخدمات الرقمية وأدوات الذكاء الاصطناعي.',
+      fr: 'Template AOS Tech Store interactif 3D : lentille sphérique et grille infinie des produits, services numériques et outils IA.',
+      en: 'Interactive AOS Tech Store 3D template: spherical lens and infinite grid of products, digital services and AI tools.',
+    },
+  },
+  {
     slug: 'nova',
     category: 'saas',
     accent: '#8b5cff',
@@ -2192,6 +2204,7 @@ export const DEFAULT_FACTORY_SETTINGS: FactorySettings = {
     'aos-neural': 5900,
     'aos-paper-to-pixels': 6000,
     'aos-workshop-diorama': 5100,
+    'lens-grid': 6200,
     'aperture-row-camera': 2500,
     'ascend': 2500,
     'atelia-spatial-closet': 2100,

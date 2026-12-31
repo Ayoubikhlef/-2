@@ -237,11 +237,13 @@ async function captureFullPage(page, outPath) {
   try { rmSync(pngPath); } catch {}
 }
 
-async function capturePoster(videoPath, outPath) {
+async function capturePoster(videoPath, outPath, slug) {
   // Grab a frame after the intro settle/pause (recording starts before settle;
   // frame 0 can be black for 3D/canvas templates). 2s is safely inside the top
-  // pause but after initial render.
-  run('ffmpeg', ['-y', '-ss', '2', '-i', videoPath, '-frames:v', '1', '-vf', 'scale=960:-1', '-quality', '82', outPath], 'ffmpeg poster');
+  // pause but after initial render. Templates that load textures/CDN modules
+  // after navigation need a slightly later frame.
+  const at = slug === 'lens-grid' ? '5' : '2';
+  run('ffmpeg', ['-y', '-ss', at, '-i', videoPath, '-frames:v', '1', '-vf', 'scale=960:-1', '-quality', '82', outPath], 'ffmpeg poster');
 }
 
 function encodeMp4(input, output) {
@@ -365,7 +367,7 @@ try {
       // encode outputs
       encodeMp4(recorded, mp4);
       encodeWebm(recorded, webm);
-      capturePoster(mp4, poster);
+      capturePoster(mp4, poster, slug);
 
       try { rmSync(recorded, { force: true }); } catch {}
       try { rmSync(tmp, { recursive: true, force: true }); } catch {}

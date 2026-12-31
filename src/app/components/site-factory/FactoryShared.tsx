@@ -270,6 +270,7 @@ const TEMPLATE_ICONS: Record<string, typeof CreditCard> = {
   'aos-neural': Box,
   'aos-paper-to-pixels': Box,
   'aos-workshop-diorama': Box,
+  'lens-grid': Box,
 };
 
 // Maps the extended templates to one of the six designed preview layouts.

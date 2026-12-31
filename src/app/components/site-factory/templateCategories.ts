@@ -141,6 +141,7 @@ export const THREE_D_SLUGS = new Set([
   'aos-neural',
   'aos-paper-to-pixels',
   'aos-workshop-diorama',
+  'lens-grid',
 ]);
 
 export function isThreeDTemplate(slug: string): boolean {

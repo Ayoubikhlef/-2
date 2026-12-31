@@ -88,6 +88,7 @@ const SLUG_TO_DIR: Record<string, string> = {
   'templatemo-572': 'templatemo-572',
   'templatemo-631': 'templatemo-631',
   timezone: 'timezone',
+  'lens-grid': 'lens-grid',
   ...Object.fromEntries(CUI_TEMPLATES.map((template) => [template.slug, template.slug])),
 };
 

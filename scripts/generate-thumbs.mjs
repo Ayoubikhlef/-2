@@ -149,6 +149,16 @@ try {
         ).catch(() => null);
         await page.waitForTimeout(800);
       }
+      if (slug === 'lens-grid') {
+        // The lattice fades in after its textures load; reduced motion does
+        // not shorten the template's own damped intro.
+        await page.waitForFunction(
+          () => (window.__drawn?.().length || 0) > 0,
+          null,
+          { timeout: 15000 },
+        ).catch(() => null);
+        await page.waitForTimeout(1800);
+      }
       await page.waitForTimeout(200);
       const png = await page.screenshot({ type: 'png' });
       const dataUrl = `data:image/png;base64,${png.toString('base64')}`;

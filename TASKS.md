@@ -348,6 +348,11 @@ enderStaticSite injects AOS_SITE + rewrites head for preview/ZIP; ZIP still incl
 - [x] Restored the top announcement bar marquee animation in `AnnouncementBar.tsx` (RTL-safe duplicate track, 30s loop, reduced-motion opt-out).
 - [ ] Owner reviews screenshots; commit/push intended files only (do not commit owner-dirty `package.json`, `package-lock.json`, `src/styles/tailwind.css`, `.agents/*`, `public/*.html`, `skills-lock.json`, or untracked dirs).
 
+## 2026-12-31 - lens-grid template import
+- [x] Added supplied `lens-grid` template as-is with original visuals/motion; replaced only owner branding (`Lumen Optics` -> `AOS Tech Store`) and added AOS social/contact links + WhatsApp order CTA.
+- [x] Registered slug in static-demo/demo/defaults/FactoryShared/templateCategories; generated thumb + preview assets.
+- [ ] Verify build/preview output and push intended files only (excluding owner-dirty files).
+
 ## 2026-12-30 later - AI assistant site-wide answers + template search
 - [x] Added client template search (`src/app/ai/templateSearch.ts`) that returns every matching template for niche queries (pharmacy/bakery/clinic/...).
 - [x] Added client site knowledge (`src/app/ai/siteKnowledge.ts`) for services/digital/AI tools/subscriptions/site-factory/pricing/contact/delivery/payment/warranty/FAQ/security/account/policies.

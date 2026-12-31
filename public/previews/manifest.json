@@ -2138,5 +2138,10 @@
     "hash": "289699ddfd1b",
     "updatedAt": "2026-12-28T08:26:57.634Z",
     "staticOnly": true
+  },
+  "lens-grid": {
+    "hash": "d3fbc1a5abaa",
+    "duration": "10.0s",
+    "updatedAt": "2026-12-31T08:58:44.969Z"
   }
 }
