@@ -408,3 +408,10 @@ pm run build pass (505 templates / 6906 files).
 - [ ] Monitor Neon compute usage; if an always-warm site is required with no cold starts, move DB to a free host without a compute-hour cap (e.g. Supabase free) or upgrade Neon.
 - [ ] Optional cleanup: let Render `aos-db` expire on 2027-01-21 (fallback no longer needed once Neon is confirmed stable).
 - Exact next step: watch https://console.neon.tech Compute usage over the next days; if it approaches the 100 CU-hrs monthly cap, migrate to Supabase/another free Postgres.
+
+## 2027-01-02 - iris perfume bottle and book archive mobile fixes
+- `iris-perfum-turn`: added a transparent bottle sprite (`assets/bottle.webp`) and a CSS fallback image; the fallback shows only when WebGL is unavailable (`body.nogl`), with a shader-ready timeout added so slow mobile WebGL does not hang the intro forever.
+- `book-archive`: removed the CDN/importmap Three.js dependency; vendored `three.module.min.js` + `three.core.min.js` under `assets/` and switched the import to `./assets/three.module.min.js`; converted the 12 heavy cover PNGs (~13 MB) to WebP (~1.1 MB total); updated `COVERS` to the WebP paths.
+- Both templates were rebuilt with `npx vite build`; new assets appear under `dist/templates/<slug>/assets/`.
+- Verification planned: load both templates on mobile emulation (WebGL and no-WebGL for iris) to confirm the bottle sprite and book row appear.
+- Exact next step: run mobile-emulation checks for `iris-perfum-turn` (with and without WebGL) and `book-archive`, then commit/push the intended source asset changes.

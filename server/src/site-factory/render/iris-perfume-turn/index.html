@@ -24,6 +24,7 @@ h1,h2{font-weight:430;letter-spacing:-.052em;line-height:1}
 .stage{background:radial-gradient(ellipse 62% 74% at 50% 46%,#f0e9dc 0%,#f0e6da 45%,#f0dad4 82%,#edcfce 100%)}
 .night{opacity:0;will-change:opacity;background:radial-gradient(ellipse 52% 72% at 66% 50%,#5c1a40 0%,#451331 48%,#35102b 100%)}
 canvas{width:100%;height:100%;pointer-events:none}
+.bottle-fallback{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(80vw,60vh);opacity:0;transition:opacity .35s;pointer-events:none;}
 .grab{cursor:grab}.grabbing,.grabbing *{cursor:grabbing!important}
 .s{visibility:hidden}
 .s.show{visibility:visible}
@@ -104,6 +105,8 @@ body.dark .next:hover i{background:rgba(246,234,217,.16)}
 .spin svg{width:max(calc(27*var(--u)),17px);transition:transform .6s}
 .spin:hover svg{transform:rotate(120deg)}
 .wait canvas{opacity:0}
+body.nogl .bottle-fallback{opacity:1;}
+.wait .bottle-fallback{opacity:0;}
 canvas,.nav,.next,.spin{transition:opacity .35s}
 
 /* upright screens get their own layout */
@@ -202,6 +205,7 @@ h2,.s2 h2{font-size:calc(52*var(--u))}
 </main>
 
 <canvas id="bottle" aria-hidden="true"></canvas>
+<img id="bottleFallback" class="bottle-fallback" src="assets/bottle.webp" alt="" aria-hidden="true" draggable="false">
 
 <header class="nav">
   <nav aria-label="Sections"><button type="button" data-go="1">Notes</button><button type="button" data-go="2">Wearing</button><button type="button" data-go="0" class="home">Bottle</button></nav>
@@ -476,7 +480,14 @@ h2,.s2 h2{font-size:calc(52*var(--u))}
   try { glass = new Bottle($('#bottle')); } catch (e) { body.classList.add('nogl'); }
   const flowers = new Image(); flowers.src = getComputedStyle(document.documentElement).getPropertyValue('--flowers').replace(/^\s*url\("?|"?\)\s*$/g, '');
   await Promise.race([Promise.all([document.fonts.load('500 24px "Bodoni Moda"'), document.fonts.load('400 24px "DM Sans"'), document.fonts.load('500 24px "DM Sans"'), flowers.decode().catch(() => 0)]), new Promise((r) => setTimeout(r, 2500))]);
-  if (glass) try { await glass.ready(); } catch (e) { glass = null; body.classList.add('nogl'); }
+  if (glass) {
+  try {
+    await Promise.race([
+      glass.ready(),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('shader timeout')), 3000))
+    ]);
+  } catch (e) { glass = null; body.classList.add('nogl'); }
+}
   if (glass) glass.print([['AOS', '500 26px "Bodoni Moda"', 625, -.6, 12], ['Iris', '400 30px "DM Sans"', 835, .2, 3.1]], []);
 
   const paint = (i, a, dy) => { secs[i].classList.toggle('show', a > .001); for (const e of parts[i]) { e.style.opacity = a; e.style.transform = `translate3d(0,${(dy * H).toFixed(2)}px,0)` + (e.dataset.r || ''); } };

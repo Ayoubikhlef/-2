@@ -217,10 +217,10 @@ body.detail .dwrap{display:block}
 <div class="sheet" id="sIndex" aria-hidden="true"><button class="x">CLOSE ×</button><ol id="idx"></ol></div>
 <div class="sheet" id="sDisc" aria-hidden="true"><button class="x">CLOSE ×</button><p>Every book in this archive is invented: the titles, the authors, the imprint and the reviews that were never written. The covers were drawn for this page. Pull one off the shelf anyway.</p></div>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+
 <script type="module">
-import * as THREE from 'three';
-const COVERS=["assets/cover-01.png", "assets/cover-04.png", "assets/cover-06.png", "assets/cover-07.png", "assets/cover-03.png", "assets/cover-02.png", "assets/cover-05.png", "assets/cover-08.png", "assets/cover-09.png", "assets/cover-10.png", "assets/cover-12.png", "assets/cover-11.png"];
+import * as THREE from './assets/three.module.min.js';
+const COVERS=["assets/cover-01.webp", "assets/cover-04.webp", "assets/cover-06.webp", "assets/cover-07.webp", "assets/cover-03.webp", "assets/cover-02.webp", "assets/cover-05.webp", "assets/cover-08.webp", "assets/cover-09.webp", "assets/cover-10.webp", "assets/cover-12.webp", "assets/cover-11.webp"];
 const $=s=>document.querySelector(s),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*(3-2*t);
 const img=(u,w)=>u;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;

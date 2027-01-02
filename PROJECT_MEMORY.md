@@ -406,3 +406,10 @@ pm run build pass (505 templates / 6906 files).
 - Production DB note unchanged: stay on Neon free; Render `aos-db` expires 2027-01-21 without production impact. Before owner starts ads, cap Neon autoscaling to 0.25 CU / limit ad hours or move to Supabase free Postgres (Neon as fallback), and keep checking compute-hour usage.
 - Committed as `eced3d58` (926 files: code/docs/previews only; owner-dirty files untouched) and pushed to `origin/main`. Verified live production `https://aos-tech.store`: `/previews/manifest.json` has 505 entries, 412 compact, 0 `staticOnly`; `agency`/`cui-barber` compact entries present and `/previews/agency/preview.mp4` returns 200.
 - Exact next step: continue monitoring Neon compute usage; before owner starts ads, execute the pre-ad plan (cap Neon to 0.25 CU + limited ad hours, or move to Supabase free Postgres with Neon as fallback). Render `aos-db` expires 2027-01-21 and is not used by production.
+
+## Session notes (2027-01-02) - iris perfume bottle and book archive mobile fixes
+- `iris-perfum-turn`: added a transparent bottle sprite (`assets/bottle.webp`) and a CSS fallback image; the fallback shows only when WebGL is unavailable (`body.nogl`), with a shader-ready timeout added so slow mobile WebGL does not hang the intro forever.
+- `book-archive`: removed the CDN/importmap Three.js dependency; vendored `three.module.min.js` + `three.core.min.js` under `assets/` and switched the import to `./assets/three.module.min.js`; converted the 12 heavy cover PNGs (~13 MB) to WebP (~1.1 MB total); updated `COVERS` to the WebP paths.
+- Both templates were rebuilt with `npx vite build`; new assets appear under `dist/templates/<slug>/assets/`.
+- Verification planned: load both templates on mobile emulation (WebGL and no-WebGL for iris) to confirm the bottle sprite and book row appear.
+- Exact next step: run mobile-emulation checks for `iris-perfum-turn` (with and without WebGL) and `book-archive`, then commit/push the intended source asset changes.
