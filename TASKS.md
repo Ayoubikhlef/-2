@@ -415,3 +415,15 @@ pm run build pass (505 templates / 6906 files).
 - Both templates were rebuilt with `npx vite build`; new assets appear under `dist/templates/<slug>/assets/`.
 - Verification planned: load both templates on mobile emulation (WebGL and no-WebGL for iris) to confirm the bottle sprite and book row appear.
 - Exact next step: run mobile-emulation checks for `iris-perfum-turn` (with and without WebGL) and `book-archive`, then commit/push the intended source asset changes.
+
+## 2027-01-02 - customer account dashboard (done)
+- [x] Added customer dashboard sections: Overview (profile + loyalty + subscription), Orders, Addresses, Security.
+- [x] Profile: edit name/phone via PATCH /api/auth/profile (email remains read-only).
+- [x] Security: change password via existing POST /api/auth/change-password (UI wired), logout-all devices via POST /api/auth/logout-all, permanent account deletion via DELETE /api/auth/account with password + DELETE confirmation.
+- [x] Addresses: CRUD + default address via /api/auth/addresses endpoints (list/create/update/delete/set default).
+- [x] Account deletion is permanent for login/profile/addresses; previous orders are detached from the user (business record kept) and related account data (reviews/subscription/AI usage/saved calculations/flags) removed.
+- [x] Verification: server 
+px tsc --noEmit pass; 
+px vite build pass.
+- [ ] Manual smoke on production after deploy: register/login -> change password -> add address -> logout-all -> delete account.
+- Exact next step: deploy and smoke-test the customer dashboard flows on production.

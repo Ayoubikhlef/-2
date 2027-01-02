@@ -74,6 +74,32 @@ const changePasswordSchema = z.object({
   newPassword: z.string().min(12),
 });
 
+const deleteAccountSchema = z.object({
+  password: z.string().optional().default(''),
+  confirmation: z.string().trim().min(1),
+});
+
+const updateProfileSchema = z.object({
+  name: z.string().trim().min(2).max(120),
+  phone: z
+    .string()
+    .trim()
+    .max(32)
+    .regex(/^[+0-9 ()-]*$/, 'Phone number contains invalid characters')
+    .optional()
+    .or(z.literal('')),
+});
+
+const addressSchema = z.object({
+  label: z.string().trim().max(40).optional().or(z.literal('')),
+  fullName: z.string().trim().min(2).max(120),
+  phone: z.string().trim().min(2).max(32).regex(/^[+0-9 ()-]*$/, 'Phone number contains invalid characters'),
+  wilaya: z.string().trim().min(1).max(120),
+  municipality: z.string().trim().min(1).max(120),
+  address: z.string().trim().min(3).max(300),
+  isDefault: z.boolean().optional(),
+});
+
 const registerSchema = z.object({
   name: z
     .string()
@@ -1634,8 +1660,167 @@ authRouter.get('/me', requireAuth, async (req: AuthRequest, res: Response) => {
     avatar: user.avatar,
     role: user.role,
     twoFactorEnabled: user.twoFactorEnabled,
+    emailVerified: user.emailVerified,
+    createdAt: user.createdAt,
     addresses: user.addresses,
   });
+});
+
+authRouter.patch('/profile', requireAuth, async (req: AuthRequest, res: Response) => {
+  const { name, phone } = updateProfileSchema.parse(req.body);
+  const user = await prisma.user.update({
+    where: { id: req.userId },
+    data: { name, phone: phone?.trim() || null },
+    include: { addresses: true },
+  });
+
+  await logAction(req.userId, 'PROFILE_UPDATED', 'User', { fields: ['name', 'phone'] }, clientIp(req));
+  res.json({
+    ok: true,
+    user: {
+      id: user.id,
+      email: user.email,
+      name: user.name,
+      phone: user.phone,
+      avatar: user.avatar,
+      role: user.role,
+      twoFactorEnabled: user.twoFactorEnabled,
+      emailVerified: user.emailVerified,
+      createdAt: user.createdAt,
+      addresses: user.addresses,
+    },
+  });
+});
+
+authRouter.post('/logout-all', requireAuth, async (req: AuthRequest, res: Response) => {
+  await prisma.user.update({
+    where: { id: req.userId },
+    data: { refreshToken: null, tokenVersion: { increment: 1 } },
+  });
+  res.clearCookie('refreshToken', { path: '/', sameSite: 'lax', secure: process.env.NODE_ENV === 'production', httpOnly: true });
+  res.clearCookie('aos_session', { path: '/', sameSite: 'lax', secure: process.env.NODE_ENV === 'production' });
+  await logAction(req.userId, 'LOGOUT_ALL', 'User', undefined, clientIp(req));
+  res.json({ ok: true });
+});
+
+authRouter.delete('/account', requireAuth, async (req: AuthRequest, res: Response) => {
+  const { password, confirmation } = deleteAccountSchema.parse(req.body);
+  if (confirmation !== 'DELETE') {
+    throw new BadRequest('Confirmation text is invalid');
+  }
+
+  const user = await prisma.user.findUnique({ where: { id: req.userId } });
+  if (!user) throw new Unauthorized('User not found');
+  if (isAdminAccount(user.role)) {
+    throw new BadRequest('Admin accounts cannot be deleted from the customer dashboard');
+  }
+
+  if (user.passwordHash) {
+    const valid = await bcrypt.compare(password, user.passwordHash);
+    if (!valid) {
+      throw new BadRequest('Password is incorrect');
+    }
+  }
+
+  const deletedEmail = `deleted+${user.id}-${Date.now()}@deleted.invalid`;
+
+  await prisma.$transaction(async (tx) => {
+    await tx.order.updateMany({ where: { userId: user.id }, data: { userId: null } });
+    await tx.customerFlag.deleteMany({ where: { userId: user.id } });
+    await tx.review.deleteMany({ where: { userId: user.id } });
+    await tx.savedCalculation.deleteMany({ where: { userId: user.id } });
+    await tx.aiUsage.deleteMany({ where: { userId: user.id } });
+    await tx.subscriptionPayment.deleteMany({ where: { userId: user.id } });
+    await tx.subscription.deleteMany({ where: { userId: user.id } });
+    await tx.address.deleteMany({ where: { userId: user.id } });
+    await tx.user.delete({ where: { id: user.id } });
+  });
+
+  res.clearCookie('refreshToken', { path: '/', sameSite: 'lax', secure: process.env.NODE_ENV === 'production', httpOnly: true });
+  res.clearCookie('aos_session', { path: '/', sameSite: 'lax', secure: process.env.NODE_ENV === 'production' });
+  await logAction(req.userId, 'ACCOUNT_DELETED', 'User', { role: user.role }, clientIp(req));
+  res.json({ ok: true });
+});
+
+authRouter.get('/addresses', requireAuth, async (req: AuthRequest, res: Response) => {
+  const addresses = await prisma.address.findMany({
+    where: { userId: req.userId },
+    orderBy: [{ isDefault: 'desc' }, { createdAt: 'desc' }],
+  });
+  res.json({ addresses });
+});
+
+authRouter.post('/addresses', requireAuth, async (req: AuthRequest, res: Response) => {
+  const data = addressSchema.parse(req.body);
+  const count = await prisma.address.count({ where: { userId: req.userId } });
+  const shouldDefault = data.isDefault === true || count === 0;
+
+  const created = await prisma.$transaction(async (tx) => {
+    if (shouldDefault) {
+      await tx.address.updateMany({ where: { userId: req.userId }, data: { isDefault: false } });
+    }
+    return tx.address.create({
+      data: {
+        userId: req.userId!,
+        label: data.label?.trim() || null,
+        fullName: data.fullName,
+        phone: data.phone,
+        wilaya: data.wilaya,
+        municipality: data.municipality,
+        address: data.address,
+        isDefault: shouldDefault,
+      },
+    });
+  });
+
+  res.status(201).json({ address: created });
+});
+
+authRouter.patch('/addresses/:id', requireAuth, async (req: AuthRequest, res: Response) => {
+  const data = addressSchema.partial().parse(req.body);
+  const existing = await prisma.address.findFirst({ where: { id: req.params.id, userId: req.userId } });
+  if (!existing) throw new BadRequest('Address not found');
+
+  const updated = await prisma.$transaction(async (tx) => {
+    if (data.isDefault === true) {
+      await tx.address.updateMany({ where: { userId: req.userId }, data: { isDefault: false } });
+    }
+    return tx.address.update({
+      where: { id: existing.id },
+      data: {
+        ...(data.label !== undefined ? { label: data.label?.trim() || null } : {}),
+        ...(data.fullName !== undefined ? { fullName: data.fullName } : {}),
+        ...(data.phone !== undefined ? { phone: data.phone } : {}),
+        ...(data.wilaya !== undefined ? { wilaya: data.wilaya } : {}),
+        ...(data.municipality !== undefined ? { municipality: data.municipality } : {}),
+        ...(data.address !== undefined ? { address: data.address } : {}),
+        ...(data.isDefault !== undefined ? { isDefault: data.isDefault } : {}),
+      },
+    });
+  });
+
+  res.json({ address: updated });
+});
+
+authRouter.delete('/addresses/:id', requireAuth, async (req: AuthRequest, res: Response) => {
+  const existing = await prisma.address.findFirst({ where: { id: req.params.id, userId: req.userId } });
+  if (!existing) throw new BadRequest('Address not found');
+  await prisma.address.delete({ where: { id: existing.id } });
+  if (existing.isDefault) {
+    const next = await prisma.address.findFirst({ where: { userId: req.userId }, orderBy: { createdAt: 'desc' } });
+    if (next) await prisma.address.update({ where: { id: next.id }, data: { isDefault: true } });
+  }
+  res.json({ ok: true });
+});
+
+authRouter.post('/addresses/:id/default', requireAuth, async (req: AuthRequest, res: Response) => {
+  const existing = await prisma.address.findFirst({ where: { id: req.params.id, userId: req.userId } });
+  if (!existing) throw new BadRequest('Address not found');
+  await prisma.$transaction([
+    prisma.address.updateMany({ where: { userId: req.userId }, data: { isDefault: false } }),
+    prisma.address.update({ where: { id: existing.id }, data: { isDefault: true } }),
+  ]);
+  res.json({ ok: true });
 });
 
 // --- Social sign-in routes ---

@@ -413,3 +413,13 @@ pm run build pass (505 templates / 6906 files).
 - Both templates were rebuilt with `npx vite build`; new assets appear under `dist/templates/<slug>/assets/`.
 - Verification planned: load both templates on mobile emulation (WebGL and no-WebGL for iris) to confirm the bottle sprite and book row appear.
 - Exact next step: run mobile-emulation checks for `iris-perfum-turn` (with and without WebGL) and `book-archive`, then commit/push the intended source asset changes.
+
+## Session notes (2027-01-02) - customer account dashboard
+- Added a real customer dashboard in src/app/components/AccountDashboard.tsx with tabs: Overview, Orders, Addresses, Security.
+- Overview: edit profile (name/phone), loyalty points, AI subscription status/links.
+- Addresses: full CRUD + default address (server routes under /api/auth/addresses).
+- Security: change password (wired to existing POST /api/auth/change-password), logout all devices (POST /api/auth/logout-all), permanent account deletion (DELETE /api/auth/account, requires password and typing DELETE; admin accounts blocked from self-delete).
+- Account deletion behavior: removes login/account and personal data (addresses/reviews/subscription/AI usage/saved calculations/customer flags), detaches previous orders (userId set null) to keep business records.
+- API client updated (src/app/utils/api.ts) and /api/auth/me now returns emailVerified + createdAt.
+- Verification: server npx tsc --noEmit pass; npx vite build pass (505 templates / 6909 files).
+- Exact next step: deploy and manually smoke-test login/profile/password/address/logout-all/delete-account on production.

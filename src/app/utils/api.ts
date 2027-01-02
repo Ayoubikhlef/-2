@@ -564,7 +564,37 @@ export const api = {
         body: JSON.stringify({ code }),
       }),
     me: () => request<any>('/auth/me'),
+    updateProfile: (data: { name: string; phone?: string }) =>
+      request<{ ok: boolean; user: any }>('/auth/profile', {
+        method: 'PATCH',
+        body: JSON.stringify(data),
+      }),
+    changePassword: (data: { currentPassword: string; newPassword: string }) =>
+      request<{ ok: boolean; accessToken?: string }>('/auth/change-password', {
+        method: 'POST',
+        body: JSON.stringify(data),
+      }),
     logout: () => request<any>('/auth/logout', { method: 'POST' }),
+    logoutAll: () => request<{ ok: boolean }>('/auth/logout-all', { method: 'POST' }),
+    deleteAccount: (data: { password: string; confirmation: string }) =>
+      request<{ ok: boolean }>('/auth/account', {
+        method: 'DELETE',
+        body: JSON.stringify(data),
+      }),
+    addresses: {
+      list: () => request<{ addresses: any[] }>('/auth/addresses'),
+      create: (data: any) =>
+        request<{ address: any }>('/auth/addresses', { method: 'POST', body: JSON.stringify(data) }),
+      update: (id: string, data: any) =>
+        request<{ address: any }>(`/auth/addresses/${encodeURIComponent(id)}`, {
+          method: 'PATCH',
+          body: JSON.stringify(data),
+        }),
+      remove: (id: string) =>
+        request<{ ok: boolean }>(`/auth/addresses/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+      setDefault: (id: string) =>
+        request<{ ok: boolean }>(`/auth/addresses/${encodeURIComponent(id)}/default`, { method: 'POST' }),
+    },
   },
 
   syncProducts: (products: any[]) =>
