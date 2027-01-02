@@ -79,9 +79,9 @@
 - [x] Added compact batch preview generation to `scripts/generate-previews.mjs` (`--compact --slugs-file --shard --manifest-out`), fixed VFR end-trim, documented in `README.md`.
 - [x] Generated compact MP4 + settled poster for all 412 previously static/missing templates (321 CUI + 90 generic + oat-ember); merged 505 manifest entries, 0 `staticOnly`, removed 90 stale compact fullpage placeholders.
 - [x] Verified `npx vite build` (505 templates / 6906 files), root tsc only pre-existing capture-error errors, Playwright desktop+mobile gallery playback/recovery/lazy-loading/reduced-motion/no-overflow/no-errors, and live mobile template motion.
-- [ ] Push/deploy intended files only (not owner-dirty files), confirm Vercel serves new previews.
-- [ ] Before owner starts ads: cap Neon to 0.25 CU + limited ad hours or migrate to Supabase free Postgres; keep Neo as fallback; Render `aos-db` expires 2027-01-21 (not used by production).
-- Exact next step: commit/push intended template preview + component + docs files only, verify live Vercel gallery card playback, then monitor Neon compute usage.
+- [x] Committed as `eced3d58` and pushed to `origin/main` (intended files only; owner-dirty files untouched); live Vercel verified: manifest 505 entries / 412 compact / 0 staticOnly, `agency` and `cui-barber` compact previews present, `/previews/agency/preview.mp4` 200.
+- [ ] Before owner starts ads: cap Neon to 0.25 CU + limited ad hours or migrate to Supabase free Postgres; keep Neon as fallback; Render `aos-db` expires 2027-01-21 (not used by production).
+- Exact next step: monitor Neon compute usage; before ads execute the pre-ad Neon/Supabase plan.
 
 ## Recently completed (2026-12-21)
 - Slhtte 3D liquid-ripple template added to website-factory gallery: single-file demo `server/src/site-factory/render/slhtte-demo.html` (copied from `C:\Users\PC\Desktop\liquid-ripple-agency\liquid-ripple-agency.html`), `static-demo.ts` slug, `demo.ts` custom slug/accents, `defaults.ts` template seed (category `agency`, sortOrder 13), 3D category/icon, preview generator `is3d`; thumbnail + preview video/poster/fullpage generated. Audits 60/60 core, 45/45 interaction, 287/287 layout, 12/12 production-CSP/iframe. Commit `9c25dbb` pushed; live verified: `/templates/slhtte/` 200 clean under production CSP (11/11), API lists 105 templates incl. slhtte, gallery 3D filter (14) shows Slhtte card with 3D badge + loaded poster/preview assets.
