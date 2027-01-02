@@ -15,7 +15,7 @@ import { createServer } from 'node:http';
 import { createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync, rmSync } from 'node:fs';
 import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { spawnSync } from 'node:child_process';
+import { spawnSync, execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { chromium } from 'playwright';
@@ -28,15 +28,29 @@ const MANIFEST_PATH = join(OUT_ROOT, 'manifest.json');
 
 const args = process.argv.slice(2);
 const force = args.includes('--force');
+/**
+ * Compact mode: shorter hero/scroll clip, MP4-only (H.264 plays everywhere),
+ * no full-page screenshot pass. Used for the large CUI/generic template sets
+ * so every card gets its own moving preview without a huge download.
+ */
+const compact = args.includes('--compact');
 const argValue = (flag) => { const i = args.indexOf(flag); return i >= 0 ? args[i + 1] : null; };
 // --slug accepts one or more comma-separated slugs: `--slug a,b` or a single one.
+// --slugs-file reads one slug per line (for large batches).
 const onlySlugs = (() => {
+  const fromFile = argValue('--slugs-file');
+  if (fromFile) {
+    return readFileSync(fromFile, 'utf8').split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+  }
   let v = argValue('--slug');
   if (!v && !args[0]?.startsWith('-')) v = args[0];
   if (!v) return [];
   return v.split(',').map((s) => s.trim()).filter(Boolean);
 })();
 const limit = Number(argValue('--limit') || 0) || undefined;
+const manifestOut = argValue('--manifest-out');
+const shardArg = argValue('--shard');
+const shard = shardArg && /^(\d+)\/(\d+)$/.test(shardArg) ? shardArg.split('/').map(Number) : null;
 
 if (!existsSync(PREVIEWS_SRC)) {
   console.error('No dist/templates found. Run `npm run build` first.');
@@ -98,6 +112,7 @@ const allTemplateSlugs = readdirSync(PREVIEWS_SRC, { withFileTypes: true })
 
 const slugs = allTemplateSlugs
   .filter((s) => !onlySlugs.length || onlySlugs.includes(s))
+  .filter((_, i) => !shard || i % shard[1] === shard[0])
   .slice(0, limit);
 
 if (onlySlugs.length) {
@@ -111,6 +126,8 @@ if (onlySlugs.length) {
 
 const manifest = existsSync(MANIFEST_PATH) ? JSON.parse(readFileSync(MANIFEST_PATH, 'utf8')) : {};
 const nextManifest = { ...manifest };
+/** Entries produced by this process; written to --manifest-out when set (parallel shards). */
+const produced = {};
 
 function hashTemplate(slug) {
   const html = readFileSync(join(PREVIEWS_SRC, slug, 'index.html'));
@@ -163,10 +180,10 @@ async function preparePage(page) {
         return new Promise((done) => { v.addEventListener('loadeddata', done, { once: true }); v.addEventListener('error', done, { once: true }); setTimeout(done, 1500); });
       }));
     }),
-    new Promise((resolve) => setTimeout(resolve, 8000)),
+    new Promise((resolve) => setTimeout(resolve, compact ? 5500 : 8000)),
   ]);
   // extra time for intro animations / 3D scenes to settle
-  await page.waitForTimeout(1500);
+  await page.waitForTimeout(compact ? 1000 : 1500);
 }
 
 async function waitForIntro(page) {
@@ -241,8 +258,47 @@ async function autoScroll(page) {
   let { height, view } = await metrics();
   const maxScroll = () => Math.max(0, height - view);
   if (maxScroll() < 80) {
-    await page.waitForTimeout(1200);
-    return { durationMs: 1200 };
+    await page.waitForTimeout(compact ? 2600 : 1200);
+    return { durationMs: compact ? 2600 : 1200 };
+  }
+
+  if (compact) {
+    // Short loop: pause on the hero so its own entrance/loop animation shows,
+    // then glide through the first section to reveal scroll-triggered motion.
+    const totalDistance = Math.min(maxScroll(), 1500);
+    const pauseTop = 900;
+    const durationMs = 4200;
+    const pauseBottom = 600;
+    const totalMs = pauseTop + durationMs + pauseBottom;
+    const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+    await page.waitForTimeout(pauseTop);
+    let lastY = 0;
+    const start = Date.now();
+    while (true) {
+      const elapsed = Date.now() - start;
+      if (elapsed >= durationMs) break;
+      const p = Math.min(1, Math.max(0, elapsed / durationMs));
+      const target = Math.round(easeInOut(p) * totalDistance);
+      const delta = target - lastY;
+      if (Math.abs(delta) > 0) {
+        const steps = Math.max(1, Math.ceil(Math.abs(delta) / 36));
+        const step = delta / steps;
+        for (let i = 0; i < steps; i++) {
+          await page.mouse.wheel(0, step);
+          await page.waitForTimeout(16);
+        }
+        lastY = target;
+      } else {
+        await page.waitForTimeout(16);
+      }
+    }
+    const remaining = totalDistance - (await page.evaluate(() => window.scrollY || 0));
+    if (remaining > 2) {
+      const steps = Math.max(1, Math.ceil(remaining / 60));
+      for (let i = 0; i < steps; i++) { await page.mouse.wheel(0, remaining / steps); await page.waitForTimeout(16); }
+    }
+    await page.waitForTimeout(pauseBottom);
+    return { durationMs: totalMs };
   }
 
   const totalDistance = maxScroll();
@@ -305,18 +361,36 @@ async function capturePoster(videoPath, outPath, slug) {
   // frame 0 can be black for 3D/canvas templates). 2s is safely inside the top
   // pause but after initial render. Templates that load textures/CDN modules
   // after navigation need a slightly later frame.
-  const at = slug === 'lens-grid' ? '5' : '2';
+  const at = compact ? '1.2' : (slug === 'lens-grid' ? '5' : '2');
   run('ffmpeg', ['-y', '-ss', at, '-i', videoPath, '-frames:v', '1', '-vf', 'scale=960:-1', '-quality', '82', outPath], 'ffmpeg poster');
 }
 
-function encodeMp4(input, output) {
+function probeDuration(file) {
+  try {
+    const out = execFileSync('ffprobe', [
+      '-v', 'error', '-show_entries', 'format=duration', '-of', 'default=noprint_wrappers=1:nokey=1', file,
+    ], { encoding: 'utf8' }).trim();
+    const n = Number(out);
+    return Number.isFinite(n) ? n : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function encodeMp4(input, output, trimStart = 0) {
   run('ffmpeg', [
-    '-y', '-i', input,
+    '-y',
+    '-i', input,
+    // Output-side seek: input-side seek on variable-frame-rate WebM can land
+    // on keyframes and leave the loading seconds in place.
+    ...(trimStart > 0 ? ['-ss', trimStart.toFixed(2)] : []),
     '-an',
-    '-c:v', 'libx264', '-preset', 'slow', '-crf', '32',
+    '-c:v', 'libx264', '-preset', compact ? 'fast' : 'slow', '-crf', compact ? '34' : '32',
     '-pix_fmt', 'yuv420p',
     '-movflags', '+faststart',
-    '-vf', 'scale=960:600:force_original_aspect_ratio=decrease,pad=960:600:(ow-iw)/2:(oh-ih)/2,fps=24',
+    `-vf`, compact
+      ? 'scale=720:450:force_original_aspect_ratio=decrease,pad=720:450:(ow-iw)/2:(oh-ih)/2,fps=30'
+      : 'scale=960:600:force_original_aspect_ratio=decrease,pad=960:600:(ow-iw)/2:(oh-ih)/2,fps=24',
     output,
   ], 'ffmpeg mp4');
 }
@@ -357,8 +431,12 @@ try {
     const full = join(outDir, 'fullpage.webp');
     const hash = hashTemplate(slug);
 
-    if (!force && manifest[slug]?.hash === hash && existsSync(mp4) && existsSync(webm) && existsSync(poster) && existsSync(full)) {
-      rows.push({ slug, status: 'skipped (up-to-date)', duration: manifest[slug].duration || '-', mp4: fmtBytes(fileSize(mp4)), webm: fmtBytes(fileSize(webm)) });
+    const entry = manifest[slug];
+    const complete = compact
+      ? entry?.hash === hash && entry?.compact === true && existsSync(mp4) && existsSync(poster)
+      : entry?.hash === hash && existsSync(mp4) && existsSync(webm) && existsSync(poster) && existsSync(full);
+    if (!force && complete) {
+      rows.push({ slug, status: 'skipped (up-to-date)', duration: entry.duration || '-', mp4: fmtBytes(fileSize(mp4)), webm: existsSync(webm) ? fmtBytes(fileSize(webm)) : '-' });
       continue;
     }
 
@@ -370,8 +448,9 @@ try {
     try {
       // Phase 1: full-page fallback. Captured in a separate context
       // (without recordVideo) because a fullPage screenshot hangs
-      // while a video is being recorded.
-      {
+      // while a video is being recorded. Compact previews skip this pass:
+      // they always ship an MP4 and fall back to the poster if it fails.
+      if (!compact) {
         const fullContext = await browser.newContext({
           viewport: { width: 1440, height: 900 },
           reducedMotion: 'no-preference',
@@ -410,9 +489,22 @@ try {
       page.setDefaultTimeout(20000);
       await page.goto(`${base}/templates/${slug}/`, { waitUntil: 'domcontentloaded', timeout: 30000 }).catch(() => {});
       await page.waitForLoadState('load', { timeout: 15000 }).catch(() => {});
-      await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
+      await page.waitForLoadState('networkidle', { timeout: compact ? 1200 : 5000 }).catch(() => {});
       await preparePage(page);
       await waitForTemplateReady(page, slug);
+
+      // Compact previews grab the poster straight from the settled live page
+      // (fixed frame offsets can land on a loader or on seconds of idle load
+      // time). The clip is trimmed from the END of the recording afterwards:
+      // Playwright screen videos are variable-frame-rate, so wall-clock trim
+      // offsets can overshoot and cut a preview down to a fraction of a second.
+      if (compact) {
+        const shotPng = join(tmp, 'poster.png');
+        try {
+          await page.screenshot({ path: shotPng, fullPage: false });
+          run('ffmpeg', ['-y', '-i', shotPng, '-vf', 'scale=720:-1', '-quality', '80', poster], 'ffmpeg poster');
+        } catch { /* capturePoster below retries from the video */ }
+      }
 
       const { durationMs } = await autoScroll(page);
 
@@ -423,19 +515,29 @@ try {
       context = null;
 
       const recorded = await video.path();
+      // Compact clips keep the settled pre-scroll beat + full scroll pass at
+      // the tail of the recording, measured against the real media duration.
+      const recordedDuration = compact ? probeDuration(recorded) : 0;
+      const keepSeconds = durationMs / 1000 + 1.2;
+      const trimStart = compact ? Math.max(0, recordedDuration - keepSeconds) : 0;
       // encode outputs
-      encodeMp4(recorded, mp4);
-      encodeWebm(recorded, webm);
-      capturePoster(mp4, poster, slug);
+      encodeMp4(recorded, mp4, trimStart);
+      if (!compact) encodeWebm(recorded, webm);
+      if (!compact || !existsSync(poster)) capturePoster(mp4, poster, slug);
 
       try { rmSync(recorded, { force: true }); } catch {}
       try { rmSync(tmp, { recursive: true, force: true }); } catch {}
 
-      nextManifest[slug] = { hash, duration: `${(durationMs / 1000).toFixed(1)}s`, updatedAt: new Date().toISOString() };
-      writeFileSync(MANIFEST_PATH, JSON.stringify(nextManifest, null, 2) + '\n');
+      const finalDuration = compact ? probeDuration(mp4) || durationMs / 1000 : durationMs / 1000;
+      const manifestEntry = compact
+        ? { hash, duration: `${finalDuration.toFixed(1)}s`, updatedAt: new Date().toISOString(), compact: true, webm: false, fullpage: false }
+        : { hash, duration: `${finalDuration.toFixed(1)}s`, updatedAt: new Date().toISOString() };
+      nextManifest[slug] = manifestEntry;
+      produced[slug] = manifestEntry;
+      if (!manifestOut) writeFileSync(MANIFEST_PATH, JSON.stringify(nextManifest, null, 2) + '\n');
 
-      rows.push({ slug, status: 'ok', duration: `${(durationMs / 1000).toFixed(1)}s`, mp4: fmtBytes(fileSize(mp4)), webm: fmtBytes(fileSize(webm)) });
-      process.stdout.write(`ok  ${slug} (${rows[rows.length - 1].duration}, mp4 ${rows[rows.length - 1].mp4}, webm ${rows[rows.length - 1].webm})\n`);
+      rows.push({ slug, status: 'ok', duration: manifestEntry.duration, mp4: fmtBytes(fileSize(mp4)), webm: compact ? '-' : fmtBytes(fileSize(webm)) });
+      process.stdout.write(`ok  ${slug} (${manifestEntry.duration}, mp4 ${rows[rows.length - 1].mp4}, webm ${rows[rows.length - 1].webm})\n`);
     } catch (error) {
       if (context) await context.close().catch(() => {});
       try { rmSync(tmp, { recursive: true, force: true }); } catch {}
@@ -447,6 +549,11 @@ try {
 } finally {
   if (browser) await browser.close().catch(() => {});
   server.close();
+}
+
+if (manifestOut) {
+  const existingOut = existsSync(manifestOut) ? JSON.parse(readFileSync(manifestOut, 'utf8')) : {};
+  writeFileSync(manifestOut, JSON.stringify({ ...existingOut, ...produced }, null, 2) + '\n');
 }
 
 console.log('\nPreview summary');

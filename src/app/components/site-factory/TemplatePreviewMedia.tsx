@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { getPreviewInfo } from './previewManifest';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { getPreviewInfo, type PreviewInfo } from './previewManifest';
 import './TemplatePreviewMedia.css';
 
 type Props = {
@@ -13,24 +13,41 @@ type Props = {
 };
 
 /**
- * Global cap: at most 2 preview videos play at once (touch/auto-play scenarios).
- * Hover play also respects this to avoid sudden decode spikes.
+ * Global playback cap: at most 2 preview videos decode at once. When a newly
+ * wanted video takes a slot from an older one, the evicted card retries as
+ * soon as a slot frees up (via the version subscription below), so cards never
+ * get stuck on a frozen frame.
  */
-const activeVideos = new Set<HTMLVideoElement>();
 const MAX_PLAYING = 2;
-function requestPlay(video: HTMLVideoElement) {
+const activeVideos = new Set<HTMLVideoElement>();
+const activeListeners = new Set<() => void>();
+let activeVersion = 0;
+
+function emitActiveChange() {
+  activeVersion += 1;
+  activeListeners.forEach((listener) => listener());
+}
+function subscribeActive(listener: () => void) {
+  activeListeners.add(listener);
+  return () => { activeListeners.delete(listener); };
+}
+function getActiveVersion() {
+  return activeVersion;
+}
+function acquirePlaySlot(video: HTMLVideoElement) {
   if (activeVideos.has(video)) return;
   if (activeVideos.size >= MAX_PLAYING) {
     const oldest = activeVideos.values().next().value as HTMLVideoElement | undefined;
     if (oldest) {
-      oldest.pause();
       activeVideos.delete(oldest);
+      try { oldest.pause(); } catch { /* ignore */ }
     }
   }
   activeVideos.add(video);
+  emitActiveChange();
 }
-function releasePlay(video: HTMLVideoElement | null) {
-  if (video) activeVideos.delete(video);
+function releasePlaySlot(video: HTMLVideoElement | null) {
+  if (video && activeVideos.delete(video)) emitActiveChange();
 }
 
 function usePrefersReducedMotion() {
@@ -42,18 +59,23 @@ function usePrefersReducedMotion() {
     if (!window.matchMedia) return;
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const onChange = () => setReduced(mq.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
   }, []);
   return reduced;
 }
 
-function useIsTouchDevice() {
+/**
+ * True on phones/tablets (primary input is touch or there is no hover).
+ * Hybrid touch laptops keep hover playback because `(hover: none)` is false
+ * there — the old `maxTouchPoints > 0` check disabled hover for them.
+ */
+function useIsTouchPrimary() {
   const [touch, setTouch] = useState(false);
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined' || !window.matchMedia) return;
     const mq = window.matchMedia('(hover: none), (pointer: coarse)');
-    const update = () => setTouch(mq.matches || navigator.maxTouchPoints > 0);
+    const update = () => setTouch(mq.matches);
     update();
     mq.addEventListener?.('change', update);
     return () => mq.removeEventListener?.('change', update);
@@ -61,125 +83,252 @@ function useIsTouchDevice() {
   return touch;
 }
 
+const EMPTY_INFO: PreviewInfo = {
+  version: '',
+  staticOnly: false,
+  hasVideo: false,
+  hasWebm: false,
+  hasFullpage: false,
+};
+
 export function TemplatePreviewMedia({ slug, name, accent, fallback, overlay }: Props) {
   const boxRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const fullImgRef = useRef<HTMLImageElement>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const [posterOk, setPosterOk] = useState(true);
   const [thumbOk, setThumbOk] = useState(true);
   const [fullOk, setFullOk] = useState(true);
   const [videoOk, setVideoOk] = useState(true);
-  const [staticOnly, setStaticOnly] = useState(true);
-  const [videoMounted, setVideoMounted] = useState(false);
+  const [info, setInfo] = useState<PreviewInfo>(EMPTY_INFO);
   const [wantsPlay, setWantsPlay] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [nearView, setNearView] = useState(false);
   const [inView, setInView] = useState(false);
+  const [hoverPlay, setHoverPlay] = useState(false);
+  const [focusPlay, setFocusPlay] = useState(false);
+  const [playBlocked, setPlayBlocked] = useState(false);
   const [scrollDistance, setScrollDistance] = useState(0);
-  const [version, setVersion] = useState('');
   const reducedMotion = usePrefersReducedMotion();
-  const isTouch = useIsTouchDevice();
+  const isTouch = useIsTouchPrimary();
+  const activeTick = useSyncExternalStore(subscribeActive, getActiveVersion, getActiveVersion);
+  // Latest desired state for async play() callbacks (they can resolve after
+  // the pointer left / the card scrolled away).
+  const wantsPlayRef = useRef(false);
 
-  // Cache-bust preview media when the manifest hash changes after a regeneration.
+  // Load manifest info (cache-busting version + which preview assets exist).
   useEffect(() => {
     let alive = true;
-    setVersion('');
-    setStaticOnly(true);
     setPosterOk(true);
     setThumbOk(true);
     setFullOk(true);
     setVideoOk(true);
-    getPreviewInfo(slug).then((info) => {
-      if (!alive) return;
-      setVersion(info.version);
-      setStaticOnly(info.staticOnly);
-    });
+    setInfo(EMPTY_INFO);
+    setHoverPlay(false);
+    setFocusPlay(false);
+    setPlayBlocked(false);
+    setInView(false);
+    setIsPlaying(false);
+    getPreviewInfo(slug).then((next) => { if (alive) setInfo(next); });
     return () => { alive = false; };
   }, [slug]);
 
-  const suffix = version ? `?v=${encodeURIComponent(version)}` : '';
+  const suffix = info.version ? `?v=${encodeURIComponent(info.version)}` : '';
   const poster = `/previews/${slug}/poster.webp${suffix}`;
   const fullpage = `/previews/${slug}/fullpage.webp${suffix}`;
   const mp4 = `/previews/${slug}/preview.mp4${suffix}`;
   const webm = `/previews/${slug}/preview.webm${suffix}`;
 
-  // Touch: play when ~60% visible, pause when it leaves.
+  const canVideo = info.hasVideo && videoOk && !reducedMotion;
+  const canFullpage = info.hasFullpage && fullOk && !reducedMotion;
+  wantsPlayRef.current = wantsPlay;
+
+  // Reset playback preferences whenever the manifest finishes loading or the
+  // input mode changes so touch/hybrid devices settle on the right behaviour.
   useEffect(() => {
-    if (!isTouch || reducedMotion) return;
+    if (!canVideo) setHoverPlay(false);
+  }, [canVideo]);
+
+  // Viewport observer: mounts the video slightly before it scrolls into view
+  // (so playback can start almost immediately) and tracks >=55% visibility
+  // for touch auto-play.
+  useEffect(() => {
     const el = boxRef.current;
-    if (!el || !('IntersectionObserver' in window)) return;
-    const io = new IntersectionObserver(
+    if (!el) return;
+    if (!('IntersectionObserver' in window)) {
+      setNearView(true);
+      setInView(true);
+      return;
+    }
+    // Separate observers: rootMargin expands the intersection rectangle, so
+    // using it for the visibility ratio makes cards up to 300px outside the
+    // viewport count as fully visible and steal the 2 playback slots.
+    const nearIo = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
-        setInView(Boolean(entry?.isIntersecting && entry.intersectionRatio >= 0.6));
+        if (!entry) return;
+        // Unmount off-screen videos after they leave the 300px margin so a
+        // long gallery does not keep hundreds of decoded video elements alive.
+        setNearView(entry.isIntersecting);
       },
-      { threshold: [0, 0.6, 1] },
+      { rootMargin: '300px 0px', threshold: 0 },
     );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [isTouch, reducedMotion]);
+    const viewIo = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        setInView(Boolean(entry.isIntersecting && entry.intersectionRatio >= 0.55));
+      },
+      { rootMargin: '0px', threshold: [0, 0.25, 0.55, 0.75, 1] },
+    );
+    nearIo.observe(el);
+    viewIo.observe(el);
+    return () => {
+      nearIo.disconnect();
+      viewIo.disconnect();
+    };
+  }, []);
 
+  // Drive the desired playback state:
+  // - touch devices: play the card when it is mostly visible
+  // - mouse/trackpad (including hybrid touch laptops): play on hover/focus
   useEffect(() => {
-    if (!isTouch || reducedMotion) return;
-    setWantsPlay(inView);
-  }, [isTouch, inView, reducedMotion]);
-
-  // Mount video sources once we first want playback (lazy-load).
-  useEffect(() => {
-    if (wantsPlay && videoOk && !reducedMotion && !staticOnly) setVideoMounted(true);
-  }, [wantsPlay, videoOk, reducedMotion, staticOnly]);
-
-  // Drive actual video playback.
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || !videoOk || reducedMotion) return;
-    if (wantsPlay) {
-      requestPlay(video);
-      const p = video.play();
-      if (p && typeof p.then === 'function') {
-        p.then(() => setIsPlaying(true)).catch(() => {
-          setIsPlaying(false);
-          releasePlay(video);
-        });
-      }
-    } else {
-      video.pause();
-      releasePlay(video);
-      setIsPlaying(false);
-      try { video.currentTime = 0; } catch { /* ignore */ }
+    if (reducedMotion) {
+      setWantsPlay(false);
+      return;
     }
-    return () => releasePlay(video);
-  }, [wantsPlay, videoMounted, videoOk, reducedMotion]);
+    if (info.staticOnly) {
+      setWantsPlay(false);
+      return;
+    }
+    if (isTouch) {
+      setWantsPlay(inView);
+      if (inView) setPlayBlocked(false);
+    } else {
+      setWantsPlay(hoverPlay || focusPlay);
+      if (!hoverPlay && !focusPlay) setPlayBlocked(false);
+    }
+  }, [isTouch, inView, hoverPlay, focusPlay, reducedMotion, info.staticOnly]);
 
-  // Pause when the video is bumped out by the 2-video cap.
+  // Mount the <video> once the card is near the viewport (or immediately on
+  // first hover/focus) so the first play is not delayed by element creation.
+  const shouldMountVideo =
+    canVideo && (nearView || hoverPlay || focusPlay || wantsPlay);
+
+  // Callback ref releases the global slot when the element unmounts and
+  // resets local state when React swaps the node.
+  const setVideoNode = useCallback((node: HTMLVideoElement | null) => {
+    if (node) {
+      videoRef.current = node;
+      return;
+    }
+    const old = videoRef.current;
+    if (old) releasePlaySlot(old);
+    videoRef.current = null;
+  }, []);
+
+  // Pause + rewind when the card stops wanting playback.
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    const onPause = () => {
-      if (!wantsPlay) return;
-      // If we wanted to play but got paused externally, reflect state.
-      if (video.paused) {
-        setIsPlaying(false);
-        releasePlay(video);
+    if (!wantsPlay || !canVideo) {
+      if (!video.paused) {
+        try { video.pause(); } catch { /* ignore */ }
       }
+      releasePlaySlot(video);
+      setIsPlaying(false);
+      if (video.currentTime > 0.05) {
+        try { video.currentTime = 0; } catch { /* ignore */ }
+      }
+    }
+  }, [wantsPlay, canVideo, shouldMountVideo]);
+
+  // Play (or wait for a free slot), and retry whenever slots change.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !wantsPlay || !canVideo || playBlocked) return;
+    const startPlayback = () => {
+      const p = video.play();
+      if (!p || typeof p.then !== 'function') return;
+      p.then(() => {
+        if (videoRef.current === video && wantsPlayRef.current) setIsPlaying(true);
+      }).catch((error) => {
+        releasePlaySlot(video);
+        if (videoRef.current === video) setIsPlaying(false);
+        // AbortError just means the card stopped wanting playback while the
+        // play promise was pending: not an autoplay block. Only a real
+        // refusal should disable retries until the next interaction.
+        if (error?.name === 'AbortError' || !wantsPlayRef.current) return;
+        setPlayBlocked(true);
+      });
     };
-    video.addEventListener('pause', onPause);
-    return () => video.removeEventListener('pause', onPause);
-  }, [wantsPlay]);
+    if (activeVideos.has(video)) {
+      if (video.paused) startPlayback();
+      return;
+    }
+    if (activeVideos.size >= MAX_PLAYING) return;
+    acquirePlaySlot(video);
+    startPlayback();
+  }, [wantsPlay, canVideo, shouldMountVideo, playBlocked, activeTick]);
 
-  const onEnter = () => { if (!reducedMotion && !isTouch) setWantsPlay(true); };
-  const onLeave = () => { if (!isTouch) setWantsPlay(false); };
+  // Full-page fallback scroll distance (used only when a video is missing or
+  // fails to load). Recompute on layout changes.
+  useEffect(() => {
+    if (!canFullpage || canVideo) return;
+    const compute = () => {
+      const img = fullImgRef.current;
+      const box = boxRef.current;
+      if (!img || !box || !img.naturalWidth || !img.naturalHeight) return;
+      const scaledHeight = img.naturalHeight * (box.clientWidth / img.naturalWidth);
+      setScrollDistance(Math.max(0, Math.ceil(scaledHeight - box.clientHeight)));
+    };
+    compute();
+    const img = fullImgRef.current;
+    let ro: ResizeObserver | undefined;
+    if (img && img.complete) compute();
+    if (typeof ResizeObserver !== 'undefined' && boxRef.current) {
+      ro = new ResizeObserver(compute);
+      ro.observe(boxRef.current);
+    }
+    window.addEventListener('resize', compute);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', compute);
+    };
+  }, [canFullpage, canVideo, fullOk, info.version]);
 
-  const showVideo = videoOk && !reducedMotion && !staticOnly;
-  const showFullpageFallback = !staticOnly && !videoOk && fullOk;
+  const onPointerEnter = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'touch' || reducedMotion) return;
+    setPlayBlocked(false);
+    setHoverPlay(true);
+  };
+  const onPointerLeave = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'touch') return;
+    setHoverPlay(false);
+  };
+  const onFocus = () => {
+    if (reducedMotion) return;
+    setPlayBlocked(false);
+    setFocusPlay(true);
+  };
+  const onBlur = () => setFocusPlay(false);
+
+  // Only mount the video near the viewport (or immediately on interaction);
+  // mounting every gallery card at once would fetch/decode dozens of clips.
+  const showVideo = shouldMountVideo;
+  const showFullpageFallback = canFullpage && !canVideo;
   const staticThumb = `/thumbs/${slug}.webp${suffix}`;
+  const showUltimateFallback =
+    !posterOk && !thumbOk &&
+    (info.staticOnly || (!info.hasVideo && !info.hasFullpage) || (!videoOk && !fullOk));
 
   return (
     <div
       ref={boxRef}
       className="template-preview-media group/media relative aspect-[5/4] w-full overflow-hidden bg-slate-100"
-      onMouseEnter={onEnter}
-      onMouseLeave={onLeave}
-      onFocus={onEnter}
-      onBlur={onLeave}
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={onPointerLeave}
+      onFocus={onFocus}
+      onBlur={onBlur}
     >
       {/* Base image: existing thumb (always present) with poster upgrade when available. */}
       <img
@@ -194,52 +343,65 @@ export function TemplatePreviewMedia({ slug, name, accent, fallback, overlay }: 
           if (thumbOk) { setThumbOk(false); return; }
           e.currentTarget.style.display = 'none';
         }}
-        className={`absolute inset-0 h-full w-full object-cover object-top transition-[opacity,transform] duration-300 group-hover/media:scale-[1.02] ${isPlaying ? 'opacity-0' : 'opacity-100 scale-100'}`}
+        className={`absolute inset-0 h-full w-full object-cover object-top transition-[opacity,transform] duration-300 ease-out ${
+          isPlaying ? 'opacity-0' : 'opacity-100 scale-100 group-hover/media:scale-[1.015]'
+        }`}
       />
 
-      {/* Video preview (lazy-loaded: sources mounted only after first intent). */}
-      {showVideo && videoMounted && (
+      {/* Video preview (mounted near the viewport; plays on hover/focus or touch in-view). */}
+      {showVideo && (
         <video
-          ref={videoRef}
+          ref={setVideoNode}
           muted
           loop
           playsInline
-          preload="none"
+          preload={nearView ? 'auto' : 'metadata'}
+          disablePictureInPicture
+          disableRemotePlayback
           aria-label={`Scrolling preview of ${name} template`}
-          onError={() => { setVideoOk(false); setIsPlaying(false); }}
+          onError={() => { setVideoOk(false); setIsPlaying(false); releasePlaySlot(videoRef.current); }}
           onPlaying={() => setIsPlaying(true)}
-          className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-300 ${isPlaying ? 'opacity-100' : 'opacity-0'}`}
+          onPause={() => setIsPlaying(false)}
+          className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-200 ease-out ${
+            isPlaying ? 'opacity-100' : 'opacity-0'
+          }`}
         >
-          <source src={webm} type="video/webm" />
+          {info.hasWebm && <source src={webm} type="video/webm" />}
           <source src={mp4} type="video/mp4" />
         </video>
       )}
 
-      {/* CSS fallback when no video: scroll the full-page screenshot on hover. */}
+      {/* CSS fallback when no video: scroll the full-page screenshot on hover/touch. */}
       {showFullpageFallback && (
         <div
-          className={`absolute inset-0 overflow-hidden transition-opacity duration-300 ${wantsPlay && !reducedMotion ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+          className={`pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-300 ${
+            wantsPlay ? 'opacity-100' : 'opacity-0'
+          }`}
           aria-hidden="true"
         >
           <img
+            ref={fullImgRef}
             src={fullpage}
             alt=""
             loading="lazy"
             decoding="async"
-            onLoad={(e) => {
-              const img = e.currentTarget;
+            onLoad={() => {
+              const img = fullImgRef.current;
               const box = boxRef.current;
-              if (img && box) setScrollDistance(Math.max(0, img.naturalHeight * (box.clientWidth / Math.max(1, img.naturalWidth)) - box.clientHeight));
+              if (img && box && img.naturalWidth) {
+                const scaledHeight = img.naturalHeight * (box.clientWidth / img.naturalWidth);
+                setScrollDistance(Math.max(0, Math.ceil(scaledHeight - box.clientHeight)));
+              }
             }}
             onError={() => setFullOk(false)}
-            className={`template-fullpage-scroll w-full h-auto object-cover object-top ${wantsPlay && !reducedMotion ? 'is-scrolling' : ''}`}
+            className={`template-fullpage-scroll w-full h-auto object-cover object-top ${wantsPlay ? 'is-scrolling' : ''}`}
             style={{ ['--preview-scroll-distance' as string]: `${scrollDistance}px` }}
           />
         </div>
       )}
 
       {/* Ultimate fallback when nothing loads. */}
-      {!posterOk && !thumbOk && (staticOnly || (!fullOk && !videoOk)) && (
+      {showUltimateFallback && (
         <div className="absolute inset-0">{fallback}</div>
       )}
 

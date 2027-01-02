@@ -385,1614 +385,2577 @@
     "updatedAt": "2026-12-27T08:27:08.969Z"
   },
   "cui-ai": {
-    "hash": "529ff402cd15",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "52aeb85bcf8f",
+    "duration": "14.4s",
+    "updatedAt": "2027-01-02T09:35:47.160Z"
   },
   "cui-vet": {
-    "hash": "3fa1b85dafe2",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "c8332774e4f0",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:39:24.392Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-architect": {
-    "hash": "66b45d79a2da",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "569f5d3fd314",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:27:53.251Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-bakery": {
-    "hash": "9660e4951a0e",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "f3e69fa4c301",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:27:44.097Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-barber": {
-    "hash": "545b2154ac6a",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "809b18845971",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:28:15.569Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-tailor": {
-    "hash": "7c1a79993f23",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "960bb1ff2e73",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:37:45.804Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-bike-workshop": {
-    "hash": "7351956c6d09",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "3ed31807b939",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:28:31.763Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-bookshop": {
-    "hash": "86c891200627",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "2bc50df3fbdc",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:28:20.936Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-hotel": {
-    "hash": "ade5ce3c1f74",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "f1b8a3a3aeb2",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:33:16.934Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-campsite": {
-    "hash": "3b4b735c7860",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "a7e43a5b362e",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:28:47.684Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-garage": {
-    "hash": "bf2268cbb33f",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "2927b87144a6",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:32:57.543Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-climbing-gym": {
-    "hash": "cd0d3aef64bb",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "2518d9451050",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:28:58.350Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-coffee": {
-    "hash": "2bdb28dc8191",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "a76e0506068b",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:29:20.745Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dentist": {
-    "hash": "0859b64c3e39",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "cccf771d253a",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:31:16.406Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-fashion": {
-    "hash": "7320815f5317",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "03e2ef90a80b",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:31:29.262Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-fintech": {
-    "hash": "ec4cf0505c1f",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "00cbdf4438e7",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:32:03.309Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-florist": {
-    "hash": "b6f955d2fae6",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "0153aee4e09b",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:32:22.981Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-furniture": {
-    "hash": "1a7831645384",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "e43411ae59f0",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:32:36.715Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-grocer": {
-    "hash": "54d88cad9b39",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "1316819b2c2f",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:33:26.423Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-cleaning": {
-    "hash": "c9d0da91f402",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "3b2d51c24fed",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:29:16.787Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-cinema": {
-    "hash": "795b53a2b416",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "8b4d68ed836a",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:29:06.992Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-kindergarten": {
-    "hash": "e325ad15c344",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "3bf253b3b34e",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:34:08.391Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-law": {
-    "hash": "1c6300380a5f",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "737654362d64",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:33:49.083Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-museum": {
-    "hash": "79096d8dacf8",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "15a17f63d9d0",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:34:14.080Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-festival": {
-    "hash": "1f160b3b5a4d",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "066366678ca0",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:31:43.554Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-music-school": {
-    "hash": "fc10ae310309",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "f54c8af983a0",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:34:48.413Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-night-train": {
-    "hash": "fd3c86d28b0a",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "931dd886cde3",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:35:11.301Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-charity": {
-    "hash": "c3d2f205c645",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "c468fcaf74fd",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:28:51.040Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-course": {
-    "hash": "b95f094ea5a2",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "4bdff2936c19",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:29:43.583Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-swim-lido": {
-    "hash": "790e3a1f9fe5",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "180db3a3e15a",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:37:18.922Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-pasta-bar": {
-    "hash": "23cc4e8f1e16",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "f31426682006",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:35:27.364Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-plant-shop": {
-    "hash": "e25c1859cf16",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "c55708e9663a",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:35:24.293Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-plumber": {
-    "hash": "2374197142da",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "a555c44aea69",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:35:09.409Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-pottery-studio": {
-    "hash": "dbe6bb0a2665",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "1366defc611c",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:35:08.812Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-realestate": {
-    "hash": "f03c3b961cf0",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "c4262188b17c",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:36:18.158Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-restaurant": {
-    "hash": "58d26b58c626",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "5af6236ee0cd",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:36:35.084Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-saas": {
-    "hash": "33761e145fe8",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "76af3bfb3f57",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:36:49.533Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-logistics": {
-    "hash": "e5083c247ecf",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "7bab14b946ff",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:34:14.167Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-skincare": {
-    "hash": "e15550671e71",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "2ca9b12f0335",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:37:28.327Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-travel": {
-    "hash": "4b0cc300d5f9",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "098f203fb3d5",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:38:08.396Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-devtool": {
-    "hash": "505cbbc34dec",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "6d4e8cd4a19b",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:31:28.461Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-stationer": {
-    "hash": "e1f8e5eaa87c",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "5b007420f167",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:37:10.378Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-gym": {
-    "hash": "14276e13dfc0",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "bf90cb58e131",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:33:27.832Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-tea-house": {
-    "hash": "28454cee9095",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "14bf57ccfc29",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:38:50.827Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-watch-repair": {
-    "hash": "57a5c6f0960b",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "8177d23662e0",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:38:31.807Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-spa": {
-    "hash": "7910f5c7e0aa",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "47ebbe4b4cdb",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:37:49.073Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-pricing-scoops": {
-    "hash": "1669b2bd723f",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "491ec7acdd3c",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:36:02.651Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-pricing-ember": {
-    "hash": "c4b1e4a4afe5",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "4b9e23747dba",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:35:48.231Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-pricing-folders": {
-    "hash": "ba2eb0c56708",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "740f69fd1a8b",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:35:26.798Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-pricing-forest": {
-    "hash": "cfca1d3d37ec",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "2ea907b7ef79",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:36:16.697Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-pricing-meadow": {
-    "hash": "993362f42524",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "fcf997f37b88",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:36:11.496Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-pricing-neon": {
-    "hash": "528cf66ca24d",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "56f9f709ac78",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:35:29.735Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-pricing-oxblood": {
-    "hash": "a3acb3c8c856",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "d627dca87fbd",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:35:41.705Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-pricing-painted": {
-    "hash": "b4fb10686083",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "3c0a83a0d292",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:35:35.545Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-pricing-flight": {
-    "hash": "0ec0532045f9",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "b31c0495ed3a",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:35:53.385Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-pricing-canal": {
-    "hash": "5b399028db91",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "c10f92190294",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:35:24.090Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-pricing-columns": {
-    "hash": "4e316932bc30",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "fc73c4f5b3f5",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:35:20.531Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-pricing-tickets": {
-    "hash": "5e43e8c0710c",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "4e39f807b14d",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:36:10.842Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-pricing-violet": {
-    "hash": "1a762bfef203",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "ff1cea17cba4",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:35:43.476Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-habit-knit": {
-    "hash": "1421220a398c",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "9b5147f3bf78",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:32:47.925Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-agenda": {
-    "hash": "9583e38f48db",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "14981c850204",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:29:49.725Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-player-sleeve": {
-    "hash": "0abf797e5de9",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "f56cb28ea518",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:35:37.597Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-tides": {
-    "hash": "267800feb00a",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "08cd56c5bbc1",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:30:47.683Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-car": {
-    "hash": "9e9b8603f564",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "e9672412d034",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:30:06.133Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-climate": {
-    "hash": "7547e63231df",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "06844518fe44",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:30:06.152Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-clinic": {
-    "hash": "3b73ca8562eb",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "b080cf5299c3",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:30:16.468Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-weather-dots": {
-    "hash": "1291b4cb3b87",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "c67c52d95f05",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:39:25.996Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-split-abacus": {
-    "hash": "c9a8b9f06a01",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "2dad4b8e4aa0",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:37:06.303Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-island": {
-    "hash": "b0df7c6c96f3",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "6fa1d6438f54",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:30:34.794Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-house-plan": {
-    "hash": "c7abbfee50b3",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "7ac5add7f3d3",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:30:21.969Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-market": {
-    "hash": "625aa28b2c3a",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "37505b76f900",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:30:40.216Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-focus": {
-    "hash": "cd92559af074",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "dee9c73748ba",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:30:03.597Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-player-dial": {
-    "hash": "f852e14373b4",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "5775977b5ebe",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:34:41.160Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-harvest": {
-    "hash": "f9a2a8fe6f8f",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "d874cee0d4bc",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:30:28.844Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-bees": {
-    "hash": "45eaf737acec",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "616c92db324e",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:29:56.782Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-invoices": {
-    "hash": "9a0250830d70",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "7444d8145ced",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:30:36.860Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-cues": {
-    "hash": "11e09c23ae53",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "1544cadf9d98",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:30:14.734Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-moon": {
-    "hash": "93b65ff3d11b",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "494244601ccb",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:30:46.723Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-kitchen": {
-    "hash": "92e6228184ee",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "44f9b8958dcb",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:30:18.833Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-house": {
-    "hash": "f4ccd6f3af3d",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "58f2292b7ea5",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:30:20.741Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-parcel": {
-    "hash": "9c395e852585",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "0faf6aae7a7a",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:30:43.208Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-board": {
-    "hash": "a5e7d3bfce9d",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "5e1b7524fdd1",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:30:04.033Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-synth-patch": {
-    "hash": "34d839474b8a",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "a3a9b96ae1cc",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:38:12.881Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-inbox-holes": {
-    "hash": "425cb490e323",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "fa6f7886b9ee",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:33:41.067Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-synth-deck": {
-    "hash": "4e5e90e91cf3",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "a148a4f90a58",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:37:35.552Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-tanks": {
-    "hash": "3802a7437a9c",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "dbd2f72a0d43",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:30:41.417Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-player-stack": {
-    "hash": "5e99969d0389",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "7020aae9e52e",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:34:59.325Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-payday": {
-    "hash": "55a0da5db38d",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "403536c4da14",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:30:46.257Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-solar": {
-    "hash": "2e53344f8dec",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "085bbeee42d8",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:30:49.868Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-player-sides": {
-    "hash": "286b47da64c5",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "8fa68833f80c",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:35:42.370Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-breath": {
-    "hash": "c77552364c00",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "b68acbca0e8a",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:30:09.007Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-gloss": {
-    "hash": "88f520ba55b9",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "8563cd747162",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:30:19.234Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-trail": {
-    "hash": "2c1a05ab9192",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "5f323951614a",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:30:51.776Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-seat-sun": {
-    "hash": "15259e441309",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "1d2e6eea74cd",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:37:04.242Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-training": {
-    "hash": "87ef987d5173",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "35d94293e0a0",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:31:16.610Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-garden-wheel": {
-    "hash": "6c82c48f2444",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "5f554d224156",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:30:12.660Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-chat-orb": {
-    "hash": "6e7138e27653",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "4fedca6df6bf",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:28:51.791Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-storm": {
-    "hash": "f322ba6d17a0",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "1428205b2a36",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:30:50.370Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dash-loom": {
-    "hash": "ec698dda72a9",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "bf86c0bf9a4f",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:30:34.663Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-roof-cat": {
-    "hash": "aac000e437eb",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "36b0b3ead4b6",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:36:07.118Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-planet-post": {
-    "hash": "6a6566e356df",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "43004bf93439",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:35:20.587Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-sunlit-speaker": {
-    "hash": "690855f0a805",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "37fe948e45f4",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:37:21.452Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-pinwheel-field": {
-    "hash": "a4acbd860b69",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "530c2b561836",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:34:48.034Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-ascii-horizon": {
-    "hash": "8b80202c3f79",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "fb004af15cbb",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:27:57.745Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-bloom-landscape": {
-    "hash": "34ea28a7e4d4",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "035258cd87a2",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:28:28.196Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-brush-script": {
-    "hash": "3ff5f318a2ec",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "eca4f139657d",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:28:33.721Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-fibre-optic": {
-    "hash": "b8b03590aee9",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "b8983df827bb",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:31:43.589Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-stained-light": {
-    "hash": "653b60f0d41c",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "a11c9f26432f",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:37:42.703Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-creative-word": {
-    "hash": "b2576d251b2d",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "237b19a4e06c",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:29:46.132Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-curved-gallery": {
-    "hash": "2d0aa74506bf",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "28ecde48f5ea",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:29:53.480Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-raked-sand": {
-    "hash": "76a6806095bc",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "ce10ce7e2a4b",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:35:56.969Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-wave-cut": {
-    "hash": "9073caacef82",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "fff7c89fbc11",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:40:35.647Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-zoetrope-hero": {
-    "hash": "baedb569bd06",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "2b2fcf8c34bf",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:39:08.313Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-stem-vases": {
-    "hash": "f435cc639382",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "158ae0ae8bd4",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:37:20.869Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-paper-plane": {
-    "hash": "1979d828cf10",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "8487de591680",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:34:27.381Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dye-fold": {
-    "hash": "86f3b5791ee2",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "50981d5677a9",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:31:23.461Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-giant-saas": {
-    "hash": "4fdc86dd3a17",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "8c1acb1d9b28",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:32:59.999Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-giant-word": {
-    "hash": "86fc599a6c0b",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "a4a9f5d4071f",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:32:32.025Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-glow-star": {
-    "hash": "47f9824cf1fc",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "bf8ef93dce22",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:32:36.475Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-moss-word": {
-    "hash": "5061da418b10",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "c747fd2d35e5",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:34:07.544Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-glass-breath": {
-    "hash": "579a6668e726",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "b283c55fcf36",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:32:48.564Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-keycap": {
-    "hash": "d0e5c7418144",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "5267f35a9eec",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:33:02.367Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-kinetic-dough": {
-    "hash": "14be6616f222",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "4f17f2a538c4",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:33:59.684Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-lab-mark": {
-    "hash": "b64b99a5ab4f",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "476fb28015c0",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:33:17.920Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-landscape-app": {
-    "hash": "0aaf07594f12",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "1b5614415848",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:33:19.925Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-type-icons": {
-    "hash": "e3aa76c6be55",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "22982e42ed37",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:39:46.662Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-balloon-rise": {
-    "hash": "fd21d5ca8058",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "e6120f6cd862",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:28:04.291Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-poster-lines": {
-    "hash": "588e3a63914e",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "89c97f11524a",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:35:34.492Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-liquid-metal": {
-    "hash": "b701492a6907",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "4d7d19125f60",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:33:44.792Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-little-crew": {
-    "hash": "e5912d0cb533",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "1b35c3fa5c91",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:33:17.460Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-culture-snake": {
-    "hash": "c608a1b267e5",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "4d22c16ffe72",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:29:50.552Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-synth-type": {
-    "hash": "7aa9f8811a66",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "d4b97e5b8b97",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:38:03.168Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-star-atlas": {
-    "hash": "89b3e025d595",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "6114923f0f1f",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:37:36.113Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-puppet-strings": {
-    "hash": "bbda9c3ff777",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "254a64b65c9e",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:36:51.413Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-swiss-letter": {
-    "hash": "7850a5db6d93",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "57c347559cb6",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:37:35.125Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-wood-plane": {
-    "hash": "658a5b71fd46",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "53f65fc70412",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:39:24.033Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-orbit-portrait": {
-    "hash": "de3aaa9a7de6",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "9313359d638b",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:34:33.254Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-parted-lines": {
-    "hash": "798ffded1771",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "2cd4ac9f61da",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:35:28.620Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-page-peel": {
-    "hash": "1ad2a39072b2",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "3d3fdef236fb",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:35:00.798Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-pendulum-line": {
-    "hash": "5281bbad5768",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "273e71a2e5fe",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:34:39.154Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-portrait-card": {
-    "hash": "0654709d7d01",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "cd39faeed996",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:35:31.753Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-profile-letters": {
-    "hash": "5e3beb41e106",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "c1814623d506",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:36:27.547Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-knot-hero": {
-    "hash": "5a91d5b74881",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "425e5da26b76",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:33:17.909Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-volta-hero": {
-    "hash": "94918f092a44",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "6f660bd0a1d2",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:37:57.395Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-word-room": {
-    "hash": "ca27047fea7d",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "7782bb141a88",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:42:22.279Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-anamorph-hero": {
-    "hash": "fcca873cb7e5",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "506a7081fe33",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:27:45.191Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-serif-cards": {
-    "hash": "1bf3389a65be",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "56e2843bbc56",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:36:35.532Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-spaced-ring": {
-    "hash": "68b0e1cfc91e",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "c8c71d722058",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:37:30.166Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-spaces-serif": {
-    "hash": "5d18e72fb32c",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "f5fedd835f0b",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:36:47.024Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-super-hero": {
-    "hash": "009cc442f92f",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "b3045392d4bf",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:37:59.086Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-studio-strip": {
-    "hash": "fe2817421b0a",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "d8cab8fade66",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:37:48.546Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-sunset-heroes": {
-    "hash": "650581d03825",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "765e2a2d82cf",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:38:14.394Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-cut-folder": {
-    "hash": "9a71b83963e6",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "64367e16cf34",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:29:54.773Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-kaleido-hero": {
-    "hash": "9d3a5e2389a6",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "d3645fe638a8",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:33:29.641Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-sofa-stage": {
-    "hash": "672ef346a5df",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "5f0ebff0171f",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:36:48.614Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-big-serif": {
-    "hash": "bd539d222536",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "c186fc3cf357",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:28:20.895Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-word-window": {
-    "hash": "9509a130ffe5",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "22e9f571f341",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:39:44.760Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-shape-words": {
-    "hash": "b4305f8877e1",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "d63d4c834254",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:36:31.610Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-semaphore-type": {
-    "hash": "f8ef9b3985eb",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "39168ed757a0",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:36:48.253Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-ribbon-gallery": {
-    "hash": "57af9010fae8",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "974b6ae4511b",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:37:00.726Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-ink-script": {
-    "hash": "440450f0e92c",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "9b67ee1ae58d",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:33:01.985Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-app-download": {
-    "hash": "b2e8fbc80cf4",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "ec0bae487b81",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:27:40.183Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-integrations": {
-    "hash": "0db0a27f7f32",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "c0ab54a7cb1f",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:33:02.364Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-team-badges": {
-    "hash": "2b7cccd6411e",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "4a0fa2c86e72",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:37:30.696Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-bento": {
-    "hash": "01c934bcf416",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "f0e2a3ad2928",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:28:12.236Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-bento-tools": {
-    "hash": "8ad6d91b5c76",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "71d4f4028a97",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:27:58.826Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-about-plan": {
-    "hash": "6b6c8c7eb628",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "a54251d140b8",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:27:24.975Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-sticky-story": {
-    "hash": "34fa1fe4e29c",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "d8db7b86c668",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:37:58.085Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-contact-ball": {
-    "hash": "448c360bd8ac",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "0c34388ea59f",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:29:30.067Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-lost-glass": {
-    "hash": "b85ef1e0e131",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "f8c8b58a7406",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:34:40.798Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-footer-fire": {
-    "hash": "9e7ae9ceb138",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "ef8ae7ec5069",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:32:10.877Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-docs-catalogue": {
-    "hash": "25259236e542",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "45244fba6b8f",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:31:23.473Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-case-study": {
-    "hash": "c3180a073114",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "39f3dd719b23",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:28:50.176Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-login-dodge": {
-    "hash": "ef67c6ac5416",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "292a631c9add",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:33:31.817Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-shop-grid": {
-    "hash": "7c57bca8ab4b",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "acd5f2f71830",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:37:29.196Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-chat-reviews": {
-    "hash": "66a662ce16ba",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "c39ab1f12954",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:28:59.529Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-product-jar": {
-    "hash": "eddba4ae4f75",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "65ad62509f75",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:35:53.447Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-about-serif": {
-    "hash": "a2fd2764b8b1",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "ebc97fea0d43",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:27:39.408Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-configurator": {
-    "hash": "bcef2d4b4dd3",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "e3ea786020ed",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:29:25.769Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-community": {
-    "hash": "79aa02d0dda5",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "81ba8779d8d0",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:29:17.541Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-contact-giant": {
-    "hash": "fd7ae6c5fc74",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "ec80d04c1432",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:29:27.528Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-cookie-drawers": {
-    "hash": "e24dfad6615a",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "0cfd12102348",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:29:31.517Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-about-numbers": {
-    "hash": "0247dccec233",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "87c0d69b1fc3",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:27:22.403Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-project-stack": {
-    "hash": "d3896cabbcac",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "f53376d556e0",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:35:57.005Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-steps": {
-    "hash": "97f5826f9c4b",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "c119d7a77e78",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:37:20.280Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-signup-key": {
-    "hash": "7390b94fe38a",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "467a211c9842",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:36:30.949Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-schedule": {
-    "hash": "be0eebc2c446",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "f5106c1dc934",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:36:55.554Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-newsletter": {
-    "hash": "fc8f64801f33",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "9b215c1e72a3",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:34:07.382Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-sign-in": {
-    "hash": "c2fa1d3e5323",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "1ac15183eaf7",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:37:20.055Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-donate": {
-    "hash": "13b46f89a3a8",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "d7ab27902cf6",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:31:29.277Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-halftone-lab": {
-    "hash": "6da2ec763c15",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "d9089a7f56d2",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:32:46.628Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-location": {
-    "hash": "ea28ae15821c",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "59409074f8c4",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:34:20.381Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-globe": {
-    "hash": "eba41a582749",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "2d96be3ff0b7",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:32:51.038Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-order-lines": {
-    "hash": "2bbb5b7d80a8",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "bbf37aa3880a",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:35:04.960Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-print-editions": {
-    "hash": "e417db18dc76",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "34f7964d05b0",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:36:38.036Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-about-split": {
-    "hash": "36afd431318a",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "38176ee94225",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:27:22.892Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-faq": {
-    "hash": "6e0d203a8c3f",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "928a3602034e",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:31:34.689Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-freight-lanes": {
-    "hash": "c11734e3c2db",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "30505b1607d1",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:32:21.685Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-login-parade": {
-    "hash": "b1889c3f876b",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "98e5816b626d",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:33:32.698Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-feature-penknife": {
-    "hash": "f26a3ae24315",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "8f4badef7c86",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:31:34.827Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-exploded": {
-    "hash": "db004702bb5d",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "140a5d0a81bc",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:31:30.127Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-image-trail": {
-    "hash": "8f5e4ee88198",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "e6dd7422a7ec",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:32:48.519Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-voices-fan": {
-    "hash": "dedb8780e55c",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "f8542fe76f7d",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:41:10.869Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-feature-tabs": {
-    "hash": "65d0a93efb35",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "f750c198aaee",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:31:35.286Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-video": {
-    "hash": "cba340c5a9bf",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "3a47a3ae4b20",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:38:43.175Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-contact-map": {
-    "hash": "946d01dbed1b",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "42eb6f29ea1e",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:29:36.225Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-ingredients": {
-    "hash": "2105df94c9e4",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "eefbf9ad7a1f",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:33:01.968Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-article-flipbook": {
-    "hash": "38af8904b1e3",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "6a89e4f333e3",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:27:53.955Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-gallery": {
-    "hash": "8bea09299354",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "dacc49ecf0d2",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:32:23.820Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-product-carousel": {
-    "hash": "a0f93490cf51",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "7980f4382a7e",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:36:22.278Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-membership-card": {
-    "hash": "8bfd534cf950",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "967e9058aab1",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:34:51.012Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-fold-out": {
-    "hash": "d219e7deba9f",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "6dfa16838e8b",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:31:43.628Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-press": {
-    "hash": "4057d210a19e",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "f57e6a9b98a9",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:35:57.025Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-full-menu": {
-    "hash": "319f2c2d46c2",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "a182b4f69589",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:32:32.623Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-bento-toys": {
-    "hash": "993cfe865dfa",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "6a7426d7dc8e",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:28:04.617Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-about-giant": {
-    "hash": "81dd95ff81dd",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "2696f716d3e1",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:27:23.858Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-checkout-giant": {
-    "hash": "b62b9037c946",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "6959027d4245",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:29:13.343Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-gift-card": {
-    "hash": "ba0873713b39",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "7ac0e77cc7b7",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:32:33.460Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dock-nav": {
-    "hash": "ac86c8dded0f",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "6ed122613d94",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:31:23.382Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-pricing": {
-    "hash": "b5c571c84fda",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "7e72e74eceea",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:35:14.358Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-results": {
-    "hash": "cedab0fe36ce",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "45b05cfd9a74",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:36:41.102Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-product-spice": {
-    "hash": "9374d0b401e6",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "0c7cdd7aedd2",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:36:16.697Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-security": {
-    "hash": "eae07a12b919",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "e81a1a64a6d4",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:36:16.978Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-footer-half": {
-    "hash": "f7ffac9d72a6",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "f3e1503a5232",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:32:08.663Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-feedback-barometer": {
-    "hash": "b19fb43e37dc",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "c86cf636b41e",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:31:43.113Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-footer-washing": {
-    "hash": "b9bcf49308f5",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "3d9904f822bb",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:32:12.422Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-impact": {
-    "hash": "dccbd5816145",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "4f5c79e5985a",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:33:39.633Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-values-himmeli": {
-    "hash": "cf31092bf660",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "54211da52ce1",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:38:03.619Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-about-lens": {
-    "hash": "ebdb8e712a86",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "4eb2cc58370b",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:27:22.907Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-journal": {
-    "hash": "cc16c89b11ee",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "0e68392ba067",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:33:30.301Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-footer-sun": {
-    "hash": "aca2aee9390c",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "646b95751100",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:32:42.355Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-manifesto": {
-    "hash": "5f86efd74b73",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "501b5cac8715",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:34:32.260Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-bento-robot": {
-    "hash": "ac3de78a01e6",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "6ce93e9c37ec",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:28:18.526Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-workflow": {
-    "hash": "e5fa855b2470",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "1f10f859c96f",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:38:38.444Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-loan-calculator": {
-    "hash": "b8042c954592",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "1516dc4c7226",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:34:27.975Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-logo-wall": {
-    "hash": "6e0e5608d851",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "1bd366ce1230",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:34:07.349Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-lookbook": {
-    "hash": "271eaa5b3cfb",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "23f505b86ca4",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:33:31.078Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-lost-monster": {
-    "hash": "5860f000f512",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "f4b1f97a1fbd",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:34:37.502Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-not-found": {
-    "hash": "b70de9a75ee1",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "500e74ee6b71",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:35:01.933Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-big-footer": {
-    "hash": "92381c1b2154",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "51709946dbbc",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:28:21.113Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-maintenance-marbles": {
-    "hash": "57b8b3a675c9",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "5bbbebb2abef",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:34:36.650Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-footer": {
-    "hash": "03edc9de9805",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "bbd888d9beac",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:31:56.578Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-mega-menu": {
-    "hash": "1b7024683aa5",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "fc939e2c3234",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:33:46.257Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-team-shapes": {
-    "hash": "f6e4837eb8e7",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "ced48fdc9e5c",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:37:49.593Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-speed-chart": {
-    "hash": "89a699378d14",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "b0065249fcdd",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:37:08.610Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-about-leaf": {
-    "hash": "5d830d106c0f",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "6f4cf6266300",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:27:24.329Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-daily-paper": {
-    "hash": "b3ea86ea2373",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "997acd6e91fd",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:29:57.196Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-horizontal-gallery": {
-    "hash": "2695d5aabfd3",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "ec9a22695d0f",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:32:49.573Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-menu-blind": {
-    "hash": "3c6ca950315d",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "3c438aefdef8",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:34:07.614Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-stats": {
-    "hash": "e731e8c0492c",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "39ad624fe535",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:38:02.845Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-stats-threads": {
-    "hash": "7eeb47eacc78",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "9e5e15271d06",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:37:42.873Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-recipe-scale": {
-    "hash": "1f90b3d9978a",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "62c3e89b381b",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:36:10.942Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-single-plan": {
-    "hash": "a2ee481ff35e",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "bb3296b76d00",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:36:57.620Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-cta-dominoes": {
-    "hash": "6a653a978932",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "8dcdb29178e2",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:29:45.587Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-careers": {
-    "hash": "9dee02faf4b1",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "6c573e4da9c1",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:28:48.999Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-services": {
-    "hash": "0de0d22959df",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "219deddbacbd",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:37:00.806Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-contact-bottle": {
-    "hash": "40883acf9ea0",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "af2f7e032493",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:29:13.911Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-bento-pastel": {
-    "hash": "f6e3f1596783",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "99aa1f86f319",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:28:12.815Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-roadmap-quilt": {
-    "hash": "41394f5f1d4e",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "3310d2b946b2",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:36:52.786Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-checkout-card": {
-    "hash": "3a728cd45b2b",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "3bdd844c6f72",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:28:58.788Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-contact": {
-    "hash": "ba639132b03b",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "8ad9c668de38",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:29:23.039Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-compare-table": {
-    "hash": "2d7995044c3d",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "91ec5dab1cc3",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:29:17.061Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-podcast": {
-    "hash": "3fb26ade16da",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "2f9d4b126f68",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:35:00.998Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-rsvp-pop": {
-    "hash": "a49f350350bd",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "0e649d02bc05",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:36:35.555Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-product-detail": {
-    "hash": "23c16d90954e",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "9e7b67498603",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:35:42.370Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-ai-prompt": {
-    "hash": "8446dc911c42",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "bcbec1388e57",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:27:41.704Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-status-seismo": {
-    "hash": "e92fd1cf4732",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "36fd08b8742c",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:37:00.727Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-values": {
-    "hash": "ad3b908cad03",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "5b5731475296",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:37:43.147Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-price-slider": {
-    "hash": "c1aed073eb10",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "65b1a74c586e",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:35:54.753Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-disk-stack": {
-    "hash": "19801ad89107",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "5e863df6504e",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:30:53.594Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-timeline-rings": {
-    "hash": "6b5bf91846be",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "78c23e17e55a",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:38:15.835Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-voices-rainbow": {
-    "hash": "e52cd7e971c1",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "81ba2211418e",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:38:59.191Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-rub-out": {
-    "hash": "d77d9cc0ac77",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "05a7f8f90ff1",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:36:21.075Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-footer-chart": {
-    "hash": "e88af4963c9b",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "ae9ab6de6ee9",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:32:00.446Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-culture": {
-    "hash": "9a4fc67bb71f",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "8e492fe3ccba",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:29:50.321Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-founder-letter": {
-    "hash": "7f8e6ed2e643",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "0430d50d4327",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:32:18.854Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-search-overlay": {
-    "hash": "f7acfb93e689",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "cb432fc65660",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:36:16.907Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-contact-mail": {
-    "hash": "17270bc5b58d",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "a957ced822bf",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:29:34.768Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-cv-letterpress": {
-    "hash": "2f8819a1d06a",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "13179cc9f0c4",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:30:01.623Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-seat-picker": {
-    "hash": "d5a9d8fe415f",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "51a1cd8cd89d",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:37:15.880Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-team": {
-    "hash": "ed8f6b70715e",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "ce45da971c36",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:38:09.502Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-hotspots": {
-    "hash": "6a9b70f47ff1",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "02d77fc323ff",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:33:12.715Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-code-entry": {
-    "hash": "d6e89b0b6d14",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "112fb7942fa2",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:29:10.280Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-upload-fills": {
-    "hash": "a937b372fb6e",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "1f3b8937675e",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:38:31.066Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-slide-buttons": {
-    "hash": "f0393ba9644d",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "b59e299cf3e4",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:37:21.500Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-notify-bells": {
-    "hash": "49ca83b78b95",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "6e816827e46e",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:34:27.982Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-big-quote": {
-    "hash": "9ef46f8f4054",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "0cdf0a9bc720",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:28:27.921Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-cta": {
-    "hash": "a908fb83025a",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "e0550e8f5a07",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:29:28.188Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-faq-bellows": {
-    "hash": "e66495bf7fe7",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "d87e627e89ae",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:31:43.377Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-card-stack": {
-    "hash": "157ccb9af4b1",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "9c67829e5137",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:28:44.154Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-booking": {
-    "hash": "265819894570",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "69dc1b899b9b",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:28:32.255Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-quote-form": {
-    "hash": "d5c7ea0674e5",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "8ffac7ac48e1",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:36:38.300Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-changelog": {
-    "hash": "2a9ffa3fd9e5",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "efe122046123",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:28:32.730Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-reviews-wall": {
-    "hash": "7dcb7845d486",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "f7c623016f0d",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:36:07.372Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-about-studio": {
-    "hash": "4cc413c35f7a",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "c487dd6d0e0e",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:27:12.352Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-awards": {
-    "hash": "55a88200adf1",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "837ff2cabed8",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:27:40.955Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-settings-switchboard": {
-    "hash": "b74752faacfd",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "e0b3e0aea09e",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:37:07.912Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-size-guide": {
-    "hash": "f51c21e0575f",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "29711682ed18",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:36:53.436Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-countdown": {
-    "hash": "c4149094e02b",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "0b06441e25b0",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:29:40.888Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-pattern-tiles": {
-    "hash": "d0cbbe565b54",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "71e4d7d07a51",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:34:41.217Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-dashboard-peek": {
-    "hash": "b6055955b1fd",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "adeb44ae1e98",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:30:53.319Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-developer": {
-    "hash": "da08ba09fd47",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "15b878bd59d3",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:31:22.483Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-voices-cans": {
-    "hash": "1e2f3efa24b9",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "9e7df74175d8",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:38:29.398Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-ticket-stubs": {
-    "hash": "2aea5d405cfc",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "b36b2fb01d55",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:37:48.715Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-product-glasses": {
-    "hash": "7625f029b4b9",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "2a0d1b9c7696",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:36:05.435Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-music-box": {
-    "hash": "6ac13c18002d",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "5f7eab11042c",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:34:49.057Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-vase-lathe": {
-    "hash": "4da3ab183d1e",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "20931c0868a1",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:38:06.069Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-lost-tiles": {
-    "hash": "711411bb31b1",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "0d3f70b49c3e",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:33:45.534Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-menu": {
-    "hash": "ddc92eb2aa34",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "1d1429d1144f",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:34:49.649Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-magazine": {
-    "hash": "c8fcd4f56e98",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "c2b080baa461",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:33:45.907Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-lost-plug": {
-    "hash": "d5f765105eb6",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "1b94f9061c02",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:33:48.343Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-before-after": {
-    "hash": "635ff1c3a40d",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "8d1de22c8ac5",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:27:58.575Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-waitlist": {
-    "hash": "80c15781cae6",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "19bf205faf34",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:38:16.776Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-footer-forest": {
-    "hash": "402b872b7891",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "117737623d81",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:32:19.239Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-footer-hills": {
-    "hash": "9d7746e1b445",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "3d14c296e5b5",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:32:27.067Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-work-index": {
-    "hash": "4489f4cddaac",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "6b697cb6d05b",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:38:14.601Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-cart-basket": {
-    "hash": "275c8a3684e0",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "e156fa9ece02",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:28:44.537Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-gift-cloth": {
-    "hash": "b4cd008e3fe5",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "de0f51a699dd",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:32:36.993Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-timeline": {
-    "hash": "650b5af393c1",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "20bce0270b32",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:38:37.370Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-box-stack": {
-    "hash": "5fcee372c590",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "066f8a98572f",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:28:21.455Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-onboarding-path": {
-    "hash": "00dc0a94a779",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "d72a0a815646",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:34:26.973Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "cui-login-cubes": {
-    "hash": "289699ddfd1b",
-    "updatedAt": "2026-12-28T08:26:57.634Z",
-    "staticOnly": true
+    "hash": "ce1fa393b1d4",
+    "duration": "3.8s",
+    "updatedAt": "2027-01-02T10:33:32.503Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   },
   "lens-grid": {
     "hash": "d3fbc1a5abaa",
@@ -2068,5 +3031,733 @@
     "hash": "5ce335e16158",
     "duration": "16.0s",
     "updatedAt": "2026-12-31T10:36:29.232Z"
+  },
+  "accounting-office": {
+    "hash": "55c8e6326c52",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:22:54.138Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "automotive-service": {
+    "hash": "0fda68e4dd5c",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:24:29.539Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "bold-branding": {
+    "hash": "88c3968da9ab",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:24:54.902Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "card": {
+    "hash": "ba79e0a617b8",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:24:43.745Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "coffee-cafe": {
+    "hash": "60afba2b23ae",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:27:02.987Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "dance-studio": {
+    "hash": "eca184ce7236",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:42:22.243Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "digital-marketing": {
+    "hash": "0c9fdbbd444f",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:38:59.122Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "electronics": {
+    "hash": "9ade4f07908e",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:43:01.198Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "financial-advisor": {
+    "hash": "1efa0dfd6539",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:42:29.827Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "handcrafts": {
+    "hash": "41ef839f4c7f",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:43:47.576Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "jewelry-showroom": {
+    "hash": "b4a00459d961",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:44:45.596Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "lawyer-corporate": {
+    "hash": "61d9f09649e3",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:43:43.950Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "neumorphic": {
+    "hash": "e7db7f8f334d",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:49:05.233Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "pest-control": {
+    "hash": "b0b5f74328c2",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:48:59.565Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "plumbing-service": {
+    "hash": "48009f1a5b67",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:45:13.638Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "restaurant-mediterranean": {
+    "hash": "212e4ef8a8c7",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:48:25.204Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "storyteller": {
+    "hash": "088ea7768278",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:48:24.755Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "travel-tourism": {
+    "hash": "1fae09183573",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:49:50.102Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "wedding": {
+    "hash": "8acafe885750",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:49:49.902Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "agency": {
+    "hash": "6870dffd1a39",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:23:05.437Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "bakery": {
+    "hash": "8205b0c0198c",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:22:50.768Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "bold-portfolio": {
+    "hash": "6cee07b33ee8",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:24:53.785Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "carrental": {
+    "hash": "b73634b15c4c",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:27:01.405Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "company": {
+    "hash": "4bbfa867f292",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:27:09.919Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "dark-gallery": {
+    "hash": "3f0c296893a3",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:40:59.111Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "digital-products": {
+    "hash": "12f3dac297a7",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:39:42.398Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "elegant-portfolio": {
+    "hash": "9cc7bdfe363f",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:44:46.495Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "fitness": {
+    "hash": "66016215067c",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:44:46.032Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "hospital": {
+    "hash": "2d9248bb07af",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:42:02.598Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "landing": {
+    "hash": "8b2253a9646c",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:44:48.108Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "medical": {
+    "hash": "7646b514c855",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:44:47.157Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "nonprofit": {
+    "hash": "65301199c9fa",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:47:13.630Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "pharmacy": {
+    "hash": "cb06a9c265ec",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:47:16.386Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "portfolio": {
+    "hash": "b70277f4f1b6",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:45:55.228Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "saas": {
+    "hash": "d10f2acb642c",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:49:52.001Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "tech-dashboard": {
+    "hash": "514d9f0cce60",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:49:59.064Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "tutoring-service": {
+    "hash": "d62b3402d399",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:48:09.468Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "yoga-studio": {
+    "hash": "fcd32bd68445",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:49:48.198Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "agriculture": {
+    "hash": "13ec5534365a",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:23:19.458Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "bakery-patisserie": {
+    "hash": "dbd3460c01f9",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:22:47.965Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "boutique": {
+    "hash": "bafbc015f8f7",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:24:54.870Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "cleaning": {
+    "hash": "6f36da6dbbad",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:27:04.955Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "construction": {
+    "hash": "869e9e893320",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:27:04.202Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "delivery-service": {
+    "hash": "90e1d4cb7fa1",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:41:11.606Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "ecommerce-dz": {
+    "hash": "99d6791415d2",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:40:56.417Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "events": {
+    "hash": "6b8d1d059740",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:42:58.103Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "gradient-corporate": {
+    "hash": "aec90da735f7",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:43:29.431Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "hotel": {
+    "hash": "b3c9d247b38d",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:42:58.236Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "landscaping": {
+    "hash": "392bc5ec8cfb",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:48:01.980Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "mental-health": {
+    "hash": "5f7fb5fc492b",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:47:58.899Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "oat-ember": {
+    "hash": "d7050ca5118a",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:44:05.726Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "photography": {
+    "hash": "442ca79c3c95",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:47:16.437Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "premium-lifestyle": {
+    "hash": "830e9e780c8e",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:47:17.678Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "salon": {
+    "hash": "eaccf337f1f9",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:49:23.080Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "tire-service": {
+    "hash": "8f73ace662c7",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:49:23.092Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "vibrant-commerce": {
+    "hash": "9704ca89a749",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:48:47.164Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "airbnb-property": {
+    "hash": "091bab02f142",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:22:41.256Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "beauty": {
+    "hash": "6345cb23f3fe",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:24:54.237Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "car-showroom-dz": {
+    "hash": "6b6ff91ac4f0",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:25:10.566Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "cleaning-service": {
+    "hash": "21ade24bd44a",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:27:01.316Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "content-writer": {
+    "hash": "3ed12786e618",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:26:33.027Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "dental-center": {
+    "hash": "230aec848641",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:43:29.453Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "education": {
+    "hash": "7df5cfcf89b0",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:43:29.790Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "fashion": {
+    "hash": "d07bcd596296",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:40:14.876Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "graphic-design": {
+    "hash": "e95ace7369e5",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:43:31.450Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "hotel-resort": {
+    "hash": "0f048090f01b",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:43:33.448Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "language-school": {
+    "hash": "c0fd15ebe9c3",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:45:39.333Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "minimalist-portfolio": {
+    "hash": "08de6648de7f",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:45:47.246Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "online-courses": {
+    "hash": "ee0321bec8b2",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:44:46.076Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "photography-studio": {
+    "hash": "07e765cecd83",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:49:29.476Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "private-clinic": {
+    "hash": "192df81b06be",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:49:38.957Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "seo-services": {
+    "hash": "97390dc9942b",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:46:32.063Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "translation-company": {
+    "hash": "caf02ef1e7a1",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:49:14.347Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "video-production": {
+    "hash": "52b949df2fce",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:49:21.424Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "auto-tuning": {
+    "hash": "d5d91a285124",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:22:40.793Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "bistro": {
+    "hash": "a0d7c7af3ae8",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:25:00.054Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "car-wash": {
+    "hash": "0740f33ef54b",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:24:54.734Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "clinic": {
+    "hash": "e7f61a7ca4e3",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:27:00.294Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "digital": {
+    "hash": "fc8ba4534d59",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:41:40.717Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "electrician-service": {
+    "hash": "8578e381f164",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:42:19.098Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "fashion-boutique": {
+    "hash": "ba8170372c46",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:41:43.466Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "gym": {
+    "hash": "acf8c3a5bc42",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:46:03.228Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "insurance-company": {
+    "hash": "da967c3bb7f0",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:45:57.084Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "lawyer": {
+    "hash": "9184ed4e78a0",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:43:08.726Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "moving-service": {
+    "hash": "b671e14ba757",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:45:48.043Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "personal-trainer": {
+    "hash": "e4999fa75782",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:45:47.743Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "pizzeria": {
+    "hash": "2c7a83ee110c",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:48:24.336Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "realestate": {
+    "hash": "7892b6284b98",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:48:33.752Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "showroom": {
+    "hash": "f19ec024edb7",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:47:46.001Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "travel": {
+    "hash": "052f5a4fafe9",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:50:08.942Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
+  },
+  "web-development": {
+    "hash": "8524854ad9ef",
+    "duration": "6.9s",
+    "updatedAt": "2027-01-02T10:50:09.518Z",
+    "compact": true,
+    "webm": false,
+    "fullpage": false
   }
 }

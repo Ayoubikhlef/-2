@@ -52,11 +52,19 @@ npm run previews:one -- store,agency
 
 # force regenerate
 node scripts/generate-previews.mjs --slug store --force
+
+# compact preview (shorter trimmed clip, MP4 only, no fullpage pass)
+node scripts/generate-previews.mjs --slug cui-ai --force --compact
+
+# batch from a newline-separated list, split across parallel shards
+node scripts/generate-previews.mjs --slugs-file slugs.txt --force --compact --shard 0/5 --manifest-out shard-0.json
 ```
 
 Outputs per template in `public/previews/<slug>/`:
-- `preview.mp4` (H.264, faststart) + `preview.webm` (VP9) - muted looping scroll preview
-- `poster.webp` - first-frame poster
-- `fullpage.webp` - full-page screenshot fallback
+- `preview.mp4` (H.264, faststart) + optional `preview.webm` (VP9) - muted looping scroll preview
+- `poster.webp` - settled hero poster
+- optional `fullpage.webp` - full-page screenshot fallback (marked `fullpage: false` in the manifest for compact previews)
+
+Compact entries in `public/previews/manifest.json` carry `compact: true`, `webm: false`, `fullpage: false` so the gallery only requests assets that exist. Merge shard `--manifest-out` files into `manifest.json` after a parallel batch.
 
 To add a preview for a new template: add/build the template so it exists under `dist/templates/<slug>/`, then run `npm run previews:one -- <slug>`. The gallery card will pick it up automatically (`TemplatePreviewMedia` loads `/previews/<slug>/...` with thumb/fullpage fallback).
