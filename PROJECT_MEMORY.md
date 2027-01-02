@@ -385,3 +385,13 @@ pm run build pass (534 templates / 7179 files). Playwright smoke (desktop 1366x9
 - Build verified after cleanup: server 	sc --noEmit pass; 
 pm run build pass (505 templates / 6906 files).
 - Note: this cleanup does not solve Render free Postgres os-db expiry (2027-01-21); real free path is export + migrate to Neon/Supabase and update DATABASE_URL.
+
+## Session notes (2027-01-02) - migrated production database from Render to Neon
+- Neon free quota reset on Jan 1; connected to existing Neon project `aos` (branch `production`, database `neondb`) and verified it was unarchived by connecting.
+- Took a fresh full backup of Render `aos-db` (all 35 tables; backups saved outside the repo in `C:\Users\PC\Desktop\aos-db-backups\`: `aos-db-backup-2026-12-31.json` and `aos-db-backup-2027-01-02.json`).
+- Compared schemas (35 tables each, identical columns) and overwrote stale Neon data with current Render data: truncated all public tables, inserted 875 rows in FK-safe order, reset sequences, verified counts match (0 mismatches). Data included 504 SiteTemplate, 34 Setting, 61 AuditLog, 222 SiteVisit, 26 SubscriptionPayment, 4 User, etc.
+- Updated Render web service `srv-d912u77avr4c739677og` env `DATABASE_URL` to the Neon pooled connection string (secret; stored only in Render env, not in repo) and deployed (`dep-dcsbe8e8bjmc738626j0`). Startup ran `prisma db push` against `neondb` and seed successfully.
+- Verified production reads/writes Neon end-to-end: temporarily changed a template name in Neon and `/api/site-factory/public/config` reflected it, then restored the original value; config returns 500 active templates and health is 200.
+- Neon free plan limits compute to 100 CU-hrs/month (~16.7 days at continuous 0.25 CU). The app self keep-alive (default window 05:00-01:00 Algiers, `/api/health` runs `SELECT 1`) plus 5s job worker polling would keep Neon awake ~20h/day and exhaust quota around mid-month. Added `KEEP_ALIVE=off` to Render env and deployed (`dep-dcsbivmi0phs73dm3fa0`) so Render free spins down after idle and Neon can scale to zero (first request after idle may take ~50s to wake). Revisit if always-warm site is preferred (paid plan or a DB host without CU-hr cap such as Supabase free).
+- Render `aos-db` remains available until 2027-01-21 as a fallback, but production no longer uses it; no need to upgrade it.
+- Local current state: migration only changed DB/Render env; no source code changes. Do not commit secrets or backup files.

@@ -390,3 +390,12 @@ ode scripts/generate-thumbs.mjs --force or targeted) and confirm public/thumbs/*
 - [x] Verified: server 	sc --noEmit pass; 
 pm run build pass (505 templates / 6906 files).
 - [x] Committed/pushed intended files only.
+
+## 2027-01-02 - migrate production database Render -> Neon
+- [x] Fresh full Render backup saved to `C:\Users\PC\Desktop\aos-db-backups\aos-db-backup-2027-01-02.json` (and Dec 31 backup copied there too).
+- [x] Migrated all 35 tables / 875 rows into Neon `neondb` (`aos` project, `production` branch); inspected schema match and verified counts.
+- [x] Switched Render `DATABASE_URL` to Neon pooled connection and deployed; verified production reads Neon.
+- [x] Added Render env `KEEP_ALIVE=off` (deployed) so Neon free compute can scale to zero instead of burning the 100 CU-hrs/month quota.
+- [ ] Monitor Neon compute usage; if an always-warm site is required with no cold starts, move DB to a free host without a compute-hour cap (e.g. Supabase free) or upgrade Neon.
+- [ ] Optional cleanup: let Render `aos-db` expire on 2027-01-21 (fallback no longer needed once Neon is confirmed stable).
+- Exact next step: watch https://console.neon.tech Compute usage over the next days; if it approaches the 100 CU-hrs monthly cap, migrate to Supabase/another free Postgres.
